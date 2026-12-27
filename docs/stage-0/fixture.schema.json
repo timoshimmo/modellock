@@ -1,0 +1,283 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Stage 0 restricted fixture instance",
+  "type": "object",
+  "properties": {
+    "instance": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "request": {
+      "enum": [
+        "FX01-R01-IFC",
+        "FX02-R01-IFC",
+        "FX01-R01-FBX",
+        "FX02-R01-FBX",
+        "FX01-R02-IFC",
+        "FX02-R02-IFC",
+        "FX01-R02-FBX",
+        "FX02-R02-FBX",
+        "FX01-R03-IFC",
+        "FX02-R03-IFC",
+        "FX01-R03-FBX",
+        "FX02-R03-FBX",
+        "FX01-R04-IFC",
+        "FX02-R04-IFC",
+        "FX01-R04-FBX",
+        "FX02-R04-FBX",
+        "FX01-R05-IFC",
+        "FX02-R05-IFC",
+        "FX01-R05-FBX",
+        "FX02-R05-FBX",
+        "FX01-R06-IFC",
+        "FX02-R06-IFC",
+        "FX01-R06-FBX",
+        "FX02-R06-FBX",
+        "FX01-R07-IFC",
+        "FX02-R07-IFC",
+        "FX01-R07-FBX",
+        "FX02-R07-FBX",
+        "FX01-R08-IFC",
+        "FX02-R08-IFC",
+        "FX01-R08-FBX",
+        "FX02-R08-FBX",
+        "FX01-R09-IFC",
+        "FX02-R09-IFC",
+        "FX01-R09-FBX",
+        "FX02-R09-FBX",
+        "FX03-LAB",
+        "FX04-LAB",
+        "FX05-LAB",
+        "FX06-LAB",
+        "FX07-LAB"
+      ]
+    },
+    "operator": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "reviewer": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "application": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "build": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "format": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "variant": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "pathway": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "steps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "version": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "settingsRef": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "licenceRef": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "tool",
+          "version",
+          "settingsRef",
+          "licenceRef"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "primary": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$",
+          "maxLength": 64
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "origin": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "permissionRef": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "permittedUses": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "expiryOrReview": {
+          "type": "string",
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "id",
+        "sha256",
+        "bytes",
+        "origin",
+        "permissionRef",
+        "permittedUses",
+        "expiryOrReview"
+      ],
+      "additionalProperties": false
+    },
+    "companions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$",
+            "maxLength": 64
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "origin": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "permissionRef": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "permittedUses": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "expiryOrReview": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "id",
+          "sha256",
+          "bytes",
+          "origin",
+          "permissionRef",
+          "permittedUses",
+          "expiryOrReview"
+        ],
+        "additionalProperties": false
+      },
+      "uniqueItems": true
+    },
+    "complexity": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "geometry": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "unitsAxes": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "identityHierarchy": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "materialsTextures": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "cameras": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "lossesOrMissing": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "oracleRef": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "experiments": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "E01",
+          "E02",
+          "E03",
+          "E04",
+          "E05",
+          "E06",
+          "E07",
+          "E08",
+          "E09"
+        ]
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "instance",
+    "request",
+    "operator",
+    "reviewer",
+    "application",
+    "build",
+    "format",
+    "variant",
+    "pathway",
+    "steps",
+    "primary",
+    "companions",
+    "complexity",
+    "geometry",
+    "unitsAxes",
+    "identityHierarchy",
+    "materialsTextures",
+    "cameras",
+    "lossesOrMissing",
+    "oracleRef",
+    "experiments"
+  ],
+  "additionalProperties": false
+}
