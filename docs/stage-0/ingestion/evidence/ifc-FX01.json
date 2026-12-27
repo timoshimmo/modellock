@@ -1,0 +1,357 @@
+{
+  "attempts": 2,
+  "export_settings": {
+    "decimal_places": 8,
+    "length_output": "metre",
+    "world_coordinates": true
+  },
+  "identical_reports": true,
+  "import": {
+    "bytes": 2164,
+    "comparisons": [
+      [
+        "schema",
+        "IFC4",
+        "IFC4",
+        "PASS"
+      ],
+      [
+        "metres per source unit",
+        0.001,
+        0.001,
+        "PASS"
+      ],
+      [
+        "world axes and origin",
+        [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "PASS"
+      ],
+      [
+        "element names",
+        [
+          "Bench A",
+          "Bench B"
+        ],
+        [
+          "Bench A",
+          "Bench B"
+        ],
+        "PASS"
+      ],
+      [
+        "representation map count",
+        1,
+        1,
+        "PASS"
+      ],
+      [
+        "mapped instance count",
+        2,
+        2,
+        "PASS"
+      ],
+      [
+        "Bench A guid",
+        "0VDBSi1pXRVeBOHt74GEL9",
+        "0VDBSi1pXRVeBOHt74GEL9",
+        "PASS"
+      ],
+      [
+        "Bench A entity",
+        "IfcFurniture",
+        "IfcFurniture",
+        "PASS"
+      ],
+      [
+        "Bench A parents",
+        [
+          "FX01",
+          "House",
+          "Level 01"
+        ],
+        [
+          "FX01",
+          "House",
+          "Level 01"
+        ],
+        "PASS"
+      ],
+      [
+        "Bench A mapped",
+        true,
+        true,
+        "PASS"
+      ],
+      [
+        "Bench A materials",
+        [],
+        [],
+        "PASS"
+      ],
+      [
+        "Bench A rgb",
+        [],
+        [],
+        "PASS"
+      ],
+      [
+        "Bench A bounds_m",
+        [
+          [
+            2.4,
+            4.75,
+            1.0
+          ],
+          [
+            3.6,
+            5.25,
+            1.8
+          ]
+        ],
+        [
+          [
+            2.4,
+            4.75,
+            1.0
+          ],
+          [
+            3.6,
+            5.25,
+            1.8
+          ]
+        ],
+        "PASS"
+      ],
+      [
+        "Bench A signed_volume_m3",
+        0.48,
+        0.48,
+        "PASS"
+      ],
+      [
+        "Bench A triangles",
+        12,
+        12,
+        "PASS"
+      ],
+      [
+        "Bench A x_axis",
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "PASS"
+      ],
+      [
+        "Bench A handedness",
+        1.0,
+        1.0,
+        "PASS"
+      ],
+      [
+        "Bench B guid",
+        "3uxYA3vK5VchkbpmbJZyIT",
+        "3uxYA3vK5VchkbpmbJZyIT",
+        "PASS"
+      ],
+      [
+        "Bench B entity",
+        "IfcFurniture",
+        "IfcFurniture",
+        "PASS"
+      ],
+      [
+        "Bench B parents",
+        [
+          "FX01",
+          "House",
+          "Level 01"
+        ],
+        [
+          "FX01",
+          "House",
+          "Level 01"
+        ],
+        "PASS"
+      ],
+      [
+        "Bench B mapped",
+        true,
+        true,
+        "PASS"
+      ],
+      [
+        "Bench B materials",
+        [],
+        [],
+        "PASS"
+      ],
+      [
+        "Bench B rgb",
+        [],
+        [],
+        "PASS"
+      ],
+      [
+        "Bench B bounds_m",
+        [
+          [
+            4.75,
+            4.4,
+            1.0
+          ],
+          [
+            5.25,
+            5.6,
+            1.8
+          ]
+        ],
+        [
+          [
+            4.75,
+            4.4,
+            1.0
+          ],
+          [
+            5.25,
+            5.6,
+            1.8
+          ]
+        ],
+        "PASS"
+      ],
+      [
+        "Bench B signed_volume_m3",
+        0.48,
+        0.48,
+        "PASS"
+      ],
+      [
+        "Bench B triangles",
+        12,
+        12,
+        "PASS"
+      ],
+      [
+        "Bench B x_axis",
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "PASS"
+      ],
+      [
+        "Bench B handedness",
+        1.0,
+        1.0,
+        "PASS"
+      ],
+      [
+        "default validation statements",
+        0,
+        0,
+        "PASS"
+      ]
+    ],
+    "fixture": "FX01",
+    "losses": [
+      "No source-application route credit. These are partial synthetic controls.",
+      "UVs, texture assets, lights with photometry, environment, cameras and variants not exercised.",
+      "No mirrored instance, wall opening, alternate up-axis or general topology test."
+    ],
+    "metadata": {
+      "generator": "MODELLOCK synthetic LAB",
+      "header": "IfcOpenShell 0.8.4-e8eb5e4",
+      "ifcopenshell": "0.8.4",
+      "units": "MILLIMETRE"
+    },
+    "mode": "import",
+    "schema": "IFC4",
+    "settings": {
+      "decimal_places": 8,
+      "length_output": "metre",
+      "world_coordinates": true
+    },
+    "sha256": "61cba8453606a98f97ffff910a6bffd4d062073ffbab789b2d9fda89181b3e17",
+    "status": "PASS"
+  },
+  "inputs": {
+    "model.ifc": {
+      "bytes": 2164,
+      "sha256": "61cba8453606a98f97ffff910a6bffd4d062073ffbab789b2d9fda89181b3e17"
+    }
+  },
+  "marker_checks": [
+    {
+      "actual": "NO_MARKER",
+      "expected": "NO_MARKER",
+      "id": "model.ifc",
+      "sha256": "61cba8453606a98f97ffff910a6bffd4d062073ffbab789b2d9fda89181b3e17",
+      "status": "PASS"
+    }
+  ],
+  "repeat_sha256": "07250c6e9741d91774098e016aeabe24adb5d130abf868a1882095bfac30c45a"
+}

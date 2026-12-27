@@ -1,0 +1,35 @@
+{
+  "packages": {
+    "blender": "4.3.2+dfsg-2",
+    "blender-data": "4.3.2+dfsg-2",
+    "libseccomp2": "2.6.0-2"
+  },
+  "utc": "2026-12-27T17:03:11.232007+00:00",
+  "python": "3.12.14",
+  "lab": {
+    "fbx.py": "6763cb9bb55e730e771f98b06c9a96061cb0fe105ff9c96e6d9ef7d7558b558b",
+    "ifc.py": "299a3fb793052cb654b4e83fc520cdc7256c8be2abeff45b40a428cd4b879a3d",
+    "probe.py": "f2a335418a9920f5c8b19420ae2fdbfe77e580d882a41f81eb5ccf38c7571db4",
+    "requirements.txt": "4119a59f8c11d5818ae5de7c157f7c4f3936b34daf941aece100c2f2081fb825",
+    "run.py": "a4ef3463722d2e734029cb7410f8a777f3f6487c6431809d94037e0b23aeb72b",
+    "screen.py": "06f9003a8c0c7cfc992e586745672f6dc27059f8eb1734576bb39628580483a2",
+    "worker.py": "3d66fe89f8badf0a8dbd863c5cf4bafa71d954cdb8efa2db227ec9b915e21192"
+  },
+  "observations": {
+    "fbx-FX01.json": "83541a3cd2407c5599ece1de7f3f453095a2ba24a6b2e31d50874d2132f4211e",
+    "fbx-FX02.json": "cb0fe7351bb819bb7ec1ccac17d557f188eadf236a5b7493e0713a2bbabaa28a",
+    "ifc-FX01.json": "b6cabc5665ce64d8a313e0f2fe9942d593f6a72008b955a76fac408ced5f8a1e",
+    "ifc-FX02.json": "438b020c185e5da85317cde690920c96076d88527e5fe5552222f6a7f1dc83b7",
+    "probe.json": "d8c02cee86879b07808a9370fb26d1819aad91dc4597892344ac0a7321f108ac",
+    "screen.json": "bd6555ff223caa6dfb0593f515c34285440d20763ccc68779f9dc80d75d170c4"
+  },
+  "summaries": {
+    "fbx-FX01.json": "111caa77853dd99be8d440747e7f6a393bc6db3e64f171c503304bd04bbe71f8",
+    "fbx-FX02.json": "3ac6a3d90d8bd17a4f4905ceed61705603f6c36dee6332204d5730ee365cf956",
+    "ifc-FX01.json": "1c5c7bb09051c1131dddfd545c74c357fb9e968be4b4ed4c20432c4fe564c08a",
+    "ifc-FX02.json": "d93c1db0a77764c434c2c3e98137da11e74862f7f7068398f9761d030d273c72",
+    "matrix.csv": "7c99e2c184843f1d758901cfa66eb9533b255e8dd5b54e2f205b4b459f3b6d33",
+    "probe.json": "d8c02cee86879b07808a9370fb26d1819aad91dc4597892344ac0a7321f108ac",
+    "screen.json": "bd6555ff223caa6dfb0593f515c34285440d20763ccc68779f9dc80d75d170c4"
+  }
+}

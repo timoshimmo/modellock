@@ -1,0 +1,32 @@
+{
+  "socket_creation_denied": [
+    "IPv4",
+    "IPv6",
+    "Unix"
+  ],
+  "limits": {
+    "CPU": 30,
+    "AS": 6442450944,
+    "CORE": 0,
+    "NPROC": 512,
+    "NOFILE": 256,
+    "FSIZE": 8388608
+  },
+  "yara": "4.5.4",
+  "controls": [
+    {
+      "id": "Y01",
+      "sha256": "b503ab4650a957c7fc5db844381d9a095ac5251e1625e1673fc2b998052972c8",
+      "expected": "QUARANTINE",
+      "actual": "QUARANTINE",
+      "status": "PASS"
+    },
+    {
+      "id": "Y02",
+      "sha256": "f30d9502ec3f61cbbc772a6c993ae75c176c21e64b49326f5a734354c8b79dd4",
+      "expected": "NO_MARKER",
+      "actual": "NO_MARKER",
+      "status": "PASS"
+    }
+  ]
+}
