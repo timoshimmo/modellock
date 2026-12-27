@@ -1,0 +1,269 @@
+PRD,Version,Section,Kind,Name,Inputs,Controls or purpose,Status
+MODELLOCK-MPRD-001,1.3,A5,Logical contract,Upload session,"Actor, project, file manifest, size/hash, format hint, provenance and idempotency key.","Upload ID, accepted envelope, part acknowledgements, expiry, checksum and diagnostic code.",documented
+MODELLOCK-MPRD-001,1.3,A5,Logical contract,Import submission/status,"Source archive ID, route key, adapter policy, retry attempt and correlation ID.","Import state, diagnostics, audit facts, eligibility state and canonical scene reference.",documented
+MODELLOCK-MPRD-001,1.3,A5,Logical contract,Registry query/test/publish,"Application/version/exporter/format/importer build, validation profile, tester and evidence.","Published status, capability dimensions, limitations, reviewer, freshness and immutable test history.",documented
+MODELLOCK-MPRD-001,1.3,A5,Logical contract,Scene read/update workspace,"Project/source/baseline/scene version, object ID, camera/variant and expected revision.","Typed scene facts, stable IDs, mapping confidence/status, workspace state and revision token.",documented
+MODELLOCK-MPRD-001,1.3,A5,Logical contract,Operation plan/approval/execution,"Context, operation schema, target IDs, property values, permission, approval token and idempotency.","Validation result, blocked reasons, approval state, execution outcome and new scene version.",documented
+MODELLOCK-MPRD-001,1.3,A5,Logical contract,Render submit/status/cancel,"Scene version, camera, render profile, estimate confirmation, idempotency key.","Job/attempt IDs, states, progress basis, output reference and telemetry.",documented
+MODELLOCK-MPRD-001,1.3,A5,Logical contract,Verification/report,"Baseline, scene version, tolerance profile, verifier build and render artifact.","Per-dimension status, comparisons, evidence, aggregate eligibility and timestamp.",documented
+MODELLOCK-MPRD-001,1.3,A5,Logical contract,Usage/ledger,"Account, job/attempt, policy version, usage quantity, settlement/reversal.","Immutable ledger entry, balance/allowance and idempotent disposition.",documented
+MODELLOCK-MPRD-001,1.3,A5,Logical contract,Deletion/privacy request,"Actor, project/data class, purpose, consent/hold context and policy version.","Request ID, per-data-class state, provider/back-up status and completion evidence.",documented
+MODELLOCK-MPRD-001,1.3,12,Entity,Account / Project,,"Owner, identity, project metadata, lifecycle state and timestamps.",documented
+MODELLOCK-MPRD-001,1.3,12,Entity,Source Archive,,"Original file, hash, linked assets, provenance and permission record.",documented
+MODELLOCK-MPRD-001,1.3,12,Entity,Import Run,,"Adapter/build, schema, diagnostics, warnings and import fidelity outcomes.",documented
+MODELLOCK-MPRD-001,1.3,12,Entity,Canonical Scene,,"Stable object IDs, hierarchy, transforms, geometry, units, materials, cameras, lights, variants and source metadata.",documented
+MODELLOCK-MPRD-001,1.3,12,Entity,Baseline / Geometry Manifest,,"Protected objects, source IDs, topology signatures, transforms, bounds, relationships and tolerance profile.",documented
+MODELLOCK-MPRD-001,1.3,12,Entity,Operation Plan / Approval,,"Plan version, targets, operation/property, permission, confidence, dependencies, proposed values and approval.",documented
+MODELLOCK-MPRD-001,1.3,12,Entity,Scene Version,,"Parent version, approved overrides, camera/render state and actor.",documented
+MODELLOCK-MPRD-001,1.3,12,Entity,Render Job / Artifact,,"Scene version, camera, profile, renderer/worker, performance, image hash and verification status.",documented
+MODELLOCK-MPRD-001,1.3,12,Entity,Registry Record / Test Run,,"Application/version/export route/format/importer build, test corpus, outcomes, evidence, limitations and status.",documented
+MODELLOCK-MPRD-001,1.3,12,Entity,Usage Ledger / Audit,,"Account, job, usage policy, adjustment, actor, reason and timestamp.",documented
+MODELLOCK-MPRD-001,1.3,A6,Entity,SourceArchive,,"Immutable ID, owner/project, original filename, content hash, size, MIME/signature, source provenance, linked asset manifest, permission/retention and storage region.",documented
+MODELLOCK-MPRD-001,1.3,A6,Entity,ImportRun,,"Attempt ID, route key, adapter/build, source schema, unit/axis conversion, diagnostics, recovered/unavailable field list, state and eligibility.",documented
+MODELLOCK-MPRD-001,1.3,A6,Entity,CanonicalScene,,"Schema version, canonical units, axis/handedness/origin convention, source mapping, stable IDs, scene/variant, transforms, materials, lights, cameras and semantic sidecars.",documented
+MODELLOCK-MPRD-001,1.3,A6,Entity,ProtectedBaseline,,"Baseline ID/hash/signature, manifest version, protected-object membership, properties, tolerance profile and creation provenance.",documented
+MODELLOCK-MPRD-001,1.3,A6,Entity,OperationPlan/Approval,,"Version, source revision, target IDs, operation/property allowlist, old/proposed values, evidence, confidence, permission, approval token and expiry.",documented
+MODELLOCK-MPRD-001,1.3,A6,Entity,SceneVersion,,"Parent version, immutable baseline ref, override set, source/canonical schema, actor, timestamp and current revision token.",documented
+MODELLOCK-MPRD-001,1.3,A6,Entity,RenderJob/Artifact,,"Idempotency key, attempt, camera, profile, renderer/build, input version, output hash, status, telemetry and verification ref.",documented
+MODELLOCK-MPRD-001,1.3,A6,Entity,VerificationRun,,"Per-dimension status, exact baseline/scene/importer/verifier/profile IDs, tolerance values, diff refs and time.",documented
+MODELLOCK-MPRD-001,1.3,A6,Entity,UsageLedger/Audit,,"Append-only entry, unique job/attempt key, policy version, actor, reason, adjustment/reversal relationship and timestamp.",documented
+MODELLOCK-PRD-001,1.3,A4,Operation,Identity callback/session validation,,"Each contract must define actor scope, resource owner, request/response schema, error taxonomy, idempotency, audit event and revision token.",documented
+MODELLOCK-PRD-001,1.3,A4,Operation,project create/read/update/archive,,"Each contract must define actor scope, resource owner, request/response schema, error taxonomy, idempotency, audit event and revision token.",documented
+MODELLOCK-PRD-001,1.3,A4,Operation,resource ownership check,,"Each contract must define actor scope, resource owner, request/response schema, error taxonomy, idempotency, audit event and revision token.",documented
+MODELLOCK-PRD-001,1.3,A4,Operation,deletion request/status,,"Each contract must define actor scope, resource owner, request/response schema, error taxonomy, idempotency, audit event and revision token.",documented
+MODELLOCK-PRD-001,1.3,A4,Operation,export request/status,,"Each contract must define actor scope, resource owner, request/response schema, error taxonomy, idempotency, audit event and revision token.",documented
+MODELLOCK-PRD-001,1.3,6,Data,Account,,"account ID, identity subject, profile, status, timestamps",documented
+MODELLOCK-PRD-001,1.3,6,Data,Project,,"project ID, owner ID, name, metadata, status, timestamps",documented
+MODELLOCK-PRD-001,1.3,6,Data,Future membership,,organisation/user/role/status,documented
+MODELLOCK-PRD-001,1.3,6,Data,Audit event,,"actor, action, resource, reason and time",documented
+MODELLOCK-PRD-001,1.3,9,Event,account_created,,Account lifecycle,documented
+MODELLOCK-PRD-001,1.3,9,Event,authentication_succeeded,,Successful sign-in,documented
+MODELLOCK-PRD-001,1.3,9,Event,authentication_failed,,Sign-in failure,documented
+MODELLOCK-PRD-001,1.3,9,Event,project_created,,Project activation,documented
+MODELLOCK-PRD-001,1.3,9,Event,project_archived,,Project lifecycle,documented
+MODELLOCK-PRD-001,1.3,9,Event,project_deleted_requested,,Deletion workflow,documented
+MODELLOCK-PRD-001,1.3,9,Event,cross_device_project_opened,,Cross-device continuity,documented
+MODELLOCK-PRD-001,1.3,9,Event,project_access_denied,,Authorisation outcome,documented
+MODELLOCK-PRD-002,1.3,A4,Operation,Create upload session,,"Contracts need checksum, file manifest, source provenance, schema, attempt ID, idempotency key, progress, diagnostics and eligibility result.",documented
+MODELLOCK-PRD-002,1.3,A4,Operation,upload part,,"Contracts need checksum, file manifest, source provenance, schema, attempt ID, idempotency key, progress, diagnostics and eligibility result.",documented
+MODELLOCK-PRD-002,1.3,A4,Operation,complete/verify archive,,"Contracts need checksum, file manifest, source provenance, schema, attempt ID, idempotency key, progress, diagnostics and eligibility result.",documented
+MODELLOCK-PRD-002,1.3,A4,Operation,submit import,,"Contracts need checksum, file manifest, source provenance, schema, attempt ID, idempotency key, progress, diagnostics and eligibility result.",documented
+MODELLOCK-PRD-002,1.3,A4,Operation,retrieve import status/audit,,"Contracts need checksum, file manifest, source provenance, schema, attempt ID, idempotency key, progress, diagnostics and eligibility result.",documented
+MODELLOCK-PRD-002,1.3,A4,Operation,retry import,,"Contracts need checksum, file manifest, source provenance, schema, attempt ID, idempotency key, progress, diagnostics and eligibility result.",documented
+MODELLOCK-PRD-002,1.3,6,Data,SourceFile,,"ID, project, original name, hash, size, MIME, storage ref, actor/time",documented
+MODELLOCK-PRD-002,1.3,6,Data,Provenance,,"app/version, exporter/version, OS, schema/options and origin",documented
+MODELLOCK-PRD-002,1.3,6,Data,AssetDependency,,path/hash/present/readable state,documented
+MODELLOCK-PRD-002,1.3,6,Data,ImportRun,,"adapter/build, canonical schema, status and diagnostics",documented
+MODELLOCK-PRD-002,1.3,9,Event,file_upload_started,,Upload funnel,documented
+MODELLOCK-PRD-002,1.3,9,Event,file_upload_completed,,Upload success,documented
+MODELLOCK-PRD-002,1.3,9,Event,file_upload_failed,,Upload error,documented
+MODELLOCK-PRD-002,1.3,9,Event,asset_dependency_missing,,Dependency audit,documented
+MODELLOCK-PRD-002,1.3,9,Event,import_started,,Import throughput,documented
+MODELLOCK-PRD-002,1.3,9,Event,import_completed,,Import success,documented
+MODELLOCK-PRD-002,1.3,9,Event,import_partial,,Partial recovery,documented
+MODELLOCK-PRD-002,1.3,9,Event,import_failed,,Import failure,documented
+MODELLOCK-PRD-002,1.3,9,Event,import_retry_requested,,Recovery use,documented
+MODELLOCK-PRD-003,1.3,A4,Operation,Search/list published compatibility records,,"Contracts require role scopes, validation profile ID, record version and audit history.",documented
+MODELLOCK-PRD-003,1.3,A4,Operation,fetch exact record,,"Contracts require role scopes, validation profile ID, record version and audit history.",documented
+MODELLOCK-PRD-003,1.3,A4,Operation,create test run,,"Contracts require role scopes, validation profile ID, record version and audit history.",documented
+MODELLOCK-PRD-003,1.3,A4,Operation,append immutable result/evidence,,"Contracts require role scopes, validation profile ID, record version and audit history.",documented
+MODELLOCK-PRD-003,1.3,A4,Operation,submit review,,"Contracts require role scopes, validation profile ID, record version and audit history.",documented
+MODELLOCK-PRD-003,1.3,A4,Operation,publish/unpublish,,"Contracts require role scopes, validation profile ID, record version and audit history.",documented
+MODELLOCK-PRD-003,1.3,A4,Operation,mark stale,,"Contracts require role scopes, validation profile ID, record version and audit history.",documented
+MODELLOCK-PRD-003,1.3,A4,Operation,export internal registry,,"Contracts require role scopes, validation profile ID, record version and audit history.",documented
+MODELLOCK-PRD-003,1.3,6,Data,RegistryCombination,,app/version/exporter/version/format/schema/settings/importer build,documented
+MODELLOCK-PRD-003,1.3,6,Data,TestFile,,"corpus ID, file hash, licence/permission/retention",documented
+MODELLOCK-PRD-003,1.3,6,Data,TestRun,,"tester, environment, dates, results, logs, evidence",documented
+MODELLOCK-PRD-003,1.3,6,Data,PublishedStatus,,"status, profile, limitations, reviewer and publication date",documented
+MODELLOCK-PRD-003,1.3,6,Data,RegressionLink,,"suite, trigger version, last run and state",documented
+MODELLOCK-PRD-003,1.3,9,Event,registry_search,,Registry discovery,documented
+MODELLOCK-PRD-003,1.3,9,Event,compatibility_record_viewed,,Customer research/support,documented
+MODELLOCK-PRD-003,1.3,9,Event,compatibility_test_started,,Validation throughput,documented
+MODELLOCK-PRD-003,1.3,9,Event,compatibility_test_completed,,Validation outcomes,documented
+MODELLOCK-PRD-003,1.3,9,Event,validation_evidence_attached,,Evidence completeness,documented
+MODELLOCK-PRD-003,1.3,9,Event,compatibility_status_published,,Publication governance,documented
+MODELLOCK-PRD-003,1.3,9,Event,compatibility_record_marked_stale,,Regression freshness,documented
+MODELLOCK-PRD-004,1.3,A4,Operation,Get canonical scene summary,,"Contracts require schema version, object ID, source mapping status, coordinate metadata and project revision.",documented
+MODELLOCK-PRD-004,1.3,A4,Operation,fetch scene tree/page,,"Contracts require schema version, object ID, source mapping status, coordinate metadata and project revision.",documented
+MODELLOCK-PRD-004,1.3,A4,Operation,fetch object facts,,"Contracts require schema version, object ID, source mapping status, coordinate metadata and project revision.",documented
+MODELLOCK-PRD-004,1.3,A4,Operation,select object/context,,"Contracts require schema version, object ID, source mapping status, coordinate metadata and project revision.",documented
+MODELLOCK-PRD-004,1.3,A4,Operation,list scenes/variants/cameras,,"Contracts require schema version, object ID, source mapping status, coordinate metadata and project revision.",documented
+MODELLOCK-PRD-004,1.3,A4,Operation,create MODELLOCK camera,,"Contracts require schema version, object ID, source mapping status, coordinate metadata and project revision.",documented
+MODELLOCK-PRD-004,1.3,A4,Operation,persist workspace state,,"Contracts require schema version, object ID, source mapping status, coordinate metadata and project revision.",documented
+MODELLOCK-PRD-004,1.3,6,Data,CanonicalScene,,"ID, source file, schema version, units, coordinate metadata",documented
+MODELLOCK-PRD-004,1.3,6,Data,SceneObject,,"internal ID, source IDs, hierarchy, geometry ref, transform, bounds",documented
+MODELLOCK-PRD-004,1.3,6,Data,SceneVariant,,variant/state map and source/derived flag,documented
+MODELLOCK-PRD-004,1.3,6,Data,Camera,,"ID, source/created, projection, transform, lens/FOV, aspect and clipping",documented
+MODELLOCK-PRD-004,1.3,6,Data,SceneAsset,,material/texture/light/environment refs,documented
+MODELLOCK-PRD-004,1.3,9,Event,canonical_scene_loaded,,Scene readiness,documented
+MODELLOCK-PRD-004,1.3,9,Event,scene_object_selected,,Object inspection,documented
+MODELLOCK-PRD-004,1.3,9,Event,scene_camera_selected,,Camera selection,documented
+MODELLOCK-PRD-004,1.3,9,Event,modellock_camera_created,,Camera setup,documented
+MODELLOCK-PRD-004,1.3,9,Event,scene_variant_selected,,Scene/variant navigation,documented
+MODELLOCK-PRD-004,1.3,9,Event,inspector_opened,,Contextual inspection,documented
+MODELLOCK-PRD-004,1.3,9,Event,workspace_state_saved,,Workspace continuity,documented
+MODELLOCK-PRD-005,1.3,A4,Operation,Create baseline/manifest,,"Contracts require protected-object set, tolerance profile, scene/version IDs, verifier build and fail-closed states.",documented
+MODELLOCK-PRD-005,1.3,A4,Operation,evaluate import fidelity,,"Contracts require protected-object set, tolerance profile, scene/version IDs, verifier build and fail-closed states.",documented
+MODELLOCK-PRD-005,1.3,A4,Operation,preflight operation,,"Contracts require protected-object set, tolerance profile, scene/version IDs, verifier build and fail-closed states.",documented
+MODELLOCK-PRD-005,1.3,A4,Operation,execute comparison,,"Contracts require protected-object set, tolerance profile, scene/version IDs, verifier build and fail-closed states.",documented
+MODELLOCK-PRD-005,1.3,A4,Operation,fetch verification report,,"Contracts require protected-object set, tolerance profile, scene/version IDs, verifier build and fail-closed states.",documented
+MODELLOCK-PRD-005,1.3,A4,Operation,update aggregate render eligibility,,"Contracts require protected-object set, tolerance profile, scene/version IDs, verifier build and fail-closed states.",documented
+MODELLOCK-PRD-005,1.3,6,Data,Baseline,,"archive ID, canonical scene version, signature and import profile",documented
+MODELLOCK-PRD-005,1.3,6,Data,ProtectedObjectManifest,,"IDs, topology, counts, transforms, bounds and relationships",documented
+MODELLOCK-PRD-005,1.3,6,Data,ToleranceProfile,,"route, importer, units, tolerances and version",documented
+MODELLOCK-PRD-005,1.3,6,Data,VerificationRun,,"baseline, scene version, result dimensions, diffs and time",documented
+MODELLOCK-PRD-005,1.3,6,Data,PermissionDecision,,"operation, scope, policy, actor and approval",documented
+MODELLOCK-PRD-005,1.3,9,Event,source_baseline_created,,Baseline creation,documented
+MODELLOCK-PRD-005,1.3,9,Event,geometry_manifest_created,,Protected-object coverage,documented
+MODELLOCK-PRD-005,1.3,9,Event,import_fidelity_passed,,Import gate pass,documented
+MODELLOCK-PRD-005,1.3,9,Event,import_fidelity_failed,,Import gate failure,documented
+MODELLOCK-PRD-005,1.3,9,Event,operation_blocked_geometry_policy,,Strict Render policy enforcement,documented
+MODELLOCK-PRD-005,1.3,9,Event,render_integrity_passed,,Post-operation geometry pass,documented
+MODELLOCK-PRD-005,1.3,9,Event,render_integrity_failed,,Post-operation geometry failure,documented
+MODELLOCK-PRD-005,1.3,9,Event,verification_report_viewed,,Trust/report usage,documented
+MODELLOCK-PRD-006,1.3,A4,Operation,Resolve context,,"Each contract must define schema version, allowlisted operation, source revision, evidence, confidence, policy decision, approval token and idempotency.",documented
+MODELLOCK-PRD-006,1.3,A4,Operation,retrieve scene facts,,"Each contract must define schema version, allowlisted operation, source revision, evidence, confidence, policy decision, approval token and idempotency.",documented
+MODELLOCK-PRD-006,1.3,A4,Operation,create/validate operation plan,,"Each contract must define schema version, allowlisted operation, source revision, evidence, confidence, policy decision, approval token and idempotency.",documented
+MODELLOCK-PRD-006,1.3,A4,Operation,approve/reject plan,,"Each contract must define schema version, allowlisted operation, source revision, evidence, confidence, policy decision, approval token and idempotency.",documented
+MODELLOCK-PRD-006,1.3,A4,Operation,execute approved operation,,"Each contract must define schema version, allowlisted operation, source revision, evidence, confidence, policy decision, approval token and idempotency.",documented
+MODELLOCK-PRD-006,1.3,A4,Operation,retrieve execution result,,"Each contract must define schema version, allowlisted operation, source revision, evidence, confidence, policy decision, approval token and idempotency.",documented
+MODELLOCK-PRD-006,1.3,6,Data,Conversation,,"ID, project, actor, messages and active context pointer",documented
+MODELLOCK-PRD-006,1.3,6,Data,OperationPlan,,"plan/version, source, scene/camera, target IDs, operation, permission, confidence, dependencies and values",documented
+MODELLOCK-PRD-006,1.3,6,Data,Approval,,"actor, plan version, decision, time",documented
+MODELLOCK-PRD-006,1.3,6,Data,Execution,,"executor version, result, output scene version and rollback",documented
+MODELLOCK-PRD-006,1.3,6,Data,AI provenance,,provider/model/configuration and policy version where permitted,documented
+MODELLOCK-PRD-006,1.3,9,Event,conversation_turn_submitted,,Conversation engagement,documented
+MODELLOCK-PRD-006,1.3,9,Event,scene_query_answered,,Grounded scene support,documented
+MODELLOCK-PRD-006,1.3,9,Event,object_mapping_ambiguous,,AI uncertainty,documented
+MODELLOCK-PRD-006,1.3,9,Event,operation_plan_created,,Plan generation,documented
+MODELLOCK-PRD-006,1.3,9,Event,operation_plan_approved,,Approval conversion,documented
+MODELLOCK-PRD-006,1.3,9,Event,operation_plan_rejected,,Rejection/quality signal,documented
+MODELLOCK-PRD-006,1.3,9,Event,operation_execution_completed,,Execution success,documented
+MODELLOCK-PRD-006,1.3,9,Event,operation_execution_failed,,Execution failure,documented
+MODELLOCK-PRD-007,1.3,A4,Operation,Audit appearance state,,"Contracts specify supported property catalog, physical units/ranges, colour space, UV method and asset provenance.",documented
+MODELLOCK-PRD-007,1.3,A4,Operation,list materials/maps/lights,,"Contracts specify supported property catalog, physical units/ranges, colour space, UV method and asset provenance.",documented
+MODELLOCK-PRD-007,1.3,A4,Operation,create material/texture variant,,"Contracts specify supported property catalog, physical units/ranges, colour space, UV method and asset provenance.",documented
+MODELLOCK-PRD-007,1.3,A4,Operation,preview mapping,,"Contracts specify supported property catalog, physical units/ranges, colour space, UV method and asset provenance.",documented
+MODELLOCK-PRD-007,1.3,A4,Operation,approve scoped override,,"Contracts specify supported property catalog, physical units/ranges, colour space, UV method and asset provenance.",documented
+MODELLOCK-PRD-007,1.3,A4,Operation,apply lighting/environment variant,,"Contracts specify supported property catalog, physical units/ranges, colour space, UV method and asset provenance.",documented
+MODELLOCK-PRD-007,1.3,6,Data,Material,,"source/canonical IDs, shader, channels, assignments, source/override flag",documented
+MODELLOCK-PRD-007,1.3,6,Data,TextureAsset,,"map type, path/hash, embedded/external, resolution, colour space, scale, UV state",documented
+MODELLOCK-PRD-007,1.3,6,Data,LightingSetup,,"types, transforms, intensity, colour, environment/HDRI, source status",documented
+MODELLOCK-PRD-007,1.3,6,Data,MaterialVariant,,"origin, targets, preview, approval, parent version",documented
+MODELLOCK-PRD-007,1.3,6,Data,AppearanceAudit,,recovered/missing/unsupported fields and confidence,documented
+MODELLOCK-PRD-007,1.3,9,Event,source_appearance_audit_completed,,Source-state coverage,documented
+MODELLOCK-PRD-007,1.3,9,Event,material_variant_proposed,,Material discovery,documented
+MODELLOCK-PRD-007,1.3,9,Event,material_variant_approved,,Material approval,documented
+MODELLOCK-PRD-007,1.3,9,Event,texture_dependency_missing,,Asset quality,documented
+MODELLOCK-PRD-007,1.3,9,Event,generated_texture_created,,Texture workflow,documented
+MODELLOCK-PRD-007,1.3,9,Event,lighting_proposal_approved,,Lighting workflow,documented
+MODELLOCK-PRD-007,1.3,9,Event,displacement_blocked,,Geometry safety,documented
+MODELLOCK-PRD-008,1.3,A4,Operation,Submit render,,"Contracts require scene version, camera, profile ID, dimensions, idempotency, attempt ID, capacity/error state and output lineage.",documented
+MODELLOCK-PRD-008,1.3,A4,Operation,retrieve job,,"Contracts require scene version, camera, profile ID, dimensions, idempotency, attempt ID, capacity/error state and output lineage.",documented
+MODELLOCK-PRD-008,1.3,A4,Operation,stream/poll state,,"Contracts require scene version, camera, profile ID, dimensions, idempotency, attempt ID, capacity/error state and output lineage.",documented
+MODELLOCK-PRD-008,1.3,A4,Operation,cancel,,"Contracts require scene version, camera, profile ID, dimensions, idempotency, attempt ID, capacity/error state and output lineage.",documented
+MODELLOCK-PRD-008,1.3,A4,Operation,retry,,"Contracts require scene version, camera, profile ID, dimensions, idempotency, attempt ID, capacity/error state and output lineage.",documented
+MODELLOCK-PRD-008,1.3,A4,Operation,worker claim/heartbeat/complete,,"Contracts require scene version, camera, profile ID, dimensions, idempotency, attempt ID, capacity/error state and output lineage.",documented
+MODELLOCK-PRD-008,1.3,A4,Operation,record telemetry,,"Contracts require scene version, camera, profile ID, dimensions, idempotency, attempt ID, capacity/error state and output lineage.",documented
+MODELLOCK-PRD-008,1.3,A4,Operation,request verification,,"Contracts require scene version, camera, profile ID, dimensions, idempotency, attempt ID, capacity/error state and output lineage.",documented
+MODELLOCK-PRD-008,1.3,6,Data,RenderJob,,"project, scene version, camera, tier, dimensions, status and timestamps",documented
+MODELLOCK-PRD-008,1.3,6,Data,RendererRun,,adapter/engine/build/settings/worker/status,documented
+MODELLOCK-PRD-008,1.3,6,Data,PerformanceRecord,,"duration, GPU, memory, retries, cost",documented
+MODELLOCK-PRD-008,1.3,6,Data,CacheRecord,,source version/settings key and validity,documented
+MODELLOCK-PRD-008,1.3,6,Data,RenderArtifact,,"image ID, metadata, verification and lineage",documented
+MODELLOCK-PRD-008,1.3,9,Event,render_job_submitted,,Render demand,documented
+MODELLOCK-PRD-008,1.3,9,Event,render_job_queued,,Queue state,documented
+MODELLOCK-PRD-008,1.3,9,Event,render_job_started,,Worker throughput,documented
+MODELLOCK-PRD-008,1.3,9,Event,render_preview_ready,,Time to first preview,documented
+MODELLOCK-PRD-008,1.3,9,Event,render_job_completed,,Render success,documented
+MODELLOCK-PRD-008,1.3,9,Event,render_job_failed,,Render reliability,documented
+MODELLOCK-PRD-008,1.3,9,Event,render_job_cancelled,,Cancellation,documented
+MODELLOCK-PRD-008,1.3,9,Event,gpu_resource_recorded,,GPU utilisation/cost,documented
+MODELLOCK-PRD-008,1.3,9,Event,render_retry_started,,Retry behaviour,documented
+MODELLOCK-PRD-009,1.3,A4,Operation,List artifacts,,"Contracts require immutable IDs, hash, owner scope, revision token and retention state.",documented
+MODELLOCK-PRD-009,1.3,A4,Operation,retrieve artifact/report/lineage,,"Contracts require immutable IDs, hash, owner scope, revision token and retention state.",documented
+MODELLOCK-PRD-009,1.3,A4,Operation,compare versions,,"Contracts require immutable IDs, hash, owner scope, revision token and retention state.",documented
+MODELLOCK-PRD-009,1.3,A4,Operation,restore as new version,,"Contracts require immutable IDs, hash, owner scope, revision token and retention state.",documented
+MODELLOCK-PRD-009,1.3,A4,Operation,create download grant,,"Contracts require immutable IDs, hash, owner scope, revision token and retention state.",documented
+MODELLOCK-PRD-009,1.3,A4,Operation,request retention/deletion,,"Contracts require immutable IDs, hash, owner scope, revision token and retention state.",documented
+MODELLOCK-PRD-009,1.3,6,Data,SceneVersion,,"parent, baseline, overrides, actor, approvals, timestamp",documented
+MODELLOCK-PRD-009,1.3,6,Data,RenderArtifact,,"scene version, camera, profile, renderer, hash, state",documented
+MODELLOCK-PRD-009,1.3,6,Data,VerificationReport,,"gates, tolerance profile, warnings, builds and timestamp",documented
+MODELLOCK-PRD-009,1.3,6,Data,LineageEdge,,artifact/job/version/operation/approval,documented
+MODELLOCK-PRD-009,1.3,6,Data,SavedView,,"camera, variant, owner/project and version scope",documented
+MODELLOCK-PRD-009,1.3,9,Event,scene_version_created,,Version lineage,documented
+MODELLOCK-PRD-009,1.3,9,Event,version_comparison_opened,,Comparison usage,documented
+MODELLOCK-PRD-009,1.3,9,Event,scene_version_restored,,Recovery use,documented
+MODELLOCK-PRD-009,1.3,9,Event,render_artifact_created,,Output creation,documented
+MODELLOCK-PRD-009,1.3,9,Event,render_artifact_downloaded,,Output delivery,documented
+MODELLOCK-PRD-009,1.3,9,Event,verification_report_downloaded,,Report delivery,documented
+MODELLOCK-PRD-010,1.3,A4,Operation,Evaluate entitlement,,"Contracts require policy version, job/attempt ID, idempotency, confirmation and ledger entry.",documented
+MODELLOCK-PRD-010,1.3,A4,Operation,estimate usage,,"Contracts require policy version, job/attempt ID, idempotency, confirmation and ledger entry.",documented
+MODELLOCK-PRD-010,1.3,A4,Operation,reserve allowance,,"Contracts require policy version, job/attempt ID, idempotency, confirmation and ledger entry.",documented
+MODELLOCK-PRD-010,1.3,A4,Operation,submit/settle usage,,"Contracts require policy version, job/attempt ID, idempotency, confirmation and ledger entry.",documented
+MODELLOCK-PRD-010,1.3,A4,Operation,append adjustment,,"Contracts require policy version, job/attempt ID, idempotency, confirmation and ledger entry.",documented
+MODELLOCK-PRD-010,1.3,A4,Operation,process payment provider callback only if paid integration is approved,,"Contracts require policy version, job/attempt ID, idempotency, confirmation and ledger entry.",documented
+MODELLOCK-PRD-010,1.3,6,Data,Plan,,"entitlements, limits, price/currency, dates and version",documented
+MODELLOCK-PRD-010,1.3,6,Data,Subscription,,account/provider/status/renewal dates,documented
+MODELLOCK-PRD-010,1.3,6,Data,UsageLedger,,job/account/units/cost/policy/disposition,documented
+MODELLOCK-PRD-010,1.3,6,Data,UsageEstimate,,parameters/range/confidence/expiry,documented
+MODELLOCK-PRD-010,1.3,6,Data,Adjustment,,units/reason/approver/audit,documented
+MODELLOCK-PRD-010,1.3,9,Event,entitlement_checked,,Entitlement decision,documented
+MODELLOCK-PRD-010,1.3,9,Event,render_usage_estimated,,Pre-render estimate,documented
+MODELLOCK-PRD-010,1.3,9,Event,render_usage_recorded,,Usage metering,documented
+MODELLOCK-PRD-010,1.3,9,Event,quota_exceeded,,Limit enforcement,documented
+MODELLOCK-PRD-010,1.3,9,Event,subscription_status_changed (paid release only),,Paid-provider lifecycle; not emitted for complimentary pilot entitlement changes.,documented
+MODELLOCK-PRD-010,1.3,9,Event,billing_adjustment_recorded,,Support adjustment,documented
+MODELLOCK-PRD-010,1.3,9,Event,failed_job_charge_policy_applied,,Failed-job charging policy,documented
+MODELLOCK-PRD-011,1.3,A4,Operation,Query admin metrics,,"Contracts need internal role scopes, privacy allowlist and audit IDs.",documented
+MODELLOCK-PRD-011,1.3,A4,Operation,retrieve permitted job diagnostics,,"Contracts need internal role scopes, privacy allowlist and audit IDs.",documented
+MODELLOCK-PRD-011,1.3,A4,Operation,grant/revoke support access,,"Contracts need internal role scopes, privacy allowlist and audit IDs.",documented
+MODELLOCK-PRD-011,1.3,A4,Operation,create registry review,,"Contracts need internal role scopes, privacy allowlist and audit IDs.",documented
+MODELLOCK-PRD-011,1.3,A4,Operation,ingest validated event,,"Contracts need internal role scopes, privacy allowlist and audit IDs.",documented
+MODELLOCK-PRD-011,1.3,A4,Operation,query funnel,,"Contracts need internal role scopes, privacy allowlist and audit IDs.",documented
+MODELLOCK-PRD-011,1.3,A4,Operation,submit/link feedback,,"Contracts need internal role scopes, privacy allowlist and audit IDs.",documented
+MODELLOCK-PRD-011,1.3,A4,Operation,create alert,,"Contracts need internal role scopes, privacy allowlist and audit IDs.",documented
+MODELLOCK-PRD-011,1.3,6,Data,AdminActor/role,,,documented
+MODELLOCK-PRD-011,1.3,6,Data,JobMonitorRecord and safe diagnostics refs,,,documented
+MODELLOCK-PRD-011,1.3,6,Data,AnalyticsEvent,,"schema, IDs, properties, time and consent",documented
+MODELLOCK-PRD-011,1.3,6,Data,OperationalMetric,,importer/renderer/route/profile/window,documented
+MODELLOCK-PRD-011,1.3,6,Data,FeedbackRecord,,category/context IDs/text/status,documented
+MODELLOCK-PRD-011,1.3,6,Data,ReleaseRecord,,component/config/deployment,documented
+MODELLOCK-PRD-011,1.3,9,Event,admin_action_recorded,,Admin audit,documented
+MODELLOCK-PRD-011,1.3,9,Event,registry_status_published,,Registry governance,documented
+MODELLOCK-PRD-011,1.3,9,Event,support_access_granted,,Customer-data access,documented
+MODELLOCK-PRD-011,1.3,9,Event,support_access_denied,,Access policy,documented
+MODELLOCK-PRD-011,1.3,9,Event,import_job_failed,,Import operations health,documented
+MODELLOCK-PRD-011,1.3,9,Event,render_job_failed,,Render operations health,documented
+MODELLOCK-PRD-011,1.3,9,Event,analytics_report_viewed,,Operational/product analytics,documented
+MODELLOCK-PRD-011,1.3,9,Event,customer_feedback_submitted,,Feedback capture,documented
+MODELLOCK-PRD-012,1.3,A4,Operation,Data classification lookup,,"Contracts require data class, purpose, actor, region, retention, policy version, approval and audit identifiers.",documented
+MODELLOCK-PRD-012,1.3,A4,Operation,authorisation decision,,"Contracts require data class, purpose, actor, region, retention, policy version, approval and audit identifiers.",documented
+MODELLOCK-PRD-012,1.3,A4,Operation,consent record/revoke,,"Contracts require data class, purpose, actor, region, retention, policy version, approval and audit identifiers.",documented
+MODELLOCK-PRD-012,1.3,A4,Operation,privileged access grant/revoke,,"Contracts require data class, purpose, actor, region, retention, policy version, approval and audit identifiers.",documented
+MODELLOCK-PRD-012,1.3,A4,Operation,deletion orchestration/status,,"Contracts require data class, purpose, actor, region, retention, policy version, approval and audit identifiers.",documented
+MODELLOCK-PRD-012,1.3,A4,Operation,vendor review,,"Contracts require data class, purpose, actor, region, retention, policy version, approval and audit identifiers.",documented
+MODELLOCK-PRD-012,1.3,A4,Operation,incident record,,"Contracts require data class, purpose, actor, region, retention, policy version, approval and audit identifiers.",documented
+MODELLOCK-PRD-012,1.3,6,Data,Data inventory,,"category, owner, purpose, system, region and retention",documented
+MODELLOCK-PRD-012,1.3,6,Data,ConsentRecord,,"purpose, scope, version, actor, time, revocation",documented
+MODELLOCK-PRD-012,1.3,6,Data,AccessAudit,,"actor, role, resource, action, reason, result, time",documented
+MODELLOCK-PRD-012,1.3,6,Data,RetentionPolicy,,"class, period, trigger, method, backup handling",documented
+MODELLOCK-PRD-012,1.3,6,Data,VendorRecord,,"service, data scope, region, licence, security review",documented
+MODELLOCK-PRD-012,1.3,9,Event,data_access_audited,,Sensitive data access,documented
+MODELLOCK-PRD-012,1.3,9,Event,training_consent_granted,,Consent state,documented
+MODELLOCK-PRD-012,1.3,9,Event,training_consent_revoked,,Consent revocation,documented
+MODELLOCK-PRD-012,1.3,9,Event,deletion_requested,,Deletion initiation,documented
+MODELLOCK-PRD-012,1.3,9,Event,deletion_completed,,Deletion outcome,documented
+MODELLOCK-PRD-012,1.3,9,Event,file_quarantined,,Threat response,documented
+MODELLOCK-PRD-012,1.3,9,Event,privileged_access_recorded,,Privileged operations,documented
+MODELLOCK-PRD-012,1.3,9,Event,retention_policy_applied,,Retention execution,documented
+MODELLOCK-PRD-012,1.3,9,Event,vendor_review_completed,,Provider governance,documented
+MODELLOCK-PRD-013,1.1,14,Design artefact,BrandGuideline,,"brand_version, positioning, personality, voice, visual direction, approval status, effective date. Versioned; founder/product approval required.",documented
+MODELLOCK-PRD-013,1.1,14,Design artefact,LogoAsset,,"asset_id, variant, format, theme/background suitability, clear-space, minimum-size, version, source file. Approved exports only; preserve vector master.",documented
+MODELLOCK-PRD-013,1.1,14,Design artefact,DesignTokenSet,,"token_set_id, semantic name, value, theme, category, version, deprecation state, source. Single source of truth; change log required.",documented
+MODELLOCK-PRD-013,1.1,14,Design artefact,ThemeDefinition,,"theme_id, token mapping, system preference policy, version, contrast audit. Light and dark mapped to semantic tokens.",documented
+MODELLOCK-PRD-013,1.1,14,Design artefact,ComponentSpecification,,"component_id, anatomy, variants, tokens, states, accessibility, responsive rules, examples. Versioned; shared components reviewed centrally.",documented
+MODELLOCK-PRD-013,1.1,14,Design artefact,ScreenSpecification,,"screen_id, user goal, flow, hierarchy, components, states, viewport rules, accessibility, linked PRD IDs. Feature PM and Design Director sign-off.",documented
+MODELLOCK-PRD-013,1.1,14,Design artefact,DesignDecision,,"decision_id, proposal, alternatives, rationale, approver, affected surfaces, status, date. Retain decision history.",documented
+MODELLOCK-PRD-013,1.1,14,Design artefact,DesignAudit,,"audit_id, build/version, screen, theme, viewport, finding, severity, evidence, owner, disposition. QA traceability and release gate.",documented
+MODELLOCK-PRD-013,1.1,7.4,Design contract,Token export,,"Publish one versioned source of truth for tokens, themes and component mappings; design files and code must reference the same token names. Provide machine-readable JSON token output and CSS custom properties for the web client; document mapping to component-library variables. Include theme maps, semantic status pairings, focus ring, typography, spacing, radii, elevation, responsive and motion tokens. Token changes require versioning, change notes, visual regression review and an impact list of affected components/screens. Keep token consumption frontend-agnostic where possible; Python backend services do not own visual tokens. A Python-first engineer can consume generated JSON for tooling, linting or asset validation without moving UI styling into the backend.",documented
