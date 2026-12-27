@@ -38,3 +38,11 @@ nine diagrams, contract boundaries and separate founder decisions against cdd959
 [Review evidence](code_review/prompt-03.md) records the specialist findings,
 reference checks and diagram validation. No POCs, approvals, product changes or
 blocker closures. The six Critical findings remain gating.
+
+## 2026-12-27 — Prompt 04
+
+Prepared [three provisional directions](../docs/design/README.md), the founder PDF,
+a 19-screen interactive study, traceability, token candidates and design test plans.
+[Review evidence](code_review/prompt-04.md) records 684 simulated layouts and
+nine repeat captures. No founder choice, final assets, participant findings or
+production design approvals were recorded.

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en" data-brand="Datum" data-theme="light">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>MODELLOCK by Echiche • Direction review</title>
+<link rel="stylesheet" href="concept-tokens.css">
+<link rel="stylesheet" href="study.css">
+<nav class="review" aria-label="Prototype controls">
+ <strong>Concept study</strong>
+ <label>Direction <select id="direction"><option value="Datum">A · Datum</option><option value="Atelier">B · Atelier</option><option value="Aperture">C · Aperture</option></select></label>
+ <label>Screen <select id="screen"></select></label>
+ <label>State <select id="state"></select></label>
+ <button id="theme"></button>
+</nav>
+<header>
+ <div class="brand"><svg id="mark" viewBox="0 0 48 48" aria-hidden="true"></svg><div>MODELLOCK<small>by Echiche</small></div></div>
+ <nav id="tabs" aria-label="Workspace"></nav>
+ <button id="account" data-to="PRIV-001" aria-label="Account and privacy">AL</button>
+</header>
+<main>
+ <div class="crumb"><span id="context"></span><span class="mode">Strict Render</span></div>
+ <div id="layout">
+ <section id="visual" aria-label="Synthetic design study">
+  <div class="image">
+   <img id="kitchen" src="smoked.jpg" alt="">
+   <button id="expand" aria-haspopup="dialog">Enlarge</button>
+   <div class="stamp">Cam 02 · Locked</div>
+   <button id="hotspot" data-to="SCN-002" aria-label="Inspect kitchen island">+</button>
+  </div>
+  <div class="caption"><span id="fig"></span><div class="switch"><button id="before">Ash</button><button id="after">Smoked oak</button></div></div>
+ </section>
+ <section id="records" aria-label="Example details" hidden></section>
+ <section id="detail" aria-labelledby="heading">
+  <div id="kicker"></div>
+  <h1 id="heading" tabindex="-1"></h1>
+  <p id="description"></p>
+  <div id="special"></div>
+  <dl id="facts"></dl>
+  <p id="feedback" role="status"></p>
+  <div class="actions"><button id="primary"></button><button id="secondary"></button></div>
+ </section>
+ </div>
+</main>
+<dialog aria-labelledby="viewTitle">
+ <div><strong id="viewTitle">Kitchen · Camera 02</strong><button id="close">Close view ×</button></div>
+ <img id="large" alt="">
+ <p id="viewText"></p>
+</dialog>
+<footer><span id="code"></span><span>Synthetic project · No live actions</span></footer>
+<script src="screens.js"></script>
+<script src="study.js"></script>
+</html>
