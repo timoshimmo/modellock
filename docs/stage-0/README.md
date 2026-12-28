@@ -1,5 +1,7 @@
 # MODELLOCK by Echiche · Stage 0 feasibility programme
 
+**Current decision · 28 December 2026.** [Prompt 10 exit review](exit-review.md) recommends HOLD after local trials. The checkpoint and proposed work below preserve the original pre-trial plan.
+
 **Planning checkpoint · 27 December 2026 · baseline 3c9086e.** [Prompt 05](../../prompts/05-stage-0-program-plan.md) asks whether a controlled Mode A workflow can preserve an imported model and locked view through a reversible appearance edit and produce a credible still at a measurable cost. The answer is open. All trials are NOT_RUN. Stage 0 exit and Stage 1 entry are **BLOCKED**.
 
 Start with the [access inventory](access.md) and the [corpus brief](corpus.md). Nine applications have 18 unresolved IFC/FBX cells. Blender and an exporter package are present locally. No route has been exercised, no fixture has been admitted and no GPU is visible here. The first useful milestone is one rights-cleared geometry and interior pair on one confirmed path, independently reimported inside a reviewed boundary. Expand across all builds and routes before drawing compatibility conclusions.

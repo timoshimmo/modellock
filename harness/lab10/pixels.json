@@ -1,0 +1,38 @@
+[
+  {
+    "id": "FX02-draft-101-mitsuba",
+    "changedChannels": 0,
+    "maxAbsolute": 0.0,
+    "differingHeaderStrings": []
+  },
+  {
+    "id": "FX02-draft-101-cycles",
+    "changedChannels": 0,
+    "maxAbsolute": 0.0,
+    "differingHeaderStrings": [
+      "Date",
+      "RenderTime",
+      "cycles.ViewLayer.render_time",
+      "cycles.ViewLayer.synchronization_time",
+      "cycles.ViewLayer.total_time"
+    ]
+  },
+  {
+    "id": "FX02-preview-101-cycles",
+    "changedChannels": 0,
+    "maxAbsolute": 0.0,
+    "differingHeaderStrings": [
+      "Date",
+      "RenderTime",
+      "cycles.ViewLayer.render_time",
+      "cycles.ViewLayer.synchronization_time",
+      "cycles.ViewLayer.total_time"
+    ]
+  },
+  {
+    "id": "FX02-preview-101-mitsuba",
+    "changedChannels": 0,
+    "maxAbsolute": 0.0,
+    "differingHeaderStrings": []
+  }
+]

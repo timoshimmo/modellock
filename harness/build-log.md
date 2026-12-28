@@ -82,3 +82,10 @@ Ran [paired CPU rendering](../docs/stage-0/rendering/README.md) with two engines
 five views and two local profiles. [Checks](code_review/prompt-09.md) cover
 capture replay, appearance, simulated queue faults and cost sensitivity.
 ADR-010 remains proposed. G2 needs protected scenes, human review and approved GPU trials.
+
+## 2026-12-28 — Prompt 10
+
+[Stage 0 exit review](../docs/stage-0/exit-review.md) recommends HOLD.
+Four bounded criteria passed, ten failed and no exception was granted.
+[Replay evidence](code_review/prompt-10.md) records reproduced losses,
+missed small edits and exact FX02 pixel matches. Human approval remains absent.
