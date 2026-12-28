@@ -1,0 +1,625 @@
+{
+  "pins": {
+    "lab08/assurance.py": "5141b7f8806d29470cafda534618dfbf3caca4ab0684bf0fd98c1a5077573e50",
+    "remediation/precision/replay.py": "98bae258311eaebaccd78801c91e9ca7073d977491a7fa54fa4053941d5d0e61"
+  },
+  "runs": [
+    {
+      "manifest": "144a450312e092f1b80d7c3ac7723270733094968565ca52bde8029e21e5bca9",
+      "mock": "IFC4",
+      "model": "gusset",
+      "profile": "6ed738306b756bdfc0563227d8f80ceb532ff7c9a7e923f808d5ffa5c182200c",
+      "rows": [
+        {
+          "candidate": "f755c737c293a34a91a4c01aafa0211e0130f9f3b12274a25df2603560f4d2fd",
+          "case": "repeat",
+          "dimension": "geometry",
+          "expected": "SAME",
+          "lab08": "SAME",
+          "maxInputDeltaM": 0.0,
+          "r1": "SAME"
+        },
+        {
+          "candidate": "f755c737c293a34a91a4c01aafa0211e0130f9f3b12274a25df2603560f4d2fd",
+          "case": "repeat",
+          "dimension": "camera",
+          "expected": "SAME",
+          "lab08": "SAME",
+          "maxInputDeltaM": 0.0,
+          "r1": "SAME"
+        },
+        {
+          "candidate": "fd4edc8dc0944338c9daf3a0e6128d0fa468a5f85b75313efd97d2392127f00c",
+          "case": "multiply",
+          "dimension": "geometry",
+          "expected": "SAME",
+          "lab08": "SAME",
+          "maxInputDeltaM": 4.440892098500626e-16,
+          "r1": "CHANGED"
+        },
+        {
+          "candidate": "fd4edc8dc0944338c9daf3a0e6128d0fa468a5f85b75313efd97d2392127f00c",
+          "case": "multiply",
+          "dimension": "camera",
+          "expected": "SAME",
+          "lab08": "CHANGED",
+          "maxInputDeltaM": 6.938893903907228e-18,
+          "r1": "CHANGED"
+        },
+        {
+          "candidate": "4e8b41e5558c016a1ad9d4ac5f9894a803cb969ff5b0042cee11fc355ae1e9f1",
+          "case": "via-cm",
+          "dimension": "geometry",
+          "expected": "SAME",
+          "lab08": "SAME",
+          "maxInputDeltaM": 4.440892098500626e-16,
+          "r1": "CHANGED"
+        },
+        {
+          "candidate": "4e8b41e5558c016a1ad9d4ac5f9894a803cb969ff5b0042cee11fc355ae1e9f1",
+          "case": "via-cm",
+          "dimension": "camera",
+          "expected": "SAME",
+          "lab08": "SAME",
+          "maxInputDeltaM": 0.0,
+          "r1": "SAME"
+        },
+        {
+          "candidate": "beb274163614db0c70b1eb87bbd30b034d791e7bac9addc933fa02d0257dfccb",
+          "case": "thicken-ulp",
+          "dimension": "geometry",
+          "expected": "CHANGED",
+          "lab08": "SAME",
+          "maxInputDeltaM": 6.938893903907228e-18,
+          "r1": "CHANGED"
+        },
+        {
+          "candidate": "2851dbc831137924546bf80c80826faa25833e22aa1c4ad847d867759a298fac",
+          "case": "slide-1mm",
+          "dimension": "geometry",
+          "expected": "CHANGED",
+          "lab08": "CHANGED",
+          "maxInputDeltaM": 0.0009999999999998899,
+          "r1": "CHANGED"
+        },
+        {
+          "candidate": "507351a5249a5a964bf212dff23699c2e1ad5c89e835eb3722256f119508adab",
+          "case": "near-ulp",
+          "dimension": "camera",
+          "expected": "CHANGED",
+          "lab08": "CHANGED",
+          "maxInputDeltaM": 6.938893903907228e-18,
+          "r1": "CHANGED"
+        },
+        {
+          "candidate": "792dd47fe07eb5e323166fe12f2042c301b7c4278db74a86453b3be4c38eec50",
+          "case": "incomplete-shell",
+          "dimension": "geometry",
+          "expected": "BLOCKED",
+          "lab08": "BLOCKED",
+          "maxInputDeltaM": 0.0,
+          "r1": "BLOCKED"
+        }
+      ]
+    },
+    {
+      "manifest": "f398bf53379090cf152d466ff21d968f102f3fb49b8b2499f6b6c0ef357cd6a6",
+      "mock": "IFC4",
+      "model": "step",
+      "profile": "6ed738306b756bdfc0563227d8f80ceb532ff7c9a7e923f808d5ffa5c182200c",
+      "rows": [
+        {
+          "candidate": "0c4caa39706c47b8834c816012fd89596247fef1020bd7007bc42109c4121de6",
+          "case": "repeat",
+          "dimension": "geometry",
+          "expected": "SAME",
+          "lab08": "SAME",
+          "maxInputDeltaM": 0.0,
+          "r1": "SAME"
+        },
+        {
+          "candidate": "0c4caa39706c47b8834c816012fd89596247fef1020bd7007bc42109c4121de6",
+          "case": "repeat",
+          "dimension": "camera",
+          "expected": "SAME",
+          "lab08": "SAME",
+          "maxInputDeltaM": 0.0,
+          "r1": "SAME"
+        },
+        {
+          "candidate": "2522a5a5c6a17e32793f58f4338d56ac773a9a3dcb78b8b7ab87b45daeb92752",
+          "case": "multiply",
+          "dimension": "geometry",
+          "expected": "SAME",
+          "lab08": "SAME",
+          "maxInputDeltaM": 4.440892098500626e-16,
+          "r1": "CHANGED"
+        },
+        {
+          "candidate": "2522a5a5c6a17e32793f58f4338d56ac773a9a3dcb78b8b7ab87b45daeb92752",
+          "case": "multiply",
+          "dimension": "camera",
+          "expected": "SAME",
+          "lab08": "CHANGED",
+          "maxInputDeltaM": 6.938893903907228e-18,
+          "r1": "CHANGED"
+        },
+        {
+          "candidate": "c0768745a49acdadeeec9fdd96732f193ffbf0b41fd6036f5d25f997d712e25f",
+          "case": "via-cm",
+          "dimension": "geometry",
+          "expected": "SAME",
+          "lab08": "SAME",
+          "maxInputDeltaM": 4.440892098500626e-16,
+          "r1": "CHANGED"
+        },
+        {
+          "candidate": "c0768745a49acdadeeec9fdd96732f193ffbf0b41fd6036f5d25f997d712e25f",
+          "case": "via-cm",
+          "dimension": "camera",
+          "expected": "SAME",
+          "lab08": "SAME",
+          "maxInputDeltaM": 0.0,
+          "r1": "SAME"
+        },
+        {
+          "candidate": "fbc11d68fa287cd59da31ae02a95ab453d154042b7e3f42b209a92e85d143f06",
+          "case": "thicken-ulp",
+          "dimension": "geometry",
+          "expected": "CHANGED",
+          "lab08": "SAME",
+          "maxInputDeltaM": 1.3877787807814457e-17,
+          "r1": "CHANGED"
+        },
+        {
+          "candidate": "df1561fe575e963f559550f60fde524fd7b4a71032c41518898ae5cf58089264",
+          "case": "slide-1mm",
+          "dimension": "geometry",
+          "expected": "CHANGED",
+          "lab08": "CHANGED",
+          "maxInputDeltaM": 0.0009999999999998899,
+          "r1": "CHANGED"
+        },
+        {
+          "candidate": "3623626de49aac68186ca6182818ec2b35a83a2d11b4fb352d54dfbe77e55a04",
+          "case": "near-ulp",
+          "dimension": "camera",
+          "expected": "CHANGED",
+          "lab08": "CHANGED",
+          "maxInputDeltaM": 6.938893903907228e-18,
+          "r1": "CHANGED"
+        },
+        {
+          "candidate": "27e4f0dadc7e107a590fc616c47fe72865e6ed6ed21e849d3f7d204c6ec129eb",
+          "case": "incomplete-shell",
+          "dimension": "geometry",
+          "expected": "BLOCKED",
+          "lab08": "BLOCKED",
+          "maxInputDeltaM": 0.0,
+          "r1": "BLOCKED"
+        }
+      ]
+    },
+    {
+      "manifest": "f483e349f59c8cf27847ecadc79dd098fbb50126d40be93a0f084cda34017337",
+      "mock": "IFC4",
+      "model": "chamfer",
+      "profile": "6ed738306b756bdfc0563227d8f80ceb532ff7c9a7e923f808d5ffa5c182200c",
+      "rows": [
+        {
+          "candidate": "f57bca2b57461c3457e871f7a017c066c7d2168b4a77b0ee320061a4c8c130a8",
+          "case": "repeat",
+          "dimension": "geometry",
+          "expected": "SAME",
+          "lab08": "SAME",
+          "maxInputDeltaM": 0.0,
+          "r1": "SAME"
+        },
+        {
+          "candidate": "f57bca2b57461c3457e871f7a017c066c7d2168b4a77b0ee320061a4c8c130a8",
+          "case": "repeat",
+          "dimension": "camera",
+          "expected": "SAME",
+          "lab08": "SAME",
+          "maxInputDeltaM": 0.0,
+          "r1": "SAME"
+        },
+        {
+          "candidate": "cc031bdbf7cd311fee53865e36683b7c15ad10aa026a49680b18ce88e87528f7",
+          "case": "multiply",
+          "dimension": "geometry",
+          "expected": "SAME",
+          "lab08": "SAME",
+          "maxInputDeltaM": 4.440892098500626e-16,
+          "r1": "CHANGED"
+        },
+        {
+          "candidate": "cc031bdbf7cd311fee53865e36683b7c15ad10aa026a49680b18ce88e87528f7",
+          "case": "multiply",
+          "dimension": "camera",
+          "expected": "SAME",
+          "lab08": "CHANGED",
+          "maxInputDeltaM": 6.938893903907228e-18,
+          "r1": "CHANGED"
+        },
+        {
+          "candidate": "abf0748ae4abb71b5fd37b04c6c4329af17da97cb874f13116c32d076e96063e",
+          "case": "via-cm",
+          "dimension": "geometry",
+          "expected": "SAME",
+          "lab08": "SAME",
+          "maxInputDeltaM": 4.440892098500626e-16,
+          "r1": "CHANGED"
+        },
+        {
+          "candidate": "abf0748ae4abb71b5fd37b04c6c4329af17da97cb874f13116c32d076e96063e",
+          "case": "via-cm",
+          "dimension": "camera",
+          "expected": "SAME",
+          "lab08": "SAME",
+          "maxInputDeltaM": 0.0,
+          "r1": "SAME"
+        },
+        {
+          "candidate": "668cbc8fd104e954e3a3c80673137dcfacbbbc5bb577d91f6c9f7306dbb5903b",
+          "case": "thicken-ulp",
+          "dimension": "geometry",
+          "expected": "CHANGED",
+          "lab08": "SAME",
+          "maxInputDeltaM": 2.7755575615628914e-17,
+          "r1": "CHANGED"
+        },
+        {
+          "candidate": "71028b36c7bf343b6456b05a3c6d29016fe82e82a85f84d774f752d1b3fa7c2d",
+          "case": "slide-1mm",
+          "dimension": "geometry",
+          "expected": "CHANGED",
+          "lab08": "CHANGED",
+          "maxInputDeltaM": 0.0009999999999998899,
+          "r1": "CHANGED"
+        },
+        {
+          "candidate": "19df4bb43cc72a347a4f9cdadb1a017e2ed4ad1d113ddca9564324fd39f798b9",
+          "case": "near-ulp",
+          "dimension": "camera",
+          "expected": "CHANGED",
+          "lab08": "CHANGED",
+          "maxInputDeltaM": 6.938893903907228e-18,
+          "r1": "CHANGED"
+        },
+        {
+          "candidate": "2f9e0431d12b5818d192471d0d93c89368ff3615e345166d252f7d0f7c66c6c2",
+          "case": "incomplete-shell",
+          "dimension": "geometry",
+          "expected": "BLOCKED",
+          "lab08": "BLOCKED",
+          "maxInputDeltaM": 0.0,
+          "r1": "BLOCKED"
+        }
+      ]
+    },
+    {
+      "manifest": "939bc1b50917007b970133d15f5c14c70973948b170d1b33ff2255dad3a3a651",
+      "mock": "FBX7400",
+      "model": "gusset",
+      "profile": "6b6e15fb6da881b729a1ce41cea4afa61b3142930d0a8b06c21d7a50ac51f4d0",
+      "rows": [
+        {
+          "candidate": "4edcbfa667ab56b844d807765c9bc5d2760c15a91099994fa13e7f8e541573c1",
+          "case": "repeat",
+          "dimension": "geometry",
+          "expected": "SAME",
+          "lab08": "SAME",
+          "maxInputDeltaM": 0.0,
+          "r1": "SAME"
+        },
+        {
+          "candidate": "4edcbfa667ab56b844d807765c9bc5d2760c15a91099994fa13e7f8e541573c1",
+          "case": "repeat",
+          "dimension": "camera",
+          "expected": "SAME",
+          "lab08": "SAME",
+          "maxInputDeltaM": 0.0,
+          "r1": "SAME"
+        },
+        {
+          "candidate": "78cf917a2f522efc30e485aafe637a2b507591b0cfdf1ff16ddb97762750a11e",
+          "case": "multiply",
+          "dimension": "geometry",
+          "expected": "SAME",
+          "lab08": "SAME",
+          "maxInputDeltaM": 4.440892098500626e-16,
+          "r1": "CHANGED"
+        },
+        {
+          "candidate": "78cf917a2f522efc30e485aafe637a2b507591b0cfdf1ff16ddb97762750a11e",
+          "case": "multiply",
+          "dimension": "camera",
+          "expected": "SAME",
+          "lab08": "CHANGED",
+          "maxInputDeltaM": 6.938893903907228e-18,
+          "r1": "CHANGED"
+        },
+        {
+          "candidate": "ac9d4d0de339a2a8fa33bb7d05fc50f83a3a931ce82cad68256cc0eeaad1d7fa",
+          "case": "via-cm",
+          "dimension": "geometry",
+          "expected": "SAME",
+          "lab08": "SAME",
+          "maxInputDeltaM": 4.440892098500626e-16,
+          "r1": "CHANGED"
+        },
+        {
+          "candidate": "ac9d4d0de339a2a8fa33bb7d05fc50f83a3a931ce82cad68256cc0eeaad1d7fa",
+          "case": "via-cm",
+          "dimension": "camera",
+          "expected": "SAME",
+          "lab08": "SAME",
+          "maxInputDeltaM": 0.0,
+          "r1": "SAME"
+        },
+        {
+          "candidate": "ac3a86f11ad9c0dece6f1b234fbdfab39c8aa174be534dbde67e8caf0af7591e",
+          "case": "thicken-ulp",
+          "dimension": "geometry",
+          "expected": "CHANGED",
+          "lab08": "SAME",
+          "maxInputDeltaM": 6.938893903907228e-18,
+          "r1": "CHANGED"
+        },
+        {
+          "candidate": "a5338e88939368ca7302cba1755616f5f54bdf1bbe9badece7c31ccbaa2c0fa5",
+          "case": "slide-1mm",
+          "dimension": "geometry",
+          "expected": "CHANGED",
+          "lab08": "CHANGED",
+          "maxInputDeltaM": 0.0009999999999998899,
+          "r1": "CHANGED"
+        },
+        {
+          "candidate": "f365419d8a0b67856ead37723b473c7d912e3fdbb592df7e4e990b96f7da390b",
+          "case": "near-ulp",
+          "dimension": "camera",
+          "expected": "CHANGED",
+          "lab08": "CHANGED",
+          "maxInputDeltaM": 6.938893903907228e-18,
+          "r1": "CHANGED"
+        },
+        {
+          "candidate": "bf26bbac24b3923ec94e8807d1a755557e294b7dc6a9997fb3b9d8998f06ba57",
+          "case": "incomplete-shell",
+          "dimension": "geometry",
+          "expected": "BLOCKED",
+          "lab08": "BLOCKED",
+          "maxInputDeltaM": 0.0,
+          "r1": "BLOCKED"
+        }
+      ]
+    },
+    {
+      "manifest": "23e89f7be2330e5308edf45c5c29372d01325e94e1d287dae58f360e195da8c6",
+      "mock": "FBX7400",
+      "model": "step",
+      "profile": "6b6e15fb6da881b729a1ce41cea4afa61b3142930d0a8b06c21d7a50ac51f4d0",
+      "rows": [
+        {
+          "candidate": "1c858fc1d2d303b89ea8bba5f66ba7b4e34731a3c79c89be27e3d7c026a6f01e",
+          "case": "repeat",
+          "dimension": "geometry",
+          "expected": "SAME",
+          "lab08": "SAME",
+          "maxInputDeltaM": 0.0,
+          "r1": "SAME"
+        },
+        {
+          "candidate": "1c858fc1d2d303b89ea8bba5f66ba7b4e34731a3c79c89be27e3d7c026a6f01e",
+          "case": "repeat",
+          "dimension": "camera",
+          "expected": "SAME",
+          "lab08": "SAME",
+          "maxInputDeltaM": 0.0,
+          "r1": "SAME"
+        },
+        {
+          "candidate": "fdcba0186abc0a650b18e191957dc0544110bc677fa1a01cc39f015a6038a74d",
+          "case": "multiply",
+          "dimension": "geometry",
+          "expected": "SAME",
+          "lab08": "SAME",
+          "maxInputDeltaM": 4.440892098500626e-16,
+          "r1": "CHANGED"
+        },
+        {
+          "candidate": "fdcba0186abc0a650b18e191957dc0544110bc677fa1a01cc39f015a6038a74d",
+          "case": "multiply",
+          "dimension": "camera",
+          "expected": "SAME",
+          "lab08": "CHANGED",
+          "maxInputDeltaM": 6.938893903907228e-18,
+          "r1": "CHANGED"
+        },
+        {
+          "candidate": "9303fe7d16079a606d48c76b479c8a6cb02576c2ad4b782fce809f0f902d0cf4",
+          "case": "via-cm",
+          "dimension": "geometry",
+          "expected": "SAME",
+          "lab08": "SAME",
+          "maxInputDeltaM": 4.440892098500626e-16,
+          "r1": "CHANGED"
+        },
+        {
+          "candidate": "9303fe7d16079a606d48c76b479c8a6cb02576c2ad4b782fce809f0f902d0cf4",
+          "case": "via-cm",
+          "dimension": "camera",
+          "expected": "SAME",
+          "lab08": "SAME",
+          "maxInputDeltaM": 0.0,
+          "r1": "SAME"
+        },
+        {
+          "candidate": "985a3b1e6f95657dddb23a8ab246d46dd4bb5103df3ca62d41bc88950898d9cb",
+          "case": "thicken-ulp",
+          "dimension": "geometry",
+          "expected": "CHANGED",
+          "lab08": "SAME",
+          "maxInputDeltaM": 1.3877787807814457e-17,
+          "r1": "CHANGED"
+        },
+        {
+          "candidate": "4c5ed41c061bb1ea7bd98a7bd9e7d991a347f93cee855d3e8f7dd9fdec378e7f",
+          "case": "slide-1mm",
+          "dimension": "geometry",
+          "expected": "CHANGED",
+          "lab08": "CHANGED",
+          "maxInputDeltaM": 0.0009999999999998899,
+          "r1": "CHANGED"
+        },
+        {
+          "candidate": "9d122bd7bead5c81d2490058f6cd61468c28ca7c27f6ca603b45e39051017d09",
+          "case": "near-ulp",
+          "dimension": "camera",
+          "expected": "CHANGED",
+          "lab08": "CHANGED",
+          "maxInputDeltaM": 6.938893903907228e-18,
+          "r1": "CHANGED"
+        },
+        {
+          "candidate": "522bffeec413c202a1055f33ef3f11a9bbe03b8d205547af20c0847e40745ada",
+          "case": "incomplete-shell",
+          "dimension": "geometry",
+          "expected": "BLOCKED",
+          "lab08": "BLOCKED",
+          "maxInputDeltaM": 0.0,
+          "r1": "BLOCKED"
+        }
+      ]
+    },
+    {
+      "manifest": "0e3f915b95443cb349d3caa9952ae8bfffc1cfbffc76353d557485e803aa2271",
+      "mock": "FBX7400",
+      "model": "chamfer",
+      "profile": "6b6e15fb6da881b729a1ce41cea4afa61b3142930d0a8b06c21d7a50ac51f4d0",
+      "rows": [
+        {
+          "candidate": "e3bfd4c4e91b828946a4b8db116370660cf9f81921b1c59691ebb0124fa3b12e",
+          "case": "repeat",
+          "dimension": "geometry",
+          "expected": "SAME",
+          "lab08": "SAME",
+          "maxInputDeltaM": 0.0,
+          "r1": "SAME"
+        },
+        {
+          "candidate": "e3bfd4c4e91b828946a4b8db116370660cf9f81921b1c59691ebb0124fa3b12e",
+          "case": "repeat",
+          "dimension": "camera",
+          "expected": "SAME",
+          "lab08": "SAME",
+          "maxInputDeltaM": 0.0,
+          "r1": "SAME"
+        },
+        {
+          "candidate": "fb86f9c656323659c2ca498f0d9649b8834fdecec6bccbffc53af3365c934f18",
+          "case": "multiply",
+          "dimension": "geometry",
+          "expected": "SAME",
+          "lab08": "SAME",
+          "maxInputDeltaM": 4.440892098500626e-16,
+          "r1": "CHANGED"
+        },
+        {
+          "candidate": "fb86f9c656323659c2ca498f0d9649b8834fdecec6bccbffc53af3365c934f18",
+          "case": "multiply",
+          "dimension": "camera",
+          "expected": "SAME",
+          "lab08": "CHANGED",
+          "maxInputDeltaM": 6.938893903907228e-18,
+          "r1": "CHANGED"
+        },
+        {
+          "candidate": "1d92bef16708b41681f42928548d02d4906af2e74a3ed362c2c30d29aa6eb9ca",
+          "case": "via-cm",
+          "dimension": "geometry",
+          "expected": "SAME",
+          "lab08": "SAME",
+          "maxInputDeltaM": 4.440892098500626e-16,
+          "r1": "CHANGED"
+        },
+        {
+          "candidate": "1d92bef16708b41681f42928548d02d4906af2e74a3ed362c2c30d29aa6eb9ca",
+          "case": "via-cm",
+          "dimension": "camera",
+          "expected": "SAME",
+          "lab08": "SAME",
+          "maxInputDeltaM": 0.0,
+          "r1": "SAME"
+        },
+        {
+          "candidate": "4eea91b518afba04584a01e927d84dd89ad3991a6dd831985d1d8d1a421cf3d1",
+          "case": "thicken-ulp",
+          "dimension": "geometry",
+          "expected": "CHANGED",
+          "lab08": "SAME",
+          "maxInputDeltaM": 2.7755575615628914e-17,
+          "r1": "CHANGED"
+        },
+        {
+          "candidate": "3a4327cce025ca7434733ef6f7472b00c19f90ce2a04c5dc663acabfbbefbb5a",
+          "case": "slide-1mm",
+          "dimension": "geometry",
+          "expected": "CHANGED",
+          "lab08": "CHANGED",
+          "maxInputDeltaM": 0.0009999999999998899,
+          "r1": "CHANGED"
+        },
+        {
+          "candidate": "c882119a368ffca2e422c3827a3e97de98bf8e305500a131bd711dcd1a8a5cb3",
+          "case": "near-ulp",
+          "dimension": "camera",
+          "expected": "CHANGED",
+          "lab08": "CHANGED",
+          "maxInputDeltaM": 6.938893903907228e-18,
+          "r1": "CHANGED"
+        },
+        {
+          "candidate": "0a01aced15e8b09cd7fdf570f4fb3d2cebc5e6f467c255c642b046eccd4883a2",
+          "case": "incomplete-shell",
+          "dimension": "geometry",
+          "expected": "BLOCKED",
+          "lab08": "BLOCKED",
+          "maxInputDeltaM": 0.0,
+          "r1": "BLOCKED"
+        }
+      ]
+    }
+  ],
+  "scope": "synthetic mocked profile selectors only",
+  "scores": {
+    "lab08": {
+      "camera": {
+        "FP": 6,
+        "TN": 12,
+        "TP": 6
+      },
+      "geometry": {
+        "FN": 6,
+        "TN": 18,
+        "TP": 6,
+        "blocked": 6
+      }
+    },
+    "r1": {
+      "camera": {
+        "FP": 6,
+        "TN": 12,
+        "TP": 6
+      },
+      "geometry": {
+        "FP": 12,
+        "TN": 6,
+        "TP": 12,
+        "blocked": 6
+      }
+    }
+  }
+}

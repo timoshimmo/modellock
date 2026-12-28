@@ -1,0 +1,294 @@
+{
+  "artifact": "raw.exr",
+  "implementation": "85ae3f50305e79e2bd07edb757c8241ff839e72f211bb3fa570b3f718bc871c0",
+  "source": "4c26d80d09cb97ec75eff94b1fd6709ed8ab657ed0f173e7f8d70756c97ab43a",
+  "staged": {
+    "cycles-finish": "1eabe00bf74f13577eb0d05bb6f04058fc025205a9d7f88177d8c94a287f82c3",
+    "cycles-lens": "943789adb59606908cbf83caf22b0d688c03e9e69a8582495e623ae449d3fae0",
+    "cycles-plain": "6f538bc328aa293a2d5e74838d46979576160699bcb9d08368ce506e3389d2d2",
+    "cycles-shift": "adfda827df739856b03c25cbbab0227c13b58cb2233080f17ea70bd71be71215",
+    "mitsuba-finish": "f9358655c9ab6c8f805c76efc7bf54277b22643e91b6a4b283cb35f1ff165f16",
+    "mitsuba-plain": "b9551b6809b04ac18e2c6744a390a4995f1ce928ac5617fd60d8bb57cb4bf664"
+  },
+  "trials": {
+    "crash": {
+      "current": false,
+      "delivery": "BLOCKED",
+      "history": [
+        [
+          1,
+          "stage",
+          1
+        ],
+        [
+          2,
+          "restart",
+          1
+        ]
+      ],
+      "outcomes": [
+        "exit-72-uncommitted",
+        "fenced",
+        "fenced"
+      ],
+      "receipts": 0
+    },
+    "cycles-finish": {
+      "current": true,
+      "delivery": "BLOCKED",
+      "history": [
+        [
+          1,
+          "stage",
+          1
+        ]
+      ],
+      "outcomes": [
+        "local-only",
+        "duplicate"
+      ],
+      "receipts": 1
+    },
+    "cycles-lens": {
+      "current": false,
+      "delivery": "BLOCKED",
+      "history": [
+        [
+          1,
+          "stage",
+          1
+        ]
+      ],
+      "outcomes": [
+        "inconclusive",
+        "inconclusive"
+      ],
+      "receipts": 0
+    },
+    "cycles-plain": {
+      "current": true,
+      "delivery": "BLOCKED",
+      "history": [
+        [
+          1,
+          "stage",
+          1
+        ]
+      ],
+      "outcomes": [
+        "local-only",
+        "duplicate"
+      ],
+      "receipts": 1
+    },
+    "cycles-shift": {
+      "current": false,
+      "delivery": "BLOCKED",
+      "history": [
+        [
+          1,
+          "stage",
+          1
+        ]
+      ],
+      "outcomes": [
+        "inconclusive",
+        "inconclusive"
+      ],
+      "receipts": 0
+    },
+    "drift": {
+      "current": false,
+      "delivery": "BLOCKED",
+      "history": [
+        [
+          1,
+          "stage",
+          1
+        ]
+      ],
+      "outcomes": [
+        "artifact-drift",
+        "artifact-drift"
+      ],
+      "receipts": 0
+    },
+    "expiry": {
+      "current": false,
+      "delivery": "BLOCKED",
+      "history": [
+        [
+          1,
+          "stage",
+          1
+        ]
+      ],
+      "outcomes": [
+        "expired",
+        "expired"
+      ],
+      "receipts": 0
+    },
+    "false_match": {
+      "current": false,
+      "delivery": "BLOCKED",
+      "history": [],
+      "outcomes": [
+        "wrong staged reply"
+      ],
+      "receipts": 0
+    },
+    "mitsuba-finish": {
+      "current": false,
+      "delivery": "BLOCKED",
+      "history": [
+        [
+          1,
+          "stage",
+          1
+        ]
+      ],
+      "outcomes": [
+        "inconclusive",
+        "inconclusive"
+      ],
+      "receipts": 0
+    },
+    "mitsuba-plain": {
+      "current": false,
+      "delivery": "BLOCKED",
+      "history": [
+        [
+          1,
+          "stage",
+          1
+        ]
+      ],
+      "outcomes": [
+        "inconclusive",
+        "inconclusive"
+      ],
+      "receipts": 0
+    },
+    "restart": {
+      "current": false,
+      "delivery": "BLOCKED",
+      "history": [
+        [
+          1,
+          "stage",
+          1
+        ],
+        [
+          2,
+          "restart",
+          1
+        ]
+      ],
+      "outcomes": [
+        "fenced",
+        "fenced"
+      ],
+      "receipts": 0
+    },
+    "revoke": {
+      "current": false,
+      "delivery": "BLOCKED",
+      "history": [
+        [
+          1,
+          "stage",
+          1
+        ],
+        [
+          2,
+          "revoke",
+          1
+        ]
+      ],
+      "outcomes": [
+        "inactive",
+        "inactive"
+      ],
+      "receipts": 0
+    },
+    "rollback": {
+      "current": false,
+      "delivery": "BLOCKED",
+      "history": [
+        [
+          1,
+          "stage",
+          1
+        ],
+        [
+          2,
+          "rollback",
+          2
+        ]
+      ],
+      "outcomes": [
+        "local-only",
+        "inactive",
+        "inactive"
+      ],
+      "receipts": 1
+    },
+    "substitution": {
+      "current": false,
+      "delivery": "BLOCKED",
+      "history": [
+        [
+          1,
+          "stage",
+          1
+        ]
+      ],
+      "outcomes": [
+        "inconclusive",
+        "inconclusive"
+      ],
+      "receipts": 0
+    },
+    "supersede": {
+      "current": true,
+      "delivery": "BLOCKED",
+      "history": [
+        [
+          1,
+          "stage",
+          1
+        ],
+        [
+          2,
+          "stage",
+          1
+        ]
+      ],
+      "outcomes": [
+        "fenced",
+        "local-only",
+        "duplicate"
+      ],
+      "receipts": 1
+    },
+    "wrong_bytes": {
+      "current": false,
+      "delivery": "BLOCKED",
+      "history": [],
+      "outcomes": [
+        "wrong staged artifact"
+      ],
+      "receipts": 0
+    },
+    "wrong_reply": {
+      "current": false,
+      "delivery": "BLOCKED",
+      "history": [],
+      "outcomes": [
+        "wrong staged reply"
+      ],
+      "receipts": 0
+    }
+  }
+}

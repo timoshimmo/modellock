@@ -1,0 +1,3 @@
+# R2 · secure processing first
+
+Base 07002d0. Preserve both earlier checksummed trials. Restrict the new lane to locally generated FX02 scalar projections, one raw input per process, no archives, path resolution, texture decoding, geometry expansion or external input. One worker, no retries or children, 64 KiB input, 8 KiB response, 15 s wall, 8 s CPU, 1 GiB address space, zero file output and three standard descriptors. Preload fixed trusted code only. Fail closed unless the additional default-deny filter is observed before dispatch and local sentinel checks pass. Recheck authority expiry, geometry controls and historical runs independently. No real files, external services, publication, registry changes or spend.

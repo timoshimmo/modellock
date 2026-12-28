@@ -1,0 +1,74 @@
+{
+  "boundary": {
+    "create": "DENIED",
+    "localSocket": "DENIED",
+    "metadata": "DENIED",
+    "network": "DENIED",
+    "readAlias": "DENIED",
+    "readSibling": "DENIED",
+    "writeSibling": "DENIED"
+  },
+  "clean": true,
+  "externalIntake": "BLOCKED",
+  "marker": "BLOCKED",
+  "overflow": "STOPPED",
+  "projections": {
+    "fbx": {
+      "attributeId": 253034852,
+      "defaultCamera": "Producer Perspective",
+      "farPlane": 999.9999403953552,
+      "focalLength": 42.0,
+      "model": "View",
+      "modelId": 823627285,
+      "nearPlane": 0.09999999552965155,
+      "sha256": "8ee38e0023dc1965c6850aaaecc369ee75640864798cf01a7b153dfcfedfb76f",
+      "unitScaleFactor": 100.0,
+      "version": 7400
+    },
+    "ifc": {
+      "objects": [
+        {
+          "id": "3KZE_qwgXVMRk$Rd4UYMJG",
+          "name": "FX02",
+          "step": 9,
+          "type": "IfcProject"
+        },
+        {
+          "id": "2EsYlFsOzNYP6WRleZ2OgG",
+          "name": "House",
+          "step": 11,
+          "type": "IfcBuilding"
+        },
+        {
+          "id": "1UIgfD371QVP75omnObTTE",
+          "name": "Level 01",
+          "step": 15,
+          "type": "IfcBuildingStorey"
+        },
+        {
+          "id": "3yHMxR2EPN19UBOJZ6$d4F",
+          "name": "Bench A",
+          "step": 30,
+          "type": "IfcFurniture"
+        },
+        {
+          "id": "2hHWlFASDPJgKT3kT31QqH",
+          "name": "Bench B",
+          "step": 39,
+          "type": "IfcFurniture"
+        },
+        {
+          "id": "25ojHw6R5MbvuLowWUbQZ2",
+          "name": "Pendant",
+          "step": 53,
+          "type": "IfcLightFixture"
+        }
+      ],
+      "schema": "IFC4",
+      "sha256": "3e41b94059281f2be8e6c87ac41c4c48be8726586770972c39fa1511431e1f90",
+      "units": "METRE"
+    }
+  },
+  "repeatPerFormat": 2,
+  "timeout": "STOPPED"
+}

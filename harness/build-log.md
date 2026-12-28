@@ -96,3 +96,10 @@ missed small edits and exact FX02 pixel matches. Human approval remains absent.
 IFC ancestor evidence closed criterion 07. [New trials](code_review/remediation.md)
 pinpointed camera drift, tested exact geometry comparison, reproduced a filesystem
 isolation failure and fenced an interrupted local verification. Stage 1 stays on hold.
+
+## 2026-12-28 — Stage 0 remediation R2 and Prompt 10 repeat
+
+[New restricted inspection](../docs/stage-0/remediation-r2.md) denied sibling
+access on two generated controls. [QA challenges](code_review/remediation-r2.md)
+exposed conversion false alarms and led to stricter local staging checks.
+Five bounded passes and nine failures. Stage 1 remains on hold.

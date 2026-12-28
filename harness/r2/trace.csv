@@ -1,0 +1,15 @@
+criterion,requirement,test,file,selector,expected,scope
+04,SEC-FR-010,SEC-QA-010,isolation.json,boundary/readSibling,DENIED,same-user synthetic sibling
+04,SEC-FR-010,SEC-QA-010,isolation.json,boundary/writeSibling,DENIED,same-user synthetic sibling
+04,SEC-FR-010,SEC-QA-010,isolation.json,boundary/network,DENIED,IPv4 socket creation
+04,SEC-FR-010,SEC-QA-010,isolation.json,timeout,STOPPED,bounded worker
+04,ING-FR-002,ING-QA-002,isolation.json,marker,BLOCKED,inert marker
+09,GEO-FR-004,GEO-QA-004,calibration/evidence.json,scores/r1/geometry/TP,12,mocked profiles
+09,GEO-FR-004,GEO-QA-004,calibration/evidence.json,scores/r1/geometry/FP,12,known false alarms
+09,GEO-FR-004,GEO-QA-004,calibration/evidence.json,scores/r1/camera/FP,6,known false alarms
+10,RND-FR-008,RND-QA-008,authority/evidence.json,trials/cycles-finish/receipts,1,private diagnostic receipt
+10,RND-FR-008,RND-QA-008,authority/evidence.json,trials/cycles-finish/delivery,BLOCKED,private diagnostic receipt
+10,RND-FR-008,RND-QA-008,authority/evidence.json,trials/wrong_bytes/receipts,0,pre-stage rejection
+10,RND-FR-008,RND-QA-008,authority/evidence.json,trials/false_match/receipts,0,pre-stage rejection
+10,RND-FR-012,RND-QA-012,authority/evidence.json,trials/restart/receipts,0,simulated restart
+10,RND-FR-012,RND-QA-012,authority/evidence.json,trials/crash/receipts,0,uncommitted process exit
