@@ -1,0 +1,275 @@
+{
+  "$defs": {
+    "Protected": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "sourceId": {
+          "title": "Sourceid",
+          "type": "string"
+        },
+        "kind": {
+          "title": "Kind",
+          "type": "string"
+        },
+        "parent": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Parent"
+        },
+        "local": {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 16,
+          "minItems": 16,
+          "title": "Local",
+          "type": "array"
+        },
+        "world": {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 16,
+          "minItems": 16,
+          "title": "World",
+          "type": "array"
+        },
+        "properties": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Properties"
+        },
+        "mesh": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Mesh"
+        },
+        "vertices": {
+          "title": "Vertices",
+          "type": "integer"
+        },
+        "faces": {
+          "title": "Faces",
+          "type": "integer"
+        },
+        "positions": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Positions"
+        },
+        "connectivity": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Connectivity"
+        },
+        "materialBoundaries": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Materialboundaries",
+          "type": "string"
+        },
+        "boundsM": {
+          "anyOf": [
+            {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "maxItems": 3,
+                  "minItems": 3,
+                  "prefixItems": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ],
+                  "type": "array"
+                },
+                {
+                  "maxItems": 3,
+                  "minItems": 3,
+                  "prefixItems": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ],
+                  "type": "array"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Boundsm"
+        },
+        "dimensionsM": {
+          "anyOf": [
+            {
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Dimensionsm"
+        }
+      },
+      "required": [
+        "id",
+        "sourceId",
+        "kind",
+        "parent",
+        "local",
+        "world",
+        "properties",
+        "mesh",
+        "vertices",
+        "faces",
+        "positions",
+        "connectivity",
+        "materialBoundaries",
+        "boundsM",
+        "dimensionsM"
+      ],
+      "title": "Protected",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "const": "0.8.1",
+      "title": "Version",
+      "type": "string"
+    },
+    "project": {
+      "title": "Project",
+      "type": "string"
+    },
+    "baseline": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Baseline",
+      "type": "string"
+    },
+    "source": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Source",
+      "type": "string"
+    },
+    "snapshot": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Snapshot",
+      "type": "string"
+    },
+    "run": {
+      "title": "Run",
+      "type": "string"
+    },
+    "schemaVersion": {
+      "title": "Schemaversion",
+      "type": "string"
+    },
+    "profile": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Profile",
+      "type": "string"
+    },
+    "objects": {
+      "items": {
+        "$ref": "#/$defs/Protected"
+      },
+      "title": "Objects",
+      "type": "array"
+    },
+    "cameraLocks": {
+      "additionalProperties": {
+        "pattern": "^[0-9a-f]{64}$",
+        "type": "string"
+      },
+      "title": "Cameralocks",
+      "type": "object"
+    },
+    "sceneProperties": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Sceneproperties",
+      "type": "string"
+    },
+    "exclusions": {
+      "maxItems": 0,
+      "minItems": 0,
+      "title": "Exclusions",
+      "type": "array"
+    }
+  },
+  "required": [
+    "version",
+    "project",
+    "baseline",
+    "source",
+    "snapshot",
+    "run",
+    "schemaVersion",
+    "profile",
+    "objects",
+    "cameraLocks",
+    "sceneProperties",
+    "exclusions"
+  ],
+  "title": "Manifest",
+  "type": "object"
+}

@@ -1,0 +1,135 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "const": "0.8.1",
+      "title": "Version",
+      "type": "string"
+    },
+    "baseline": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Baseline",
+      "type": "string"
+    },
+    "manifest": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Manifest",
+      "type": "string"
+    },
+    "profile": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Profile",
+      "type": "string"
+    },
+    "schemaVersion": {
+      "title": "Schemaversion",
+      "type": "string"
+    },
+    "importer": {
+      "title": "Importer",
+      "type": "string"
+    },
+    "verifier": {
+      "title": "Verifier",
+      "type": "string"
+    },
+    "revision": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Revision",
+      "type": "string"
+    },
+    "candidate": {
+      "anyOf": [
+        {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Candidate"
+    },
+    "attempt": {
+      "title": "Attempt",
+      "type": "string"
+    },
+    "evidence": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Evidence",
+      "type": "string"
+    },
+    "comparison": {
+      "additionalProperties": {
+        "enum": [
+          "SAME",
+          "CHANGED",
+          "BLOCKED"
+        ],
+        "type": "string"
+      },
+      "propertyNames": {
+        "enum": [
+          "geometry",
+          "camera",
+          "appearance"
+        ]
+      },
+      "title": "Comparison",
+      "type": "object"
+    },
+    "details": {
+      "additionalProperties": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "title": "Details",
+      "type": "object"
+    },
+    "maxima": {
+      "additionalProperties": {
+        "type": "number"
+      },
+      "title": "Maxima",
+      "type": "object"
+    },
+    "importFidelity": {
+      "const": "NOT_RUN",
+      "title": "Importfidelity",
+      "type": "string"
+    },
+    "finalRender": {
+      "const": "NOT_RUN",
+      "title": "Finalrender",
+      "type": "string"
+    },
+    "delivery": {
+      "const": "BLOCKED",
+      "title": "Delivery",
+      "type": "string"
+    }
+  },
+  "required": [
+    "version",
+    "baseline",
+    "manifest",
+    "profile",
+    "schemaVersion",
+    "importer",
+    "verifier",
+    "revision",
+    "candidate",
+    "attempt",
+    "evidence",
+    "comparison",
+    "details",
+    "maxima",
+    "importFidelity",
+    "finalRender",
+    "delivery"
+  ],
+  "title": "Report",
+  "type": "object"
+}

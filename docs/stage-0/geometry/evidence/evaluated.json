@@ -1,0 +1,59 @@
+{
+  "source": "ba50e9399e0be4ccad0b7ad7de94be9f8b170be17109c97524bd6c9fb43f9114",
+  "baseline": "164975366aa3fc1fafc409d409a1559fc4477d6a37fff15215a4d2d935bee790",
+  "cases": {
+    "plain": {
+      "blender": "4.3.2",
+      "hash": "02d8977db27ccec7a77667324a8e7f139173bfce3d895fc697246426145a05d1",
+      "objects": 10,
+      "differences": {},
+      "vertices": 8,
+      "faces": 6,
+      "tint": [
+        0.800000011920929,
+        0.800000011920929,
+        0.800000011920929,
+        1.0
+      ]
+    },
+    "finish": {
+      "blender": "4.3.2",
+      "hash": "530716b7e3b781dc1bb1e5ee7e85255fd3a83741718b6bd576d582eb96a1fd2c",
+      "objects": 10,
+      "differences": {
+        "R07-UnitA": [
+          "colors"
+        ]
+      },
+      "vertices": 8,
+      "faces": 6,
+      "tint": [
+        0.20000000298023224,
+        0.4000000059604645,
+        0.6000000238418579,
+        1.0
+      ]
+    },
+    "bevel": {
+      "blender": "4.3.2",
+      "hash": "210f96f693908f5e34ced6ba4848281452378b97708a8cc2881dc281b3c65eea",
+      "objects": 10,
+      "differences": {
+        "R07-UnitA": [
+          "faces",
+          "slots",
+          "vertices"
+        ]
+      },
+      "vertices": 56,
+      "faces": 54,
+      "tint": [
+        0.800000011920929,
+        0.800000011920929,
+        0.800000011920929,
+        1.0
+      ]
+    }
+  },
+  "finalRender": "NOT_RUN"
+}

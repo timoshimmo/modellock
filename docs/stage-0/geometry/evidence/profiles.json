@@ -1,0 +1,32 @@
+{
+  "IFC4": {
+    "id": "IFC4-LAB-1",
+    "route": "LAB-IFC",
+    "exporter": "IfcOpenShell 0.8.4",
+    "importer": "IfcOpenShell 0.8.4",
+    "adapter": "ifc-07",
+    "positionM": 1e-12,
+    "linear": 1e-12,
+    "schemaVersion": "0.7.0",
+    "verifier": "strict-08.1",
+    "approval": "PROPOSED",
+    "cameraExact": true,
+    "topology": "ordered faces after proven vertex bijection",
+    "exclusions": []
+  },
+  "FBX7400": {
+    "id": "FBX7400-LAB-1",
+    "route": "R07-FBX",
+    "exporter": "Blender 4.3.2+dfsg-2 / io_scene_fbx 5.12.5",
+    "importer": "Blender 4.3.2+dfsg-2 / io_scene_fbx 5.12.5",
+    "adapter": "fbx-07",
+    "positionM": 1e-06,
+    "linear": 1e-06,
+    "schemaVersion": "0.7.0",
+    "verifier": "strict-08.1",
+    "approval": "PROPOSED",
+    "cameraExact": true,
+    "topology": "ordered faces after proven vertex bijection",
+    "exclusions": []
+  }
+}

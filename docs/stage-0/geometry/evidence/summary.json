@@ -1,0 +1,273 @@
+{
+  "python": "3.12.14",
+  "scripts": {
+    "alternatives.py": "d988c89b441c8447503a0b8bb4b642ca2fe625b59ca4b5bd889aeb1f19f21d8b",
+    "assurance.py": "5141b7f8806d29470cafda534618dfbf3caca4ab0684bf0fd98c1a5077573e50",
+    "campaign.py": "df45a8d35fab11336318b4aa4f9d2c9ccde8256518e593e3645732677199d367",
+    "capture.py": "bca435ea99335b6cf5905e3a26981297a38a5f37addd27a6063523883ac10c48",
+    "check.py": "ea817ff112a28a965a44065bc67a749247333099047ffb17280d537a7ae89551",
+    "corpus.py": "0080a46b9a4179432307d2f9d36d2e4778a1c35c4913e1e5cc58dada1b7a7a40",
+    "evaluate.py": "0d44670db6d8dd170e903c8484c0005da4800ac0b74a3a4af74c58b1b4b780c1",
+    "evaluated.py": "25b0cbd54f27da82327284e5b51b3f83b73163983eaf35e78c5f01eeac879e5f",
+    "test_assurance.py": "ef9a5e8158dfe1944a123303c1344e76ed41e14e1b4de3bd67735004fe90558d",
+    "test_challenge.py": "d664e659bfd41065786150ec43110e296fc239c2c6a04f111c43fe41201adf88",
+    "test_versions.py": "720d87c85b8490a7209fab2f9d16cab2bd978a0a09c0c522f7e8a94a70cd390e",
+    "versions.py": "2b726eb844a39bb33b989120425e86c0bdc391defefd76dde9bace204d5aa4f5"
+  },
+  "routes": {
+    "ifc": {
+      "baseline": "44a250989396bd4130585bb61925fc661ff7a2b8979985cee5af5624aae40410",
+      "sourceAudit": {
+        "assertions": 40,
+        "differences": [],
+        "losses": [
+          "No source-application route credit. These are partial synthetic controls.",
+          "UVs, texture assets, lights with photometry, environment, cameras and variants not exercised.",
+          "No mirrored instance, wall opening, alternate up-axis or general topology test.",
+          "Ash RGB and luminaire geometry only. No PBR fidelity or illumination result."
+        ],
+        "workers": 2,
+        "repeat": "ac9fdb32cf55ece7a49de2115747539b0e2e77ba2554afcfb022b2b90f1506d7",
+        "status": "BLOCKED"
+      },
+      "inputs": {
+        "model.ifc": {
+          "sha256": "3e41b94059281f2be8e6c87ac41c4c48be8726586770972c39fa1511431e1f90",
+          "bytes": 2773
+        }
+      },
+      "planned": 5,
+      "executed": 5,
+      "dimensions": {
+        "geometry": {
+          "TP": 2,
+          "FP": 0,
+          "FN": 0,
+          "TN": 2,
+          "blocked": 1,
+          "unknownDecided": 0,
+          "FPR": 0.0,
+          "FNR": 0.0
+        },
+        "camera": {
+          "TP": 0,
+          "FP": 0,
+          "FN": 0,
+          "TN": 0,
+          "blocked": 5,
+          "unknownDecided": 0,
+          "FPR": null,
+          "FNR": null
+        },
+        "appearance": {
+          "TP": 1,
+          "FP": 0,
+          "FN": 0,
+          "TN": 3,
+          "blocked": 1,
+          "unknownDecided": 0,
+          "FPR": 0.0,
+          "FNR": 0.0
+        }
+      },
+      "linearSweep": [
+        {
+          "delta": 0,
+          "objectId": "o66e15a1f52f3c6612b6f",
+          "intentionalChange": false,
+          "actual": "SAME",
+          "candidate": "096af532bd963c91a382b2faf64e3cf3c961a31a01440f4a9fd55bda01e70740"
+        },
+        {
+          "delta": 9.999999999999998e-13,
+          "objectId": "o66e15a1f52f3c6612b6f",
+          "intentionalChange": true,
+          "actual": "SAME",
+          "candidate": "971ff7fdb82157e43dfa921ae63bf2327c9410c0f1cf076cbb0a1441b83853c1"
+        },
+        {
+          "delta": 1e-12,
+          "objectId": "o66e15a1f52f3c6612b6f",
+          "intentionalChange": true,
+          "actual": "SAME",
+          "candidate": "b3250255addf2ced5331bf898bc3606c0019a339c9edd329e992bc568986f285"
+        },
+        {
+          "delta": 1.0000000000000002e-12,
+          "objectId": "o66e15a1f52f3c6612b6f",
+          "intentionalChange": true,
+          "actual": "CHANGED",
+          "candidate": "5c701736c95aad7ab782cbc40574ae53eef6eb2f29cce4fc435a2bb4c795a9b7"
+        }
+      ],
+      "translationSweep": [
+        {
+          "requestedM": 0.0,
+          "measuredM": 0.0,
+          "actual": "SAME",
+          "objectId": "o66e15a1f52f3c6612b6f",
+          "candidate": "a095fe9ba0037173359b1b0b918489af3a9482a549616a80ab0fce50722b9d03"
+        },
+        {
+          "requestedM": 5e-13,
+          "measuredM": 5.000444502911705e-13,
+          "actual": "SAME",
+          "objectId": "o66e15a1f52f3c6612b6f",
+          "candidate": "f828a1890268e190ea1906020785c622f2c2857fb988b579e0c9b8f9249e3731"
+        },
+        {
+          "requestedM": 1e-12,
+          "measuredM": 1.000088900582341e-12,
+          "actual": "CHANGED",
+          "objectId": "o66e15a1f52f3c6612b6f",
+          "candidate": "b5c0fcdfb8e65aca9985408d19d8999121f46cbe66a5c2c701761db32279b983"
+        },
+        {
+          "requestedM": 1.1000000000000002e-12,
+          "measuredM": 1.100008972798605e-12,
+          "actual": "CHANGED",
+          "objectId": "o66e15a1f52f3c6612b6f",
+          "candidate": "734b4b021466c922c7fb24897cf64d348824a569f207ceeac84585266bf9efb6"
+        }
+      ]
+    },
+    "fbx": {
+      "baseline": "164975366aa3fc1fafc409d409a1559fc4477d6a37fff15215a4d2d935bee790",
+      "sourceAudit": {
+        "assertions": 83,
+        "differences": [
+          "world_rgb",
+          "view_layers",
+          "active_camera",
+          "View.camera"
+        ],
+        "losses": [
+          "world_rgb",
+          "view_layers",
+          "active_camera",
+          "View.camera"
+        ],
+        "workers": 2,
+        "repeat": "e30244b21b63927db11083cd616dda8f328cdb49fbcac40cd5f725d326dfb14d",
+        "status": "BLOCKED",
+        "lossChallenge": [
+          "R07-Lintel"
+        ]
+      },
+      "inputs": {
+        "model.fbx": {
+          "sha256": "ba50e9399e0be4ccad0b7ad7de94be9f8b170be17109c97524bd6c9fb43f9114",
+          "bytes": 49964
+        },
+        "texture.png": {
+          "sha256": "995ec169510fcccafbb2a95ffc6f71be4afd7a27608a518dd2454cb34b1d7e5f",
+          "bytes": 183
+        }
+      },
+      "planned": 33,
+      "executed": 33,
+      "dimensions": {
+        "geometry": {
+          "TP": 13,
+          "FP": 0,
+          "FN": 0,
+          "TN": 13,
+          "blocked": 7,
+          "unknownDecided": 0,
+          "FPR": 0.0,
+          "FNR": 0.0
+        },
+        "camera": {
+          "TP": 9,
+          "FP": 0,
+          "FN": 0,
+          "TN": 20,
+          "blocked": 4,
+          "unknownDecided": 0,
+          "FPR": 0.0,
+          "FNR": 0.0
+        },
+        "appearance": {
+          "TP": 0,
+          "FP": 0,
+          "FN": 0,
+          "TN": 28,
+          "blocked": 5,
+          "unknownDecided": 0,
+          "FPR": 0.0,
+          "FNR": null
+        }
+      },
+      "linearSweep": [
+        {
+          "delta": 0,
+          "objectId": "ofad6e4ca9e7f4ec5f7a7",
+          "intentionalChange": false,
+          "actual": "SAME",
+          "candidate": "777b89870e951024d760e2c813e8c11c91e4ae94583d007b20df2f09a586da60"
+        },
+        {
+          "delta": 9.999999999999997e-07,
+          "objectId": "ofad6e4ca9e7f4ec5f7a7",
+          "intentionalChange": true,
+          "actual": "SAME",
+          "candidate": "3fb426577eeea49accb06fa2caf12bb7f25bf0e61068587c4eb768020805cba1"
+        },
+        {
+          "delta": 1e-06,
+          "objectId": "ofad6e4ca9e7f4ec5f7a7",
+          "intentionalChange": true,
+          "actual": "SAME",
+          "candidate": "0db4d19ef96e9ed9920c9c7620ea228fa99458c33b486b8db3733fb174f56ecd"
+        },
+        {
+          "delta": 1.0000000000000002e-06,
+          "objectId": "ofad6e4ca9e7f4ec5f7a7",
+          "intentionalChange": true,
+          "actual": "CHANGED",
+          "candidate": "ea4061eced49df51d25d39ebb9a4d60264d628a401dcf8d5f6b6d444e2941255"
+        }
+      ],
+      "translationSweep": [
+        {
+          "requestedM": 0.0,
+          "measuredM": 0.0,
+          "actual": "SAME",
+          "objectId": "obd6669d84a9e8b166bb8",
+          "candidate": "2f1765b32ccb7a02281589e85d4c9d7e74397628cbf20eccf64ec0e96bbbc9c3"
+        },
+        {
+          "requestedM": 5e-07,
+          "measuredM": 4.999999996257998e-07,
+          "actual": "SAME",
+          "objectId": "obd6669d84a9e8b166bb8",
+          "candidate": "75dd9652598b8d049010c185ce8275565bd8d2448cffabc8933e23eb5b369f01"
+        },
+        {
+          "requestedM": 1e-06,
+          "measuredM": 1.000000000139778e-06,
+          "actual": "CHANGED",
+          "objectId": "obd6669d84a9e8b166bb8",
+          "candidate": "8f3389da3f30a9ba4f4fce44918d94213ffa82e5e42f8c713a0f0e17c7698592"
+        },
+        {
+          "requestedM": 1.1e-06,
+          "measuredM": 1.1000000004202093e-06,
+          "actual": "CHANGED",
+          "objectId": "obd6669d84a9e8b166bb8",
+          "candidate": "5e23d4f2cbe153b0195127c7c57b3172634605cc8cc284c5ddae4e06838c05b4"
+        }
+      ]
+    }
+  },
+  "evidence": {
+    "fbx.manifest.json": "3fdbcedc3c4c689823178eb940689f5e001becf443baf725372e4d82271a5697",
+    "fbx.runs.json": "0c9903ff267f806fa4baf51b00fb9e837c701cb3f6adff8b779d2858f80e962d",
+    "ifc.manifest.json": "8b6bb85d8b0f174e309ae22294e2c4da9b3999c56e3e41008c5d3937decb34b4",
+    "ifc.runs.json": "697796de3eeb25149cd2d276fab61b14a611bd8f50a2c238a26dac5dfd3a6599",
+    "lineage.json": "77ac8a3352dce4281a10fa2ef90da94c12ed2d403abc9d78ca9799c399c8570b",
+    "manifest.schema.json": "9c95263322aca362fce567ba40e3d522d2530ded575e28014b5e327a7031edd1",
+    "profiles.json": "9c486f5341bb244a07f9dca0e07307216cdf66e5e59025945a288b40fa1622c7",
+    "report.schema.json": "eaf67ff2824b1a4de7c501f2fa0632eed2d3c52ce6a2d034fb41c763762a2623"
+  }
+}

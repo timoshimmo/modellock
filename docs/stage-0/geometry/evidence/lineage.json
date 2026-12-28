@@ -1,0 +1,209 @@
+{
+  "audit": {
+    "baseline": "164975366aa3fc1fafc409d409a1559fc4477d6a37fff15215a4d2d935bee790",
+    "files": {
+      "model.fbx": "ba50e9399e0be4ccad0b7ad7de94be9f8b170be17109c97524bd6c9fb43f9114",
+      "texture.png": "995ec169510fcccafbb2a95ffc6f71be4afd7a27608a518dd2454cb34b1d7e5f"
+    },
+    "manifest": "9d8eb6385a4546d692ec3102d38d13e6cb19e50edc4cba1bdffb6bf290a71370",
+    "owner": "synthetic-owner",
+    "project": "lab",
+    "snapshot": "2f1765b32ccb7a02281589e85d4c9d7e74397628cbf20eccf64ec0e96bbbc9c3",
+    "geometry": "06221098535cc27d216568905d44435ebcc07607f68318cd70e86d0173db5b8b",
+    "history": [
+      {
+        "revision": 0,
+        "parent": null,
+        "approval": null,
+        "request": null,
+        "overlays": []
+      },
+      {
+        "revision": 1,
+        "parent": 0,
+        "approval": "8b5e0a33fd4f3552f75cfec5b8aae6f257912914f89e7114e533cbc26ee0de98",
+        "request": "apply",
+        "overlays": [
+          {
+            "objectId": "o2fcdc79deeaaf8717ca1",
+            "slot": 0,
+            "tint": [
+              0.2,
+              0.4,
+              0.6
+            ]
+          }
+        ]
+      },
+      {
+        "revision": 2,
+        "parent": 1,
+        "approval": "14b7e8a305676214a2d3973beda2b743eed4f60ed0e592e74efc3d0dc64a439e",
+        "request": "restore",
+        "overlays": []
+      }
+    ],
+    "immutable": true,
+    "plans": [
+      {
+        "baseline": "164975366aa3fc1fafc409d409a1559fc4477d6a37fff15215a4d2d935bee790",
+        "files": {
+          "model.fbx": "ba50e9399e0be4ccad0b7ad7de94be9f8b170be17109c97524bd6c9fb43f9114",
+          "texture.png": "995ec169510fcccafbb2a95ffc6f71be4afd7a27608a518dd2454cb34b1d7e5f"
+        },
+        "manifest": "9d8eb6385a4546d692ec3102d38d13e6cb19e50edc4cba1bdffb6bf290a71370",
+        "owner": "synthetic-owner",
+        "project": "lab",
+        "snapshot": "2f1765b32ccb7a02281589e85d4c9d7e74397628cbf20eccf64ec0e96bbbc9c3",
+        "actor": "synthetic-owner",
+        "permission": "appearance-only",
+        "policy": "strict-tint-v1",
+        "head": 0,
+        "operation": {
+          "objectId": "o2fcdc79deeaaf8717ca1",
+          "slot": 0,
+          "tint": [
+            0.2,
+            0.4,
+            0.6
+          ]
+        },
+        "expires": 20,
+        "version": 1,
+        "before": [],
+        "after": [
+          {
+            "objectId": "o2fcdc79deeaaf8717ca1",
+            "slot": 0,
+            "tint": [
+              0.2,
+              0.4,
+              0.6
+            ]
+          }
+        ]
+      },
+      {
+        "baseline": "164975366aa3fc1fafc409d409a1559fc4477d6a37fff15215a4d2d935bee790",
+        "files": {
+          "model.fbx": "ba50e9399e0be4ccad0b7ad7de94be9f8b170be17109c97524bd6c9fb43f9114",
+          "texture.png": "995ec169510fcccafbb2a95ffc6f71be4afd7a27608a518dd2454cb34b1d7e5f"
+        },
+        "manifest": "9d8eb6385a4546d692ec3102d38d13e6cb19e50edc4cba1bdffb6bf290a71370",
+        "owner": "synthetic-owner",
+        "project": "lab",
+        "snapshot": "2f1765b32ccb7a02281589e85d4c9d7e74397628cbf20eccf64ec0e96bbbc9c3",
+        "actor": "synthetic-owner",
+        "permission": "appearance-only",
+        "policy": "strict-tint-v1",
+        "head": 1,
+        "operation": {
+          "restore": 0
+        },
+        "expires": 20,
+        "version": 1,
+        "before": [
+          {
+            "objectId": "o2fcdc79deeaaf8717ca1",
+            "slot": 0,
+            "tint": [
+              0.2,
+              0.4,
+              0.6
+            ]
+          }
+        ],
+        "after": []
+      }
+    ],
+    "replayRevision": 1,
+    "sceneDigests": [
+      "06221098535cc27d216568905d44435ebcc07607f68318cd70e86d0173db5b8b",
+      "06221098535cc27d216568905d44435ebcc07607f68318cd70e86d0173db5b8b",
+      "06221098535cc27d216568905d44435ebcc07607f68318cd70e86d0173db5b8b"
+    ]
+  },
+  "restored": {
+    "version": "0.8.1",
+    "baseline": "164975366aa3fc1fafc409d409a1559fc4477d6a37fff15215a4d2d935bee790",
+    "manifest": "9d8eb6385a4546d692ec3102d38d13e6cb19e50edc4cba1bdffb6bf290a71370",
+    "profile": "506f992c670c01bf154cdaf03fe00cea321aa729518d91dc49fa2781efdea742",
+    "schemaVersion": "0.7.0",
+    "importer": "Blender 4.3.2+dfsg-2 / io_scene_fbx 5.12.5",
+    "verifier": "strict-08.1",
+    "revision": "6effdd1f540b87c724e5b42cf3a1070eb900642f5e2f6d76161555c5a6b847a8",
+    "candidate": "2f1765b32ccb7a02281589e85d4c9d7e74397628cbf20eccf64ec0e96bbbc9c3",
+    "attempt": "simulated-01",
+    "evidence": "673a65361a60b53b7b1f2459c7105194b3f61ab4dbd202a5acc7131da167b223",
+    "comparison": {
+      "geometry": "SAME",
+      "camera": "SAME",
+      "appearance": "SAME"
+    },
+    "details": {
+      "geometry": [],
+      "camera": [],
+      "appearance": []
+    },
+    "maxima": {
+      "m80b9e02deb5dfbc27dd254ed81ab7335e6037c77bb31b2872847ac46fbbe9952.coordinates": 0.0,
+      "o1a1df6bde4b6cf9310ef.local.linear": 0.0,
+      "o1a1df6bde4b6cf9310ef.local.translation": 0.0,
+      "o1a1df6bde4b6cf9310ef.world.linear": 0.0,
+      "o1a1df6bde4b6cf9310ef.world.translation": 0.0,
+      "o1a1df6bde4b6cf9310ef.bounds": 0.0,
+      "o1a1df6bde4b6cf9310ef.dimensions": 0.0,
+      "o1a1df6bde4b6cf9310ef.worldVertices": 0.0,
+      "o1fe514ccc991e6edb0f9.local.linear": 0.0,
+      "o1fe514ccc991e6edb0f9.local.translation": 0.0,
+      "o1fe514ccc991e6edb0f9.world.linear": 0.0,
+      "o1fe514ccc991e6edb0f9.world.translation": 0.0,
+      "o1fe514ccc991e6edb0f9.bounds": 0.0,
+      "o1fe514ccc991e6edb0f9.dimensions": 0.0,
+      "o1fe514ccc991e6edb0f9.worldVertices": 0.0,
+      "o277d7b2379018af84d34.local.linear": 0.0,
+      "o277d7b2379018af84d34.local.translation": 0.0,
+      "o277d7b2379018af84d34.world.linear": 0.0,
+      "o277d7b2379018af84d34.world.translation": 0.0,
+      "o277d7b2379018af84d34.bounds": 0.0,
+      "o277d7b2379018af84d34.dimensions": 0.0,
+      "o277d7b2379018af84d34.worldVertices": 0.0,
+      "o2fcdc79deeaaf8717ca1.local.linear": 0.0,
+      "o2fcdc79deeaaf8717ca1.local.translation": 0.0,
+      "o2fcdc79deeaaf8717ca1.world.linear": 0.0,
+      "o2fcdc79deeaaf8717ca1.world.translation": 0.0,
+      "o2fcdc79deeaaf8717ca1.bounds": 0.0,
+      "o2fcdc79deeaaf8717ca1.dimensions": 0.0,
+      "o2fcdc79deeaaf8717ca1.worldVertices": 0.0,
+      "o30fe9e1bd6fac8fd9b04.local.linear": 0.0,
+      "o30fe9e1bd6fac8fd9b04.local.translation": 0.0,
+      "o30fe9e1bd6fac8fd9b04.world.linear": 0.0,
+      "o30fe9e1bd6fac8fd9b04.world.translation": 0.0,
+      "o4509e88f1cdd8b0877b7.local.linear": 0.0,
+      "o4509e88f1cdd8b0877b7.local.translation": 0.0,
+      "o4509e88f1cdd8b0877b7.world.linear": 0.0,
+      "o4509e88f1cdd8b0877b7.world.translation": 0.0,
+      "o78964baaa98ff0aa5e54.local.linear": 0.0,
+      "o78964baaa98ff0aa5e54.local.translation": 0.0,
+      "o78964baaa98ff0aa5e54.world.linear": 0.0,
+      "o78964baaa98ff0aa5e54.world.translation": 0.0,
+      "o78964baaa98ff0aa5e54.bounds": 0.0,
+      "o78964baaa98ff0aa5e54.dimensions": 0.0,
+      "o78964baaa98ff0aa5e54.worldVertices": 0.0,
+      "obd6669d84a9e8b166bb8.local.linear": 0.0,
+      "obd6669d84a9e8b166bb8.local.translation": 0.0,
+      "obd6669d84a9e8b166bb8.world.linear": 0.0,
+      "obd6669d84a9e8b166bb8.world.translation": 0.0,
+      "obd6669d84a9e8b166bb8.bounds": 0.0,
+      "obd6669d84a9e8b166bb8.dimensions": 0.0,
+      "obd6669d84a9e8b166bb8.worldVertices": 0.0,
+      "ofad6e4ca9e7f4ec5f7a7.local.linear": 0.0,
+      "ofad6e4ca9e7f4ec5f7a7.local.translation": 0.0,
+      "ofad6e4ca9e7f4ec5f7a7.world.linear": 0.0,
+      "ofad6e4ca9e7f4ec5f7a7.world.translation": 0.0
+    },
+    "importFidelity": "NOT_RUN",
+    "finalRender": "NOT_RUN",
+    "delivery": "BLOCKED"
+  }
+}

@@ -1,0 +1,352 @@
+[
+  {
+    "id": "IFC-unchanged",
+    "description": "unchanged",
+    "expected": {
+      "geometry": "SAME",
+      "camera": "BLOCKED",
+      "appearance": "SAME"
+    },
+    "elapsedNs": 7642207,
+    "report": {
+      "version": "0.8.1",
+      "baseline": "44a250989396bd4130585bb61925fc661ff7a2b8979985cee5af5624aae40410",
+      "manifest": "99b63ed0e99a4ad63b6d0910a5eabe9369ba0376577e7e0129a160d0f9c523ec",
+      "profile": "cd07f006f03f087eee11205f9e0a2ab24fef9861249444c703c0567d048ce581",
+      "schemaVersion": "0.7.0",
+      "importer": "IfcOpenShell 0.8.4",
+      "verifier": "strict-08.1",
+      "revision": "a8beb016fd3276e157e9e0ee811be2e31e29ba5284d03dc2fa24557480b15751",
+      "candidate": "a095fe9ba0037173359b1b0b918489af3a9482a549616a80ab0fce50722b9d03",
+      "attempt": "simulated-01",
+      "evidence": "7bd4ba2bff701767bf0947232c0dd42e7be5306182b61f78cb9d24f90f501d77",
+      "comparison": {
+        "geometry": "SAME",
+        "camera": "BLOCKED",
+        "appearance": "SAME"
+      },
+      "details": {
+        "geometry": [],
+        "camera": [
+          "missing camera"
+        ],
+        "appearance": []
+      },
+      "maxima": {
+        "m3e2f7822b556dd895e2c27b6ba013fd59addfa553eb050c8669ab56b93d69ccb.coordinates": 0.0,
+        "me00ae4dc0bc351c4f90395854fd63c069783fe50717f5789f6c83fc6662ad954.coordinates": 0.0,
+        "o0be4f236204c2b84ae21.local.linear": 0.0,
+        "o0be4f236204c2b84ae21.local.translation": 0.0,
+        "o0be4f236204c2b84ae21.world.linear": 0.0,
+        "o0be4f236204c2b84ae21.world.translation": 0.0,
+        "o4a3cfec196b2052407ac.local.linear": 0.0,
+        "o4a3cfec196b2052407ac.local.translation": 0.0,
+        "o4a3cfec196b2052407ac.world.linear": 0.0,
+        "o4a3cfec196b2052407ac.world.translation": 0.0,
+        "o4a3cfec196b2052407ac.bounds": 0.0,
+        "o4a3cfec196b2052407ac.dimensions": 0.0,
+        "o4a3cfec196b2052407ac.worldVertices": 0.0,
+        "o66e15a1f52f3c6612b6f.local.linear": 0.0,
+        "o66e15a1f52f3c6612b6f.local.translation": 0.0,
+        "o66e15a1f52f3c6612b6f.world.linear": 0.0,
+        "o66e15a1f52f3c6612b6f.world.translation": 0.0,
+        "o66e15a1f52f3c6612b6f.bounds": 0.0,
+        "o66e15a1f52f3c6612b6f.dimensions": 0.0,
+        "o66e15a1f52f3c6612b6f.worldVertices": 0.0,
+        "o7e7f9f76733c42c3e045.local.linear": 0.0,
+        "o7e7f9f76733c42c3e045.local.translation": 0.0,
+        "o7e7f9f76733c42c3e045.world.linear": 0.0,
+        "o7e7f9f76733c42c3e045.world.translation": 0.0,
+        "o7e7f9f76733c42c3e045.bounds": 0.0,
+        "o7e7f9f76733c42c3e045.dimensions": 0.0,
+        "o7e7f9f76733c42c3e045.worldVertices": 0.0,
+        "o95517a98a348626c8b9e.local.linear": 0.0,
+        "o95517a98a348626c8b9e.local.translation": 0.0,
+        "o95517a98a348626c8b9e.world.linear": 0.0,
+        "o95517a98a348626c8b9e.world.translation": 0.0,
+        "oe376381d8895c8c60d53.local.linear": 0.0,
+        "oe376381d8895c8c60d53.local.translation": 0.0,
+        "oe376381d8895c8c60d53.world.linear": 0.0,
+        "oe376381d8895c8c60d53.world.translation": 0.0
+      },
+      "importFidelity": "NOT_RUN",
+      "finalRender": "NOT_RUN",
+      "delivery": "BLOCKED"
+    }
+  },
+  {
+    "id": "IFC-vertex",
+    "description": "vertex",
+    "expected": {
+      "geometry": "CHANGED",
+      "camera": "BLOCKED",
+      "appearance": "SAME"
+    },
+    "elapsedNs": 7999473,
+    "report": {
+      "version": "0.8.1",
+      "baseline": "44a250989396bd4130585bb61925fc661ff7a2b8979985cee5af5624aae40410",
+      "manifest": "99b63ed0e99a4ad63b6d0910a5eabe9369ba0376577e7e0129a160d0f9c523ec",
+      "profile": "cd07f006f03f087eee11205f9e0a2ab24fef9861249444c703c0567d048ce581",
+      "schemaVersion": "0.7.0",
+      "importer": "IfcOpenShell 0.8.4",
+      "verifier": "strict-08.1",
+      "revision": "a8beb016fd3276e157e9e0ee811be2e31e29ba5284d03dc2fa24557480b15751",
+      "candidate": "9838c07601994f6a49c58ca6f61a0af6b3366ca3229da629013ce1848aff724c",
+      "attempt": "simulated-01",
+      "evidence": "7bd4ba2bff701767bf0947232c0dd42e7be5306182b61f78cb9d24f90f501d77",
+      "comparison": {
+        "geometry": "CHANGED",
+        "camera": "BLOCKED",
+        "appearance": "SAME"
+      },
+      "details": {
+        "geometry": [
+          "m3e2f7822b556dd895e2c27b6ba013fd59addfa553eb050c8669ab56b93d69ccb.coordinates",
+          "o7e7f9f76733c42c3e045.worldVertices"
+        ],
+        "camera": [
+          "missing camera"
+        ],
+        "appearance": []
+      },
+      "maxima": {
+        "m3e2f7822b556dd895e2c27b6ba013fd59addfa553eb050c8669ab56b93d69ccb.coordinates": 0.01,
+        "me00ae4dc0bc351c4f90395854fd63c069783fe50717f5789f6c83fc6662ad954.coordinates": 0.0,
+        "o0be4f236204c2b84ae21.local.linear": 0.0,
+        "o0be4f236204c2b84ae21.local.translation": 0.0,
+        "o0be4f236204c2b84ae21.world.linear": 0.0,
+        "o0be4f236204c2b84ae21.world.translation": 0.0,
+        "o4a3cfec196b2052407ac.local.linear": 0.0,
+        "o4a3cfec196b2052407ac.local.translation": 0.0,
+        "o4a3cfec196b2052407ac.world.linear": 0.0,
+        "o4a3cfec196b2052407ac.world.translation": 0.0,
+        "o4a3cfec196b2052407ac.bounds": 0.0,
+        "o4a3cfec196b2052407ac.dimensions": 0.0,
+        "o4a3cfec196b2052407ac.worldVertices": 0.0,
+        "o66e15a1f52f3c6612b6f.local.linear": 0.0,
+        "o66e15a1f52f3c6612b6f.local.translation": 0.0,
+        "o66e15a1f52f3c6612b6f.world.linear": 0.0,
+        "o66e15a1f52f3c6612b6f.world.translation": 0.0,
+        "o66e15a1f52f3c6612b6f.bounds": 0.0,
+        "o66e15a1f52f3c6612b6f.dimensions": 0.0,
+        "o66e15a1f52f3c6612b6f.worldVertices": 0.0,
+        "o7e7f9f76733c42c3e045.local.linear": 0.0,
+        "o7e7f9f76733c42c3e045.local.translation": 0.0,
+        "o7e7f9f76733c42c3e045.world.linear": 0.0,
+        "o7e7f9f76733c42c3e045.world.translation": 0.0,
+        "o7e7f9f76733c42c3e045.bounds": 0.0,
+        "o7e7f9f76733c42c3e045.dimensions": 0.0,
+        "o7e7f9f76733c42c3e045.worldVertices": 0.009999999999999787,
+        "o95517a98a348626c8b9e.local.linear": 0.0,
+        "o95517a98a348626c8b9e.local.translation": 0.0,
+        "o95517a98a348626c8b9e.world.linear": 0.0,
+        "o95517a98a348626c8b9e.world.translation": 0.0,
+        "oe376381d8895c8c60d53.local.linear": 0.0,
+        "oe376381d8895c8c60d53.local.translation": 0.0,
+        "oe376381d8895c8c60d53.world.linear": 0.0,
+        "oe376381d8895c8c60d53.world.translation": 0.0
+      },
+      "importFidelity": "NOT_RUN",
+      "finalRender": "NOT_RUN",
+      "delivery": "BLOCKED"
+    }
+  },
+  {
+    "id": "IFC-identity",
+    "description": "identity",
+    "expected": {
+      "geometry": "CHANGED",
+      "camera": "BLOCKED",
+      "appearance": "SAME"
+    },
+    "elapsedNs": 8233376,
+    "report": {
+      "version": "0.8.1",
+      "baseline": "44a250989396bd4130585bb61925fc661ff7a2b8979985cee5af5624aae40410",
+      "manifest": "99b63ed0e99a4ad63b6d0910a5eabe9369ba0376577e7e0129a160d0f9c523ec",
+      "profile": "cd07f006f03f087eee11205f9e0a2ab24fef9861249444c703c0567d048ce581",
+      "schemaVersion": "0.7.0",
+      "importer": "IfcOpenShell 0.8.4",
+      "verifier": "strict-08.1",
+      "revision": "a8beb016fd3276e157e9e0ee811be2e31e29ba5284d03dc2fa24557480b15751",
+      "candidate": "24fda2398deb50e1748e19ef7afc620435f1635c05517038cd6dbe852d7b41ff",
+      "attempt": "simulated-01",
+      "evidence": "7bd4ba2bff701767bf0947232c0dd42e7be5306182b61f78cb9d24f90f501d77",
+      "comparison": {
+        "geometry": "CHANGED",
+        "camera": "BLOCKED",
+        "appearance": "SAME"
+      },
+      "details": {
+        "geometry": [
+          "o66e15a1f52f3c6612b6f.sourceId"
+        ],
+        "camera": [
+          "missing camera"
+        ],
+        "appearance": []
+      },
+      "maxima": {
+        "m3e2f7822b556dd895e2c27b6ba013fd59addfa553eb050c8669ab56b93d69ccb.coordinates": 0.0,
+        "me00ae4dc0bc351c4f90395854fd63c069783fe50717f5789f6c83fc6662ad954.coordinates": 0.0,
+        "o0be4f236204c2b84ae21.local.linear": 0.0,
+        "o0be4f236204c2b84ae21.local.translation": 0.0,
+        "o0be4f236204c2b84ae21.world.linear": 0.0,
+        "o0be4f236204c2b84ae21.world.translation": 0.0,
+        "o4a3cfec196b2052407ac.local.linear": 0.0,
+        "o4a3cfec196b2052407ac.local.translation": 0.0,
+        "o4a3cfec196b2052407ac.world.linear": 0.0,
+        "o4a3cfec196b2052407ac.world.translation": 0.0,
+        "o4a3cfec196b2052407ac.bounds": 0.0,
+        "o4a3cfec196b2052407ac.dimensions": 0.0,
+        "o4a3cfec196b2052407ac.worldVertices": 0.0,
+        "o66e15a1f52f3c6612b6f.local.linear": 0.0,
+        "o66e15a1f52f3c6612b6f.local.translation": 0.0,
+        "o66e15a1f52f3c6612b6f.world.linear": 0.0,
+        "o66e15a1f52f3c6612b6f.world.translation": 0.0,
+        "o66e15a1f52f3c6612b6f.bounds": 0.0,
+        "o66e15a1f52f3c6612b6f.dimensions": 0.0,
+        "o66e15a1f52f3c6612b6f.worldVertices": 0.0,
+        "o7e7f9f76733c42c3e045.local.linear": 0.0,
+        "o7e7f9f76733c42c3e045.local.translation": 0.0,
+        "o7e7f9f76733c42c3e045.world.linear": 0.0,
+        "o7e7f9f76733c42c3e045.world.translation": 0.0,
+        "o7e7f9f76733c42c3e045.bounds": 0.0,
+        "o7e7f9f76733c42c3e045.dimensions": 0.0,
+        "o7e7f9f76733c42c3e045.worldVertices": 0.0,
+        "o95517a98a348626c8b9e.local.linear": 0.0,
+        "o95517a98a348626c8b9e.local.translation": 0.0,
+        "o95517a98a348626c8b9e.world.linear": 0.0,
+        "o95517a98a348626c8b9e.world.translation": 0.0,
+        "oe376381d8895c8c60d53.local.linear": 0.0,
+        "oe376381d8895c8c60d53.local.translation": 0.0,
+        "oe376381d8895c8c60d53.world.linear": 0.0,
+        "oe376381d8895c8c60d53.world.translation": 0.0
+      },
+      "importFidelity": "NOT_RUN",
+      "finalRender": "NOT_RUN",
+      "delivery": "BLOCKED"
+    }
+  },
+  {
+    "id": "IFC-material",
+    "description": "material",
+    "expected": {
+      "geometry": "SAME",
+      "camera": "BLOCKED",
+      "appearance": "CHANGED"
+    },
+    "elapsedNs": 7605966,
+    "report": {
+      "version": "0.8.1",
+      "baseline": "44a250989396bd4130585bb61925fc661ff7a2b8979985cee5af5624aae40410",
+      "manifest": "99b63ed0e99a4ad63b6d0910a5eabe9369ba0376577e7e0129a160d0f9c523ec",
+      "profile": "cd07f006f03f087eee11205f9e0a2ab24fef9861249444c703c0567d048ce581",
+      "schemaVersion": "0.7.0",
+      "importer": "IfcOpenShell 0.8.4",
+      "verifier": "strict-08.1",
+      "revision": "a8beb016fd3276e157e9e0ee811be2e31e29ba5284d03dc2fa24557480b15751",
+      "candidate": "4f21588716b7a7d9418687435e3fe4ce295d1b521522b38447707fe6651a8c8c",
+      "attempt": "simulated-01",
+      "evidence": "7bd4ba2bff701767bf0947232c0dd42e7be5306182b61f78cb9d24f90f501d77",
+      "comparison": {
+        "geometry": "SAME",
+        "camera": "BLOCKED",
+        "appearance": "CHANGED"
+      },
+      "details": {
+        "geometry": [],
+        "camera": [
+          "missing camera"
+        ],
+        "appearance": [
+          "materials"
+        ]
+      },
+      "maxima": {
+        "m3e2f7822b556dd895e2c27b6ba013fd59addfa553eb050c8669ab56b93d69ccb.coordinates": 0.0,
+        "me00ae4dc0bc351c4f90395854fd63c069783fe50717f5789f6c83fc6662ad954.coordinates": 0.0,
+        "o0be4f236204c2b84ae21.local.linear": 0.0,
+        "o0be4f236204c2b84ae21.local.translation": 0.0,
+        "o0be4f236204c2b84ae21.world.linear": 0.0,
+        "o0be4f236204c2b84ae21.world.translation": 0.0,
+        "o4a3cfec196b2052407ac.local.linear": 0.0,
+        "o4a3cfec196b2052407ac.local.translation": 0.0,
+        "o4a3cfec196b2052407ac.world.linear": 0.0,
+        "o4a3cfec196b2052407ac.world.translation": 0.0,
+        "o4a3cfec196b2052407ac.bounds": 0.0,
+        "o4a3cfec196b2052407ac.dimensions": 0.0,
+        "o4a3cfec196b2052407ac.worldVertices": 0.0,
+        "o66e15a1f52f3c6612b6f.local.linear": 0.0,
+        "o66e15a1f52f3c6612b6f.local.translation": 0.0,
+        "o66e15a1f52f3c6612b6f.world.linear": 0.0,
+        "o66e15a1f52f3c6612b6f.world.translation": 0.0,
+        "o66e15a1f52f3c6612b6f.bounds": 0.0,
+        "o66e15a1f52f3c6612b6f.dimensions": 0.0,
+        "o66e15a1f52f3c6612b6f.worldVertices": 0.0,
+        "o7e7f9f76733c42c3e045.local.linear": 0.0,
+        "o7e7f9f76733c42c3e045.local.translation": 0.0,
+        "o7e7f9f76733c42c3e045.world.linear": 0.0,
+        "o7e7f9f76733c42c3e045.world.translation": 0.0,
+        "o7e7f9f76733c42c3e045.bounds": 0.0,
+        "o7e7f9f76733c42c3e045.dimensions": 0.0,
+        "o7e7f9f76733c42c3e045.worldVertices": 0.0,
+        "o95517a98a348626c8b9e.local.linear": 0.0,
+        "o95517a98a348626c8b9e.local.translation": 0.0,
+        "o95517a98a348626c8b9e.world.linear": 0.0,
+        "o95517a98a348626c8b9e.world.translation": 0.0,
+        "oe376381d8895c8c60d53.local.linear": 0.0,
+        "oe376381d8895c8c60d53.local.translation": 0.0,
+        "oe376381d8895c8c60d53.world.linear": 0.0,
+        "oe376381d8895c8c60d53.world.translation": 0.0
+      },
+      "importFidelity": "NOT_RUN",
+      "finalRender": "NOT_RUN",
+      "delivery": "BLOCKED"
+    }
+  },
+  {
+    "id": "IFC-missing",
+    "description": "missing",
+    "expected": {
+      "geometry": "BLOCKED",
+      "camera": "BLOCKED",
+      "appearance": "BLOCKED"
+    },
+    "elapsedNs": 4992013,
+    "report": {
+      "version": "0.8.1",
+      "baseline": "44a250989396bd4130585bb61925fc661ff7a2b8979985cee5af5624aae40410",
+      "manifest": "99b63ed0e99a4ad63b6d0910a5eabe9369ba0376577e7e0129a160d0f9c523ec",
+      "profile": "cd07f006f03f087eee11205f9e0a2ab24fef9861249444c703c0567d048ce581",
+      "schemaVersion": "0.7.0",
+      "importer": "IfcOpenShell 0.8.4",
+      "verifier": "strict-08.1",
+      "revision": "a8beb016fd3276e157e9e0ee811be2e31e29ba5284d03dc2fa24557480b15751",
+      "candidate": "17a2eede270e39962527ff8f0267e2fbfff7b6e13092ca63ffe531b04086cc41",
+      "attempt": "simulated-01",
+      "evidence": "7bd4ba2bff701767bf0947232c0dd42e7be5306182b61f78cb9d24f90f501d77",
+      "comparison": {
+        "geometry": "BLOCKED",
+        "camera": "BLOCKED",
+        "appearance": "BLOCKED"
+      },
+      "details": {
+        "geometry": [
+          "capture withheld: UNAVAILABLE"
+        ],
+        "camera": [
+          "capture withheld: UNAVAILABLE"
+        ],
+        "appearance": [
+          "capture withheld: UNAVAILABLE"
+        ]
+      },
+      "maxima": {},
+      "importFidelity": "NOT_RUN",
+      "finalRender": "NOT_RUN",
+      "delivery": "BLOCKED"
+    }
+  }
+]
