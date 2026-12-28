@@ -1,0 +1,3 @@
+# R1 · Stage 0 remediation plan
+
+At ebdcd6d preserve the original E09 decision and hashes. Restrict work to generated controls. Challenge the camera path, independently enumerate the IFC hierarchy, separate exact same-baseline detection from route tolerances and exercise an imported FBX tint, changed transform and interrupted verifier. Compare evaluated occurrences against the canonical snapshot before accepting any local comparison. Require exact evidence binding, zero publication and no stale success. Replay the historical suites and have a separate reviewer challenge the new matrix. Hold external access, GPU spend and Stage 1 pending evidence and authority.

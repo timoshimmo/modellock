@@ -1,0 +1,259 @@
+{
+  "camera": {
+    "authoredActive": "View",
+    "cameraAttribute": {
+      "connectionOffset": 49263,
+      "id": 941580531,
+      "offset": 21476
+    },
+    "defaultMatchesAuthored": false,
+    "fields": {
+      "FarPlane": {
+        "authored": 1000.0,
+        "exportDelta": -5.9604644775390625e-05,
+        "importDelta": -1.430511474609375e-06,
+        "imported": 999.9999389648438,
+        "importedMatchesWireFloat32": true,
+        "wire": {
+          "offset": 23314,
+          "value": 999.9999403953552
+        }
+      },
+      "FocalLength": {
+        "authored": 42.0,
+        "exportDelta": 0.0,
+        "importDelta": 0.0,
+        "imported": 42.0,
+        "importedMatchesWireFloat32": true,
+        "wire": {
+          "offset": 22856,
+          "value": 42.0
+        }
+      },
+      "NearPlane": {
+        "authored": 0.10000000149011612,
+        "exportDelta": -5.9604645663569045e-09,
+        "importDelta": -1.4901160305669237e-09,
+        "imported": 0.09999999403953552,
+        "importedMatchesWireFloat32": true,
+        "wire": {
+          "offset": 23250,
+          "value": 0.09999999552965155
+        }
+      }
+    },
+    "importedActive": null,
+    "model": {
+      "id": 425720343,
+      "name": "View",
+      "offset": 43606
+    },
+    "unitScaleFactor": {
+      "offset": 2661,
+      "value": 100.0
+    },
+    "wireDefault": {
+      "offset": 2895,
+      "value": "Producer Perspective"
+    }
+  },
+  "cases": {
+    "fbx-FX01.json": {
+      "inputs": {
+        "model.fbx": {
+          "bytes": 20796,
+          "sha256": "3b0df79808b9b86003fab06d395fe90794ec0206ea0baecf6437c7f052da46a5"
+        }
+      },
+      "losses": {
+        "import": [
+          "world_rgb",
+          "view_layers"
+        ]
+      },
+      "repeat": true
+    },
+    "fbx-FX02.json": {
+      "inputs": {
+        "model.fbx": {
+          "bytes": 49964,
+          "sha256": "8be3d78586111d16cf60bd8affb4b98bc7605974d35e88474d3718bee97ddae9"
+        },
+        "texture.png": {
+          "bytes": 183,
+          "sha256": "995ec169510fcccafbb2a95ffc6f71be4afd7a27608a518dd2454cb34b1d7e5f"
+        }
+      },
+      "losses": {
+        "import": [
+          "world_rgb",
+          "view_layers",
+          "active_camera",
+          "View.camera"
+        ],
+        "missing": [
+          "decoded_texture",
+          "materials",
+          "world_rgb",
+          "view_layers",
+          "active_camera",
+          "View.camera"
+        ]
+      },
+      "repeat": true
+    },
+    "ifc-FX01.json": {
+      "inputs": {
+        "model.ifc": {
+          "bytes": 2164,
+          "sha256": "61cba8453606a98f97ffff910a6bffd4d062073ffbab789b2d9fda89181b3e17"
+        }
+      },
+      "losses": {
+        "import": [
+          "No source-application route credit. These are partial synthetic controls.",
+          "UVs, texture assets, lights with photometry, environment, cameras and variants not exercised.",
+          "No mirrored instance, wall opening, alternate up-axis or general topology test."
+        ]
+      },
+      "repeat": true
+    },
+    "ifc-FX02.json": {
+      "inputs": {
+        "model.ifc": {
+          "bytes": 2773,
+          "sha256": "3e41b94059281f2be8e6c87ac41c4c48be8726586770972c39fa1511431e1f90"
+        }
+      },
+      "losses": {
+        "import": [
+          "No source-application route credit. These are partial synthetic controls.",
+          "UVs, texture assets, lights with photometry, environment, cameras and variants not exercised.",
+          "No mirrored instance, wall opening, alternate up-axis or general topology test.",
+          "Ash RGB and luminaire geometry only. No PBR fidelity or illumination result."
+        ]
+      },
+      "repeat": true
+    }
+  },
+  "controls": 82,
+  "eligibility": "BLOCKED",
+  "exportSettings": {
+    "apply_scale_options": "FBX_SCALE_UNITS",
+    "apply_unit_scale": true,
+    "axis_forward": "-Z",
+    "axis_up": "Y",
+    "bake_anim": false,
+    "embed_textures": false,
+    "global_scale": 1.0,
+    "path_mode": "RELATIVE",
+    "use_custom_props": true
+  },
+  "importSettings": {
+    "global_scale": 1.0,
+    "use_anim": false,
+    "use_custom_props": true,
+    "use_image_search": false,
+    "use_manual_orientation": false
+  },
+  "index": {
+    "lab": {
+      "fbx.py": "6763cb9bb55e730e771f98b06c9a96061cb0fe105ff9c96e6d9ef7d7558b558b",
+      "ifc.py": "299a3fb793052cb654b4e83fc520cdc7256c8be2abeff45b40a428cd4b879a3d",
+      "probe.py": "f2a335418a9920f5c8b19420ae2fdbfe77e580d882a41f81eb5ccf38c7571db4",
+      "requirements.txt": "4119a59f8c11d5818ae5de7c157f7c4f3936b34daf941aece100c2f2081fb825",
+      "run.py": "a4ef3463722d2e734029cb7410f8a777f3f6487c6431809d94037e0b23aeb72b",
+      "screen.py": "06f9003a8c0c7cfc992e586745672f6dc27059f8eb1734576bb39628580483a2",
+      "worker.py": "3d66fe89f8badf0a8dbd863c5cf4bafa71d954cdb8efa2db227ec9b915e21192"
+    },
+    "observations": {
+      "fbx-FX01.json": "e198ad5d48036760a9baf9fcbdf49dad26bc1bd0f3926307d0dacd3a3af79a47",
+      "fbx-FX02.json": "fdf5dce3f4b6b0294f411b23ba9a51cfb5390bf399d0c740fb4e3251672e59ee",
+      "ifc-FX01.json": "b6cabc5665ce64d8a313e0f2fe9942d593f6a72008b955a76fac408ced5f8a1e",
+      "ifc-FX02.json": "438b020c185e5da85317cde690920c96076d88527e5fe5552222f6a7f1dc83b7",
+      "probe.json": "d8c02cee86879b07808a9370fb26d1819aad91dc4597892344ac0a7321f108ac",
+      "screen.json": "bd6555ff223caa6dfb0593f515c34285440d20763ccc68779f9dc80d75d170c4"
+    },
+    "packages": {
+      "blender": "4.3.2+dfsg-2",
+      "blender-data": "4.3.2+dfsg-2",
+      "libseccomp2": "2.6.0-2"
+    },
+    "python": "3.12.14",
+    "utc": "2026-12-28T14:42:33.391946+00:00"
+  },
+  "markerChecks": [
+    {
+      "actual": "NO_MARKER",
+      "expected": "NO_MARKER",
+      "id": "model.fbx",
+      "sha256": "8be3d78586111d16cf60bd8affb4b98bc7605974d35e88474d3718bee97ddae9",
+      "status": "PASS"
+    },
+    {
+      "actual": "NO_MARKER",
+      "expected": "NO_MARKER",
+      "id": "texture.png",
+      "sha256": "995ec169510fcccafbb2a95ffc6f71be4afd7a27608a518dd2454cb34b1d7e5f",
+      "status": "PASS"
+    }
+  ],
+  "metadata": {
+    "binary_version": 7400,
+    "blender": "4.3.2",
+    "build": "Unknown",
+    "bytes": 49964,
+    "global_settings": {
+      "CoordAxis": 0,
+      "CoordAxisSign": 1,
+      "FrontAxis": 2,
+      "FrontAxisSign": 1,
+      "OriginalUnitScaleFactor": 100.0,
+      "UnitScaleFactor": 100.0,
+      "UpAxis": 1,
+      "UpAxisSign": 1
+    },
+    "io_scene_fbx": [
+      5,
+      12,
+      5
+    ],
+    "sha256": "8be3d78586111d16cf60bd8affb4b98bc7605974d35e88474d3718bee97ddae9",
+    "texture_sha256": "995ec169510fcccafbb2a95ffc6f71be4afd7a27608a518dd2454cb34b1d7e5f"
+  },
+  "probe": {
+    "controls": [
+      {
+        "actual": "QUARANTINE",
+        "expected": "QUARANTINE",
+        "id": "Y01",
+        "sha256": "b503ab4650a957c7fc5db844381d9a095ac5251e1625e1673fc2b998052972c8",
+        "status": "PASS"
+      },
+      {
+        "actual": "NO_MARKER",
+        "expected": "NO_MARKER",
+        "id": "Y02",
+        "sha256": "f30d9502ec3f61cbbc772a6c993ae75c176c21e64b49326f5a734354c8b79dd4",
+        "status": "PASS"
+      }
+    ],
+    "limits": {
+      "AS": 6442450944,
+      "CORE": 0,
+      "CPU": 30,
+      "FSIZE": 8388608,
+      "NOFILE": 256,
+      "NPROC": 512
+    },
+    "socket_creation_denied": [
+      "IPv4",
+      "IPv6",
+      "Unix"
+    ],
+    "yara": "4.5.4"
+  },
+  "readerSHA256": "c0495f931e0672fa237af8d68ebb58db2a41b505f871c6fbd736de64d3f17dff",
+  "rights": "Synthetic generator only. No publication or external intake approval.",
+  "route": "R07-FBX"
+}

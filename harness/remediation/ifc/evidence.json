@@ -1,0 +1,349 @@
+{
+  "scope": "E09-07 synthetic IFC4 FX02 only",
+  "source": "3e41b94059281f2be8e6c87ac41c4c48be8726586770972c39fa1511431e1f90",
+  "baseline": "44a250989396bd4130585bb61925fc661ff7a2b8979985cee5af5624aae40410",
+  "archivedManifestSHA256": "8b6bb85d8b0f174e309ae22294e2c4da9b3999c56e3e41008c5d3937decb34b4",
+  "freshManifestMatchesArchived": true,
+  "inventory": {
+    "FX02": {
+      "stepEntity": 9,
+      "id": "oe376381d8895c8c60d53",
+      "sourceId": "3KZE_qwgXVMRk$Rd4UYMJG",
+      "kind": "GROUP",
+      "parent": null,
+      "local": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "world": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "boundsM": null
+    },
+    "House": {
+      "stepEntity": 11,
+      "id": "o0be4f236204c2b84ae21",
+      "sourceId": "2EsYlFsOzNYP6WRleZ2OgG",
+      "kind": "GROUP",
+      "parent": "oe376381d8895c8c60d53",
+      "local": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "world": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "boundsM": null
+    },
+    "Level 01": {
+      "stepEntity": 15,
+      "id": "o95517a98a348626c8b9e",
+      "sourceId": "1UIgfD371QVP75omnObTTE",
+      "kind": "STOREY",
+      "parent": "o0be4f236204c2b84ae21",
+      "local": [
+        1,
+        0,
+        0,
+        3,
+        0,
+        1,
+        0,
+        5,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "world": [
+        1,
+        0,
+        0,
+        3,
+        0,
+        1,
+        0,
+        5,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "boundsM": null
+    },
+    "Bench A": {
+      "stepEntity": 30,
+      "id": "o66e15a1f52f3c6612b6f",
+      "sourceId": "3yHMxR2EPN19UBOJZ6$d4F",
+      "kind": "MESH",
+      "parent": "o95517a98a348626c8b9e",
+      "local": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "world": [
+        1,
+        0,
+        0,
+        3,
+        0,
+        1,
+        0,
+        5,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "boundsM": [
+        [
+          2.4,
+          4.75,
+          1
+        ],
+        [
+          3.6,
+          5.25,
+          1.8
+        ]
+      ]
+    },
+    "Bench B": {
+      "stepEntity": 39,
+      "id": "o4a3cfec196b2052407ac",
+      "sourceId": "2hHWlFASDPJgKT3kT31QqH",
+      "kind": "MESH",
+      "parent": "o95517a98a348626c8b9e",
+      "local": [
+        0,
+        -1,
+        0,
+        2,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "world": [
+        0,
+        -1,
+        0,
+        5,
+        1,
+        0,
+        0,
+        5,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "boundsM": [
+        [
+          4.75,
+          4.4,
+          1
+        ],
+        [
+          5.25,
+          5.6,
+          1.8
+        ]
+      ]
+    },
+    "Pendant": {
+      "stepEntity": 53,
+      "id": "o7e7f9f76733c42c3e045",
+      "sourceId": "25ojHw6R5MbvuLowWUbQZ2",
+      "kind": "MESH",
+      "parent": "o95517a98a348626c8b9e",
+      "local": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        2,
+        0,
+        0,
+        0,
+        1
+      ],
+      "world": [
+        1,
+        0,
+        0,
+        4,
+        0,
+        1,
+        0,
+        5,
+        0,
+        0,
+        1,
+        3,
+        0,
+        0,
+        0,
+        1
+      ],
+      "boundsM": [
+        [
+          3.9,
+          4.9,
+          3
+        ],
+        [
+          4.1,
+          5.1,
+          3.1
+        ]
+      ]
+    }
+  },
+  "challenges": {
+    "original": {
+      "expected": [],
+      "observed": [],
+      "manifestDigest": "99b63ed0e99a4ad63b6d0910a5eabe9369ba0376577e7e0129a160d0f9c523ec"
+    },
+    "missing storey": {
+      "expected": [
+        "Level 01: missing"
+      ],
+      "observed": [
+        "Level 01: missing"
+      ],
+      "manifestDigest": "e236ca1f87da83c6e0c2d0353759567289c3e3f6a0b2bf5b803963c92c663916"
+    },
+    "reparent storey to project": {
+      "expected": [
+        "Level 01: parent"
+      ],
+      "observed": [
+        "Level 01: parent"
+      ],
+      "manifestDigest": "992b1afd203dd81a636c5c8daf333867c165a6b35e41fbb48a357be534f6bf14"
+    },
+    "corrupt ancestor local": {
+      "expected": [
+        "House: local"
+      ],
+      "observed": [
+        "House: local"
+      ],
+      "manifestDigest": "52eb9ebf6ddc155d51b7552d1d24e22e289293ef9f5579903ac289bd97d9549a"
+    },
+    "corrupt inherited position": {
+      "expected": [
+        "Bench B: world"
+      ],
+      "observed": [
+        "Bench B: world"
+      ],
+      "manifestDigest": "c851457467100c3fd8b89528ed688612793459a631f86241976336e48e98a247"
+    }
+  }
+}

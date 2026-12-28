@@ -89,3 +89,10 @@ ADR-010 remains proposed. G2 needs protected scenes, human review and approved G
 Four bounded criteria passed, ten failed and no exception was granted.
 [Replay evidence](code_review/prompt-10.md) records reproduced losses,
 missed small edits and exact FX02 pixel matches. Human approval remains absent.
+
+## 2026-12-28 — Stage 0 remediation R1 and Prompt 10 repeat
+
+[Five controlled passes and nine failures](../docs/stage-0/remediation.md).
+IFC ancestor evidence closed criterion 07. [New trials](code_review/remediation.md)
+pinpointed camera drift, tested exact geometry comparison, reproduced a filesystem
+isolation failure and fenced an interrupted local verification. Stage 1 stays on hold.

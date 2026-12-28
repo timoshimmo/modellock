@@ -1,0 +1,163 @@
+[
+  {
+    "request": {
+      "engine": "cycles",
+      "mode": "plain",
+      "baseline": "409d4f0fd7d022f1bf93cc1b06ecb3473e9e4ffcf6a73cf71f82970365f5ba81",
+      "manifest": "2cfd1f8f808c38ac68eeaf8dce8a795b53a18aa910ad33d5dde813a692e1654d",
+      "approval": null,
+      "attempt": "cycles-plain",
+      "files": {
+        "baseline.json": "9f7a7ea518305208cdb7497e056b40cc1284d19f1f3310af9be66c254dbf83d3",
+        "model.fbx": "8ee38e0023dc1965c6850aaaecc369ee75640864798cf01a7b153dfcfedfb76f",
+        "texture.png": "995ec169510fcccafbb2a95ffc6f71be4afd7a27608a518dd2454cb34b1d7e5f",
+        "capture.json": "0901153e9278ebc8ef0d11b959c7571d61ca537917ac05ebe3a68e614f5cdf3d",
+        "raw.exr": "6f538bc328aa293a2d5e74838d46979576160699bcb9d08368ce506e3389d2d2"
+      }
+    },
+    "reply": {
+      "binding": "f9d3a54a505f56f11a2f15bd466c3ff64e07318dc8b239f5f64f3f6352034112",
+      "geometry": "MATCH",
+      "camera": "MATCH",
+      "baseColor": "MATCH"
+    },
+    "localReceipt": true,
+    "duplicate": false,
+    "delivery": "BLOCKED"
+  },
+  {
+    "request": {
+      "engine": "cycles",
+      "mode": "finish",
+      "baseline": "409d4f0fd7d022f1bf93cc1b06ecb3473e9e4ffcf6a73cf71f82970365f5ba81",
+      "manifest": "2cfd1f8f808c38ac68eeaf8dce8a795b53a18aa910ad33d5dde813a692e1654d",
+      "approval": "862dcad0ebec49484af4d2a4231f0ca0eb8473e5d85eb9a199190bb6d97d3e49",
+      "attempt": "cycles-finish",
+      "files": {
+        "baseline.json": "9f7a7ea518305208cdb7497e056b40cc1284d19f1f3310af9be66c254dbf83d3",
+        "model.fbx": "8ee38e0023dc1965c6850aaaecc369ee75640864798cf01a7b153dfcfedfb76f",
+        "texture.png": "995ec169510fcccafbb2a95ffc6f71be4afd7a27608a518dd2454cb34b1d7e5f",
+        "capture.json": "b64ecea171ccbc3772f002e91df83792d0dd3afa00fe15661cde91aae4237181",
+        "raw.exr": "1eabe00bf74f13577eb0d05bb6f04058fc025205a9d7f88177d8c94a287f82c3"
+      }
+    },
+    "reply": {
+      "binding": "636085971d7450daf7f53f9ddadd08696a9e11802a07ad064047f5ae1d3dea21",
+      "geometry": "MATCH",
+      "camera": "MATCH",
+      "baseColor": "MATCH"
+    },
+    "localReceipt": true,
+    "duplicate": false,
+    "delivery": "BLOCKED",
+    "interruption": {
+      "exit": -9,
+      "lateAccepted": false,
+      "receipts": 0
+    }
+  },
+  {
+    "request": {
+      "engine": "cycles",
+      "mode": "shift",
+      "baseline": "409d4f0fd7d022f1bf93cc1b06ecb3473e9e4ffcf6a73cf71f82970365f5ba81",
+      "manifest": "2cfd1f8f808c38ac68eeaf8dce8a795b53a18aa910ad33d5dde813a692e1654d",
+      "approval": "862dcad0ebec49484af4d2a4231f0ca0eb8473e5d85eb9a199190bb6d97d3e49",
+      "attempt": "cycles-shift",
+      "files": {
+        "baseline.json": "9f7a7ea518305208cdb7497e056b40cc1284d19f1f3310af9be66c254dbf83d3",
+        "model.fbx": "8ee38e0023dc1965c6850aaaecc369ee75640864798cf01a7b153dfcfedfb76f",
+        "texture.png": "995ec169510fcccafbb2a95ffc6f71be4afd7a27608a518dd2454cb34b1d7e5f",
+        "capture.json": "2fb2457b74f99ec9115b71c4b702e3e2e7f80ff409fcd3f5d2d3e0b59223efcd",
+        "raw.exr": "adfda827df739856b03c25cbbab0227c13b58cb2233080f17ea70bd71be71215"
+      }
+    },
+    "reply": {
+      "binding": "e0993fc353e6e0ed4fe74fb4bc4250069cd187d12a6861edb235a1925ba9f445",
+      "geometry": "DIFFERENT",
+      "camera": "MATCH",
+      "baseColor": "MATCH"
+    },
+    "localReceipt": false,
+    "duplicate": false,
+    "delivery": "BLOCKED"
+  },
+  {
+    "request": {
+      "engine": "cycles",
+      "mode": "lens",
+      "baseline": "409d4f0fd7d022f1bf93cc1b06ecb3473e9e4ffcf6a73cf71f82970365f5ba81",
+      "manifest": "2cfd1f8f808c38ac68eeaf8dce8a795b53a18aa910ad33d5dde813a692e1654d",
+      "approval": "862dcad0ebec49484af4d2a4231f0ca0eb8473e5d85eb9a199190bb6d97d3e49",
+      "attempt": "cycles-lens",
+      "files": {
+        "baseline.json": "9f7a7ea518305208cdb7497e056b40cc1284d19f1f3310af9be66c254dbf83d3",
+        "model.fbx": "8ee38e0023dc1965c6850aaaecc369ee75640864798cf01a7b153dfcfedfb76f",
+        "texture.png": "995ec169510fcccafbb2a95ffc6f71be4afd7a27608a518dd2454cb34b1d7e5f",
+        "capture.json": "f2823be5946030dc2057d656dac7a76f0f4fb70e7d679ec2380944bb6f6a2f42",
+        "raw.exr": "943789adb59606908cbf83caf22b0d688c03e9e69a8582495e623ae449d3fae0"
+      }
+    },
+    "reply": {
+      "binding": "798a962b24b58295f9eb2767fbc638f06a873822690db29b14442d94f515b51b",
+      "geometry": "MATCH",
+      "camera": "DIFFERENT",
+      "baseColor": "MATCH"
+    },
+    "localReceipt": false,
+    "duplicate": false,
+    "delivery": "BLOCKED"
+  },
+  {
+    "request": {
+      "engine": "mitsuba",
+      "mode": "plain",
+      "baseline": "409d4f0fd7d022f1bf93cc1b06ecb3473e9e4ffcf6a73cf71f82970365f5ba81",
+      "manifest": "2cfd1f8f808c38ac68eeaf8dce8a795b53a18aa910ad33d5dde813a692e1654d",
+      "approval": null,
+      "attempt": "mitsuba-plain",
+      "files": {
+        "baseline.json": "9f7a7ea518305208cdb7497e056b40cc1284d19f1f3310af9be66c254dbf83d3",
+        "model.fbx": "8ee38e0023dc1965c6850aaaecc369ee75640864798cf01a7b153dfcfedfb76f",
+        "texture.png": "995ec169510fcccafbb2a95ffc6f71be4afd7a27608a518dd2454cb34b1d7e5f",
+        "capture.json": "691918bdc7b5d0ec4f226e88ffa67975642135d5a54620bbfa5049122d78a88b",
+        "raw.exr": "b9551b6809b04ac18e2c6744a390a4995f1ce928ac5617fd60d8bb57cb4bf664"
+      }
+    },
+    "reply": {
+      "binding": "060c50b91a9ba9813159cf0838b307be4ef9bed3964494aaed684b223736e554",
+      "geometry": "MATCH",
+      "camera": "MATCH",
+      "baseColor": "NOT_RUN"
+    },
+    "localReceipt": false,
+    "duplicate": false,
+    "delivery": "BLOCKED"
+  },
+  {
+    "request": {
+      "engine": "mitsuba",
+      "mode": "finish",
+      "baseline": "409d4f0fd7d022f1bf93cc1b06ecb3473e9e4ffcf6a73cf71f82970365f5ba81",
+      "manifest": "2cfd1f8f808c38ac68eeaf8dce8a795b53a18aa910ad33d5dde813a692e1654d",
+      "approval": "862dcad0ebec49484af4d2a4231f0ca0eb8473e5d85eb9a199190bb6d97d3e49",
+      "attempt": "mitsuba-finish",
+      "files": {
+        "baseline.json": "9f7a7ea518305208cdb7497e056b40cc1284d19f1f3310af9be66c254dbf83d3",
+        "model.fbx": "8ee38e0023dc1965c6850aaaecc369ee75640864798cf01a7b153dfcfedfb76f",
+        "texture.png": "995ec169510fcccafbb2a95ffc6f71be4afd7a27608a518dd2454cb34b1d7e5f",
+        "capture.json": "691918bdc7b5d0ec4f226e88ffa67975642135d5a54620bbfa5049122d78a88b",
+        "raw.exr": "f9358655c9ab6c8f805c76efc7bf54277b22643e91b6a4b283cb35f1ff165f16"
+      }
+    },
+    "reply": {
+      "binding": "b0bb075259e4e715b96c2bed64a3a12ee4cc2abd8f165d7cf050b60949a1bc03",
+      "geometry": "MATCH",
+      "camera": "MATCH",
+      "baseColor": "NOT_RUN"
+    },
+    "localReceipt": false,
+    "duplicate": false,
+    "delivery": "BLOCKED"
+  }
+]

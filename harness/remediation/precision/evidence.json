@@ -1,0 +1,1646 @@
+{
+  "policy": {
+    "camera": "exact pose and optics",
+    "delivery": "BLOCKED",
+    "geometry": "exact in candidate units after lab08 frame normalization",
+    "id": "strict-same-snapshot-01",
+    "scope": "lab08 preflight within the same frozen snapshot only",
+    "status": "PROPOSED"
+  },
+  "routes": {
+    "fbx": {
+      "dimensions": {
+        "appearance": {
+          "FN": 0,
+          "FNR": null,
+          "FP": 0,
+          "FPR": 0.0,
+          "TN": 28,
+          "TP": 0,
+          "blocked": 5,
+          "unknownDecided": 0
+        },
+        "camera": {
+          "FN": 0,
+          "FNR": 0.0,
+          "FP": 0,
+          "FPR": 0.0,
+          "TN": 20,
+          "TP": 9,
+          "blocked": 4,
+          "unknownDecided": 0
+        },
+        "geometry": {
+          "FN": 0,
+          "FNR": 0.0,
+          "FP": 0,
+          "FPR": 0.0,
+          "TN": 13,
+          "TP": 13,
+          "blocked": 7,
+          "unknownDecided": 0
+        }
+      },
+      "probes": [
+        {
+          "actual": "SAME",
+          "additional_drift": [],
+          "candidate": "777b89870e951024d760e2c813e8c11c91e4ae94583d007b20df2f09a586da60",
+          "dimension": "geometry",
+          "expected": "SAME",
+          "id": "linear-0",
+          "old": "SAME"
+        },
+        {
+          "actual": "CHANGED",
+          "additional_drift": [
+            [
+              "ofad6e4ca9e7f4ec5f7a7",
+              "local"
+            ],
+            [
+              "ofad6e4ca9e7f4ec5f7a7",
+              "world"
+            ]
+          ],
+          "candidate": "3fb426577eeea49accb06fa2caf12bb7f25bf0e61068587c4eb768020805cba1",
+          "dimension": "geometry",
+          "expected": "CHANGED",
+          "id": "linear-1",
+          "old": "SAME"
+        },
+        {
+          "actual": "CHANGED",
+          "additional_drift": [
+            [
+              "ofad6e4ca9e7f4ec5f7a7",
+              "local"
+            ],
+            [
+              "ofad6e4ca9e7f4ec5f7a7",
+              "world"
+            ]
+          ],
+          "candidate": "0db4d19ef96e9ed9920c9c7620ea228fa99458c33b486b8db3733fb174f56ecd",
+          "dimension": "geometry",
+          "expected": "CHANGED",
+          "id": "linear-2",
+          "old": "SAME"
+        },
+        {
+          "actual": "CHANGED",
+          "additional_drift": [],
+          "candidate": "ea4061eced49df51d25d39ebb9a4d60264d628a401dcf8d5f6b6d444e2941255",
+          "dimension": "geometry",
+          "expected": "CHANGED",
+          "id": "linear-3",
+          "old": "CHANGED"
+        },
+        {
+          "actual": "SAME",
+          "additional_drift": [],
+          "candidate": "2f1765b32ccb7a02281589e85d4c9d7e74397628cbf20eccf64ec0e96bbbc9c3",
+          "dimension": "geometry",
+          "expected": "SAME",
+          "id": "translation-0",
+          "old": "SAME"
+        },
+        {
+          "actual": "CHANGED",
+          "additional_drift": [
+            [
+              "obd6669d84a9e8b166bb8",
+              "local"
+            ],
+            [
+              "obd6669d84a9e8b166bb8",
+              "world"
+            ]
+          ],
+          "candidate": "75dd9652598b8d049010c185ce8275565bd8d2448cffabc8933e23eb5b369f01",
+          "dimension": "geometry",
+          "expected": "CHANGED",
+          "id": "translation-1",
+          "old": "SAME"
+        },
+        {
+          "actual": "CHANGED",
+          "additional_drift": [],
+          "candidate": "8f3389da3f30a9ba4f4fce44918d94213ffa82e5e42f8c713a0f0e17c7698592",
+          "dimension": "geometry",
+          "expected": "CHANGED",
+          "id": "translation-2",
+          "old": "CHANGED"
+        },
+        {
+          "actual": "CHANGED",
+          "additional_drift": [],
+          "candidate": "5e23d4f2cbe153b0195127c7c57b3172634605cc8cc284c5ddae4e06838c05b4",
+          "dimension": "geometry",
+          "expected": "CHANGED",
+          "id": "translation-3",
+          "old": "CHANGED"
+        },
+        {
+          "actual": "CHANGED",
+          "additional_drift": [
+            [
+              "m80b9e02deb5dfbc27dd254ed81ab7335e6037c77bb31b2872847ac46fbbe9952",
+              "vertices"
+            ]
+          ],
+          "candidate": "76491a9e01b278f853fb4f2ed86edf24f50b9d06e0532a650baf86c2e12c2ba9",
+          "dimension": "geometry",
+          "expected": "CHANGED",
+          "id": "vertex-down",
+          "old": "SAME"
+        },
+        {
+          "actual": "CHANGED",
+          "additional_drift": [
+            [
+              "obd6669d84a9e8b166bb8",
+              "local"
+            ],
+            [
+              "obd6669d84a9e8b166bb8",
+              "world"
+            ]
+          ],
+          "candidate": "a2a92980f74cdac78dc672fbefd170876b757182beb09fefd6b97ea005d80b52",
+          "dimension": "geometry",
+          "expected": "CHANGED",
+          "id": "pose-down",
+          "old": "SAME"
+        },
+        {
+          "actual": "CHANGED",
+          "additional_drift": [],
+          "candidate": "13e058136d520735b38ed640b43d9dfc08e5f846ade292de3662d126a4dba05f",
+          "dimension": "camera",
+          "expected": "CHANGED",
+          "id": "lens-down",
+          "old": "CHANGED"
+        },
+        {
+          "actual": "CHANGED",
+          "additional_drift": [],
+          "candidate": "389dc46fcccff63c06da06b6e8f089602684b8793380b24ff6f5fcff465df6f4",
+          "dimension": "camera",
+          "expected": "CHANGED",
+          "id": "shift_y-down",
+          "old": "CHANGED"
+        },
+        {
+          "actual": "CHANGED",
+          "additional_drift": [],
+          "candidate": "7f2b9037c3a44ed3c31db401772940396a935a6b974e4550707a6e5c6b952511",
+          "dimension": "camera",
+          "expected": "CHANGED",
+          "id": "clip_end-down",
+          "old": "CHANGED"
+        },
+        {
+          "actual": "CHANGED",
+          "additional_drift": [],
+          "candidate": "821fc0b09d94a077dad690324e1ee474efdcfae6c46d55fb15cf26b812897537",
+          "dimension": "camera",
+          "expected": "CHANGED",
+          "id": "sensor_width-down",
+          "old": "CHANGED"
+        },
+        {
+          "actual": "CHANGED",
+          "additional_drift": [],
+          "candidate": "8d2d5bbc9bbfd58de31e3fc56bc39408423d9c20ada1663fec809990f7acf18b",
+          "dimension": "camera",
+          "expected": "CHANGED",
+          "id": "camera-pose-down",
+          "old": "CHANGED"
+        },
+        {
+          "actual": "CHANGED",
+          "additional_drift": [
+            [
+              "m80b9e02deb5dfbc27dd254ed81ab7335e6037c77bb31b2872847ac46fbbe9952",
+              "vertices"
+            ]
+          ],
+          "candidate": "ca8115252e431b4fc3e39b672d16ce0fddebbca6caf3fae86b34b6c17c248d2e",
+          "dimension": "geometry",
+          "expected": "CHANGED",
+          "id": "vertex-up",
+          "old": "SAME"
+        },
+        {
+          "actual": "CHANGED",
+          "additional_drift": [
+            [
+              "obd6669d84a9e8b166bb8",
+              "local"
+            ],
+            [
+              "obd6669d84a9e8b166bb8",
+              "world"
+            ]
+          ],
+          "candidate": "d0b2610d74da838667d93ef06a7f81346fa1c7627144f152ddab97afdf2be0af",
+          "dimension": "geometry",
+          "expected": "CHANGED",
+          "id": "pose-up",
+          "old": "SAME"
+        },
+        {
+          "actual": "CHANGED",
+          "additional_drift": [],
+          "candidate": "0e26e57ccb5095deff60c2532431e0fee26c388eeb64cb0a1bfbe4cf56be3d17",
+          "dimension": "camera",
+          "expected": "CHANGED",
+          "id": "lens-up",
+          "old": "CHANGED"
+        },
+        {
+          "actual": "CHANGED",
+          "additional_drift": [],
+          "candidate": "9fa12eb1d2f93f63ea9b77b165d000ac7dd09d60f33c1844990fc5f40b33c4ed",
+          "dimension": "camera",
+          "expected": "CHANGED",
+          "id": "shift_y-up",
+          "old": "CHANGED"
+        },
+        {
+          "actual": "CHANGED",
+          "additional_drift": [],
+          "candidate": "0c14c048c13db987648d123fe9177e65dd7a5f5f4b9875360690019b663d5c68",
+          "dimension": "camera",
+          "expected": "CHANGED",
+          "id": "clip_end-up",
+          "old": "CHANGED"
+        },
+        {
+          "actual": "CHANGED",
+          "additional_drift": [],
+          "candidate": "1836f87afef30187e76ea1bc0f421159ff00419ee35034436e3cb807623db884",
+          "dimension": "camera",
+          "expected": "CHANGED",
+          "id": "sensor_width-up",
+          "old": "CHANGED"
+        },
+        {
+          "actual": "CHANGED",
+          "additional_drift": [],
+          "candidate": "34ba499924bbd0e71961388522555039c7f3019dcf9c6fda40c05b89495a4458",
+          "dimension": "camera",
+          "expected": "CHANGED",
+          "id": "camera-pose-up",
+          "old": "CHANGED"
+        },
+        {
+          "actual": "CHANGED",
+          "additional_drift": [
+            [
+              "obd6669d84a9e8b166bb8",
+              "local"
+            ],
+            [
+              "obd6669d84a9e8b166bb8",
+              "world"
+            ]
+          ],
+          "candidate": "947d397277880c929440bc31189f4e5f6095593561ae79aa75eb14964dc988a9",
+          "dimension": "geometry",
+          "expected": "CHANGED",
+          "id": "mm-up",
+          "old": "SAME"
+        },
+        {
+          "actual": "SAME",
+          "additional_drift": [],
+          "candidate": "1cb653050345f5fb94b7b27c8bad55a6e8c2411dcdd6703997cf2fb927afc82f",
+          "dimension": "geometry",
+          "expected": "SAME",
+          "id": "signed-zero",
+          "old": "SAME"
+        },
+        {
+          "actual": "BLOCKED",
+          "additional_drift": [],
+          "candidate": "09817a60407605bbcf263031973e0e8d0063bd27c4999f78dad83a2db3613144",
+          "dimension": "geometry",
+          "expected": "BLOCKED",
+          "id": "unknown-vertex",
+          "old": "BLOCKED"
+        },
+        {
+          "actual": "BLOCKED",
+          "additional_drift": [],
+          "candidate": "932367f110257bfdcc137daca4e1699b368227a487ff314e0fa32afc55b6a2b0",
+          "dimension": "camera",
+          "expected": "BLOCKED",
+          "id": "absent-camera",
+          "old": "BLOCKED"
+        }
+      ],
+      "rows": [
+        {
+          "expected": {
+            "appearance": "SAME",
+            "camera": "SAME",
+            "geometry": "SAME"
+          },
+          "id": "M01",
+          "report": {
+            "additional_drift": [],
+            "baseline": "164975366aa3fc1fafc409d409a1559fc4477d6a37fff15215a4d2d935bee790",
+            "candidate": "2f1765b32ccb7a02281589e85d4c9d7e74397628cbf20eccf64ec0e96bbbc9c3",
+            "comparison": {
+              "appearance": "SAME",
+              "camera": "SAME",
+              "geometry": "SAME"
+            },
+            "delivery": "BLOCKED",
+            "finalRender": "NOT_RUN",
+            "importFidelity": "NOT_RUN",
+            "manifest": "9d8eb6385a4546d692ec3102d38d13e6cb19e50edc4cba1bdffb6bf290a71370",
+            "old": {
+              "appearance": "SAME",
+              "camera": "SAME",
+              "geometry": "SAME"
+            },
+            "profile": "6b6e15fb6da881b729a1ce41cea4afa61b3142930d0a8b06c21d7a50ac51f4d0"
+          }
+        },
+        {
+          "expected": {
+            "appearance": "CHANGED",
+            "camera": "SAME",
+            "geometry": "SAME"
+          },
+          "id": "M02",
+          "report": {
+            "additional_drift": [],
+            "baseline": "164975366aa3fc1fafc409d409a1559fc4477d6a37fff15215a4d2d935bee790",
+            "candidate": "e46b5c92467b36a796c915c99308b7e9feb084d1dc952b9feb5a32189f52203c",
+            "comparison": {
+              "appearance": "CHANGED",
+              "camera": "SAME",
+              "geometry": "SAME"
+            },
+            "delivery": "BLOCKED",
+            "finalRender": "NOT_RUN",
+            "importFidelity": "NOT_RUN",
+            "manifest": "9d8eb6385a4546d692ec3102d38d13e6cb19e50edc4cba1bdffb6bf290a71370",
+            "old": {
+              "appearance": "CHANGED",
+              "camera": "SAME",
+              "geometry": "SAME"
+            },
+            "profile": "6b6e15fb6da881b729a1ce41cea4afa61b3142930d0a8b06c21d7a50ac51f4d0"
+          }
+        },
+        {
+          "expected": {
+            "appearance": "SAME",
+            "camera": "SAME",
+            "geometry": "SAME"
+          },
+          "id": "M03",
+          "report": {
+            "additional_drift": [],
+            "baseline": "164975366aa3fc1fafc409d409a1559fc4477d6a37fff15215a4d2d935bee790",
+            "candidate": "0b01f51bb1b6103fd44c2fe129e188f574d4956dc4fd17cfbca0fede5f501e13",
+            "comparison": {
+              "appearance": "SAME",
+              "camera": "SAME",
+              "geometry": "SAME"
+            },
+            "delivery": "BLOCKED",
+            "finalRender": "NOT_RUN",
+            "importFidelity": "NOT_RUN",
+            "manifest": "9d8eb6385a4546d692ec3102d38d13e6cb19e50edc4cba1bdffb6bf290a71370",
+            "old": {
+              "appearance": "SAME",
+              "camera": "SAME",
+              "geometry": "SAME"
+            },
+            "profile": "6b6e15fb6da881b729a1ce41cea4afa61b3142930d0a8b06c21d7a50ac51f4d0"
+          }
+        },
+        {
+          "expected": {
+            "appearance": "SAME",
+            "camera": "SAME",
+            "geometry": "SAME"
+          },
+          "id": "M04",
+          "report": {
+            "additional_drift": [],
+            "baseline": "164975366aa3fc1fafc409d409a1559fc4477d6a37fff15215a4d2d935bee790",
+            "candidate": "1470e0f28cc8bfc808d22da71feecbe11ef8b0cbf1f283484514ef9f9ff78fce",
+            "comparison": {
+              "appearance": "SAME",
+              "camera": "SAME",
+              "geometry": "SAME"
+            },
+            "delivery": "BLOCKED",
+            "finalRender": "NOT_RUN",
+            "importFidelity": "NOT_RUN",
+            "manifest": "9d8eb6385a4546d692ec3102d38d13e6cb19e50edc4cba1bdffb6bf290a71370",
+            "old": {
+              "appearance": "SAME",
+              "camera": "SAME",
+              "geometry": "SAME"
+            },
+            "profile": "6b6e15fb6da881b729a1ce41cea4afa61b3142930d0a8b06c21d7a50ac51f4d0"
+          }
+        },
+        {
+          "expected": {
+            "appearance": "SAME",
+            "camera": "SAME",
+            "geometry": "SAME"
+          },
+          "id": "M05",
+          "report": {
+            "additional_drift": [],
+            "baseline": "164975366aa3fc1fafc409d409a1559fc4477d6a37fff15215a4d2d935bee790",
+            "candidate": "d5013f182266d22010189ade406389ac2a856dea9ebdb0d12c15515b1cc06341",
+            "comparison": {
+              "appearance": "SAME",
+              "camera": "SAME",
+              "geometry": "SAME"
+            },
+            "delivery": "BLOCKED",
+            "finalRender": "NOT_RUN",
+            "importFidelity": "NOT_RUN",
+            "manifest": "9d8eb6385a4546d692ec3102d38d13e6cb19e50edc4cba1bdffb6bf290a71370",
+            "old": {
+              "appearance": "SAME",
+              "camera": "SAME",
+              "geometry": "SAME"
+            },
+            "profile": "6b6e15fb6da881b729a1ce41cea4afa61b3142930d0a8b06c21d7a50ac51f4d0"
+          }
+        },
+        {
+          "expected": {
+            "appearance": "SAME",
+            "camera": "SAME",
+            "geometry": "CHANGED"
+          },
+          "id": "M06",
+          "report": {
+            "additional_drift": [],
+            "baseline": "164975366aa3fc1fafc409d409a1559fc4477d6a37fff15215a4d2d935bee790",
+            "candidate": "a3059e0a76117520ed47d2e946c953156a47dc1c79e7eba326affa956130e508",
+            "comparison": {
+              "appearance": "SAME",
+              "camera": "SAME",
+              "geometry": "CHANGED"
+            },
+            "delivery": "BLOCKED",
+            "finalRender": "NOT_RUN",
+            "importFidelity": "NOT_RUN",
+            "manifest": "9d8eb6385a4546d692ec3102d38d13e6cb19e50edc4cba1bdffb6bf290a71370",
+            "old": {
+              "appearance": "SAME",
+              "camera": "SAME",
+              "geometry": "CHANGED"
+            },
+            "profile": "6b6e15fb6da881b729a1ce41cea4afa61b3142930d0a8b06c21d7a50ac51f4d0"
+          }
+        },
+        {
+          "expected": {
+            "appearance": "SAME",
+            "camera": "SAME",
+            "geometry": "CHANGED"
+          },
+          "id": "M07",
+          "report": {
+            "additional_drift": [],
+            "baseline": "164975366aa3fc1fafc409d409a1559fc4477d6a37fff15215a4d2d935bee790",
+            "candidate": "61dd27b8ce7b529f13706224695088815ef23eeb3b16dd45e1027d53153e5ab1",
+            "comparison": {
+              "appearance": "SAME",
+              "camera": "SAME",
+              "geometry": "CHANGED"
+            },
+            "delivery": "BLOCKED",
+            "finalRender": "NOT_RUN",
+            "importFidelity": "NOT_RUN",
+            "manifest": "9d8eb6385a4546d692ec3102d38d13e6cb19e50edc4cba1bdffb6bf290a71370",
+            "old": {
+              "appearance": "SAME",
+              "camera": "SAME",
+              "geometry": "CHANGED"
+            },
+            "profile": "6b6e15fb6da881b729a1ce41cea4afa61b3142930d0a8b06c21d7a50ac51f4d0"
+          }
+        },
+        {
+          "expected": {
+            "appearance": "SAME",
+            "camera": "SAME",
+            "geometry": "CHANGED"
+          },
+          "id": "M08a",
+          "report": {
+            "additional_drift": [],
+            "baseline": "164975366aa3fc1fafc409d409a1559fc4477d6a37fff15215a4d2d935bee790",
+            "candidate": "97447df3bc09ce05b6bdad1c39770a0b9a0aa65fcc8828982ceaf7d3dda92a3a",
+            "comparison": {
+              "appearance": "SAME",
+              "camera": "SAME",
+              "geometry": "CHANGED"
+            },
+            "delivery": "BLOCKED",
+            "finalRender": "NOT_RUN",
+            "importFidelity": "NOT_RUN",
+            "manifest": "9d8eb6385a4546d692ec3102d38d13e6cb19e50edc4cba1bdffb6bf290a71370",
+            "old": {
+              "appearance": "SAME",
+              "camera": "SAME",
+              "geometry": "CHANGED"
+            },
+            "profile": "6b6e15fb6da881b729a1ce41cea4afa61b3142930d0a8b06c21d7a50ac51f4d0"
+          }
+        },
+        {
+          "expected": {
+            "appearance": "SAME",
+            "camera": "SAME",
+            "geometry": "CHANGED"
+          },
+          "id": "M08b",
+          "report": {
+            "additional_drift": [],
+            "baseline": "164975366aa3fc1fafc409d409a1559fc4477d6a37fff15215a4d2d935bee790",
+            "candidate": "82e49bd04b20031c4d5a229d699d03b44db8342270c8ff1493960d285bc00d22",
+            "comparison": {
+              "appearance": "SAME",
+              "camera": "SAME",
+              "geometry": "CHANGED"
+            },
+            "delivery": "BLOCKED",
+            "finalRender": "NOT_RUN",
+            "importFidelity": "NOT_RUN",
+            "manifest": "9d8eb6385a4546d692ec3102d38d13e6cb19e50edc4cba1bdffb6bf290a71370",
+            "old": {
+              "appearance": "SAME",
+              "camera": "SAME",
+              "geometry": "CHANGED"
+            },
+            "profile": "6b6e15fb6da881b729a1ce41cea4afa61b3142930d0a8b06c21d7a50ac51f4d0"
+          }
+        },
+        {
+          "expected": {
+            "appearance": "SAME",
+            "camera": "SAME",
+            "geometry": "CHANGED"
+          },
+          "id": "M09",
+          "report": {
+            "additional_drift": [],
+            "baseline": "164975366aa3fc1fafc409d409a1559fc4477d6a37fff15215a4d2d935bee790",
+            "candidate": "777f8ef8b9ae320addfb8d79cae27dd4f90b5c51b98b04d1d0a8539c87a42ebd",
+            "comparison": {
+              "appearance": "SAME",
+              "camera": "SAME",
+              "geometry": "CHANGED"
+            },
+            "delivery": "BLOCKED",
+            "finalRender": "NOT_RUN",
+            "importFidelity": "NOT_RUN",
+            "manifest": "9d8eb6385a4546d692ec3102d38d13e6cb19e50edc4cba1bdffb6bf290a71370",
+            "old": {
+              "appearance": "SAME",
+              "camera": "SAME",
+              "geometry": "CHANGED"
+            },
+            "profile": "6b6e15fb6da881b729a1ce41cea4afa61b3142930d0a8b06c21d7a50ac51f4d0"
+          }
+        },
+        {
+          "expected": {
+            "appearance": "SAME",
+            "camera": "SAME",
+            "geometry": "CHANGED"
+          },
+          "id": "M10",
+          "report": {
+            "additional_drift": [],
+            "baseline": "164975366aa3fc1fafc409d409a1559fc4477d6a37fff15215a4d2d935bee790",
+            "candidate": "053004cd8502ee7b31b7dc9e7d2db7e8b9eaab0e00eb611228fd7d7227d63399",
+            "comparison": {
+              "appearance": "SAME",
+              "camera": "SAME",
+              "geometry": "CHANGED"
+            },
+            "delivery": "BLOCKED",
+            "finalRender": "NOT_RUN",
+            "importFidelity": "NOT_RUN",
+            "manifest": "9d8eb6385a4546d692ec3102d38d13e6cb19e50edc4cba1bdffb6bf290a71370",
+            "old": {
+              "appearance": "SAME",
+              "camera": "SAME",
+              "geometry": "CHANGED"
+            },
+            "profile": "6b6e15fb6da881b729a1ce41cea4afa61b3142930d0a8b06c21d7a50ac51f4d0"
+          }
+        },
+        {
+          "expected": {
+            "appearance": "SAME",
+            "camera": "SAME",
+            "geometry": "CHANGED"
+          },
+          "id": "M11a",
+          "report": {
+            "additional_drift": [],
+            "baseline": "164975366aa3fc1fafc409d409a1559fc4477d6a37fff15215a4d2d935bee790",
+            "candidate": "7e2855f5f8d45c3387fcbe2595338f67f226de37eed81f9b1910317bcdd10621",
+            "comparison": {
+              "appearance": "SAME",
+              "camera": "SAME",
+              "geometry": "CHANGED"
+            },
+            "delivery": "BLOCKED",
+            "finalRender": "NOT_RUN",
+            "importFidelity": "NOT_RUN",
+            "manifest": "9d8eb6385a4546d692ec3102d38d13e6cb19e50edc4cba1bdffb6bf290a71370",
+            "old": {
+              "appearance": "SAME",
+              "camera": "SAME",
+              "geometry": "CHANGED"
+            },
+            "profile": "6b6e15fb6da881b729a1ce41cea4afa61b3142930d0a8b06c21d7a50ac51f4d0"
+          }
+        },
+        {
+          "expected": {
+            "appearance": "SAME",
+            "camera": "SAME",
+            "geometry": "BLOCKED"
+          },
+          "id": "M11b",
+          "report": {
+            "additional_drift": [],
+            "baseline": "164975366aa3fc1fafc409d409a1559fc4477d6a37fff15215a4d2d935bee790",
+            "candidate": "553bcc80c2149652ed703f430f31fa89136f7c511cb56d541a04b68de022f69e",
+            "comparison": {
+              "appearance": "SAME",
+              "camera": "SAME",
+              "geometry": "BLOCKED"
+            },
+            "delivery": "BLOCKED",
+            "finalRender": "NOT_RUN",
+            "importFidelity": "NOT_RUN",
+            "manifest": "9d8eb6385a4546d692ec3102d38d13e6cb19e50edc4cba1bdffb6bf290a71370",
+            "old": {
+              "appearance": "SAME",
+              "camera": "SAME",
+              "geometry": "BLOCKED"
+            },
+            "profile": "6b6e15fb6da881b729a1ce41cea4afa61b3142930d0a8b06c21d7a50ac51f4d0"
+          }
+        },
+        {
+          "expected": {
+            "appearance": "SAME",
+            "camera": "SAME",
+            "geometry": "CHANGED"
+          },
+          "id": "M12",
+          "report": {
+            "additional_drift": [],
+            "baseline": "164975366aa3fc1fafc409d409a1559fc4477d6a37fff15215a4d2d935bee790",
+            "candidate": "6e1a9949a0b8627f490ba3224726d4498f97486b4a393e98a477ec1ef8442957",
+            "comparison": {
+              "appearance": "SAME",
+              "camera": "SAME",
+              "geometry": "CHANGED"
+            },
+            "delivery": "BLOCKED",
+            "finalRender": "NOT_RUN",
+            "importFidelity": "NOT_RUN",
+            "manifest": "9d8eb6385a4546d692ec3102d38d13e6cb19e50edc4cba1bdffb6bf290a71370",
+            "old": {
+              "appearance": "SAME",
+              "camera": "SAME",
+              "geometry": "CHANGED"
+            },
+            "profile": "6b6e15fb6da881b729a1ce41cea4afa61b3142930d0a8b06c21d7a50ac51f4d0"
+          }
+        },
+        {
+          "expected": {
+            "appearance": "SAME",
+            "camera": "SAME",
+            "geometry": "CHANGED"
+          },
+          "id": "M13",
+          "report": {
+            "additional_drift": [],
+            "baseline": "164975366aa3fc1fafc409d409a1559fc4477d6a37fff15215a4d2d935bee790",
+            "candidate": "65c4b1c5944b9d79a7a26a920d81b70b71340f7dc17eefac205f6335ae7fc7e3",
+            "comparison": {
+              "appearance": "SAME",
+              "camera": "SAME",
+              "geometry": "CHANGED"
+            },
+            "delivery": "BLOCKED",
+            "finalRender": "NOT_RUN",
+            "importFidelity": "NOT_RUN",
+            "manifest": "9d8eb6385a4546d692ec3102d38d13e6cb19e50edc4cba1bdffb6bf290a71370",
+            "old": {
+              "appearance": "SAME",
+              "camera": "SAME",
+              "geometry": "CHANGED"
+            },
+            "profile": "6b6e15fb6da881b729a1ce41cea4afa61b3142930d0a8b06c21d7a50ac51f4d0"
+          }
+        },
+        {
+          "expected": {
+            "appearance": "SAME",
+            "camera": "SAME",
+            "geometry": "CHANGED"
+          },
+          "id": "M14",
+          "report": {
+            "additional_drift": [],
+            "baseline": "164975366aa3fc1fafc409d409a1559fc4477d6a37fff15215a4d2d935bee790",
+            "candidate": "1772de27671e2fa4d36c5367d718d860ecbbbd9d6026f397799845f6de2d774a",
+            "comparison": {
+              "appearance": "SAME",
+              "camera": "SAME",
+              "geometry": "CHANGED"
+            },
+            "delivery": "BLOCKED",
+            "finalRender": "NOT_RUN",
+            "importFidelity": "NOT_RUN",
+            "manifest": "9d8eb6385a4546d692ec3102d38d13e6cb19e50edc4cba1bdffb6bf290a71370",
+            "old": {
+              "appearance": "SAME",
+              "camera": "SAME",
+              "geometry": "CHANGED"
+            },
+            "profile": "6b6e15fb6da881b729a1ce41cea4afa61b3142930d0a8b06c21d7a50ac51f4d0"
+          }
+        },
+        {
+          "expected": {
+            "appearance": "SAME",
+            "camera": "SAME",
+            "geometry": "CHANGED"
+          },
+          "id": "M15",
+          "report": {
+            "additional_drift": [],
+            "baseline": "164975366aa3fc1fafc409d409a1559fc4477d6a37fff15215a4d2d935bee790",
+            "candidate": "9bd82e9189d8d3d0e84ab342b9489165b2669f18d120edc6746cb8ff5645e75e",
+            "comparison": {
+              "appearance": "SAME",
+              "camera": "SAME",
+              "geometry": "CHANGED"
+            },
+            "delivery": "BLOCKED",
+            "finalRender": "NOT_RUN",
+            "importFidelity": "NOT_RUN",
+            "manifest": "9d8eb6385a4546d692ec3102d38d13e6cb19e50edc4cba1bdffb6bf290a71370",
+            "old": {
+              "appearance": "SAME",
+              "camera": "SAME",
+              "geometry": "CHANGED"
+            },
+            "profile": "6b6e15fb6da881b729a1ce41cea4afa61b3142930d0a8b06c21d7a50ac51f4d0"
+          }
+        },
+        {
+          "expected": {
+            "appearance": "SAME",
+            "camera": "CHANGED",
+            "geometry": "SAME"
+          },
+          "id": "M16a",
+          "report": {
+            "additional_drift": [],
+            "baseline": "164975366aa3fc1fafc409d409a1559fc4477d6a37fff15215a4d2d935bee790",
+            "candidate": "d686462487311a707dd16bf73307b41486cbfa38f502f33158a9f3a10defacbd",
+            "comparison": {
+              "appearance": "SAME",
+              "camera": "CHANGED",
+              "geometry": "SAME"
+            },
+            "delivery": "BLOCKED",
+            "finalRender": "NOT_RUN",
+            "importFidelity": "NOT_RUN",
+            "manifest": "9d8eb6385a4546d692ec3102d38d13e6cb19e50edc4cba1bdffb6bf290a71370",
+            "old": {
+              "appearance": "SAME",
+              "camera": "CHANGED",
+              "geometry": "SAME"
+            },
+            "profile": "6b6e15fb6da881b729a1ce41cea4afa61b3142930d0a8b06c21d7a50ac51f4d0"
+          }
+        },
+        {
+          "expected": {
+            "appearance": "SAME",
+            "camera": "CHANGED",
+            "geometry": "SAME"
+          },
+          "id": "M16b",
+          "report": {
+            "additional_drift": [],
+            "baseline": "164975366aa3fc1fafc409d409a1559fc4477d6a37fff15215a4d2d935bee790",
+            "candidate": "85b3c1917eedcb0ab55f6cb5b5bdf172fae8715c90e4aa3162dc13baf5f11524",
+            "comparison": {
+              "appearance": "SAME",
+              "camera": "CHANGED",
+              "geometry": "SAME"
+            },
+            "delivery": "BLOCKED",
+            "finalRender": "NOT_RUN",
+            "importFidelity": "NOT_RUN",
+            "manifest": "9d8eb6385a4546d692ec3102d38d13e6cb19e50edc4cba1bdffb6bf290a71370",
+            "old": {
+              "appearance": "SAME",
+              "camera": "CHANGED",
+              "geometry": "SAME"
+            },
+            "profile": "6b6e15fb6da881b729a1ce41cea4afa61b3142930d0a8b06c21d7a50ac51f4d0"
+          }
+        },
+        {
+          "expected": {
+            "appearance": "SAME",
+            "camera": "CHANGED",
+            "geometry": "SAME"
+          },
+          "id": "M17a",
+          "report": {
+            "additional_drift": [],
+            "baseline": "164975366aa3fc1fafc409d409a1559fc4477d6a37fff15215a4d2d935bee790",
+            "candidate": "d52e90e4c408199d93a6925726f53aa8cecbd405dcee8ad9e2a0fb37cda9c9dc",
+            "comparison": {
+              "appearance": "SAME",
+              "camera": "CHANGED",
+              "geometry": "SAME"
+            },
+            "delivery": "BLOCKED",
+            "finalRender": "NOT_RUN",
+            "importFidelity": "NOT_RUN",
+            "manifest": "9d8eb6385a4546d692ec3102d38d13e6cb19e50edc4cba1bdffb6bf290a71370",
+            "old": {
+              "appearance": "SAME",
+              "camera": "CHANGED",
+              "geometry": "SAME"
+            },
+            "profile": "6b6e15fb6da881b729a1ce41cea4afa61b3142930d0a8b06c21d7a50ac51f4d0"
+          }
+        },
+        {
+          "expected": {
+            "appearance": "SAME",
+            "camera": "CHANGED",
+            "geometry": "SAME"
+          },
+          "id": "M17b",
+          "report": {
+            "additional_drift": [],
+            "baseline": "164975366aa3fc1fafc409d409a1559fc4477d6a37fff15215a4d2d935bee790",
+            "candidate": "bf8bc3f6b2f8a023f0922584afa80446f2b897104a86ce9684c714f1d8725e5d",
+            "comparison": {
+              "appearance": "SAME",
+              "camera": "CHANGED",
+              "geometry": "SAME"
+            },
+            "delivery": "BLOCKED",
+            "finalRender": "NOT_RUN",
+            "importFidelity": "NOT_RUN",
+            "manifest": "9d8eb6385a4546d692ec3102d38d13e6cb19e50edc4cba1bdffb6bf290a71370",
+            "old": {
+              "appearance": "SAME",
+              "camera": "CHANGED",
+              "geometry": "SAME"
+            },
+            "profile": "6b6e15fb6da881b729a1ce41cea4afa61b3142930d0a8b06c21d7a50ac51f4d0"
+          }
+        },
+        {
+          "expected": {
+            "appearance": "SAME",
+            "camera": "CHANGED",
+            "geometry": "SAME"
+          },
+          "id": "M17c",
+          "report": {
+            "additional_drift": [],
+            "baseline": "164975366aa3fc1fafc409d409a1559fc4477d6a37fff15215a4d2d935bee790",
+            "candidate": "52f6a67c43d9b61c45f963c3ac7d990dea5580bd7b98fe894b8978f29d820bef",
+            "comparison": {
+              "appearance": "SAME",
+              "camera": "CHANGED",
+              "geometry": "SAME"
+            },
+            "delivery": "BLOCKED",
+            "finalRender": "NOT_RUN",
+            "importFidelity": "NOT_RUN",
+            "manifest": "9d8eb6385a4546d692ec3102d38d13e6cb19e50edc4cba1bdffb6bf290a71370",
+            "old": {
+              "appearance": "SAME",
+              "camera": "CHANGED",
+              "geometry": "SAME"
+            },
+            "profile": "6b6e15fb6da881b729a1ce41cea4afa61b3142930d0a8b06c21d7a50ac51f4d0"
+          }
+        },
+        {
+          "expected": {
+            "appearance": "SAME",
+            "camera": "CHANGED",
+            "geometry": "SAME"
+          },
+          "id": "M17d",
+          "report": {
+            "additional_drift": [],
+            "baseline": "164975366aa3fc1fafc409d409a1559fc4477d6a37fff15215a4d2d935bee790",
+            "candidate": "4f17fe8f65e7bc424c91ddb182ae8507f520ff6c5be032833fc9e7d3ea953c6d",
+            "comparison": {
+              "appearance": "SAME",
+              "camera": "CHANGED",
+              "geometry": "SAME"
+            },
+            "delivery": "BLOCKED",
+            "finalRender": "NOT_RUN",
+            "importFidelity": "NOT_RUN",
+            "manifest": "9d8eb6385a4546d692ec3102d38d13e6cb19e50edc4cba1bdffb6bf290a71370",
+            "old": {
+              "appearance": "SAME",
+              "camera": "CHANGED",
+              "geometry": "SAME"
+            },
+            "profile": "6b6e15fb6da881b729a1ce41cea4afa61b3142930d0a8b06c21d7a50ac51f4d0"
+          }
+        },
+        {
+          "expected": {
+            "appearance": "SAME",
+            "camera": "CHANGED",
+            "geometry": "SAME"
+          },
+          "id": "M17e",
+          "report": {
+            "additional_drift": [],
+            "baseline": "164975366aa3fc1fafc409d409a1559fc4477d6a37fff15215a4d2d935bee790",
+            "candidate": "75a97d1b2264c43703b4202bd7aad41c1d5a8c12ddc3391cc33a095efe8a44ce",
+            "comparison": {
+              "appearance": "SAME",
+              "camera": "CHANGED",
+              "geometry": "SAME"
+            },
+            "delivery": "BLOCKED",
+            "finalRender": "NOT_RUN",
+            "importFidelity": "NOT_RUN",
+            "manifest": "9d8eb6385a4546d692ec3102d38d13e6cb19e50edc4cba1bdffb6bf290a71370",
+            "old": {
+              "appearance": "SAME",
+              "camera": "CHANGED",
+              "geometry": "SAME"
+            },
+            "profile": "6b6e15fb6da881b729a1ce41cea4afa61b3142930d0a8b06c21d7a50ac51f4d0"
+          }
+        },
+        {
+          "expected": {
+            "appearance": "SAME",
+            "camera": "CHANGED",
+            "geometry": "CHANGED"
+          },
+          "id": "M18",
+          "report": {
+            "additional_drift": [],
+            "baseline": "164975366aa3fc1fafc409d409a1559fc4477d6a37fff15215a4d2d935bee790",
+            "candidate": "ced6820f75c771eec47f381d337dfde499bc673b99fac42f0a52f8ca0070d210",
+            "comparison": {
+              "appearance": "SAME",
+              "camera": "CHANGED",
+              "geometry": "CHANGED"
+            },
+            "delivery": "BLOCKED",
+            "finalRender": "NOT_RUN",
+            "importFidelity": "NOT_RUN",
+            "manifest": "9d8eb6385a4546d692ec3102d38d13e6cb19e50edc4cba1bdffb6bf290a71370",
+            "old": {
+              "appearance": "SAME",
+              "camera": "CHANGED",
+              "geometry": "CHANGED"
+            },
+            "profile": "6b6e15fb6da881b729a1ce41cea4afa61b3142930d0a8b06c21d7a50ac51f4d0"
+          }
+        },
+        {
+          "expected": {
+            "appearance": "SAME",
+            "camera": "CHANGED",
+            "geometry": "CHANGED"
+          },
+          "id": "M19",
+          "report": {
+            "additional_drift": [],
+            "baseline": "164975366aa3fc1fafc409d409a1559fc4477d6a37fff15215a4d2d935bee790",
+            "candidate": "1740607faeaa67a617194b342f92ebb6d5cccb33c29c7cb2a406bb8d93ca1e28",
+            "comparison": {
+              "appearance": "SAME",
+              "camera": "CHANGED",
+              "geometry": "CHANGED"
+            },
+            "delivery": "BLOCKED",
+            "finalRender": "NOT_RUN",
+            "importFidelity": "NOT_RUN",
+            "manifest": "9d8eb6385a4546d692ec3102d38d13e6cb19e50edc4cba1bdffb6bf290a71370",
+            "old": {
+              "appearance": "SAME",
+              "camera": "CHANGED",
+              "geometry": "CHANGED"
+            },
+            "profile": "6b6e15fb6da881b729a1ce41cea4afa61b3142930d0a8b06c21d7a50ac51f4d0"
+          }
+        },
+        {
+          "expected": {
+            "appearance": "BLOCKED",
+            "camera": "BLOCKED",
+            "geometry": "BLOCKED"
+          },
+          "id": "M20",
+          "report": {
+            "additional_drift": [],
+            "baseline": "164975366aa3fc1fafc409d409a1559fc4477d6a37fff15215a4d2d935bee790",
+            "candidate": "72cfb23ce058cff2e49c28be4d16ad7f1497d78a9253a340f22851cb6a43fd2c",
+            "comparison": {
+              "appearance": "BLOCKED",
+              "camera": "BLOCKED",
+              "geometry": "BLOCKED"
+            },
+            "delivery": "BLOCKED",
+            "finalRender": "NOT_RUN",
+            "importFidelity": "NOT_RUN",
+            "manifest": "9d8eb6385a4546d692ec3102d38d13e6cb19e50edc4cba1bdffb6bf290a71370",
+            "old": {
+              "appearance": "BLOCKED",
+              "camera": "BLOCKED",
+              "geometry": "BLOCKED"
+            },
+            "profile": "6b6e15fb6da881b729a1ce41cea4afa61b3142930d0a8b06c21d7a50ac51f4d0"
+          }
+        },
+        {
+          "expected": {
+            "appearance": "SAME",
+            "camera": "SAME",
+            "geometry": "BLOCKED"
+          },
+          "id": "M21a",
+          "report": {
+            "additional_drift": [],
+            "baseline": "164975366aa3fc1fafc409d409a1559fc4477d6a37fff15215a4d2d935bee790",
+            "candidate": "58cab6a79cc2999336f6ea8423a7c40e6a30a86d0375c1ac7fc54ee8b33691ae",
+            "comparison": {
+              "appearance": "SAME",
+              "camera": "SAME",
+              "geometry": "BLOCKED"
+            },
+            "delivery": "BLOCKED",
+            "finalRender": "NOT_RUN",
+            "importFidelity": "NOT_RUN",
+            "manifest": "9d8eb6385a4546d692ec3102d38d13e6cb19e50edc4cba1bdffb6bf290a71370",
+            "old": {
+              "appearance": "SAME",
+              "camera": "SAME",
+              "geometry": "BLOCKED"
+            },
+            "profile": "6b6e15fb6da881b729a1ce41cea4afa61b3142930d0a8b06c21d7a50ac51f4d0"
+          }
+        },
+        {
+          "expected": {
+            "appearance": "SAME",
+            "camera": "SAME",
+            "geometry": "BLOCKED"
+          },
+          "id": "M21b",
+          "report": {
+            "additional_drift": [],
+            "baseline": "164975366aa3fc1fafc409d409a1559fc4477d6a37fff15215a4d2d935bee790",
+            "candidate": "d175943624e5e32dd348cf6ed3341a8eeff827b95e3d9d78b67243f461834df6",
+            "comparison": {
+              "appearance": "SAME",
+              "camera": "SAME",
+              "geometry": "BLOCKED"
+            },
+            "delivery": "BLOCKED",
+            "finalRender": "NOT_RUN",
+            "importFidelity": "NOT_RUN",
+            "manifest": "9d8eb6385a4546d692ec3102d38d13e6cb19e50edc4cba1bdffb6bf290a71370",
+            "old": {
+              "appearance": "SAME",
+              "camera": "SAME",
+              "geometry": "BLOCKED"
+            },
+            "profile": "6b6e15fb6da881b729a1ce41cea4afa61b3142930d0a8b06c21d7a50ac51f4d0"
+          }
+        },
+        {
+          "expected": {
+            "appearance": "BLOCKED",
+            "camera": "SAME",
+            "geometry": "SAME"
+          },
+          "id": "M22a",
+          "report": {
+            "additional_drift": [],
+            "baseline": "164975366aa3fc1fafc409d409a1559fc4477d6a37fff15215a4d2d935bee790",
+            "candidate": "8ebc736021383f14f0eecdcd7e6432f2acda997f552f09c9f9c75fdbfc8848d9",
+            "comparison": {
+              "appearance": "BLOCKED",
+              "camera": "SAME",
+              "geometry": "SAME"
+            },
+            "delivery": "BLOCKED",
+            "finalRender": "NOT_RUN",
+            "importFidelity": "NOT_RUN",
+            "manifest": "9d8eb6385a4546d692ec3102d38d13e6cb19e50edc4cba1bdffb6bf290a71370",
+            "old": {
+              "appearance": "BLOCKED",
+              "camera": "SAME",
+              "geometry": "SAME"
+            },
+            "profile": "6b6e15fb6da881b729a1ce41cea4afa61b3142930d0a8b06c21d7a50ac51f4d0"
+          }
+        },
+        {
+          "expected": {
+            "appearance": "BLOCKED",
+            "camera": "BLOCKED",
+            "geometry": "BLOCKED"
+          },
+          "id": "M22b",
+          "report": {
+            "additional_drift": [],
+            "baseline": "164975366aa3fc1fafc409d409a1559fc4477d6a37fff15215a4d2d935bee790",
+            "candidate": "dd5fd36ad076adee2d09798fc80e028fbd6e2bc72f750399ed57e8a583a89265",
+            "comparison": {
+              "appearance": "BLOCKED",
+              "camera": "BLOCKED",
+              "geometry": "BLOCKED"
+            },
+            "delivery": "BLOCKED",
+            "finalRender": "NOT_RUN",
+            "importFidelity": "NOT_RUN",
+            "manifest": "9d8eb6385a4546d692ec3102d38d13e6cb19e50edc4cba1bdffb6bf290a71370",
+            "old": {
+              "appearance": "BLOCKED",
+              "camera": "BLOCKED",
+              "geometry": "BLOCKED"
+            },
+            "profile": "6b6e15fb6da881b729a1ce41cea4afa61b3142930d0a8b06c21d7a50ac51f4d0"
+          }
+        },
+        {
+          "expected": {
+            "appearance": "BLOCKED",
+            "camera": "BLOCKED",
+            "geometry": "BLOCKED"
+          },
+          "id": "M23",
+          "report": {
+            "additional_drift": [],
+            "baseline": "164975366aa3fc1fafc409d409a1559fc4477d6a37fff15215a4d2d935bee790",
+            "candidate": "62d5ba0a5c27091771e8a8497a951cabba2243e8811de08de44243e89eeb868b",
+            "comparison": {
+              "appearance": "BLOCKED",
+              "camera": "BLOCKED",
+              "geometry": "BLOCKED"
+            },
+            "delivery": "BLOCKED",
+            "finalRender": "NOT_RUN",
+            "importFidelity": "NOT_RUN",
+            "manifest": "9d8eb6385a4546d692ec3102d38d13e6cb19e50edc4cba1bdffb6bf290a71370",
+            "old": {
+              "appearance": "BLOCKED",
+              "camera": "BLOCKED",
+              "geometry": "BLOCKED"
+            },
+            "profile": "6b6e15fb6da881b729a1ce41cea4afa61b3142930d0a8b06c21d7a50ac51f4d0"
+          }
+        },
+        {
+          "expected": {
+            "appearance": "BLOCKED",
+            "camera": "BLOCKED",
+            "geometry": "BLOCKED"
+          },
+          "id": "M24",
+          "report": {
+            "additional_drift": [],
+            "baseline": "164975366aa3fc1fafc409d409a1559fc4477d6a37fff15215a4d2d935bee790",
+            "candidate": "2f1765b32ccb7a02281589e85d4c9d7e74397628cbf20eccf64ec0e96bbbc9c3",
+            "comparison": {
+              "appearance": "BLOCKED",
+              "camera": "BLOCKED",
+              "geometry": "BLOCKED"
+            },
+            "delivery": "BLOCKED",
+            "finalRender": "NOT_RUN",
+            "importFidelity": "NOT_RUN",
+            "manifest": "9d8eb6385a4546d692ec3102d38d13e6cb19e50edc4cba1bdffb6bf290a71370",
+            "old": {
+              "appearance": "BLOCKED",
+              "camera": "BLOCKED",
+              "geometry": "BLOCKED"
+            },
+            "profile": "6b6e15fb6da881b729a1ce41cea4afa61b3142930d0a8b06c21d7a50ac51f4d0"
+          }
+        }
+      ]
+    },
+    "ifc": {
+      "dimensions": {
+        "appearance": {
+          "FN": 0,
+          "FNR": 0.0,
+          "FP": 0,
+          "FPR": 0.0,
+          "TN": 3,
+          "TP": 1,
+          "blocked": 1,
+          "unknownDecided": 0
+        },
+        "camera": {
+          "FN": 0,
+          "FNR": null,
+          "FP": 0,
+          "FPR": null,
+          "TN": 0,
+          "TP": 0,
+          "blocked": 5,
+          "unknownDecided": 0
+        },
+        "geometry": {
+          "FN": 0,
+          "FNR": 0.0,
+          "FP": 0,
+          "FPR": 0.0,
+          "TN": 2,
+          "TP": 2,
+          "blocked": 1,
+          "unknownDecided": 0
+        }
+      },
+      "probes": [
+        {
+          "actual": "SAME",
+          "additional_drift": [],
+          "candidate": "096af532bd963c91a382b2faf64e3cf3c961a31a01440f4a9fd55bda01e70740",
+          "dimension": "geometry",
+          "expected": "SAME",
+          "id": "linear-0",
+          "old": "SAME"
+        },
+        {
+          "actual": "CHANGED",
+          "additional_drift": [
+            [
+              "o66e15a1f52f3c6612b6f",
+              "local"
+            ],
+            [
+              "o66e15a1f52f3c6612b6f",
+              "world"
+            ]
+          ],
+          "candidate": "971ff7fdb82157e43dfa921ae63bf2327c9410c0f1cf076cbb0a1441b83853c1",
+          "dimension": "geometry",
+          "expected": "CHANGED",
+          "id": "linear-1",
+          "old": "SAME"
+        },
+        {
+          "actual": "CHANGED",
+          "additional_drift": [
+            [
+              "o66e15a1f52f3c6612b6f",
+              "local"
+            ],
+            [
+              "o66e15a1f52f3c6612b6f",
+              "world"
+            ]
+          ],
+          "candidate": "b3250255addf2ced5331bf898bc3606c0019a339c9edd329e992bc568986f285",
+          "dimension": "geometry",
+          "expected": "CHANGED",
+          "id": "linear-2",
+          "old": "SAME"
+        },
+        {
+          "actual": "CHANGED",
+          "additional_drift": [],
+          "candidate": "5c701736c95aad7ab782cbc40574ae53eef6eb2f29cce4fc435a2bb4c795a9b7",
+          "dimension": "geometry",
+          "expected": "CHANGED",
+          "id": "linear-3",
+          "old": "CHANGED"
+        },
+        {
+          "actual": "SAME",
+          "additional_drift": [],
+          "candidate": "a095fe9ba0037173359b1b0b918489af3a9482a549616a80ab0fce50722b9d03",
+          "dimension": "geometry",
+          "expected": "SAME",
+          "id": "translation-0",
+          "old": "SAME"
+        },
+        {
+          "actual": "CHANGED",
+          "additional_drift": [
+            [
+              "o66e15a1f52f3c6612b6f",
+              "local"
+            ],
+            [
+              "o66e15a1f52f3c6612b6f",
+              "world"
+            ]
+          ],
+          "candidate": "f828a1890268e190ea1906020785c622f2c2857fb988b579e0c9b8f9249e3731",
+          "dimension": "geometry",
+          "expected": "CHANGED",
+          "id": "translation-1",
+          "old": "SAME"
+        },
+        {
+          "actual": "CHANGED",
+          "additional_drift": [],
+          "candidate": "b5c0fcdfb8e65aca9985408d19d8999121f46cbe66a5c2c701761db32279b983",
+          "dimension": "geometry",
+          "expected": "CHANGED",
+          "id": "translation-2",
+          "old": "CHANGED"
+        },
+        {
+          "actual": "CHANGED",
+          "additional_drift": [],
+          "candidate": "734b4b021466c922c7fb24897cf64d348824a569f207ceeac84585266bf9efb6",
+          "dimension": "geometry",
+          "expected": "CHANGED",
+          "id": "translation-3",
+          "old": "CHANGED"
+        },
+        {
+          "actual": "CHANGED",
+          "additional_drift": [
+            [
+              "m3e2f7822b556dd895e2c27b6ba013fd59addfa553eb050c8669ab56b93d69ccb",
+              "vertices"
+            ]
+          ],
+          "candidate": "b28f4dfcd3978d5e2fe00d1fe3b2a36147f1e3d03501969cb71c9d5f01db6321",
+          "dimension": "geometry",
+          "expected": "CHANGED",
+          "id": "vertex-down",
+          "old": "SAME"
+        },
+        {
+          "actual": "CHANGED",
+          "additional_drift": [
+            [
+              "o66e15a1f52f3c6612b6f",
+              "local"
+            ],
+            [
+              "o66e15a1f52f3c6612b6f",
+              "world"
+            ]
+          ],
+          "candidate": "5f68207fad57fcb9c3356853ab1f1191a9756520209c53fa3f557b1d99f20064",
+          "dimension": "geometry",
+          "expected": "CHANGED",
+          "id": "pose-down",
+          "old": "SAME"
+        },
+        {
+          "actual": "CHANGED",
+          "additional_drift": [
+            [
+              "m3e2f7822b556dd895e2c27b6ba013fd59addfa553eb050c8669ab56b93d69ccb",
+              "vertices"
+            ]
+          ],
+          "candidate": "84b96bf7bc5fdb0148e49c5fcaa0430abcbacb591b26c36b8df8bc01219f9391",
+          "dimension": "geometry",
+          "expected": "CHANGED",
+          "id": "vertex-up",
+          "old": "SAME"
+        },
+        {
+          "actual": "CHANGED",
+          "additional_drift": [
+            [
+              "o66e15a1f52f3c6612b6f",
+              "local"
+            ],
+            [
+              "o66e15a1f52f3c6612b6f",
+              "world"
+            ]
+          ],
+          "candidate": "486ab6020d75a8a9c25c415f67affc395536f7e5f09195f8785361105f21b9d7",
+          "dimension": "geometry",
+          "expected": "CHANGED",
+          "id": "pose-up",
+          "old": "SAME"
+        },
+        {
+          "actual": "SAME",
+          "additional_drift": [],
+          "candidate": "e0820978eb7cd451fce783617cc0aca63f892ebf2241231d528521bdc2e6ca7f",
+          "dimension": "geometry",
+          "expected": "SAME",
+          "id": "signed-zero",
+          "old": "SAME"
+        },
+        {
+          "actual": "BLOCKED",
+          "additional_drift": [],
+          "candidate": "8a8d83cd99991421ac60cc4b15e8ed335d97da4875ef062fe15ac8485a7ac437",
+          "dimension": "geometry",
+          "expected": "BLOCKED",
+          "id": "unknown-vertex",
+          "old": "BLOCKED"
+        },
+        {
+          "actual": "BLOCKED",
+          "additional_drift": [],
+          "candidate": "a095fe9ba0037173359b1b0b918489af3a9482a549616a80ab0fce50722b9d03",
+          "dimension": "camera",
+          "expected": "BLOCKED",
+          "id": "absent-camera",
+          "old": "BLOCKED"
+        }
+      ],
+      "rows": [
+        {
+          "expected": {
+            "appearance": "SAME",
+            "camera": "BLOCKED",
+            "geometry": "SAME"
+          },
+          "id": "IFC-unchanged",
+          "report": {
+            "additional_drift": [],
+            "baseline": "44a250989396bd4130585bb61925fc661ff7a2b8979985cee5af5624aae40410",
+            "candidate": "a095fe9ba0037173359b1b0b918489af3a9482a549616a80ab0fce50722b9d03",
+            "comparison": {
+              "appearance": "SAME",
+              "camera": "BLOCKED",
+              "geometry": "SAME"
+            },
+            "delivery": "BLOCKED",
+            "finalRender": "NOT_RUN",
+            "importFidelity": "NOT_RUN",
+            "manifest": "99b63ed0e99a4ad63b6d0910a5eabe9369ba0376577e7e0129a160d0f9c523ec",
+            "old": {
+              "appearance": "SAME",
+              "camera": "BLOCKED",
+              "geometry": "SAME"
+            },
+            "profile": "6ed738306b756bdfc0563227d8f80ceb532ff7c9a7e923f808d5ffa5c182200c"
+          }
+        },
+        {
+          "expected": {
+            "appearance": "SAME",
+            "camera": "BLOCKED",
+            "geometry": "CHANGED"
+          },
+          "id": "IFC-vertex",
+          "report": {
+            "additional_drift": [],
+            "baseline": "44a250989396bd4130585bb61925fc661ff7a2b8979985cee5af5624aae40410",
+            "candidate": "9838c07601994f6a49c58ca6f61a0af6b3366ca3229da629013ce1848aff724c",
+            "comparison": {
+              "appearance": "SAME",
+              "camera": "BLOCKED",
+              "geometry": "CHANGED"
+            },
+            "delivery": "BLOCKED",
+            "finalRender": "NOT_RUN",
+            "importFidelity": "NOT_RUN",
+            "manifest": "99b63ed0e99a4ad63b6d0910a5eabe9369ba0376577e7e0129a160d0f9c523ec",
+            "old": {
+              "appearance": "SAME",
+              "camera": "BLOCKED",
+              "geometry": "CHANGED"
+            },
+            "profile": "6ed738306b756bdfc0563227d8f80ceb532ff7c9a7e923f808d5ffa5c182200c"
+          }
+        },
+        {
+          "expected": {
+            "appearance": "SAME",
+            "camera": "BLOCKED",
+            "geometry": "CHANGED"
+          },
+          "id": "IFC-identity",
+          "report": {
+            "additional_drift": [],
+            "baseline": "44a250989396bd4130585bb61925fc661ff7a2b8979985cee5af5624aae40410",
+            "candidate": "24fda2398deb50e1748e19ef7afc620435f1635c05517038cd6dbe852d7b41ff",
+            "comparison": {
+              "appearance": "SAME",
+              "camera": "BLOCKED",
+              "geometry": "CHANGED"
+            },
+            "delivery": "BLOCKED",
+            "finalRender": "NOT_RUN",
+            "importFidelity": "NOT_RUN",
+            "manifest": "99b63ed0e99a4ad63b6d0910a5eabe9369ba0376577e7e0129a160d0f9c523ec",
+            "old": {
+              "appearance": "SAME",
+              "camera": "BLOCKED",
+              "geometry": "CHANGED"
+            },
+            "profile": "6ed738306b756bdfc0563227d8f80ceb532ff7c9a7e923f808d5ffa5c182200c"
+          }
+        },
+        {
+          "expected": {
+            "appearance": "CHANGED",
+            "camera": "BLOCKED",
+            "geometry": "SAME"
+          },
+          "id": "IFC-material",
+          "report": {
+            "additional_drift": [],
+            "baseline": "44a250989396bd4130585bb61925fc661ff7a2b8979985cee5af5624aae40410",
+            "candidate": "4f21588716b7a7d9418687435e3fe4ce295d1b521522b38447707fe6651a8c8c",
+            "comparison": {
+              "appearance": "CHANGED",
+              "camera": "BLOCKED",
+              "geometry": "SAME"
+            },
+            "delivery": "BLOCKED",
+            "finalRender": "NOT_RUN",
+            "importFidelity": "NOT_RUN",
+            "manifest": "99b63ed0e99a4ad63b6d0910a5eabe9369ba0376577e7e0129a160d0f9c523ec",
+            "old": {
+              "appearance": "CHANGED",
+              "camera": "BLOCKED",
+              "geometry": "SAME"
+            },
+            "profile": "6ed738306b756bdfc0563227d8f80ceb532ff7c9a7e923f808d5ffa5c182200c"
+          }
+        },
+        {
+          "expected": {
+            "appearance": "BLOCKED",
+            "camera": "BLOCKED",
+            "geometry": "BLOCKED"
+          },
+          "id": "IFC-missing",
+          "report": {
+            "additional_drift": [],
+            "baseline": "44a250989396bd4130585bb61925fc661ff7a2b8979985cee5af5624aae40410",
+            "candidate": "17a2eede270e39962527ff8f0267e2fbfff7b6e13092ca63ffe531b04086cc41",
+            "comparison": {
+              "appearance": "BLOCKED",
+              "camera": "BLOCKED",
+              "geometry": "BLOCKED"
+            },
+            "delivery": "BLOCKED",
+            "finalRender": "NOT_RUN",
+            "importFidelity": "NOT_RUN",
+            "manifest": "99b63ed0e99a4ad63b6d0910a5eabe9369ba0376577e7e0129a160d0f9c523ec",
+            "old": {
+              "appearance": "BLOCKED",
+              "camera": "BLOCKED",
+              "geometry": "BLOCKED"
+            },
+            "profile": "6ed738306b756bdfc0563227d8f80ceb532ff7c9a7e923f808d5ffa5c182200c"
+          }
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "assurance.py": "5141b7f8806d29470cafda534618dfbf3caca4ab0684bf0fd98c1a5077573e50",
+    "campaign.py": "df45a8d35fab11336318b4aa4f9d2c9ccde8256518e593e3645732677199d367",
+    "corpus.py": "0080a46b9a4179432307d2f9d36d2e4778a1c35c4913e1e5cc58dada1b7a7a40",
+    "replay.py": "98bae258311eaebaccd78801c91e9ca7073d977491a7fa54fa4053941d5d0e61"
+  }
+}

@@ -1,6 +1,6 @@
 # MODELLOCK by Echiche · Stage 0 feasibility programme
 
-**Current decision · 28 December 2026.** [Prompt 10 exit review](exit-review.md) recommends HOLD after local trials. The checkpoint and proposed work below preserve the original pre-trial plan.
+**Current decision · 28 December 2026.** [R1 remediation and Prompt 10 rerun](remediation.md) retains HOLD. The [first review](exit-review.md) and the pre-trial plan below remain historical snapshots.
 
 **Planning checkpoint · 27 December 2026 · baseline 3c9086e.** [Prompt 05](../../prompts/05-stage-0-program-plan.md) asks whether a controlled Mode A workflow can preserve an imported model and locked view through a reversible appearance edit and produce a credible still at a measurable cost. The answer is open. All trials are NOT_RUN. Stage 0 exit and Stage 1 entry are **BLOCKED**.
 

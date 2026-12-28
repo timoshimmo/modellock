@@ -1,0 +1,71 @@
+{
+  "scope": "R1 E02 synthetic only",
+  "worker_sha256": "3d66fe89f8badf0a8dbd863c5cf4bafa71d954cdb8efa2db227ec9b915e21192",
+  "probe_sha256": "49cf5cf417412bc35e3eb89304c30e5d9dc92558390a7dc01d264542175460b1",
+  "python": "3.12.14",
+  "scanner": {
+    "decisions": {
+      "fresh": "NO_MARKER",
+      "boundary": "HOLD_FRESHNESS",
+      "expired": "HOLD_FRESHNESS",
+      "future": "HOLD_FRESHNESS",
+      "unknown": "HOLD_FRESHNESS",
+      "marker": "HOLD_MARKER"
+    },
+    "version": "4.5.4",
+    "rule_sha256": "d0a328d8f4202f97685f57a8b71f38a7d4ac2a3cfb392f73cb68268028892b5c",
+    "synthetic_max_age_s": 60,
+    "staged": [
+      "fresh.admitted"
+    ]
+  },
+  "file_cap": {
+    "ceiling_bytes": 1024,
+    "attempted_bytes": 1025,
+    "retained_bytes": 1024,
+    "termination": "SIGXFSZ"
+  },
+  "group": {
+    "wall_timeout_after_ready_s": 0.1,
+    "exit_codes": [
+      -9,
+      -9
+    ]
+  },
+  "filesystem": {
+    "same_uid": true,
+    "read": true,
+    "write": true,
+    "limits": {
+      "AS": [
+        6442450944,
+        6442450944
+      ],
+      "CPU": [
+        30,
+        30
+      ],
+      "FSIZE": [
+        8388608,
+        8388608
+      ],
+      "NOFILE": [
+        256,
+        256
+      ],
+      "NPROC": [
+        512,
+        512
+      ],
+      "CORE": [
+        0,
+        0
+      ]
+    },
+    "sentinel_changed": true,
+    "status": "FAIL"
+  },
+  "scratch_files_before_cleanup": 5,
+  "scratch_removed": true,
+  "disposition": "BLOCKED"
+}
