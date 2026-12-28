@@ -1,0 +1,899 @@
+{
+  "$defs": {
+    "Asset": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Sha256"
+        },
+        "state": {
+          "enum": [
+            "missing",
+            "local"
+          ],
+          "title": "State",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "sha256",
+        "state"
+      ],
+      "title": "Asset",
+      "type": "object"
+    },
+    "Baseline": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "previous": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Previous"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "title": "Baseline",
+      "type": "object"
+    },
+    "Camera": {
+      "additionalProperties": false,
+      "properties": {
+        "objectId": {
+          "minLength": 1,
+          "title": "Objectid",
+          "type": "string"
+        },
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "PERSP",
+            "ORTHO"
+          ],
+          "title": "Type",
+          "type": "string"
+        },
+        "lens": {
+          "title": "Lens",
+          "type": "number"
+        },
+        "sensor_width": {
+          "title": "Sensor Width",
+          "type": "number"
+        },
+        "clip_start": {
+          "title": "Clip Start",
+          "type": "number"
+        },
+        "clip_end": {
+          "title": "Clip End",
+          "type": "number"
+        },
+        "shift_x": {
+          "title": "Shift X",
+          "type": "number"
+        },
+        "shift_y": {
+          "title": "Shift Y",
+          "type": "number"
+        },
+        "framing": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Framing"
+        }
+      },
+      "required": [
+        "objectId",
+        "name",
+        "type",
+        "lens",
+        "sensor_width",
+        "clip_start",
+        "clip_end",
+        "shift_x",
+        "shift_y"
+      ],
+      "title": "Camera",
+      "type": "object"
+    },
+    "Environment": {
+      "additionalProperties": false,
+      "properties": {
+        "rgb": {
+          "anyOf": [
+            {
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Rgb"
+        }
+      },
+      "required": [
+        "rgb"
+      ],
+      "title": "Environment",
+      "type": "object"
+    },
+    "Frame": {
+      "additionalProperties": false,
+      "properties": {
+        "unit": {
+          "const": "m",
+          "title": "Unit",
+          "type": "string"
+        },
+        "up": {
+          "const": "Z",
+          "title": "Up",
+          "type": "string"
+        },
+        "handedness": {
+          "const": "right",
+          "title": "Handedness",
+          "type": "string"
+        },
+        "origin": {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Origin",
+          "type": "array"
+        },
+        "adapterToWorld": {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 16,
+          "minItems": 16,
+          "title": "Adaptertoworld",
+          "type": "array"
+        },
+        "worldToAdapter": {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 16,
+          "minItems": 16,
+          "title": "Worldtoadapter",
+          "type": "array"
+        }
+      },
+      "required": [
+        "unit",
+        "up",
+        "handedness",
+        "origin",
+        "adapterToWorld",
+        "worldToAdapter"
+      ],
+      "title": "Frame",
+      "type": "object"
+    },
+    "JsonValue": {},
+    "Light": {
+      "additionalProperties": false,
+      "properties": {
+        "objectId": {
+          "minLength": 1,
+          "title": "Objectid",
+          "type": "string"
+        },
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "type": {
+          "minLength": 1,
+          "title": "Type",
+          "type": "string"
+        },
+        "power_W": {
+          "title": "Power W",
+          "type": "number"
+        },
+        "color": {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Color",
+          "type": "array"
+        }
+      },
+      "required": [
+        "objectId",
+        "name",
+        "type",
+        "power_W",
+        "color"
+      ],
+      "title": "Light",
+      "type": "object"
+    },
+    "Material": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "rgb": {
+          "anyOf": [
+            {
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rgb"
+        },
+        "roughness": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Roughness"
+        },
+        "metallic": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Metallic"
+        },
+        "texture": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Texture"
+        }
+      },
+      "required": [
+        "name",
+        "id"
+      ],
+      "title": "Material",
+      "type": "object"
+    },
+    "Mesh": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "vertices": {
+          "items": {
+            "maxItems": 3,
+            "minItems": 3,
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "type": "array"
+          },
+          "title": "Vertices",
+          "type": "array"
+        },
+        "faces": {
+          "items": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array"
+          },
+          "title": "Faces",
+          "type": "array"
+        },
+        "uv": {
+          "default": [],
+          "items": {
+            "items": {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            "type": "array"
+          },
+          "title": "Uv",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "vertices",
+        "faces"
+      ],
+      "title": "Mesh",
+      "type": "object"
+    },
+    "Object": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "sourceId": {
+          "minLength": 1,
+          "title": "Sourceid",
+          "type": "string"
+        },
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "GROUP",
+            "STOREY",
+            "MESH",
+            "CAMERA",
+            "LIGHT",
+            "OPAQUE"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "parent": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Parent"
+        },
+        "mesh": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mesh"
+        },
+        "local": {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 16,
+          "minItems": 16,
+          "title": "Local",
+          "type": "array"
+        },
+        "world": {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 16,
+          "minItems": 16,
+          "title": "World",
+          "type": "array"
+        },
+        "visible": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Visible"
+        },
+        "materials": {
+          "default": [],
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Materials",
+          "type": "array"
+        },
+        "faceSlots": {
+          "default": [],
+          "items": {
+            "type": "integer"
+          },
+          "title": "Faceslots",
+          "type": "array"
+        },
+        "metadata": {
+          "additionalProperties": {
+            "$ref": "#/$defs/JsonValue"
+          },
+          "title": "Metadata",
+          "type": "object"
+        }
+      },
+      "required": [
+        "id",
+        "sourceId",
+        "name",
+        "kind",
+        "parent",
+        "local",
+        "world",
+        "visible",
+        "metadata"
+      ],
+      "title": "Object",
+      "type": "object"
+    },
+    "Project": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "title": "Project",
+      "type": "object"
+    },
+    "Run": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "adapter": {
+          "minLength": 1,
+          "title": "Adapter",
+          "type": "string"
+        },
+        "settings": {
+          "additionalProperties": {
+            "$ref": "#/$defs/JsonValue"
+          },
+          "title": "Settings",
+          "type": "object"
+        },
+        "eligibility": {
+          "const": "BLOCKED",
+          "title": "Eligibility",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "adapter",
+        "settings",
+        "eligibility"
+      ],
+      "title": "Run",
+      "type": "object"
+    },
+    "Scene": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "objects": {
+          "items": {
+            "$ref": "#/$defs/Object"
+          },
+          "title": "Objects",
+          "type": "array"
+        },
+        "meshes": {
+          "items": {
+            "$ref": "#/$defs/Mesh"
+          },
+          "title": "Meshes",
+          "type": "array"
+        },
+        "materials": {
+          "items": {
+            "$ref": "#/$defs/Material"
+          },
+          "title": "Materials",
+          "type": "array"
+        },
+        "assets": {
+          "items": {
+            "$ref": "#/$defs/Asset"
+          },
+          "title": "Assets",
+          "type": "array"
+        },
+        "cameras": {
+          "items": {
+            "$ref": "#/$defs/Camera"
+          },
+          "title": "Cameras",
+          "type": "array"
+        },
+        "activeCamera": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Activecamera"
+        },
+        "lights": {
+          "items": {
+            "$ref": "#/$defs/Light"
+          },
+          "title": "Lights",
+          "type": "array"
+        },
+        "environment": {
+          "$ref": "#/$defs/Environment"
+        },
+        "variants": {
+          "items": {
+            "$ref": "#/$defs/Variant"
+          },
+          "title": "Variants",
+          "type": "array"
+        },
+        "warnings": {
+          "items": {
+            "$ref": "#/$defs/WarningRecord"
+          },
+          "title": "Warnings",
+          "type": "array"
+        }
+      },
+      "required": [
+        "name",
+        "objects",
+        "meshes",
+        "materials",
+        "assets",
+        "cameras",
+        "activeCamera",
+        "lights",
+        "environment",
+        "variants",
+        "warnings"
+      ],
+      "title": "Scene",
+      "type": "object"
+    },
+    "Source": {
+      "additionalProperties": false,
+      "properties": {
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "format": {
+          "enum": [
+            "IFC4",
+            "FBX7400"
+          ],
+          "title": "Format",
+          "type": "string"
+        },
+        "fixture": {
+          "minLength": 1,
+          "title": "Fixture",
+          "type": "string"
+        },
+        "metadata": {
+          "additionalProperties": {
+            "$ref": "#/$defs/JsonValue"
+          },
+          "title": "Metadata",
+          "type": "object"
+        }
+      },
+      "required": [
+        "sha256",
+        "format",
+        "fixture",
+        "metadata"
+      ],
+      "title": "Source",
+      "type": "object"
+    },
+    "Variant": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "layer",
+            "take",
+            "configuration"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "members": {
+          "anyOf": [
+            {
+              "items": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Members"
+        }
+      },
+      "required": [
+        "name",
+        "kind",
+        "members"
+      ],
+      "title": "Variant",
+      "type": "object"
+    },
+    "WarningRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "minLength": 1,
+          "title": "Code",
+          "type": "string"
+        },
+        "message": {
+          "minLength": 1,
+          "title": "Message",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "title": "WarningRecord",
+      "type": "object"
+    },
+    "Override": {
+      "additionalProperties": false,
+      "properties": {
+        "baseline": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Baseline",
+          "type": "string"
+        },
+        "parent": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Parent",
+          "type": "string"
+        },
+        "target": {
+          "minLength": 1,
+          "title": "Target",
+          "type": "string"
+        },
+        "tint": {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Tint",
+          "type": "array"
+        },
+        "approvalRef": {
+          "minLength": 1,
+          "title": "Approvalref",
+          "type": "string"
+        }
+      },
+      "required": [
+        "baseline",
+        "parent",
+        "target",
+        "tint",
+        "approvalRef"
+      ],
+      "title": "Override",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "frame": {
+      "$ref": "#/$defs/Frame"
+    },
+    "schemaVersion": {
+      "const": "0.7.0",
+      "title": "Schemaversion",
+      "type": "string"
+    },
+    "project": {
+      "$ref": "#/$defs/Project"
+    },
+    "source": {
+      "$ref": "#/$defs/Source"
+    },
+    "run": {
+      "$ref": "#/$defs/Run"
+    },
+    "scene": {
+      "$ref": "#/$defs/Scene"
+    },
+    "baseline": {
+      "$ref": "#/$defs/Baseline"
+    }
+  },
+  "required": [
+    "frame",
+    "schemaVersion",
+    "project",
+    "source",
+    "run",
+    "scene",
+    "baseline"
+  ],
+  "title": "Snapshot",
+  "type": "object"
+}

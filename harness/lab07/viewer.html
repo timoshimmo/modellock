@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>MODELLOCK · Scene inspector</title>
+<style>
+/* Provisional Datum study colours, docs/design/prototype/concept-tokens.css */
+*{box-sizing:border-box}
+body{margin:0;color:#101928;font:15px Arial,sans-serif;--line:1px solid #d6dae0;--blue:#144dd4}
+header,nav,.bar,.toolbar{display:flex;align-items:center;gap:12px}
+header{background:#101928;color:white;padding:0 24px;height:64px}
+strong{letter-spacing:.08em}header span{color:#dce7ff}
+header small{margin-left:auto}small,label,.tag{font:12px monospace;letter-spacing:.065em;text-transform:uppercase}
+nav{padding:14px 24px;border-bottom:var(--line);justify-content:space-between;flex-wrap:wrap}
+h1,h2,p{margin:0}h1{font-size:21px;letter-spacing:-.035em}h2{font-size:16px}
+main{display:grid;grid-template-columns:225px minmax(0,1fr) 300px;min-height:calc(100dvh - 137px)}
+aside{padding:22px 16px;min-width:0;overflow-wrap:anywhere}
+.bar{justify-content:space-between;margin-bottom:16px}
+button,select{font:inherit;border:var(--line);background:white;border-radius:4px;padding:0 12px;min-height:44px;color:inherit;cursor:pointer}
+button:hover,select:hover{background:#eef1f5}
+button:focus-visible,select:focus-visible,summary:focus-visible,canvas:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
+#tree button{display:flex;align-items:center;width:100%;gap:10px;border:none;text-align:left}
+#tree button:before{content:"◇";font-size:20px}#tree [aria-pressed=true]{background:#dce7ff;color:var(--blue);font-weight:bold}
+#tree [aria-pressed=true]:before{content:"◆"}
+section{display:flex;flex-direction:column;background:#eef1f5;border-inline:var(--line);min-height:520px}
+#stage{position:relative;flex:1}
+canvas{width:100%;height:100%;display:block;position:absolute;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+.tag{position:absolute;top:20px;left:18px;color:#465467;pointer-events:none}
+.toolbar{justify-content:center;padding:16px 4px;gap:5px}
+.toolbar button{font-size:18px;min-width:44px;padding:0 6px}
+#reset{font-size:14px}section p{text-align:center;padding:0 0 18px}
+#selection{font-weight:bold;color:var(--blue);font-size:24px;padding:5px 0 16px}
+dl{margin:0}dt{font-size:13px;color:#465467;margin-top:12px}dd{margin:4px 0;font:13px/1.45 monospace}
+details{margin-top:20px;border-top:var(--line);padding-top:12px}
+summary{cursor:pointer;color:#734100;font-weight:bold;padding:10px 0}
+details p{padding:7px 0;font-size:13px;line-height:1.4}
+#note{color:#465467;font-size:13px;line-height:1.55}
+#message{padding:20px}
+[hidden]{display:none!important}
+@media(max-width:950px){
+main{grid-template-columns:1fr 1fr}
+section{grid-row:1;grid-column:1/-1;height:50vh;min-height:365px}
+aside{padding:16px 10px}header,nav{padding-inline:12px}header span,label{display:none}
+h1{font-size:17px}select{max-width:145px;padding:0 5px}
+header{height:48px}nav{padding-block:8px}
+.toolbar{padding:7px 0}section p{padding-bottom:10px}
+#tree button{font-size:14px;padding-right:0;gap:5px}
+#selection{font-size:20px}
+}
+</style>
+<header><strong>MODELLOCK</strong><span> / Scene inspector</span><small>Lab · Read only</small></header>
+<div id="message" role="status">Loading scene…</div>
+<div id="app" hidden>
+<nav><h1>FX02 / Interior</h1><div><label for="view">View </label>
+<select aria-label="Inspection view" id="view"><option value="">Orbit</option></select></div></nav>
+<main>
+<aside><div class="bar"><h2>Hierarchy</h2><small id="count"></small></div><div id="tree"></div></aside>
+<section aria-label="Inspection controls">
+<div id="stage"><canvas tabindex="0" aria-label="Inspect the model with arrow keys or the controls below. Select an object in the hierarchy."></canvas><div class="tag" id="pose"></div></div>
+<div class="toolbar">
+<button aria-label="Orbit left" id="left">←</button><button aria-label="Orbit right" id="right">→</button>
+<button aria-label="Tilt up" id="up">↑</button><button aria-label="Tilt down" id="down">↓</button>
+<button id="reset">Fit</button><button aria-label="Zoom out" id="less">−</button><button aria-label="Zoom in" id="more">+</button>
+</div><p id="note">Drag to orbit · Select a mesh or use the hierarchy</p>
+</section>
+<aside><div class="bar"><h2>Inspector</h2></div>
+<div id="selection" aria-live="polite"></div><dl id="info"></dl>
+<details open><summary id="warnings"></summary><div id="issues"></div></details>
+<details><summary>Scene identity</summary><dl id="identity"></dl></details>
+</aside>
+</main></div>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+function add(parent,tag,text){
+  const el=document.createElement(tag);el.textContent=text;parent.append(el);return el;
+}
+function field(container,label,value){
+  add(container,"dt",label);add(container,"dd",value ?? "Unknown");
+}
+const mul=(m,p)=>[0,4,8].map(i=>m[i]*p[0]+m[i+1]*p[1]+m[i+2]*p[2]+m[i+3]);
+const dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0);
+const sub=(a,b)=>a.map((x,i)=>x-b[i]);
+const fmt=v=>v.map(n=>n.toFixed(3)).join(" / ");
+function start(data){
+  if(data.schemaVersion!=="0.7.0") throw Error("Unknown scene schema");
+  const scene=data.scene, objects=scene.objects, view=$("view");
+  const object=id=>objects.find(o=>o.id===id);
+  const meshes=objects.filter(o=>o.mesh&&o.visible).map(o=>{
+    const mesh=scene.meshes.find(m=>m.id===o.mesh);
+    return {o,points:mesh.vertices.map(p=>mul(o.world,p)),faces:mesh.faces};
+  });
+  const points=meshes.flatMap(m=>m.points);
+  const bounds=ps=>[0,1,2].map(i=>[Math.min(...ps.map(p=>p[i])),Math.max(...ps.map(p=>p[i]))]);
+  const box=bounds(points), centre=box.map(([a,b])=>(a+b)/2);
+  if(!points.length)throw Error("No visible mesh");
+  const canvas=document.querySelector("canvas"),ctx=canvas.getContext("2d");
+  let selected=meshes.find(m=>m.o.name==="UnitA")?.o||meshes[0].o;
+  let yaw=2.55,pitch=.55,zoom=1,hits;
+  const buttons=new Map();
+  function select(o){
+    selected=o;
+    for(const [obj,b] of buttons)b.setAttribute("aria-pressed",String(o===obj));
+    $("selection").textContent=o.name;
+    const info=$("info");info.replaceChildren();
+    field(info,"Type",o.kind);
+    field(info,"Source ID",o.sourceId);
+    field(info,"World XYZ · m",fmt(mul(o.world,[0,0,0])));
+    const mesh=meshes.find(m=>m.o===o);
+    if(mesh){
+      field(info,"Envelope XYZ · m",fmt(bounds(mesh.points).map(([a,b])=>b-a)));
+      field(info,"Vertices / faces",mesh.points.length+" / "+mesh.faces.length);
+      field(info,"Mesh occurrences",objects.filter(x=>x.mesh===o.mesh).length);
+    }
+    field(info,"Schema · revision",data.schemaVersion+" · "+data.baseline.id.slice(0,8));
+    $("identity").replaceChildren();
+    field($("identity"),"Scene",scene.name);
+    field($("identity"),"Baseline revision",data.baseline.id);
+    field($("identity"),"Occurrence",o.id);
+    draw();
+  }
+  function branch(parent,depth){
+    for(const o of objects.filter(x=>x.parent===parent)){
+      const b=add($("tree"),"button",o.name);
+      b.setAttribute("aria-label",o.name);b.style.paddingLeft=8+depth*12+"px";b.onclick=()=>select(o);buttons.set(o,b);
+      branch(o.id,depth+1);
+    }
+  }
+  branch(null,0);
+  $("count").textContent=objects.length;
+  $("warnings").textContent="Warnings ("+scene.warnings.length+")";
+  for(const w of scene.warnings)add($("issues"),"p",w.code+" · "+w.message);
+  for(const c of scene.cameras)view.add(new Option("Camera · "+c.name,c.objectId));
+  // Small, convex-faced FX02 fixture only. Software depth and picking buffers
+  // avoid GPU dependencies. No camera or mesh is written back to the snapshot.
+  function draw(){
+    const W=canvas.width=canvas.clientWidth*2,H=canvas.height=canvas.clientHeight*2;
+    if(!W||!H)return;
+    const cam=object(view.value),m=cam?.world;
+    const camera=scene.cameras.find(c=>c.objectId===view.value);
+    const focal=camera?.lens/camera?.sensor_width || 1.17;
+    const c=Math.cos(yaw),s=Math.sin(yaw),t=Math.sin(pitch),u=Math.cos(pitch);
+    const axis=i=>[m[i],m[i+4],m[i+8]];
+    const right=m?axis(0):[c,-s,0],up=m?axis(1):[s*t,c*t,u],eye=m?axis(2):[s*u,c*u,-t];
+    const origin=m?mul(m,[0,0,0]):centre;
+    const coords=p=>{
+      const d=sub(p,origin);
+      return [dot(d,right),dot(d,up),dot(d,eye)];
+    };
+    const [X,Y]=bounds(points.map(coords));
+    const scale=zoom*.78*Math.min(W/(X[1]-X[0]),H/(Y[1]-Y[0]));
+    function project(p){
+      const [x,y,z]=coords(p);
+      const k=m?W*focal/Math.max(.01,-z):scale;
+      return [W/2+x*k,H/2-y*k,m?1/Math.max(.01,-z):-z];
+    }
+    $("pose").textContent=m?"Camera pose · approximate framing":
+      "Orbit "+Math.round(yaw*180/Math.PI)+"° / "+Math.round(pitch*180/Math.PI)+"° · Z up";
+    ctx.lineWidth=1;ctx.strokeStyle="#ccd3df";
+    if(!m)for(let i=-15;i<=15;i++){
+      for(const flip of [false,true]){
+        ctx.beginPath();
+        for(const j of [-15,15]){
+          const [x,y]=project([centre[0]+(flip?j:i),centre[1]+(flip?i:j),box[2][0]]);
+          ctx.lineTo(x,y);
+        }ctx.stroke();
+      }
+    }
+    const image=ctx.getImageData(0,0,W,H),rgba=image.data;
+    const zbuf=new Float32Array(W*H).fill(-Infinity);
+    hits=new Uint16Array(W*H);
+    function triangle([x,y,z],[a,b,d],[e,f,g],color,id){
+      const det=(b-f)*(x-e)+(e-a)*(y-f);
+      if(!det)return;
+      for(let j=Math.max(0,Math.ceil(Math.min(y,b,f)));j<=Math.min(H-1,Math.max(y,b,f));j++)
+        for(let i=Math.max(0,Math.ceil(Math.min(x,a,e)));i<=Math.min(W-1,Math.max(x,a,e));i++){
+          const r=((b-f)*(i-e)+(e-a)*(j-f))/det;
+          const q=((f-y)*(i-e)+(x-e)*(j-f))/det;
+          const k=j*W+i,h=r*z+q*d+(1-r-q)*g;
+          if(r<0||q<0||r+q>1||h<=zbuf[k])continue;
+          zbuf[k]=h;hits[k]=id;rgba.set(color,k*4);
+        }
+    }
+    meshes.forEach(({o,points,faces},i)=>{
+      const p=points.map(project);
+      faces.forEach(face=>{
+        const a=sub(points[face[1]],points[face[0]]),b=sub(points[face[2]],points[face[0]]);
+        const normal=[0,1,2].map(k=>a[(k+1)%3]*b[(k+2)%3]-a[(k+2)%3]*b[(k+1)%3]);
+        const light=.54+.46*Math.abs(dot(normal,[.23,.53,.82]))/Math.hypot(...normal);
+        const color=(o===selected?[45,111,255]:[255,255,255]).map(v=>v*light).concat(255);
+        for(let j=1;j<face.length-1;j++)triangle(p[face[0]],p[face[j]],p[face[j+1]],color,i+1);
+      });
+    });
+    for(let k=0;k<hits.length;k++)if(hits[k]&&(hits[k]!==hits[k-1]||hits[k]!==hits[k-W]))rgba.set([70,84,103,255],k*4);
+    ctx.putImageData(image,0,0);
+  }
+  function orbit(a,b,k=1){
+    view.value="";yaw+=a;pitch=Math.max(-1.45,Math.min(1.45,pitch+b));
+    zoom=Math.max(.45,Math.min(2,zoom*k));draw();
+  }
+  view.onchange=()=>view.value?select(object(view.value)):draw();
+  $("left").onclick=()=>orbit(-.25,0);$("right").onclick=()=>orbit(.25,0);
+  $("up").onclick=()=>orbit(0,.2);$("down").onclick=()=>orbit(0,-.2);
+  $("less").onclick=()=>orbit(0,0,.8);$("more").onclick=()=>orbit(0,0,1.25);
+  $("reset").onclick=()=>{yaw=2.55;pitch=.55;zoom=1;orbit(0,0)};
+  canvas.onkeydown=e=>{
+    const action={ArrowLeft:"left",ArrowRight:"right",ArrowUp:"up",ArrowDown:"down"}[e.key];
+    if(action){e.preventDefault();$(action).click()}
+  };
+  let drag;
+  canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,false]};
+  canvas.onpointermove=e=>{
+    if(!drag)return;
+    const x=e.clientX-drag[0],y=e.clientY-drag[1];
+    if(Math.hypot(x,y)>3){drag=[e.clientX,e.clientY,true];orbit(x*.009,y*.009)}
+  };
+  canvas.onpointercancel=()=>drag=null;
+  canvas.onpointerup=e=>{
+    if(drag&&!drag[2]){
+      const i=hits[Math.floor(e.offsetY*2)*canvas.width+Math.floor(e.offsetX*2)];
+      if(i)select(meshes[i-1].o);
+    }drag=null;
+  };
+  $("message").hidden=true;$("app").hidden=false;
+  select(selected);new ResizeObserver(draw).observe(canvas);
+}
+fetch('scene.json').then(r=>r.json()).then(start).catch(()=>{
+  $("app").hidden=true;$("message").hidden=false;
+  $("message").textContent="Scene unavailable or incompatible. ";
+  add($("message"),"button","Retry").onclick=()=>location.reload();
+});
+</script></html>

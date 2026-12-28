@@ -1,0 +1,189 @@
+{
+  "python": "3.12.14",
+  "system": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "usd_core": "26.11",
+  "scene.json": {
+    "input_sha256": "b2a7e8de072425f2b55ceaea14bea63deb1de482efd81e5fd1653b70c7862c30",
+    "baseline": "61f8ec6c5f1733e367ff2b805a2347c01c48fb1f2cba6f807c161b7b55e44679",
+    "schema": "0.7.0",
+    "inventory": {
+      "objects": 10,
+      "meshes": 1,
+      "materials": 3,
+      "assets": 1,
+      "cameras": 1,
+      "lights": 1,
+      "variants": 1,
+      "warnings": 4
+    },
+    "internal": {
+      "load_query_ms": [
+        0.228366,
+        0.294335,
+        0.201918,
+        0.139794,
+        0.136313,
+        0.132288,
+        0.150057
+      ],
+      "median_ms": 0.150057,
+      "process_peak_kib": 13040,
+      "graph_digest": "3bad978480fca3b09c788cb6f699a662c1b16d08c78b10ffd3fea59c6bf55b74",
+      "bytes": 9000,
+      "authority": {
+        "exact_attributes_and_topology": true,
+        "occurrence_count": 10,
+        "vertices": 48,
+        "moved_vertices": 0,
+        "max_world_error_m": 0.0,
+        "rms_world_error_m": 0.0
+      }
+    },
+    "usd": {
+      "load_query_ms": [
+        61.763882,
+        3.086037,
+        3.949903,
+        3.30408,
+        3.411456,
+        4.626119,
+        2.889456
+      ],
+      "median_ms": 3.411456,
+      "process_peak_kib": 107932,
+      "graph_digest": null,
+      "bytes": 4970,
+      "projection": {
+        "exact_attributes_and_topology": true,
+        "occurrence_count": 10,
+        "vertices": 48,
+        "moved_vertices": 0,
+        "max_world_error_m": 0.0,
+        "rms_world_error_m": 0.0
+      }
+    },
+    "hybrid": {
+      "load_query_ms": [
+        69.058578,
+        6.553196,
+        5.524938,
+        5.752691,
+        5.051937,
+        4.590916,
+        3.579003
+      ],
+      "median_ms": 5.524938,
+      "process_peak_kib": 107500,
+      "graph_digest": "3bad978480fca3b09c788cb6f699a662c1b16d08c78b10ffd3fea59c6bf55b74",
+      "bytes": 13970,
+      "authority": {
+        "exact_attributes_and_topology": true,
+        "occurrence_count": 10,
+        "vertices": 48,
+        "moved_vertices": 0,
+        "max_world_error_m": 0.0,
+        "rms_world_error_m": 0.0
+      },
+      "projection": {
+        "exact_attributes_and_topology": true,
+        "occurrence_count": 10,
+        "vertices": 48,
+        "moved_vertices": 0,
+        "max_world_error_m": 0.0,
+        "rms_world_error_m": 0.0
+      }
+    }
+  },
+  "ifc.json": {
+    "input_sha256": "1dc1854af1ca1bbb293c9be550cfb4bd82b249fd71eb2c6723e43b2d59c4c00a",
+    "baseline": "44a250989396bd4130585bb61925fc661ff7a2b8979985cee5af5624aae40410",
+    "schema": "0.7.0",
+    "inventory": {
+      "objects": 6,
+      "meshes": 2,
+      "materials": 1,
+      "assets": 0,
+      "cameras": 0,
+      "lights": 0,
+      "variants": 0,
+      "warnings": 4
+    },
+    "internal": {
+      "load_query_ms": [
+        0.148384,
+        0.11738,
+        0.123731,
+        0.080494,
+        0.073243,
+        0.068966,
+        0.067126
+      ],
+      "median_ms": 0.080494,
+      "process_peak_kib": 13008,
+      "graph_digest": "a095fe9ba0037173359b1b0b918489af3a9482a549616a80ab0fce50722b9d03",
+      "bytes": 4901,
+      "authority": {
+        "exact_attributes_and_topology": true,
+        "occurrence_count": 6,
+        "vertices": 24,
+        "moved_vertices": 0,
+        "max_world_error_m": 0.0,
+        "rms_world_error_m": 0.0
+      }
+    },
+    "usd": {
+      "load_query_ms": [
+        72.73054,
+        3.764565,
+        2.911329,
+        3.385348,
+        2.901608,
+        2.425713,
+        2.312024
+      ],
+      "median_ms": 2.911329,
+      "process_peak_kib": 106672,
+      "graph_digest": null,
+      "bytes": 3599,
+      "projection": {
+        "exact_attributes_and_topology": true,
+        "occurrence_count": 6,
+        "vertices": 24,
+        "moved_vertices": 24,
+        "max_world_error_m": 2.6656007796404325e-08,
+        "rms_world_error_m": 2.0692414491478904e-08
+      }
+    },
+    "hybrid": {
+      "load_query_ms": [
+        67.806216,
+        4.511809,
+        5.445008,
+        2.871728,
+        4.21098,
+        4.053709,
+        2.229403
+      ],
+      "median_ms": 4.21098,
+      "process_peak_kib": 107188,
+      "graph_digest": "a095fe9ba0037173359b1b0b918489af3a9482a549616a80ab0fce50722b9d03",
+      "bytes": 8500,
+      "authority": {
+        "exact_attributes_and_topology": true,
+        "occurrence_count": 6,
+        "vertices": 24,
+        "moved_vertices": 0,
+        "max_world_error_m": 0.0,
+        "rms_world_error_m": 0.0
+      },
+      "projection": {
+        "exact_attributes_and_topology": true,
+        "occurrence_count": 6,
+        "vertices": 24,
+        "moved_vertices": 24,
+        "max_world_error_m": 2.6656007796404325e-08,
+        "rms_world_error_m": 2.0692414491478904e-08
+      }
+    }
+  }
+}

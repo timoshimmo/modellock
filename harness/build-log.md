@@ -61,3 +61,10 @@ Standalone IFC4 controls passed their bounded checks. Blender FBX lost
 environment, variant and camera state. [QA evidence](code_review/prompt-06.md)
 covers repeat imports, screening controls and 17 untested routes. G0 and
 publication remain blocked.
+
+## 2026-12-28 — Prompt 07
+
+Ran [canonical scene prototype 0.7.0](../docs/stage-0/scene/README.md).
+Captured local IFC and FBX geometry, tested paired solids and compared a
+typed graph, constrained OpenUSD and hybrid projections. [Review and replay](code_review/prompt-07.md)
+include 14 unit tests and two responsive viewport checks. ADR-006 remains proposed.

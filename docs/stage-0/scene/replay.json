@@ -1,0 +1,65 @@
+{
+  "campaign": "2026-12-28T08:43:34.177679+00:00",
+  "cases": {
+    "fbx-FX01-import": {
+      "source": "a6bc90322272884a539faaca5fc9f6b62d16b7725f0a1e50796c37b6a8423bca",
+      "baseline": "09e6bd51f15e082fd7115b46f3a963a7fdbf6c2e3e760dac40b9ae2742828130",
+      "objects": 8,
+      "sceneHash": "47096e7399e54711ffd389bf9ce5eb5fbb0c038d0b8f9aed42b9bae8bc19910b",
+      "workerRepeats": 2,
+      "identicalReplay": true,
+      "maxResidualM": 2.2312987389738586e-07,
+      "eligibility": "BLOCKED"
+    },
+    "fbx-FX02-import": {
+      "source": "538226e6a0baef249f25a3e6883279df3e47065095e02c62781af3e93f701fd9",
+      "baseline": "61f8ec6c5f1733e367ff2b805a2347c01c48fb1f2cba6f807c161b7b55e44679",
+      "objects": 10,
+      "sceneHash": "e53f8cf0bd3349c3f873d8fa34e075848d7670b1facfc8281fb74fb4bface370",
+      "workerRepeats": 2,
+      "identicalReplay": true,
+      "maxResidualM": 2.2312987389738586e-07,
+      "eligibility": "BLOCKED"
+    },
+    "fbx-FX02-missing": {
+      "source": "538226e6a0baef249f25a3e6883279df3e47065095e02c62781af3e93f701fd9",
+      "baseline": "a9796029585b8d5cb878b7dd34e7a90a481dd04b9464b8307c3b7333b9de2eaa",
+      "objects": 10,
+      "sceneHash": "b47ff56d2776b2fa132e19ca014e4149ae2b6f4e3fcc9d9bec1f1ac21ef91fa2",
+      "workerRepeats": 2,
+      "identicalReplay": true,
+      "maxResidualM": 2.2312987389738586e-07,
+      "eligibility": "BLOCKED"
+    },
+    "ifc-FX01-import": {
+      "source": "61cba8453606a98f97ffff910a6bffd4d062073ffbab789b2d9fda89181b3e17",
+      "baseline": "68a1446b18e7322fe2db7b6d5f65e08f3041cbca12a0ff103861a250b061bd09",
+      "objects": 5,
+      "sceneHash": "67f52c2776c62378fd9246fbe13f4783706b349a65c67cd5d46ceee3189186c9",
+      "workerRepeats": 2,
+      "identicalReplay": true,
+      "maxResidualM": 0.0,
+      "eligibility": "BLOCKED"
+    },
+    "ifc-FX02-import": {
+      "source": "3e41b94059281f2be8e6c87ac41c4c48be8726586770972c39fa1511431e1f90",
+      "baseline": "44a250989396bd4130585bb61925fc661ff7a2b8979985cee5af5624aae40410",
+      "objects": 6,
+      "sceneHash": "3a2d1fd2256f5e161b5f82da1fd6515bb66a76fd33b4acfdf155f9b79c800c7c",
+      "workerRepeats": 2,
+      "identicalReplay": true,
+      "maxResidualM": 0.0,
+      "eligibility": "BLOCKED"
+    }
+  },
+  "pairedLandmarkMaxDistanceM": {
+    "Bench A": 0.0,
+    "Bench B": 0.0,
+    "Left": 0.0,
+    "Right": 0.0,
+    "UnitA": 0.0,
+    "UnitB": 0.0,
+    "Slab": 0.0,
+    "Lintel": 0.0
+  }
+}
