@@ -75,3 +75,10 @@ Implemented the [Strict Render geometry trial](../docs/stage-0/geometry/README.m
 Ran 38 labelled cases and three Blender evaluation controls. [Independent challenges](code_review/prompt-08.md)
 led to indexing, UV, type and transform checks. The boundary sweeps exposed missed
 small edits. G1 remains blocked pending calibration, evaluated job evidence and approvals.
+
+## 2026-12-28 — Prompt 09
+
+Ran [paired CPU rendering](../docs/stage-0/rendering/README.md) with two engines,
+five views and two local profiles. [Checks](code_review/prompt-09.md) cover
+capture replay, appearance, simulated queue faults and cost sensitivity.
+ADR-010 remains proposed. G2 needs protected scenes, human review and approved GPU trials.

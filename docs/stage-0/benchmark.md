@@ -1,6 +1,6 @@
 # E07 and E08 · Stage 0 rendering benchmark plan
 
-**Proposed protocol only.** No engines, profiles, thresholds, providers or spend approved. No benchmark has run. Prompt 09 will produce the raw measurements, reviewed images and recommendation. Follow [ADR-010](../architecture/adr/ADR-010.md) for adapter and job boundaries, [ADR-013](../architecture/adr/ADR-013.md) for metering and [ADR-014](../architecture/adr/ADR-014.md) for capacity and cost.
+**Proposed protocol only.** No engines, profiles, thresholds, providers or spend approved. See the [Prompt 09 CPU screen and outstanding GPU work](rendering/README.md) for execution and deviations. Follow [ADR-010](../architecture/adr/ADR-010.md) for adapter and job boundaries, [ADR-013](../architecture/adr/ADR-013.md) for metering and [ADR-014](../architecture/adr/ADR-014.md) for capacity and cost.
 
 | Experiment | Responsible and independent review | Trace |
 |---|---|---|

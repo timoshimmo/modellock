@@ -1,0 +1,1218 @@
+{
+  "gpu_measurement": "NOT_RUN",
+  "illustrative_profiles": {
+    "final": {
+      "host_seconds": 180,
+      "prep_seconds": 5,
+      "storage_gb": "0.10",
+      "transfer_gb": "0.05",
+      "verify_seconds": 4
+    },
+    "preview": {
+      "host_seconds": 12,
+      "prep_seconds": 2,
+      "storage_gb": "0.01",
+      "transfer_gb": "0.005",
+      "verify_seconds": 1
+    }
+  },
+  "illustrative_rates": {
+    "cpu_hour": "0.12",
+    "gb_month": "0.025",
+    "host_hour": "2.00",
+    "licence_hour": "0.10",
+    "logs_gb": "0.50",
+    "orchestration_attempt": "0.0002",
+    "request": "0.000005",
+    "transfer_gb": "0.09"
+  },
+  "invoice": null,
+  "metered_cost": null,
+  "scenarios": [
+    {
+      "accepted": 100,
+      "accepted_per_billed_hour": "120",
+      "attempts": 100,
+      "billed_seconds": "3000",
+      "components_usd": {
+        "host_first": "0.6666666666666666666666666667",
+        "host_idle": "1.00",
+        "host_retries": "0.00",
+        "licensing": "0.08333333333333333333333333333",
+        "logs": "0.005000",
+        "orchestration": "0.0200",
+        "preparation": "0.006666666666666666666666666667",
+        "requests": "0.006000",
+        "storage": "0.02500",
+        "transfer": "0.04500",
+        "verification": "0.003333333333333333333333333333"
+      },
+      "idle_fraction": "0.6",
+      "jobs": 100,
+      "profile": "preview",
+      "retries": 0,
+      "total_usd": "1.861000000000000000000000000",
+      "unallocated_usd": 0,
+      "unit_usd": "0.018610000000000000000000000",
+      "utilization_pct": 40
+    },
+    {
+      "accepted": 100,
+      "accepted_per_billed_hour": "109.0909090909090909090909091",
+      "attempts": 110,
+      "billed_seconds": "3300",
+      "components_usd": {
+        "host_first": "0.6666666666666666666666666667",
+        "host_idle": "1.10",
+        "host_retries": "0.06666666666666666666666666667",
+        "licensing": "0.09166666666666666666666666667",
+        "logs": "0.005500",
+        "orchestration": "0.0220",
+        "preparation": "0.007333333333333333333333333333",
+        "requests": "0.006600",
+        "storage": "0.02500",
+        "transfer": "0.04500",
+        "verification": "0.003666666666666666666666666667"
+      },
+      "idle_fraction": "0.6",
+      "jobs": 100,
+      "profile": "preview",
+      "retries": 10,
+      "total_usd": "2.040100000000000000000000000",
+      "unallocated_usd": 0,
+      "unit_usd": "0.020401000000000000000000000",
+      "utilization_pct": 40
+    },
+    {
+      "accepted": 100,
+      "accepted_per_billed_hour": "92.30769230769230769230769231",
+      "attempts": 130,
+      "billed_seconds": "3900",
+      "components_usd": {
+        "host_first": "0.6666666666666666666666666667",
+        "host_idle": "1.30",
+        "host_retries": "0.20",
+        "licensing": "0.1083333333333333333333333333",
+        "logs": "0.006500",
+        "orchestration": "0.0260",
+        "preparation": "0.008666666666666666666666666667",
+        "requests": "0.007800",
+        "storage": "0.02500",
+        "transfer": "0.04500",
+        "verification": "0.004333333333333333333333333333"
+      },
+      "idle_fraction": "0.6",
+      "jobs": 100,
+      "profile": "preview",
+      "retries": 30,
+      "total_usd": "2.398300000000000000000000000",
+      "unallocated_usd": 0,
+      "unit_usd": "0.023983000000000000000000000",
+      "utilization_pct": 40
+    },
+    {
+      "accepted": 100,
+      "accepted_per_billed_hour": "240",
+      "attempts": 100,
+      "billed_seconds": "1500",
+      "components_usd": {
+        "host_first": "0.6666666666666666666666666667",
+        "host_idle": "0.1666666666666666666666666667",
+        "host_retries": "0.00",
+        "licensing": "0.04166666666666666666666666667",
+        "logs": "0.005000",
+        "orchestration": "0.0200",
+        "preparation": "0.006666666666666666666666666667",
+        "requests": "0.006000",
+        "storage": "0.02500",
+        "transfer": "0.04500",
+        "verification": "0.003333333333333333333333333333"
+      },
+      "idle_fraction": "0.2",
+      "jobs": 100,
+      "profile": "preview",
+      "retries": 0,
+      "total_usd": "0.9860000000000000000000000001",
+      "unallocated_usd": 0,
+      "unit_usd": "0.009860000000000000000000000001",
+      "utilization_pct": 80
+    },
+    {
+      "accepted": 100,
+      "accepted_per_billed_hour": "218.1818181818181818181818182",
+      "attempts": 110,
+      "billed_seconds": "1650",
+      "components_usd": {
+        "host_first": "0.6666666666666666666666666667",
+        "host_idle": "0.1833333333333333333333333333",
+        "host_retries": "0.06666666666666666666666666667",
+        "licensing": "0.04583333333333333333333333333",
+        "logs": "0.005500",
+        "orchestration": "0.0220",
+        "preparation": "0.007333333333333333333333333333",
+        "requests": "0.006600",
+        "storage": "0.02500",
+        "transfer": "0.04500",
+        "verification": "0.003666666666666666666666666667"
+      },
+      "idle_fraction": "0.2",
+      "jobs": 100,
+      "profile": "preview",
+      "retries": 10,
+      "total_usd": "1.077600000000000000000000000",
+      "unallocated_usd": 0,
+      "unit_usd": "0.010776000000000000000000000",
+      "utilization_pct": 80
+    },
+    {
+      "accepted": 100,
+      "accepted_per_billed_hour": "184.6153846153846153846153846",
+      "attempts": 130,
+      "billed_seconds": "1950",
+      "components_usd": {
+        "host_first": "0.6666666666666666666666666667",
+        "host_idle": "0.2166666666666666666666666667",
+        "host_retries": "0.20",
+        "licensing": "0.05416666666666666666666666667",
+        "logs": "0.006500",
+        "orchestration": "0.0260",
+        "preparation": "0.008666666666666666666666666667",
+        "requests": "0.007800",
+        "storage": "0.02500",
+        "transfer": "0.04500",
+        "verification": "0.004333333333333333333333333333"
+      },
+      "idle_fraction": "0.2",
+      "jobs": 100,
+      "profile": "preview",
+      "retries": 30,
+      "total_usd": "1.260800000000000000000000000",
+      "unallocated_usd": 0,
+      "unit_usd": "0.012608000000000000000000000",
+      "utilization_pct": 80
+    },
+    {
+      "accepted": 100,
+      "accepted_per_billed_hour": "300",
+      "attempts": 100,
+      "billed_seconds": "1200",
+      "components_usd": {
+        "host_first": "0.6666666666666666666666666667",
+        "host_idle": "0.00",
+        "host_retries": "0.00",
+        "licensing": "0.03333333333333333333333333333",
+        "logs": "0.005000",
+        "orchestration": "0.0200",
+        "preparation": "0.006666666666666666666666666667",
+        "requests": "0.006000",
+        "storage": "0.02500",
+        "transfer": "0.04500",
+        "verification": "0.003333333333333333333333333333"
+      },
+      "idle_fraction": "0",
+      "jobs": 100,
+      "profile": "preview",
+      "retries": 0,
+      "total_usd": "0.8110000000000000000000000000",
+      "unallocated_usd": 0,
+      "unit_usd": "0.0081100000000000000000000000",
+      "utilization_pct": 100
+    },
+    {
+      "accepted": 100,
+      "accepted_per_billed_hour": "272.7272727272727272727272727",
+      "attempts": 110,
+      "billed_seconds": "1320",
+      "components_usd": {
+        "host_first": "0.6666666666666666666666666667",
+        "host_idle": "0.00",
+        "host_retries": "0.06666666666666666666666666667",
+        "licensing": "0.03666666666666666666666666667",
+        "logs": "0.005500",
+        "orchestration": "0.0220",
+        "preparation": "0.007333333333333333333333333333",
+        "requests": "0.006600",
+        "storage": "0.02500",
+        "transfer": "0.04500",
+        "verification": "0.003666666666666666666666666667"
+      },
+      "idle_fraction": "0",
+      "jobs": 100,
+      "profile": "preview",
+      "retries": 10,
+      "total_usd": "0.8851000000000000000000000001",
+      "unallocated_usd": 0,
+      "unit_usd": "0.008851000000000000000000000001",
+      "utilization_pct": 100
+    },
+    {
+      "accepted": 100,
+      "accepted_per_billed_hour": "230.7692307692307692307692308",
+      "attempts": 130,
+      "billed_seconds": "1560",
+      "components_usd": {
+        "host_first": "0.6666666666666666666666666667",
+        "host_idle": "0.00",
+        "host_retries": "0.20",
+        "licensing": "0.04333333333333333333333333333",
+        "logs": "0.006500",
+        "orchestration": "0.0260",
+        "preparation": "0.008666666666666666666666666667",
+        "requests": "0.007800",
+        "storage": "0.02500",
+        "transfer": "0.04500",
+        "verification": "0.004333333333333333333333333333"
+      },
+      "idle_fraction": "0",
+      "jobs": 100,
+      "profile": "preview",
+      "retries": 30,
+      "total_usd": "1.033300000000000000000000000",
+      "unallocated_usd": 0,
+      "unit_usd": "0.010333000000000000000000000",
+      "utilization_pct": 100
+    },
+    {
+      "accepted": 100,
+      "accepted_per_billed_hour": "8",
+      "attempts": 100,
+      "billed_seconds": "45000",
+      "components_usd": {
+        "host_first": "10.00",
+        "host_idle": "15.00",
+        "host_retries": "0.00",
+        "licensing": "1.25",
+        "logs": "0.005000",
+        "orchestration": "0.0200",
+        "preparation": "0.01666666666666666666666666667",
+        "requests": "0.006000",
+        "storage": "0.25000",
+        "transfer": "0.4500",
+        "verification": "0.01333333333333333333333333333"
+      },
+      "idle_fraction": "0.6",
+      "jobs": 100,
+      "profile": "final",
+      "retries": 0,
+      "total_usd": "27.01100000000000000000000000",
+      "unallocated_usd": 0,
+      "unit_usd": "0.27011000000000000000000000",
+      "utilization_pct": 40
+    },
+    {
+      "accepted": 100,
+      "accepted_per_billed_hour": "7.272727272727272727272727273",
+      "attempts": 110,
+      "billed_seconds": "49500",
+      "components_usd": {
+        "host_first": "10.00",
+        "host_idle": "16.50",
+        "host_retries": "1.00",
+        "licensing": "1.375",
+        "logs": "0.005500",
+        "orchestration": "0.0220",
+        "preparation": "0.01833333333333333333333333333",
+        "requests": "0.006600",
+        "storage": "0.25000",
+        "transfer": "0.4500",
+        "verification": "0.01466666666666666666666666667"
+      },
+      "idle_fraction": "0.6",
+      "jobs": 100,
+      "profile": "final",
+      "retries": 10,
+      "total_usd": "29.64210000000000000000000000",
+      "unallocated_usd": 0,
+      "unit_usd": "0.29642100000000000000000000",
+      "utilization_pct": 40
+    },
+    {
+      "accepted": 100,
+      "accepted_per_billed_hour": "6.153846153846153846153846154",
+      "attempts": 130,
+      "billed_seconds": "58500",
+      "components_usd": {
+        "host_first": "10.00",
+        "host_idle": "19.50",
+        "host_retries": "3.00",
+        "licensing": "1.625",
+        "logs": "0.006500",
+        "orchestration": "0.0260",
+        "preparation": "0.02166666666666666666666666667",
+        "requests": "0.007800",
+        "storage": "0.25000",
+        "transfer": "0.4500",
+        "verification": "0.01733333333333333333333333333"
+      },
+      "idle_fraction": "0.6",
+      "jobs": 100,
+      "profile": "final",
+      "retries": 30,
+      "total_usd": "34.90430000000000000000000000",
+      "unallocated_usd": 0,
+      "unit_usd": "0.34904300000000000000000000",
+      "utilization_pct": 40
+    },
+    {
+      "accepted": 100,
+      "accepted_per_billed_hour": "16",
+      "attempts": 100,
+      "billed_seconds": "22500",
+      "components_usd": {
+        "host_first": "10.00",
+        "host_idle": "2.50",
+        "host_retries": "0.00",
+        "licensing": "0.625",
+        "logs": "0.005000",
+        "orchestration": "0.0200",
+        "preparation": "0.01666666666666666666666666667",
+        "requests": "0.006000",
+        "storage": "0.25000",
+        "transfer": "0.4500",
+        "verification": "0.01333333333333333333333333333"
+      },
+      "idle_fraction": "0.2",
+      "jobs": 100,
+      "profile": "final",
+      "retries": 0,
+      "total_usd": "13.88600000000000000000000000",
+      "unallocated_usd": 0,
+      "unit_usd": "0.13886000000000000000000000",
+      "utilization_pct": 80
+    },
+    {
+      "accepted": 100,
+      "accepted_per_billed_hour": "14.54545454545454545454545455",
+      "attempts": 110,
+      "billed_seconds": "24750",
+      "components_usd": {
+        "host_first": "10.00",
+        "host_idle": "2.75",
+        "host_retries": "1.00",
+        "licensing": "0.6875",
+        "logs": "0.005500",
+        "orchestration": "0.0220",
+        "preparation": "0.01833333333333333333333333333",
+        "requests": "0.006600",
+        "storage": "0.25000",
+        "transfer": "0.4500",
+        "verification": "0.01466666666666666666666666667"
+      },
+      "idle_fraction": "0.2",
+      "jobs": 100,
+      "profile": "final",
+      "retries": 10,
+      "total_usd": "15.20460000000000000000000000",
+      "unallocated_usd": 0,
+      "unit_usd": "0.15204600000000000000000000",
+      "utilization_pct": 80
+    },
+    {
+      "accepted": 100,
+      "accepted_per_billed_hour": "12.30769230769230769230769231",
+      "attempts": 130,
+      "billed_seconds": "29250",
+      "components_usd": {
+        "host_first": "10.00",
+        "host_idle": "3.25",
+        "host_retries": "3.00",
+        "licensing": "0.8125",
+        "logs": "0.006500",
+        "orchestration": "0.0260",
+        "preparation": "0.02166666666666666666666666667",
+        "requests": "0.007800",
+        "storage": "0.25000",
+        "transfer": "0.4500",
+        "verification": "0.01733333333333333333333333333"
+      },
+      "idle_fraction": "0.2",
+      "jobs": 100,
+      "profile": "final",
+      "retries": 30,
+      "total_usd": "17.84180000000000000000000000",
+      "unallocated_usd": 0,
+      "unit_usd": "0.17841800000000000000000000",
+      "utilization_pct": 80
+    },
+    {
+      "accepted": 100,
+      "accepted_per_billed_hour": "20",
+      "attempts": 100,
+      "billed_seconds": "18000",
+      "components_usd": {
+        "host_first": "10.00",
+        "host_idle": "0.00",
+        "host_retries": "0.00",
+        "licensing": "0.50",
+        "logs": "0.005000",
+        "orchestration": "0.0200",
+        "preparation": "0.01666666666666666666666666667",
+        "requests": "0.006000",
+        "storage": "0.25000",
+        "transfer": "0.4500",
+        "verification": "0.01333333333333333333333333333"
+      },
+      "idle_fraction": "0",
+      "jobs": 100,
+      "profile": "final",
+      "retries": 0,
+      "total_usd": "11.26100000000000000000000000",
+      "unallocated_usd": 0,
+      "unit_usd": "0.11261000000000000000000000",
+      "utilization_pct": 100
+    },
+    {
+      "accepted": 100,
+      "accepted_per_billed_hour": "18.18181818181818181818181818",
+      "attempts": 110,
+      "billed_seconds": "19800",
+      "components_usd": {
+        "host_first": "10.00",
+        "host_idle": "0.00",
+        "host_retries": "1.00",
+        "licensing": "0.55",
+        "logs": "0.005500",
+        "orchestration": "0.0220",
+        "preparation": "0.01833333333333333333333333333",
+        "requests": "0.006600",
+        "storage": "0.25000",
+        "transfer": "0.4500",
+        "verification": "0.01466666666666666666666666667"
+      },
+      "idle_fraction": "0",
+      "jobs": 100,
+      "profile": "final",
+      "retries": 10,
+      "total_usd": "12.31710000000000000000000000",
+      "unallocated_usd": 0,
+      "unit_usd": "0.12317100000000000000000000",
+      "utilization_pct": 100
+    },
+    {
+      "accepted": 100,
+      "accepted_per_billed_hour": "15.38461538461538461538461538",
+      "attempts": 130,
+      "billed_seconds": "23400",
+      "components_usd": {
+        "host_first": "10.00",
+        "host_idle": "0.00",
+        "host_retries": "3.00",
+        "licensing": "0.65",
+        "logs": "0.006500",
+        "orchestration": "0.0260",
+        "preparation": "0.02166666666666666666666666667",
+        "requests": "0.007800",
+        "storage": "0.25000",
+        "transfer": "0.4500",
+        "verification": "0.01733333333333333333333333333"
+      },
+      "idle_fraction": "0",
+      "jobs": 100,
+      "profile": "final",
+      "retries": 30,
+      "total_usd": "14.42930000000000000000000000",
+      "unallocated_usd": 0,
+      "unit_usd": "0.14429300000000000000000000",
+      "utilization_pct": 100
+    },
+    {
+      "accepted": 90,
+      "accepted_per_billed_hour": "196.3636363636363636363636364",
+      "attempts": 110,
+      "billed_seconds": "1650",
+      "components_usd": {
+        "host_first": "0.6666666666666666666666666667",
+        "host_idle": "0.1833333333333333333333333333",
+        "host_retries": "0.06666666666666666666666666667",
+        "licensing": "0.04583333333333333333333333333",
+        "logs": "0.005500",
+        "orchestration": "0.0220",
+        "preparation": "0.007333333333333333333333333333",
+        "requests": "0.006600",
+        "storage": "0.02250",
+        "transfer": "0.04050",
+        "verification": "0.003666666666666666666666666667"
+      },
+      "idle_fraction": "0.2",
+      "jobs": 100,
+      "profile": "preview",
+      "retries": 10,
+      "total_usd": "1.070600000000000000000000000",
+      "unallocated_usd": 0,
+      "unit_usd": "0.01189555555555555555555555556",
+      "utilization_pct": 80
+    },
+    {
+      "accepted": 0,
+      "accepted_per_billed_hour": "0",
+      "attempts": 110,
+      "billed_seconds": "1650",
+      "components_usd": {
+        "host_first": "0.6666666666666666666666666667",
+        "host_idle": "0.1833333333333333333333333333",
+        "host_retries": "0.06666666666666666666666666667",
+        "licensing": "0.04583333333333333333333333333",
+        "logs": "0.005500",
+        "orchestration": "0.0220",
+        "preparation": "0.007333333333333333333333333333",
+        "requests": "0.006600",
+        "storage": "0.00000",
+        "transfer": "0.00000",
+        "verification": "0.003666666666666666666666666667"
+      },
+      "idle_fraction": "0.2",
+      "jobs": 100,
+      "profile": "preview",
+      "retries": 10,
+      "total_usd": "1.007600000000000000000000000",
+      "unallocated_usd": 0,
+      "unit_usd": null,
+      "utilization_pct": 80
+    },
+    {
+      "accepted": 90,
+      "accepted_per_billed_hour": "13.09090909090909090909090909",
+      "attempts": 110,
+      "billed_seconds": "24750",
+      "components_usd": {
+        "host_first": "10.00",
+        "host_idle": "2.75",
+        "host_retries": "1.00",
+        "licensing": "0.6875",
+        "logs": "0.005500",
+        "orchestration": "0.0220",
+        "preparation": "0.01833333333333333333333333333",
+        "requests": "0.006600",
+        "storage": "0.22500",
+        "transfer": "0.4050",
+        "verification": "0.01466666666666666666666666667"
+      },
+      "idle_fraction": "0.2",
+      "jobs": 100,
+      "profile": "final",
+      "retries": 10,
+      "total_usd": "15.13460000000000000000000000",
+      "unallocated_usd": 0,
+      "unit_usd": "0.1681622222222222222222222222",
+      "utilization_pct": 80
+    },
+    {
+      "accepted": 0,
+      "accepted_per_billed_hour": "0",
+      "attempts": 110,
+      "billed_seconds": "24750",
+      "components_usd": {
+        "host_first": "10.00",
+        "host_idle": "2.75",
+        "host_retries": "1.00",
+        "licensing": "0.6875",
+        "logs": "0.005500",
+        "orchestration": "0.0220",
+        "preparation": "0.01833333333333333333333333333",
+        "requests": "0.006600",
+        "storage": "0.00000",
+        "transfer": "0.0000",
+        "verification": "0.01466666666666666666666666667"
+      },
+      "idle_fraction": "0.2",
+      "jobs": 100,
+      "profile": "final",
+      "retries": 10,
+      "total_usd": "14.50460000000000000000000000",
+      "unallocated_usd": 0,
+      "unit_usd": null,
+      "utilization_pct": 80
+    }
+  ],
+  "scope": "Local state simulation and hypothetical USD only",
+  "traces": {
+    "back_pressure": {
+      "events": [
+        [
+          "b",
+          1,
+          "capacity wait"
+        ]
+      ],
+      "jobs": {
+        "a": {
+          "attempts": [
+            {
+              "fence": 1,
+              "gpu_seconds": 0,
+              "previous": null,
+              "reason": "",
+              "states": [
+                "QUEUED",
+                "PREPARING",
+                "CANCELLED"
+              ]
+            }
+          ],
+          "memory": 5,
+          "profile": "preview-v1"
+        },
+        "b": {
+          "attempts": [
+            {
+              "fence": 1,
+              "gpu_seconds": 0,
+              "previous": null,
+              "reason": "",
+              "states": [
+                "QUEUED",
+                "PREPARING",
+                "CANCELLED"
+              ]
+            }
+          ],
+          "memory": 5,
+          "profile": "preview-v1"
+        }
+      },
+      "mock_ledger": [
+        [
+          "a",
+          "reserve"
+        ],
+        [
+          "b",
+          "reserve"
+        ],
+        [
+          "a",
+          "release"
+        ],
+        [
+          "b",
+          "release"
+        ]
+      ],
+      "synthetic_outputs": {}
+    },
+    "budget": {
+      "events": [
+        [
+          "alert",
+          "budget",
+          "simulated operator"
+        ],
+        [
+          "a",
+          1,
+          "commit",
+          "ignored"
+        ],
+        [
+          "a",
+          1,
+          "commit",
+          "ignored"
+        ]
+      ],
+      "jobs": {
+        "a": {
+          "attempts": [
+            {
+              "fence": 1,
+              "gpu_seconds": 8,
+              "previous": null,
+              "reason": "budget",
+              "states": [
+                "QUEUED",
+                "PREPARING",
+                "RENDERING",
+                "FAILED"
+              ]
+            }
+          ],
+          "memory": 5,
+          "profile": "preview-v1"
+        }
+      },
+      "mock_ledger": [
+        [
+          "a",
+          "reserve"
+        ],
+        [
+          "a",
+          "release"
+        ]
+      ],
+      "synthetic_outputs": {}
+    },
+    "cancel_PREPARING": {
+      "events": [
+        [
+          "a",
+          1,
+          "commit",
+          "ignored"
+        ]
+      ],
+      "jobs": {
+        "a": {
+          "attempts": [
+            {
+              "fence": 1,
+              "gpu_seconds": 0,
+              "previous": null,
+              "reason": "",
+              "states": [
+                "QUEUED",
+                "PREPARING",
+                "CANCELLED"
+              ]
+            }
+          ],
+          "memory": 5,
+          "profile": "preview-v1"
+        }
+      },
+      "mock_ledger": [
+        [
+          "a",
+          "reserve"
+        ],
+        [
+          "a",
+          "release"
+        ]
+      ],
+      "synthetic_outputs": {}
+    },
+    "cancel_QUEUED": {
+      "events": [
+        [
+          "a",
+          1,
+          "commit",
+          "ignored"
+        ]
+      ],
+      "jobs": {
+        "a": {
+          "attempts": [
+            {
+              "fence": 1,
+              "gpu_seconds": 0,
+              "previous": null,
+              "reason": "",
+              "states": [
+                "QUEUED",
+                "CANCELLED"
+              ]
+            }
+          ],
+          "memory": 5,
+          "profile": "preview-v1"
+        }
+      },
+      "mock_ledger": [
+        [
+          "a",
+          "reserve"
+        ],
+        [
+          "a",
+          "release"
+        ]
+      ],
+      "synthetic_outputs": {}
+    },
+    "cancel_RENDERING": {
+      "events": [
+        [
+          "a",
+          1,
+          "commit",
+          "ignored"
+        ]
+      ],
+      "jobs": {
+        "a": {
+          "attempts": [
+            {
+              "fence": 1,
+              "gpu_seconds": 3,
+              "previous": null,
+              "reason": "",
+              "states": [
+                "QUEUED",
+                "PREPARING",
+                "RENDERING",
+                "CANCELLED"
+              ]
+            }
+          ],
+          "memory": 5,
+          "profile": "preview-v1"
+        }
+      },
+      "mock_ledger": [
+        [
+          "a",
+          "reserve"
+        ],
+        [
+          "a",
+          "release"
+        ]
+      ],
+      "synthetic_outputs": {}
+    },
+    "cancel_VERIFYING": {
+      "events": [
+        [
+          "a",
+          1,
+          "commit",
+          "ignored"
+        ]
+      ],
+      "jobs": {
+        "a": {
+          "attempts": [
+            {
+              "fence": 1,
+              "gpu_seconds": 8,
+              "previous": null,
+              "reason": "",
+              "states": [
+                "QUEUED",
+                "PREPARING",
+                "RENDERING",
+                "VERIFYING",
+                "CANCELLED"
+              ]
+            }
+          ],
+          "memory": 5,
+          "profile": "preview-v1"
+        }
+      },
+      "mock_ledger": [
+        [
+          "a",
+          "reserve"
+        ],
+        [
+          "a",
+          "release"
+        ]
+      ],
+      "synthetic_outputs": {}
+    },
+    "missing proof": {
+      "events": [
+        [
+          "a",
+          1,
+          "commit",
+          "ignored"
+        ]
+      ],
+      "jobs": {
+        "a": {
+          "attempts": [
+            {
+              "fence": 1,
+              "gpu_seconds": 8,
+              "previous": null,
+              "reason": "missing proof",
+              "states": [
+                "QUEUED",
+                "PREPARING",
+                "RENDERING",
+                "VERIFYING",
+                "FAILED"
+              ]
+            }
+          ],
+          "memory": 5,
+          "profile": "preview-v1"
+        }
+      },
+      "mock_ledger": [
+        [
+          "a",
+          "reserve"
+        ],
+        [
+          "a",
+          "release"
+        ]
+      ],
+      "synthetic_outputs": {}
+    },
+    "profile mismatch": {
+      "events": [
+        [
+          "a",
+          1,
+          "commit",
+          "ignored"
+        ]
+      ],
+      "jobs": {
+        "a": {
+          "attempts": [
+            {
+              "fence": 1,
+              "gpu_seconds": 8,
+              "previous": null,
+              "reason": "profile mismatch",
+              "states": [
+                "QUEUED",
+                "PREPARING",
+                "RENDERING",
+                "VERIFYING",
+                "FAILED"
+              ]
+            }
+          ],
+          "memory": 5,
+          "profile": "preview-v1"
+        }
+      },
+      "mock_ledger": [
+        [
+          "a",
+          "reserve"
+        ],
+        [
+          "a",
+          "release"
+        ]
+      ],
+      "synthetic_outputs": {}
+    },
+    "retry": {
+      "events": [
+        [
+          "a",
+          1,
+          "commit",
+          "ignored"
+        ],
+        [
+          "a",
+          2,
+          "commit",
+          "ignored"
+        ]
+      ],
+      "jobs": {
+        "a": {
+          "attempts": [
+            {
+              "fence": 1,
+              "gpu_seconds": 3,
+              "previous": null,
+              "reason": "lost",
+              "states": [
+                "QUEUED",
+                "PREPARING",
+                "RENDERING",
+                "FAILED"
+              ]
+            },
+            {
+              "fence": 2,
+              "gpu_seconds": 8,
+              "previous": 1,
+              "reason": "",
+              "states": [
+                "QUEUED",
+                "PREPARING",
+                "RENDERING",
+                "VERIFYING",
+                "COMPLETE"
+              ]
+            }
+          ],
+          "memory": 5,
+          "profile": "preview-v1"
+        }
+      },
+      "mock_ledger": [
+        [
+          "a",
+          "reserve"
+        ],
+        [
+          "a",
+          "settle"
+        ]
+      ],
+      "synthetic_outputs": {
+        "a": 2
+      }
+    },
+    "retry_exhausted": {
+      "events": [
+        [
+          "a",
+          1,
+          "commit",
+          "ignored"
+        ],
+        [
+          "a",
+          2,
+          "commit",
+          "ignored"
+        ],
+        [
+          "a",
+          2,
+          "commit",
+          "ignored"
+        ]
+      ],
+      "jobs": {
+        "a": {
+          "attempts": [
+            {
+              "fence": 1,
+              "gpu_seconds": 3,
+              "previous": null,
+              "reason": "lost",
+              "states": [
+                "QUEUED",
+                "PREPARING",
+                "RENDERING",
+                "FAILED"
+              ]
+            },
+            {
+              "fence": 2,
+              "gpu_seconds": 8,
+              "previous": 1,
+              "reason": "lost",
+              "states": [
+                "QUEUED",
+                "PREPARING",
+                "RENDERING",
+                "FAILED"
+              ]
+            }
+          ],
+          "memory": 5,
+          "profile": "preview-v1"
+        }
+      },
+      "mock_ledger": [
+        [
+          "a",
+          "reserve"
+        ],
+        [
+          "a",
+          "release"
+        ]
+      ],
+      "synthetic_outputs": {}
+    },
+    "scene failure": {
+      "events": [
+        [
+          "a",
+          1,
+          "commit",
+          "ignored"
+        ],
+        [
+          "a",
+          1,
+          "commit",
+          "ignored"
+        ]
+      ],
+      "jobs": {
+        "a": {
+          "attempts": [
+            {
+              "fence": 1,
+              "gpu_seconds": 8,
+              "previous": null,
+              "reason": "scene failure",
+              "states": [
+                "QUEUED",
+                "PREPARING",
+                "RENDERING",
+                "FAILED"
+              ]
+            }
+          ],
+          "memory": 5,
+          "profile": "preview-v1"
+        }
+      },
+      "mock_ledger": [
+        [
+          "a",
+          "reserve"
+        ],
+        [
+          "a",
+          "release"
+        ]
+      ],
+      "synthetic_outputs": {}
+    },
+    "telemetry": {
+      "events": [
+        [
+          "alert",
+          "telemetry",
+          "simulated operator"
+        ],
+        [
+          "a",
+          1,
+          "commit",
+          "ignored"
+        ],
+        [
+          "a",
+          1,
+          "commit",
+          "ignored"
+        ]
+      ],
+      "jobs": {
+        "a": {
+          "attempts": [
+            {
+              "fence": 1,
+              "gpu_seconds": 8,
+              "previous": null,
+              "reason": "telemetry",
+              "states": [
+                "QUEUED",
+                "PREPARING",
+                "RENDERING",
+                "FAILED"
+              ]
+            }
+          ],
+          "memory": 5,
+          "profile": "preview-v1"
+        }
+      },
+      "mock_ledger": [
+        [
+          "a",
+          "reserve"
+        ],
+        [
+          "a",
+          "release"
+        ]
+      ],
+      "synthetic_outputs": {}
+    }
+  }
+}
