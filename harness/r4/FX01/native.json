@@ -1,0 +1,57 @@
+{
+  "geometry": "eight exact world corners per control, twelve triangles",
+  "metres_per_unit": 1,
+  "native_ids_match": true,
+  "objects": [
+    {
+      "authored_material": null,
+      "bounds_m": [
+        [
+          0.0,
+          0.0,
+          -0.25
+        ],
+        [
+          4.0,
+          2.0,
+          0.0
+        ]
+      ],
+      "materials": [],
+      "name": "Deck",
+      "oriented_triangles_equal": true,
+      "styles": [],
+      "surface_styles": [],
+      "triangles": 12,
+      "vertices": 8
+    },
+    {
+      "authored_material": null,
+      "bounds_m": [
+        [
+          0.0,
+          1.75,
+          0.0
+        ],
+        [
+          2.0,
+          2.0,
+          3.0
+        ]
+      ],
+      "materials": [],
+      "name": "Screen",
+      "oriented_triangles_equal": true,
+      "styles": [],
+      "surface_styles": [],
+      "triangles": 12,
+      "vertices": 8
+    }
+  ],
+  "omitted_active": null,
+  "omitted_cameras": [],
+  "reader": "0.8.4",
+  "schema": "IFC4",
+  "scope": "No view mapping, PBR validation or compatibility decision",
+  "validation_statements": 0
+}

@@ -1,0 +1,102 @@
+{
+  "geometry": "eight exact world corners per control, twelve triangles",
+  "metres_per_unit": 1,
+  "native_ids_match": true,
+  "objects": [
+    {
+      "authored_material": "Stone",
+      "bounds_m": [
+        [
+          0.0,
+          0.0,
+          -0.25
+        ],
+        [
+          4.0,
+          2.0,
+          0.0
+        ]
+      ],
+      "materials": [],
+      "name": "Deck",
+      "oriented_triangles_equal": true,
+      "styles": [
+        {
+          "diffuse": [
+            0.32000000953674324,
+            0.240000013113022,
+            0.16000000476837162
+          ],
+          "kind": "IfcSurfaceStyleRendering",
+          "triangles": 12
+        }
+      ],
+      "surface_styles": [
+        {
+          "highlight": "IfcSpecularRoughness(0.5)",
+          "name": "Stone",
+          "specular": "IfcNormalisedRatioMeasure(0.)",
+          "surface_colour": [
+            0.4000000059604645,
+            0.30000001192092896,
+            0.20000000298023224
+          ]
+        }
+      ],
+      "triangles": 12,
+      "vertices": 8
+    },
+    {
+      "authored_material": "Copper",
+      "bounds_m": [
+        [
+          0.0,
+          1.75,
+          0.0
+        ],
+        [
+          2.0,
+          2.0,
+          3.0
+        ]
+      ],
+      "materials": [],
+      "name": "Screen",
+      "oriented_triangles_equal": true,
+      "styles": [
+        {
+          "diffuse": [
+            0.559999998807907,
+            0.16000000476837162,
+            0.08000000238418581
+          ],
+          "kind": "IfcSurfaceStyleRendering",
+          "triangles": 12
+        }
+      ],
+      "surface_styles": [
+        {
+          "highlight": "IfcSpecularRoughness(0.5)",
+          "name": "Copper",
+          "specular": "IfcNormalisedRatioMeasure(0.)",
+          "surface_colour": [
+            0.699999988079071,
+            0.20000000298023224,
+            0.10000000149011612
+          ]
+        }
+      ],
+      "triangles": 12,
+      "vertices": 8
+    }
+  ],
+  "omitted_active": "Primary",
+  "omitted_cameras": [
+    "Alternate",
+    "Primary"
+  ],
+  "reader": "0.8.4",
+  "schema": "IFC4",
+  "scope": "No view mapping, PBR validation or compatibility decision",
+  "validation_statements": 0
+}

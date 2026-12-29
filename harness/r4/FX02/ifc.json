@@ -1,0 +1,67 @@
+{
+  "axes": "world Z up",
+  "compatibility": "unreviewed",
+  "exporter": "MODELLOCK R4 converter v1",
+  "geometry": "indexed mesh and oriented world triangles exact on controls",
+  "limitations": [
+    "synthetic hierarchy and proxy types",
+    "placement baked into vertices",
+    "IDs derived from object names",
+    "no shader or view transfer",
+    "no georeferencing",
+    "same library writes and reads"
+  ],
+  "material_scope": "names only",
+  "objects": [
+    {
+      "bounds_m": [
+        [
+          0.0,
+          0.0,
+          -0.25
+        ],
+        [
+          4.0,
+          2.0,
+          0.0
+        ]
+      ],
+      "generated_guid": "1ZQn4Ugd9Hu9rcWpKZ77H2",
+      "materials": [
+        "Stone"
+      ],
+      "name": "Deck",
+      "triangles": 12,
+      "vertices": 8
+    },
+    {
+      "bounds_m": [
+        [
+          0.0,
+          1.75,
+          0.0
+        ],
+        [
+          2.0,
+          2.0,
+          3.0
+        ]
+      ],
+      "generated_guid": "3zsuPjPVXSZgNKZBU0ewfX",
+      "materials": [
+        "Copper"
+      ],
+      "name": "Screen",
+      "triangles": 12,
+      "vertices": 8
+    }
+  ],
+  "omitted_active": "Primary",
+  "omitted_cameras": [
+    "Alternate",
+    "Primary"
+  ],
+  "schema": "IFC4",
+  "units": "metres",
+  "writer_and_reader": "0.8.4"
+}

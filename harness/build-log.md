@@ -110,3 +110,9 @@ Five bounded passes and nine failures. Stage 1 remains on hold.
 [Validation](code_review/remediation-r3.md) challenged conversion evidence,
 controller loss and private publication. Independent host validation remains
 pending. Five bounded passes and nine failures keep Stage 1 on hold.
+
+## 29 December 2026 · Stage 0 remediation R4
+
+From 607dabd, added [licensed route evidence](r4/README.md), paired original Blender controls, headless Bonsai IFC4, custom conversion and packaged FBX results, plus a rights metadata rehearsal. [Review and replay](code_review/remediation-r4.md) supplements frozen prior registers. [Prompt 10](../docs/stage-0/remediation-r4.md) retains HOLD with five bounded passes and nine failures. Independent host validation remains pending. Next obtain an operator-attested commercial build, exporter and fixture permissions before any new route trial.
+
+The clean staged suite passed 140 tests with native replay enabled. Ruff, source manifests, gate and evidence checks and whitespace checks passed. A third fresh paired run matched the frozen observations and custom IFC bytes, with new native GUIDs checked against the author. The comparator rejected ten injected digest changes across the five stable outputs of each case.
