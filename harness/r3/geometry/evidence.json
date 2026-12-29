@@ -1,0 +1,1709 @@
+{
+  "delivery": "BLOCKED",
+  "pins": {
+    "lab08/assurance.py": "5141b7f8806d29470cafda534618dfbf3caca4ab0684bf0fd98c1a5077573e50",
+    "r2/calibration/calibrate.py": "005021d59769a1b5e75a485b12bc166eea64e634a88c9c05018dc684b5f59397",
+    "r2/calibration/evidence.json": "769f4ae7e165b9c7ddf52eeecb5e5828a7aa3c5a5a5ea4678e1a48df0adc7356",
+    "remediation/precision/replay.py": "98bae258311eaebaccd78801c91e9ca7073d977491a7fa54fa4053941d5d0e61"
+  },
+  "runs": [
+    {
+      "challenges": [
+        {
+          "actual": {
+            "camera": "BLOCKED",
+            "geometry": "BLOCKED"
+          },
+          "candidate": "fd4edc8dc0944338c9daf3a0e6128d0fa468a5f85b75313efd97d2392127f00c",
+          "case": "missing"
+        },
+        {
+          "actual": {
+            "camera": "BLOCKED",
+            "geometry": "BLOCKED"
+          },
+          "candidate": "fd4edc8dc0944338c9daf3a0e6128d0fa468a5f85b75313efd97d2392127f00c",
+          "case": "unobservable-step"
+        },
+        {
+          "actual": {
+            "camera": "BLOCKED",
+            "geometry": "BLOCKED"
+          },
+          "candidate": "507351a5249a5a964bf212dff23699c2e1ad5c89e835eb3722256f119508adab",
+          "case": "swapped-receipt"
+        },
+        {
+          "actual": {
+            "camera": "BLOCKED",
+            "geometry": "BLOCKED"
+          },
+          "candidate": "fd4edc8dc0944338c9daf3a0e6128d0fa468a5f85b75313efd97d2392127f00c",
+          "case": "stale-attempt"
+        },
+        {
+          "actual": {
+            "camera": "BLOCKED",
+            "geometry": "BLOCKED"
+          },
+          "candidate": "fd4edc8dc0944338c9daf3a0e6128d0fa468a5f85b75313efd97d2392127f00c",
+          "case": "rewritten-method"
+        },
+        {
+          "actual": {
+            "camera": "BLOCKED",
+            "geometry": "BLOCKED"
+          },
+          "candidate": "2f3f1879c08fc39ac319510d3f92b795ace319473426490e71bc85a042d93347",
+          "case": "unrecorded-post-edit"
+        },
+        {
+          "actual": {
+            "camera": "BLOCKED",
+            "geometry": "BLOCKED"
+          },
+          "candidate": "2f3f1879c08fc39ac319510d3f92b795ace319473426490e71bc85a042d93347",
+          "case": "false-conversion-only"
+        },
+        {
+          "actual": {
+            "camera": "BLOCKED",
+            "geometry": "BLOCKED"
+          },
+          "candidate": "fd4edc8dc0944338c9daf3a0e6128d0fa468a5f85b75313efd97d2392127f00c",
+          "case": "wrong-source"
+        },
+        {
+          "actual": {
+            "camera": "CHANGED",
+            "geometry": "BLOCKED"
+          },
+          "candidate": "2f3f1879c08fc39ac319510d3f92b795ace319473426490e71bc85a042d93347",
+          "case": "post-edit"
+        },
+        {
+          "actual": {
+            "camera": "BLOCKED",
+            "geometry": "BLOCKED"
+          },
+          "candidate": "507351a5249a5a964bf212dff23699c2e1ad5c89e835eb3722256f119508adab",
+          "case": "ambiguous-near"
+        }
+      ],
+      "jobs": [
+        {
+          "actual": {
+            "camera": "SAME",
+            "geometry": "SAME"
+          },
+          "anchor": "e78780cb6fdfc29465b81e440291538c8f7a49be949a425bc31ac8169a76f9c7",
+          "receipt": {
+            "attempt": "gusset-IFC4-0",
+            "converted": "f755c737c293a34a91a4c01aafa0211e0130f9f3b12274a25df2603560f4d2fd",
+            "downstream": false,
+            "generator": "005021d59769a1b5e75a485b12bc166eea64e634a88c9c05018dc684b5f59397",
+            "manifest": "144a450312e092f1b80d7c3ac7723270733094968565ca52bde8029e21e5bca9",
+            "method": "divide",
+            "output": "f755c737c293a34a91a4c01aafa0211e0130f9f3b12274a25df2603560f4d2fd",
+            "source": "49efe1d173b7471df1333078e6668c9fc4fd9399022039effbe887961b237ad9"
+          },
+          "scored": [
+            {
+              "case": "repeat",
+              "dimension": "geometry",
+              "expected": "SAME",
+              "r1": "SAME"
+            },
+            {
+              "case": "repeat",
+              "dimension": "camera",
+              "expected": "SAME",
+              "r1": "SAME"
+            }
+          ]
+        },
+        {
+          "actual": {
+            "camera": "SAME",
+            "geometry": "SAME"
+          },
+          "anchor": "f30a55406625a7f2aca56de7b6d52591908ab1a5365869ad2088698ca9e45557",
+          "receipt": {
+            "attempt": "gusset-IFC4-1",
+            "converted": "fd4edc8dc0944338c9daf3a0e6128d0fa468a5f85b75313efd97d2392127f00c",
+            "downstream": false,
+            "generator": "005021d59769a1b5e75a485b12bc166eea64e634a88c9c05018dc684b5f59397",
+            "manifest": "144a450312e092f1b80d7c3ac7723270733094968565ca52bde8029e21e5bca9",
+            "method": "multiply",
+            "output": "fd4edc8dc0944338c9daf3a0e6128d0fa468a5f85b75313efd97d2392127f00c",
+            "source": "49efe1d173b7471df1333078e6668c9fc4fd9399022039effbe887961b237ad9"
+          },
+          "scored": [
+            {
+              "case": "multiply",
+              "dimension": "geometry",
+              "expected": "SAME",
+              "r1": "CHANGED"
+            },
+            {
+              "case": "multiply",
+              "dimension": "camera",
+              "expected": "SAME",
+              "r1": "CHANGED"
+            }
+          ]
+        },
+        {
+          "actual": {
+            "camera": "SAME",
+            "geometry": "SAME"
+          },
+          "anchor": "d0ba1a2023a065b494a735589861e2e18745bba2a6d16c53b80b3ff1d2479e07",
+          "receipt": {
+            "attempt": "gusset-IFC4-2",
+            "converted": "4e8b41e5558c016a1ad9d4ac5f9894a803cb969ff5b0042cee11fc355ae1e9f1",
+            "downstream": false,
+            "generator": "005021d59769a1b5e75a485b12bc166eea64e634a88c9c05018dc684b5f59397",
+            "manifest": "144a450312e092f1b80d7c3ac7723270733094968565ca52bde8029e21e5bca9",
+            "method": "via-cm",
+            "output": "4e8b41e5558c016a1ad9d4ac5f9894a803cb969ff5b0042cee11fc355ae1e9f1",
+            "source": "49efe1d173b7471df1333078e6668c9fc4fd9399022039effbe887961b237ad9"
+          },
+          "scored": [
+            {
+              "case": "via-cm",
+              "dimension": "geometry",
+              "expected": "SAME",
+              "r1": "CHANGED"
+            },
+            {
+              "case": "via-cm",
+              "dimension": "camera",
+              "expected": "SAME",
+              "r1": "SAME"
+            }
+          ]
+        },
+        {
+          "actual": {
+            "camera": "SAME",
+            "geometry": "CHANGED"
+          },
+          "anchor": "eabdd0db39773e678fa1557d4388d5702f20eef8a5bbff79a3c772f847b50ed4",
+          "receipt": {
+            "attempt": "gusset-IFC4-3",
+            "converted": "f755c737c293a34a91a4c01aafa0211e0130f9f3b12274a25df2603560f4d2fd",
+            "downstream": true,
+            "generator": "005021d59769a1b5e75a485b12bc166eea64e634a88c9c05018dc684b5f59397",
+            "manifest": "144a450312e092f1b80d7c3ac7723270733094968565ca52bde8029e21e5bca9",
+            "method": "divide",
+            "output": "beb274163614db0c70b1eb87bbd30b034d791e7bac9addc933fa02d0257dfccb",
+            "source": "49efe1d173b7471df1333078e6668c9fc4fd9399022039effbe887961b237ad9"
+          },
+          "scored": [
+            {
+              "case": "thicken-ulp",
+              "dimension": "geometry",
+              "expected": "CHANGED",
+              "r1": "CHANGED"
+            }
+          ]
+        },
+        {
+          "actual": {
+            "camera": "SAME",
+            "geometry": "CHANGED"
+          },
+          "anchor": "5e6da8532aeec4571c040d8d7d7277837d94345350cfca2358e3fb64f99b462e",
+          "receipt": {
+            "attempt": "gusset-IFC4-4",
+            "converted": "f755c737c293a34a91a4c01aafa0211e0130f9f3b12274a25df2603560f4d2fd",
+            "downstream": true,
+            "generator": "005021d59769a1b5e75a485b12bc166eea64e634a88c9c05018dc684b5f59397",
+            "manifest": "144a450312e092f1b80d7c3ac7723270733094968565ca52bde8029e21e5bca9",
+            "method": "divide",
+            "output": "2851dbc831137924546bf80c80826faa25833e22aa1c4ad847d867759a298fac",
+            "source": "49efe1d173b7471df1333078e6668c9fc4fd9399022039effbe887961b237ad9"
+          },
+          "scored": [
+            {
+              "case": "slide-1mm",
+              "dimension": "geometry",
+              "expected": "CHANGED",
+              "r1": "CHANGED"
+            }
+          ]
+        },
+        {
+          "actual": {
+            "camera": "CHANGED",
+            "geometry": "SAME"
+          },
+          "anchor": "7d2de3eaffb3ddaf1729e6135e4774d93f475a5f1ec95442a8be7c305dc543c3",
+          "receipt": {
+            "attempt": "gusset-IFC4-5",
+            "converted": "f755c737c293a34a91a4c01aafa0211e0130f9f3b12274a25df2603560f4d2fd",
+            "downstream": true,
+            "generator": "005021d59769a1b5e75a485b12bc166eea64e634a88c9c05018dc684b5f59397",
+            "manifest": "144a450312e092f1b80d7c3ac7723270733094968565ca52bde8029e21e5bca9",
+            "method": "divide",
+            "output": "507351a5249a5a964bf212dff23699c2e1ad5c89e835eb3722256f119508adab",
+            "source": "49efe1d173b7471df1333078e6668c9fc4fd9399022039effbe887961b237ad9"
+          },
+          "scored": [
+            {
+              "case": "near-ulp",
+              "dimension": "camera",
+              "expected": "CHANGED",
+              "r1": "CHANGED"
+            }
+          ]
+        },
+        {
+          "actual": {
+            "camera": "SAME",
+            "geometry": "BLOCKED"
+          },
+          "anchor": "b5c0a920c6a3a18ca6efc0d6e07b1444b0c566cf32fbefb6383b901aada16c75",
+          "receipt": {
+            "attempt": "gusset-IFC4-6",
+            "converted": "f755c737c293a34a91a4c01aafa0211e0130f9f3b12274a25df2603560f4d2fd",
+            "downstream": true,
+            "generator": "005021d59769a1b5e75a485b12bc166eea64e634a88c9c05018dc684b5f59397",
+            "manifest": "144a450312e092f1b80d7c3ac7723270733094968565ca52bde8029e21e5bca9",
+            "method": "divide",
+            "output": "792dd47fe07eb5e323166fe12f2042c301b7c4278db74a86453b3be4c38eec50",
+            "source": "49efe1d173b7471df1333078e6668c9fc4fd9399022039effbe887961b237ad9"
+          },
+          "scored": [
+            {
+              "case": "incomplete-shell",
+              "dimension": "geometry",
+              "expected": "BLOCKED",
+              "r1": "BLOCKED"
+            }
+          ]
+        }
+      ],
+      "mock": "IFC4",
+      "model": "gusset"
+    },
+    {
+      "challenges": [
+        {
+          "actual": {
+            "camera": "BLOCKED",
+            "geometry": "BLOCKED"
+          },
+          "candidate": "2522a5a5c6a17e32793f58f4338d56ac773a9a3dcb78b8b7ab87b45daeb92752",
+          "case": "missing"
+        },
+        {
+          "actual": {
+            "camera": "BLOCKED",
+            "geometry": "BLOCKED"
+          },
+          "candidate": "2522a5a5c6a17e32793f58f4338d56ac773a9a3dcb78b8b7ab87b45daeb92752",
+          "case": "unobservable-step"
+        },
+        {
+          "actual": {
+            "camera": "BLOCKED",
+            "geometry": "BLOCKED"
+          },
+          "candidate": "3623626de49aac68186ca6182818ec2b35a83a2d11b4fb352d54dfbe77e55a04",
+          "case": "swapped-receipt"
+        },
+        {
+          "actual": {
+            "camera": "BLOCKED",
+            "geometry": "BLOCKED"
+          },
+          "candidate": "2522a5a5c6a17e32793f58f4338d56ac773a9a3dcb78b8b7ab87b45daeb92752",
+          "case": "stale-attempt"
+        },
+        {
+          "actual": {
+            "camera": "BLOCKED",
+            "geometry": "BLOCKED"
+          },
+          "candidate": "2522a5a5c6a17e32793f58f4338d56ac773a9a3dcb78b8b7ab87b45daeb92752",
+          "case": "rewritten-method"
+        },
+        {
+          "actual": {
+            "camera": "BLOCKED",
+            "geometry": "BLOCKED"
+          },
+          "candidate": "eee94883faaba4597fb4e00da0270031535bca6269aabd4b000ac4653f620918",
+          "case": "unrecorded-post-edit"
+        },
+        {
+          "actual": {
+            "camera": "BLOCKED",
+            "geometry": "BLOCKED"
+          },
+          "candidate": "eee94883faaba4597fb4e00da0270031535bca6269aabd4b000ac4653f620918",
+          "case": "false-conversion-only"
+        },
+        {
+          "actual": {
+            "camera": "BLOCKED",
+            "geometry": "BLOCKED"
+          },
+          "candidate": "2522a5a5c6a17e32793f58f4338d56ac773a9a3dcb78b8b7ab87b45daeb92752",
+          "case": "wrong-source"
+        },
+        {
+          "actual": {
+            "camera": "CHANGED",
+            "geometry": "BLOCKED"
+          },
+          "candidate": "eee94883faaba4597fb4e00da0270031535bca6269aabd4b000ac4653f620918",
+          "case": "post-edit"
+        },
+        {
+          "actual": {
+            "camera": "BLOCKED",
+            "geometry": "BLOCKED"
+          },
+          "candidate": "3623626de49aac68186ca6182818ec2b35a83a2d11b4fb352d54dfbe77e55a04",
+          "case": "ambiguous-near"
+        }
+      ],
+      "jobs": [
+        {
+          "actual": {
+            "camera": "SAME",
+            "geometry": "SAME"
+          },
+          "anchor": "791da7557f98a7bf0159fab09bd4f2f8eaf5a0d2f153e806b51f19c661dad2a1",
+          "receipt": {
+            "attempt": "step-IFC4-0",
+            "converted": "0c4caa39706c47b8834c816012fd89596247fef1020bd7007bc42109c4121de6",
+            "downstream": false,
+            "generator": "005021d59769a1b5e75a485b12bc166eea64e634a88c9c05018dc684b5f59397",
+            "manifest": "f398bf53379090cf152d466ff21d968f102f3fb49b8b2499f6b6c0ef357cd6a6",
+            "method": "divide",
+            "output": "0c4caa39706c47b8834c816012fd89596247fef1020bd7007bc42109c4121de6",
+            "source": "8a86dd040fa99adddb8b3e3b2202cead515141a316e8c30cb8a49cc466839d04"
+          },
+          "scored": [
+            {
+              "case": "repeat",
+              "dimension": "geometry",
+              "expected": "SAME",
+              "r1": "SAME"
+            },
+            {
+              "case": "repeat",
+              "dimension": "camera",
+              "expected": "SAME",
+              "r1": "SAME"
+            }
+          ]
+        },
+        {
+          "actual": {
+            "camera": "SAME",
+            "geometry": "SAME"
+          },
+          "anchor": "6a11fc067d84065f79ca17fdc4165e394eae2849a06a7e2c1eb1204c61191ea6",
+          "receipt": {
+            "attempt": "step-IFC4-1",
+            "converted": "2522a5a5c6a17e32793f58f4338d56ac773a9a3dcb78b8b7ab87b45daeb92752",
+            "downstream": false,
+            "generator": "005021d59769a1b5e75a485b12bc166eea64e634a88c9c05018dc684b5f59397",
+            "manifest": "f398bf53379090cf152d466ff21d968f102f3fb49b8b2499f6b6c0ef357cd6a6",
+            "method": "multiply",
+            "output": "2522a5a5c6a17e32793f58f4338d56ac773a9a3dcb78b8b7ab87b45daeb92752",
+            "source": "8a86dd040fa99adddb8b3e3b2202cead515141a316e8c30cb8a49cc466839d04"
+          },
+          "scored": [
+            {
+              "case": "multiply",
+              "dimension": "geometry",
+              "expected": "SAME",
+              "r1": "CHANGED"
+            },
+            {
+              "case": "multiply",
+              "dimension": "camera",
+              "expected": "SAME",
+              "r1": "CHANGED"
+            }
+          ]
+        },
+        {
+          "actual": {
+            "camera": "SAME",
+            "geometry": "SAME"
+          },
+          "anchor": "63ab57da8df1fb4610f205a36143250d8a9964e7b29ef5075d9038221c52806c",
+          "receipt": {
+            "attempt": "step-IFC4-2",
+            "converted": "c0768745a49acdadeeec9fdd96732f193ffbf0b41fd6036f5d25f997d712e25f",
+            "downstream": false,
+            "generator": "005021d59769a1b5e75a485b12bc166eea64e634a88c9c05018dc684b5f59397",
+            "manifest": "f398bf53379090cf152d466ff21d968f102f3fb49b8b2499f6b6c0ef357cd6a6",
+            "method": "via-cm",
+            "output": "c0768745a49acdadeeec9fdd96732f193ffbf0b41fd6036f5d25f997d712e25f",
+            "source": "8a86dd040fa99adddb8b3e3b2202cead515141a316e8c30cb8a49cc466839d04"
+          },
+          "scored": [
+            {
+              "case": "via-cm",
+              "dimension": "geometry",
+              "expected": "SAME",
+              "r1": "CHANGED"
+            },
+            {
+              "case": "via-cm",
+              "dimension": "camera",
+              "expected": "SAME",
+              "r1": "SAME"
+            }
+          ]
+        },
+        {
+          "actual": {
+            "camera": "SAME",
+            "geometry": "CHANGED"
+          },
+          "anchor": "0d252b28f1581ab6853f29bcdc5afa94e6dec1ad0b7e69dd52c981bb609130d8",
+          "receipt": {
+            "attempt": "step-IFC4-3",
+            "converted": "0c4caa39706c47b8834c816012fd89596247fef1020bd7007bc42109c4121de6",
+            "downstream": true,
+            "generator": "005021d59769a1b5e75a485b12bc166eea64e634a88c9c05018dc684b5f59397",
+            "manifest": "f398bf53379090cf152d466ff21d968f102f3fb49b8b2499f6b6c0ef357cd6a6",
+            "method": "divide",
+            "output": "fbc11d68fa287cd59da31ae02a95ab453d154042b7e3f42b209a92e85d143f06",
+            "source": "8a86dd040fa99adddb8b3e3b2202cead515141a316e8c30cb8a49cc466839d04"
+          },
+          "scored": [
+            {
+              "case": "thicken-ulp",
+              "dimension": "geometry",
+              "expected": "CHANGED",
+              "r1": "CHANGED"
+            }
+          ]
+        },
+        {
+          "actual": {
+            "camera": "SAME",
+            "geometry": "CHANGED"
+          },
+          "anchor": "2d6297d9b8ccdbd9ae8bd4d8277f5ca8674fa7b4c62ffdc35e8b75b9628365a0",
+          "receipt": {
+            "attempt": "step-IFC4-4",
+            "converted": "0c4caa39706c47b8834c816012fd89596247fef1020bd7007bc42109c4121de6",
+            "downstream": true,
+            "generator": "005021d59769a1b5e75a485b12bc166eea64e634a88c9c05018dc684b5f59397",
+            "manifest": "f398bf53379090cf152d466ff21d968f102f3fb49b8b2499f6b6c0ef357cd6a6",
+            "method": "divide",
+            "output": "df1561fe575e963f559550f60fde524fd7b4a71032c41518898ae5cf58089264",
+            "source": "8a86dd040fa99adddb8b3e3b2202cead515141a316e8c30cb8a49cc466839d04"
+          },
+          "scored": [
+            {
+              "case": "slide-1mm",
+              "dimension": "geometry",
+              "expected": "CHANGED",
+              "r1": "CHANGED"
+            }
+          ]
+        },
+        {
+          "actual": {
+            "camera": "CHANGED",
+            "geometry": "SAME"
+          },
+          "anchor": "a52c658389bf306e7ac04c84b70ee6a2e934527c859cd14796dbc5941a8cc52c",
+          "receipt": {
+            "attempt": "step-IFC4-5",
+            "converted": "0c4caa39706c47b8834c816012fd89596247fef1020bd7007bc42109c4121de6",
+            "downstream": true,
+            "generator": "005021d59769a1b5e75a485b12bc166eea64e634a88c9c05018dc684b5f59397",
+            "manifest": "f398bf53379090cf152d466ff21d968f102f3fb49b8b2499f6b6c0ef357cd6a6",
+            "method": "divide",
+            "output": "3623626de49aac68186ca6182818ec2b35a83a2d11b4fb352d54dfbe77e55a04",
+            "source": "8a86dd040fa99adddb8b3e3b2202cead515141a316e8c30cb8a49cc466839d04"
+          },
+          "scored": [
+            {
+              "case": "near-ulp",
+              "dimension": "camera",
+              "expected": "CHANGED",
+              "r1": "CHANGED"
+            }
+          ]
+        },
+        {
+          "actual": {
+            "camera": "SAME",
+            "geometry": "BLOCKED"
+          },
+          "anchor": "ec26d7263517983a27cfa322702fd8130f920a1ec4f13377a46bc6afe2b6f5f7",
+          "receipt": {
+            "attempt": "step-IFC4-6",
+            "converted": "0c4caa39706c47b8834c816012fd89596247fef1020bd7007bc42109c4121de6",
+            "downstream": true,
+            "generator": "005021d59769a1b5e75a485b12bc166eea64e634a88c9c05018dc684b5f59397",
+            "manifest": "f398bf53379090cf152d466ff21d968f102f3fb49b8b2499f6b6c0ef357cd6a6",
+            "method": "divide",
+            "output": "27e4f0dadc7e107a590fc616c47fe72865e6ed6ed21e849d3f7d204c6ec129eb",
+            "source": "8a86dd040fa99adddb8b3e3b2202cead515141a316e8c30cb8a49cc466839d04"
+          },
+          "scored": [
+            {
+              "case": "incomplete-shell",
+              "dimension": "geometry",
+              "expected": "BLOCKED",
+              "r1": "BLOCKED"
+            }
+          ]
+        }
+      ],
+      "mock": "IFC4",
+      "model": "step"
+    },
+    {
+      "challenges": [
+        {
+          "actual": {
+            "camera": "BLOCKED",
+            "geometry": "BLOCKED"
+          },
+          "candidate": "cc031bdbf7cd311fee53865e36683b7c15ad10aa026a49680b18ce88e87528f7",
+          "case": "missing"
+        },
+        {
+          "actual": {
+            "camera": "BLOCKED",
+            "geometry": "BLOCKED"
+          },
+          "candidate": "cc031bdbf7cd311fee53865e36683b7c15ad10aa026a49680b18ce88e87528f7",
+          "case": "unobservable-step"
+        },
+        {
+          "actual": {
+            "camera": "BLOCKED",
+            "geometry": "BLOCKED"
+          },
+          "candidate": "19df4bb43cc72a347a4f9cdadb1a017e2ed4ad1d113ddca9564324fd39f798b9",
+          "case": "swapped-receipt"
+        },
+        {
+          "actual": {
+            "camera": "BLOCKED",
+            "geometry": "BLOCKED"
+          },
+          "candidate": "cc031bdbf7cd311fee53865e36683b7c15ad10aa026a49680b18ce88e87528f7",
+          "case": "stale-attempt"
+        },
+        {
+          "actual": {
+            "camera": "BLOCKED",
+            "geometry": "BLOCKED"
+          },
+          "candidate": "cc031bdbf7cd311fee53865e36683b7c15ad10aa026a49680b18ce88e87528f7",
+          "case": "rewritten-method"
+        },
+        {
+          "actual": {
+            "camera": "BLOCKED",
+            "geometry": "BLOCKED"
+          },
+          "candidate": "7818f8d94dec7514731cde84c96f0445c148531938559ecbe50e92db4d365e50",
+          "case": "unrecorded-post-edit"
+        },
+        {
+          "actual": {
+            "camera": "BLOCKED",
+            "geometry": "BLOCKED"
+          },
+          "candidate": "7818f8d94dec7514731cde84c96f0445c148531938559ecbe50e92db4d365e50",
+          "case": "false-conversion-only"
+        },
+        {
+          "actual": {
+            "camera": "BLOCKED",
+            "geometry": "BLOCKED"
+          },
+          "candidate": "cc031bdbf7cd311fee53865e36683b7c15ad10aa026a49680b18ce88e87528f7",
+          "case": "wrong-source"
+        },
+        {
+          "actual": {
+            "camera": "CHANGED",
+            "geometry": "BLOCKED"
+          },
+          "candidate": "7818f8d94dec7514731cde84c96f0445c148531938559ecbe50e92db4d365e50",
+          "case": "post-edit"
+        },
+        {
+          "actual": {
+            "camera": "BLOCKED",
+            "geometry": "BLOCKED"
+          },
+          "candidate": "19df4bb43cc72a347a4f9cdadb1a017e2ed4ad1d113ddca9564324fd39f798b9",
+          "case": "ambiguous-near"
+        }
+      ],
+      "jobs": [
+        {
+          "actual": {
+            "camera": "SAME",
+            "geometry": "SAME"
+          },
+          "anchor": "afa53e027beca79babb825e9364dfeba8f6f50efc5f00504f973155c8ab32cc8",
+          "receipt": {
+            "attempt": "chamfer-IFC4-0",
+            "converted": "f57bca2b57461c3457e871f7a017c066c7d2168b4a77b0ee320061a4c8c130a8",
+            "downstream": false,
+            "generator": "005021d59769a1b5e75a485b12bc166eea64e634a88c9c05018dc684b5f59397",
+            "manifest": "f483e349f59c8cf27847ecadc79dd098fbb50126d40be93a0f084cda34017337",
+            "method": "divide",
+            "output": "f57bca2b57461c3457e871f7a017c066c7d2168b4a77b0ee320061a4c8c130a8",
+            "source": "6c1fb7883616c04f40f203ad5d4dccfeec119e702bc17e5c18d5b001573ef618"
+          },
+          "scored": [
+            {
+              "case": "repeat",
+              "dimension": "geometry",
+              "expected": "SAME",
+              "r1": "SAME"
+            },
+            {
+              "case": "repeat",
+              "dimension": "camera",
+              "expected": "SAME",
+              "r1": "SAME"
+            }
+          ]
+        },
+        {
+          "actual": {
+            "camera": "SAME",
+            "geometry": "SAME"
+          },
+          "anchor": "807c4ca1feb5370849d9cdf567422129ea49586ea014da2182c1a1b661dc0a0d",
+          "receipt": {
+            "attempt": "chamfer-IFC4-1",
+            "converted": "cc031bdbf7cd311fee53865e36683b7c15ad10aa026a49680b18ce88e87528f7",
+            "downstream": false,
+            "generator": "005021d59769a1b5e75a485b12bc166eea64e634a88c9c05018dc684b5f59397",
+            "manifest": "f483e349f59c8cf27847ecadc79dd098fbb50126d40be93a0f084cda34017337",
+            "method": "multiply",
+            "output": "cc031bdbf7cd311fee53865e36683b7c15ad10aa026a49680b18ce88e87528f7",
+            "source": "6c1fb7883616c04f40f203ad5d4dccfeec119e702bc17e5c18d5b001573ef618"
+          },
+          "scored": [
+            {
+              "case": "multiply",
+              "dimension": "geometry",
+              "expected": "SAME",
+              "r1": "CHANGED"
+            },
+            {
+              "case": "multiply",
+              "dimension": "camera",
+              "expected": "SAME",
+              "r1": "CHANGED"
+            }
+          ]
+        },
+        {
+          "actual": {
+            "camera": "SAME",
+            "geometry": "SAME"
+          },
+          "anchor": "1817b9d00e31402b55631d769b7b0cbcb900519dd7456873f27e89f8784110c5",
+          "receipt": {
+            "attempt": "chamfer-IFC4-2",
+            "converted": "abf0748ae4abb71b5fd37b04c6c4329af17da97cb874f13116c32d076e96063e",
+            "downstream": false,
+            "generator": "005021d59769a1b5e75a485b12bc166eea64e634a88c9c05018dc684b5f59397",
+            "manifest": "f483e349f59c8cf27847ecadc79dd098fbb50126d40be93a0f084cda34017337",
+            "method": "via-cm",
+            "output": "abf0748ae4abb71b5fd37b04c6c4329af17da97cb874f13116c32d076e96063e",
+            "source": "6c1fb7883616c04f40f203ad5d4dccfeec119e702bc17e5c18d5b001573ef618"
+          },
+          "scored": [
+            {
+              "case": "via-cm",
+              "dimension": "geometry",
+              "expected": "SAME",
+              "r1": "CHANGED"
+            },
+            {
+              "case": "via-cm",
+              "dimension": "camera",
+              "expected": "SAME",
+              "r1": "SAME"
+            }
+          ]
+        },
+        {
+          "actual": {
+            "camera": "SAME",
+            "geometry": "CHANGED"
+          },
+          "anchor": "f40a3a0dfa8b56ddb839f466f411737951f78dd524e211de51a769a9e2a2fa21",
+          "receipt": {
+            "attempt": "chamfer-IFC4-3",
+            "converted": "f57bca2b57461c3457e871f7a017c066c7d2168b4a77b0ee320061a4c8c130a8",
+            "downstream": true,
+            "generator": "005021d59769a1b5e75a485b12bc166eea64e634a88c9c05018dc684b5f59397",
+            "manifest": "f483e349f59c8cf27847ecadc79dd098fbb50126d40be93a0f084cda34017337",
+            "method": "divide",
+            "output": "668cbc8fd104e954e3a3c80673137dcfacbbbc5bb577d91f6c9f7306dbb5903b",
+            "source": "6c1fb7883616c04f40f203ad5d4dccfeec119e702bc17e5c18d5b001573ef618"
+          },
+          "scored": [
+            {
+              "case": "thicken-ulp",
+              "dimension": "geometry",
+              "expected": "CHANGED",
+              "r1": "CHANGED"
+            }
+          ]
+        },
+        {
+          "actual": {
+            "camera": "SAME",
+            "geometry": "CHANGED"
+          },
+          "anchor": "abb042c517e57ce5ec080350f76608b1c6cd2d30fe8e7fb6dcd57052286e3902",
+          "receipt": {
+            "attempt": "chamfer-IFC4-4",
+            "converted": "f57bca2b57461c3457e871f7a017c066c7d2168b4a77b0ee320061a4c8c130a8",
+            "downstream": true,
+            "generator": "005021d59769a1b5e75a485b12bc166eea64e634a88c9c05018dc684b5f59397",
+            "manifest": "f483e349f59c8cf27847ecadc79dd098fbb50126d40be93a0f084cda34017337",
+            "method": "divide",
+            "output": "71028b36c7bf343b6456b05a3c6d29016fe82e82a85f84d774f752d1b3fa7c2d",
+            "source": "6c1fb7883616c04f40f203ad5d4dccfeec119e702bc17e5c18d5b001573ef618"
+          },
+          "scored": [
+            {
+              "case": "slide-1mm",
+              "dimension": "geometry",
+              "expected": "CHANGED",
+              "r1": "CHANGED"
+            }
+          ]
+        },
+        {
+          "actual": {
+            "camera": "CHANGED",
+            "geometry": "SAME"
+          },
+          "anchor": "36fce4e436a371da110a6a313249a54fcbc77d781f627e7cee917963d7760357",
+          "receipt": {
+            "attempt": "chamfer-IFC4-5",
+            "converted": "f57bca2b57461c3457e871f7a017c066c7d2168b4a77b0ee320061a4c8c130a8",
+            "downstream": true,
+            "generator": "005021d59769a1b5e75a485b12bc166eea64e634a88c9c05018dc684b5f59397",
+            "manifest": "f483e349f59c8cf27847ecadc79dd098fbb50126d40be93a0f084cda34017337",
+            "method": "divide",
+            "output": "19df4bb43cc72a347a4f9cdadb1a017e2ed4ad1d113ddca9564324fd39f798b9",
+            "source": "6c1fb7883616c04f40f203ad5d4dccfeec119e702bc17e5c18d5b001573ef618"
+          },
+          "scored": [
+            {
+              "case": "near-ulp",
+              "dimension": "camera",
+              "expected": "CHANGED",
+              "r1": "CHANGED"
+            }
+          ]
+        },
+        {
+          "actual": {
+            "camera": "SAME",
+            "geometry": "BLOCKED"
+          },
+          "anchor": "20c90b49516dc7fd58a22afd55f2db97f9fb2733b7655fd4a0a420ec9eb7d2a6",
+          "receipt": {
+            "attempt": "chamfer-IFC4-6",
+            "converted": "f57bca2b57461c3457e871f7a017c066c7d2168b4a77b0ee320061a4c8c130a8",
+            "downstream": true,
+            "generator": "005021d59769a1b5e75a485b12bc166eea64e634a88c9c05018dc684b5f59397",
+            "manifest": "f483e349f59c8cf27847ecadc79dd098fbb50126d40be93a0f084cda34017337",
+            "method": "divide",
+            "output": "2f9e0431d12b5818d192471d0d93c89368ff3615e345166d252f7d0f7c66c6c2",
+            "source": "6c1fb7883616c04f40f203ad5d4dccfeec119e702bc17e5c18d5b001573ef618"
+          },
+          "scored": [
+            {
+              "case": "incomplete-shell",
+              "dimension": "geometry",
+              "expected": "BLOCKED",
+              "r1": "BLOCKED"
+            }
+          ]
+        }
+      ],
+      "mock": "IFC4",
+      "model": "chamfer"
+    },
+    {
+      "challenges": [
+        {
+          "actual": {
+            "camera": "BLOCKED",
+            "geometry": "BLOCKED"
+          },
+          "candidate": "78cf917a2f522efc30e485aafe637a2b507591b0cfdf1ff16ddb97762750a11e",
+          "case": "missing"
+        },
+        {
+          "actual": {
+            "camera": "BLOCKED",
+            "geometry": "BLOCKED"
+          },
+          "candidate": "78cf917a2f522efc30e485aafe637a2b507591b0cfdf1ff16ddb97762750a11e",
+          "case": "unobservable-step"
+        },
+        {
+          "actual": {
+            "camera": "BLOCKED",
+            "geometry": "BLOCKED"
+          },
+          "candidate": "f365419d8a0b67856ead37723b473c7d912e3fdbb592df7e4e990b96f7da390b",
+          "case": "swapped-receipt"
+        },
+        {
+          "actual": {
+            "camera": "BLOCKED",
+            "geometry": "BLOCKED"
+          },
+          "candidate": "78cf917a2f522efc30e485aafe637a2b507591b0cfdf1ff16ddb97762750a11e",
+          "case": "stale-attempt"
+        },
+        {
+          "actual": {
+            "camera": "BLOCKED",
+            "geometry": "BLOCKED"
+          },
+          "candidate": "78cf917a2f522efc30e485aafe637a2b507591b0cfdf1ff16ddb97762750a11e",
+          "case": "rewritten-method"
+        },
+        {
+          "actual": {
+            "camera": "BLOCKED",
+            "geometry": "BLOCKED"
+          },
+          "candidate": "ec69d84ef506cfca7e132533502cdbd8bdda84edb459a30f878bb9e335b362f5",
+          "case": "unrecorded-post-edit"
+        },
+        {
+          "actual": {
+            "camera": "BLOCKED",
+            "geometry": "BLOCKED"
+          },
+          "candidate": "ec69d84ef506cfca7e132533502cdbd8bdda84edb459a30f878bb9e335b362f5",
+          "case": "false-conversion-only"
+        },
+        {
+          "actual": {
+            "camera": "BLOCKED",
+            "geometry": "BLOCKED"
+          },
+          "candidate": "78cf917a2f522efc30e485aafe637a2b507591b0cfdf1ff16ddb97762750a11e",
+          "case": "wrong-source"
+        },
+        {
+          "actual": {
+            "camera": "CHANGED",
+            "geometry": "BLOCKED"
+          },
+          "candidate": "ec69d84ef506cfca7e132533502cdbd8bdda84edb459a30f878bb9e335b362f5",
+          "case": "post-edit"
+        },
+        {
+          "actual": {
+            "camera": "BLOCKED",
+            "geometry": "BLOCKED"
+          },
+          "candidate": "f365419d8a0b67856ead37723b473c7d912e3fdbb592df7e4e990b96f7da390b",
+          "case": "ambiguous-near"
+        }
+      ],
+      "jobs": [
+        {
+          "actual": {
+            "camera": "SAME",
+            "geometry": "SAME"
+          },
+          "anchor": "df37ee827d11032615ecb6bdd07e9edc82b28f6ce589e326fba5e15abb1cb1b5",
+          "receipt": {
+            "attempt": "gusset-FBX7400-0",
+            "converted": "4edcbfa667ab56b844d807765c9bc5d2760c15a91099994fa13e7f8e541573c1",
+            "downstream": false,
+            "generator": "005021d59769a1b5e75a485b12bc166eea64e634a88c9c05018dc684b5f59397",
+            "manifest": "939bc1b50917007b970133d15f5c14c70973948b170d1b33ff2255dad3a3a651",
+            "method": "divide",
+            "output": "4edcbfa667ab56b844d807765c9bc5d2760c15a91099994fa13e7f8e541573c1",
+            "source": "49efe1d173b7471df1333078e6668c9fc4fd9399022039effbe887961b237ad9"
+          },
+          "scored": [
+            {
+              "case": "repeat",
+              "dimension": "geometry",
+              "expected": "SAME",
+              "r1": "SAME"
+            },
+            {
+              "case": "repeat",
+              "dimension": "camera",
+              "expected": "SAME",
+              "r1": "SAME"
+            }
+          ]
+        },
+        {
+          "actual": {
+            "camera": "SAME",
+            "geometry": "SAME"
+          },
+          "anchor": "6eaeff9d3268ab72092718911fd4717d52d3ab39f37ff4fb1b24c68a41e86865",
+          "receipt": {
+            "attempt": "gusset-FBX7400-1",
+            "converted": "78cf917a2f522efc30e485aafe637a2b507591b0cfdf1ff16ddb97762750a11e",
+            "downstream": false,
+            "generator": "005021d59769a1b5e75a485b12bc166eea64e634a88c9c05018dc684b5f59397",
+            "manifest": "939bc1b50917007b970133d15f5c14c70973948b170d1b33ff2255dad3a3a651",
+            "method": "multiply",
+            "output": "78cf917a2f522efc30e485aafe637a2b507591b0cfdf1ff16ddb97762750a11e",
+            "source": "49efe1d173b7471df1333078e6668c9fc4fd9399022039effbe887961b237ad9"
+          },
+          "scored": [
+            {
+              "case": "multiply",
+              "dimension": "geometry",
+              "expected": "SAME",
+              "r1": "CHANGED"
+            },
+            {
+              "case": "multiply",
+              "dimension": "camera",
+              "expected": "SAME",
+              "r1": "CHANGED"
+            }
+          ]
+        },
+        {
+          "actual": {
+            "camera": "SAME",
+            "geometry": "SAME"
+          },
+          "anchor": "410180462af4f999520290a667cc84292f57cffd89f131d874446e891b714451",
+          "receipt": {
+            "attempt": "gusset-FBX7400-2",
+            "converted": "ac9d4d0de339a2a8fa33bb7d05fc50f83a3a931ce82cad68256cc0eeaad1d7fa",
+            "downstream": false,
+            "generator": "005021d59769a1b5e75a485b12bc166eea64e634a88c9c05018dc684b5f59397",
+            "manifest": "939bc1b50917007b970133d15f5c14c70973948b170d1b33ff2255dad3a3a651",
+            "method": "via-cm",
+            "output": "ac9d4d0de339a2a8fa33bb7d05fc50f83a3a931ce82cad68256cc0eeaad1d7fa",
+            "source": "49efe1d173b7471df1333078e6668c9fc4fd9399022039effbe887961b237ad9"
+          },
+          "scored": [
+            {
+              "case": "via-cm",
+              "dimension": "geometry",
+              "expected": "SAME",
+              "r1": "CHANGED"
+            },
+            {
+              "case": "via-cm",
+              "dimension": "camera",
+              "expected": "SAME",
+              "r1": "SAME"
+            }
+          ]
+        },
+        {
+          "actual": {
+            "camera": "SAME",
+            "geometry": "CHANGED"
+          },
+          "anchor": "9a17dc73cf66204c35fe1cd78d0d49ab9a22a85210e84debce9435a33bdc00af",
+          "receipt": {
+            "attempt": "gusset-FBX7400-3",
+            "converted": "4edcbfa667ab56b844d807765c9bc5d2760c15a91099994fa13e7f8e541573c1",
+            "downstream": true,
+            "generator": "005021d59769a1b5e75a485b12bc166eea64e634a88c9c05018dc684b5f59397",
+            "manifest": "939bc1b50917007b970133d15f5c14c70973948b170d1b33ff2255dad3a3a651",
+            "method": "divide",
+            "output": "ac3a86f11ad9c0dece6f1b234fbdfab39c8aa174be534dbde67e8caf0af7591e",
+            "source": "49efe1d173b7471df1333078e6668c9fc4fd9399022039effbe887961b237ad9"
+          },
+          "scored": [
+            {
+              "case": "thicken-ulp",
+              "dimension": "geometry",
+              "expected": "CHANGED",
+              "r1": "CHANGED"
+            }
+          ]
+        },
+        {
+          "actual": {
+            "camera": "SAME",
+            "geometry": "CHANGED"
+          },
+          "anchor": "813d06a795e5cd2e295a241544abfdd406453bfc6d25b6eb9592219cd7d54683",
+          "receipt": {
+            "attempt": "gusset-FBX7400-4",
+            "converted": "4edcbfa667ab56b844d807765c9bc5d2760c15a91099994fa13e7f8e541573c1",
+            "downstream": true,
+            "generator": "005021d59769a1b5e75a485b12bc166eea64e634a88c9c05018dc684b5f59397",
+            "manifest": "939bc1b50917007b970133d15f5c14c70973948b170d1b33ff2255dad3a3a651",
+            "method": "divide",
+            "output": "a5338e88939368ca7302cba1755616f5f54bdf1bbe9badece7c31ccbaa2c0fa5",
+            "source": "49efe1d173b7471df1333078e6668c9fc4fd9399022039effbe887961b237ad9"
+          },
+          "scored": [
+            {
+              "case": "slide-1mm",
+              "dimension": "geometry",
+              "expected": "CHANGED",
+              "r1": "CHANGED"
+            }
+          ]
+        },
+        {
+          "actual": {
+            "camera": "CHANGED",
+            "geometry": "SAME"
+          },
+          "anchor": "60f7be18a967723f04cdc085329d8c3ca52b338f7de2f8b6c9f818f816122d52",
+          "receipt": {
+            "attempt": "gusset-FBX7400-5",
+            "converted": "4edcbfa667ab56b844d807765c9bc5d2760c15a91099994fa13e7f8e541573c1",
+            "downstream": true,
+            "generator": "005021d59769a1b5e75a485b12bc166eea64e634a88c9c05018dc684b5f59397",
+            "manifest": "939bc1b50917007b970133d15f5c14c70973948b170d1b33ff2255dad3a3a651",
+            "method": "divide",
+            "output": "f365419d8a0b67856ead37723b473c7d912e3fdbb592df7e4e990b96f7da390b",
+            "source": "49efe1d173b7471df1333078e6668c9fc4fd9399022039effbe887961b237ad9"
+          },
+          "scored": [
+            {
+              "case": "near-ulp",
+              "dimension": "camera",
+              "expected": "CHANGED",
+              "r1": "CHANGED"
+            }
+          ]
+        },
+        {
+          "actual": {
+            "camera": "SAME",
+            "geometry": "BLOCKED"
+          },
+          "anchor": "b90af57610622adf17bf38ab500fc28d1ce3cbbabcc711b8cc8258c001177f95",
+          "receipt": {
+            "attempt": "gusset-FBX7400-6",
+            "converted": "4edcbfa667ab56b844d807765c9bc5d2760c15a91099994fa13e7f8e541573c1",
+            "downstream": true,
+            "generator": "005021d59769a1b5e75a485b12bc166eea64e634a88c9c05018dc684b5f59397",
+            "manifest": "939bc1b50917007b970133d15f5c14c70973948b170d1b33ff2255dad3a3a651",
+            "method": "divide",
+            "output": "bf26bbac24b3923ec94e8807d1a755557e294b7dc6a9997fb3b9d8998f06ba57",
+            "source": "49efe1d173b7471df1333078e6668c9fc4fd9399022039effbe887961b237ad9"
+          },
+          "scored": [
+            {
+              "case": "incomplete-shell",
+              "dimension": "geometry",
+              "expected": "BLOCKED",
+              "r1": "BLOCKED"
+            }
+          ]
+        }
+      ],
+      "mock": "FBX7400",
+      "model": "gusset"
+    },
+    {
+      "challenges": [
+        {
+          "actual": {
+            "camera": "BLOCKED",
+            "geometry": "BLOCKED"
+          },
+          "candidate": "fdcba0186abc0a650b18e191957dc0544110bc677fa1a01cc39f015a6038a74d",
+          "case": "missing"
+        },
+        {
+          "actual": {
+            "camera": "BLOCKED",
+            "geometry": "BLOCKED"
+          },
+          "candidate": "fdcba0186abc0a650b18e191957dc0544110bc677fa1a01cc39f015a6038a74d",
+          "case": "unobservable-step"
+        },
+        {
+          "actual": {
+            "camera": "BLOCKED",
+            "geometry": "BLOCKED"
+          },
+          "candidate": "9d122bd7bead5c81d2490058f6cd61468c28ca7c27f6ca603b45e39051017d09",
+          "case": "swapped-receipt"
+        },
+        {
+          "actual": {
+            "camera": "BLOCKED",
+            "geometry": "BLOCKED"
+          },
+          "candidate": "fdcba0186abc0a650b18e191957dc0544110bc677fa1a01cc39f015a6038a74d",
+          "case": "stale-attempt"
+        },
+        {
+          "actual": {
+            "camera": "BLOCKED",
+            "geometry": "BLOCKED"
+          },
+          "candidate": "fdcba0186abc0a650b18e191957dc0544110bc677fa1a01cc39f015a6038a74d",
+          "case": "rewritten-method"
+        },
+        {
+          "actual": {
+            "camera": "BLOCKED",
+            "geometry": "BLOCKED"
+          },
+          "candidate": "e0c2dc93385290f949f259ff3b7985448b79d87aaea0470a10d7e837c1ea9664",
+          "case": "unrecorded-post-edit"
+        },
+        {
+          "actual": {
+            "camera": "BLOCKED",
+            "geometry": "BLOCKED"
+          },
+          "candidate": "e0c2dc93385290f949f259ff3b7985448b79d87aaea0470a10d7e837c1ea9664",
+          "case": "false-conversion-only"
+        },
+        {
+          "actual": {
+            "camera": "BLOCKED",
+            "geometry": "BLOCKED"
+          },
+          "candidate": "fdcba0186abc0a650b18e191957dc0544110bc677fa1a01cc39f015a6038a74d",
+          "case": "wrong-source"
+        },
+        {
+          "actual": {
+            "camera": "CHANGED",
+            "geometry": "BLOCKED"
+          },
+          "candidate": "e0c2dc93385290f949f259ff3b7985448b79d87aaea0470a10d7e837c1ea9664",
+          "case": "post-edit"
+        },
+        {
+          "actual": {
+            "camera": "BLOCKED",
+            "geometry": "BLOCKED"
+          },
+          "candidate": "9d122bd7bead5c81d2490058f6cd61468c28ca7c27f6ca603b45e39051017d09",
+          "case": "ambiguous-near"
+        }
+      ],
+      "jobs": [
+        {
+          "actual": {
+            "camera": "SAME",
+            "geometry": "SAME"
+          },
+          "anchor": "b0604ecc9b2436e488c512c6ceffbdfdbc9bb4018d0790805cfd9ee5c021ba80",
+          "receipt": {
+            "attempt": "step-FBX7400-0",
+            "converted": "1c858fc1d2d303b89ea8bba5f66ba7b4e34731a3c79c89be27e3d7c026a6f01e",
+            "downstream": false,
+            "generator": "005021d59769a1b5e75a485b12bc166eea64e634a88c9c05018dc684b5f59397",
+            "manifest": "23e89f7be2330e5308edf45c5c29372d01325e94e1d287dae58f360e195da8c6",
+            "method": "divide",
+            "output": "1c858fc1d2d303b89ea8bba5f66ba7b4e34731a3c79c89be27e3d7c026a6f01e",
+            "source": "8a86dd040fa99adddb8b3e3b2202cead515141a316e8c30cb8a49cc466839d04"
+          },
+          "scored": [
+            {
+              "case": "repeat",
+              "dimension": "geometry",
+              "expected": "SAME",
+              "r1": "SAME"
+            },
+            {
+              "case": "repeat",
+              "dimension": "camera",
+              "expected": "SAME",
+              "r1": "SAME"
+            }
+          ]
+        },
+        {
+          "actual": {
+            "camera": "SAME",
+            "geometry": "SAME"
+          },
+          "anchor": "e67d1bb1f8f326dfc41f8b495a3ad6ad7e8a8b38dac4412a3519a33bec1f6950",
+          "receipt": {
+            "attempt": "step-FBX7400-1",
+            "converted": "fdcba0186abc0a650b18e191957dc0544110bc677fa1a01cc39f015a6038a74d",
+            "downstream": false,
+            "generator": "005021d59769a1b5e75a485b12bc166eea64e634a88c9c05018dc684b5f59397",
+            "manifest": "23e89f7be2330e5308edf45c5c29372d01325e94e1d287dae58f360e195da8c6",
+            "method": "multiply",
+            "output": "fdcba0186abc0a650b18e191957dc0544110bc677fa1a01cc39f015a6038a74d",
+            "source": "8a86dd040fa99adddb8b3e3b2202cead515141a316e8c30cb8a49cc466839d04"
+          },
+          "scored": [
+            {
+              "case": "multiply",
+              "dimension": "geometry",
+              "expected": "SAME",
+              "r1": "CHANGED"
+            },
+            {
+              "case": "multiply",
+              "dimension": "camera",
+              "expected": "SAME",
+              "r1": "CHANGED"
+            }
+          ]
+        },
+        {
+          "actual": {
+            "camera": "SAME",
+            "geometry": "SAME"
+          },
+          "anchor": "00ca215c63d47d7ad08c27d5e2d41fdaf6970edfde65c3c0504dbc50f6803e14",
+          "receipt": {
+            "attempt": "step-FBX7400-2",
+            "converted": "9303fe7d16079a606d48c76b479c8a6cb02576c2ad4b782fce809f0f902d0cf4",
+            "downstream": false,
+            "generator": "005021d59769a1b5e75a485b12bc166eea64e634a88c9c05018dc684b5f59397",
+            "manifest": "23e89f7be2330e5308edf45c5c29372d01325e94e1d287dae58f360e195da8c6",
+            "method": "via-cm",
+            "output": "9303fe7d16079a606d48c76b479c8a6cb02576c2ad4b782fce809f0f902d0cf4",
+            "source": "8a86dd040fa99adddb8b3e3b2202cead515141a316e8c30cb8a49cc466839d04"
+          },
+          "scored": [
+            {
+              "case": "via-cm",
+              "dimension": "geometry",
+              "expected": "SAME",
+              "r1": "CHANGED"
+            },
+            {
+              "case": "via-cm",
+              "dimension": "camera",
+              "expected": "SAME",
+              "r1": "SAME"
+            }
+          ]
+        },
+        {
+          "actual": {
+            "camera": "SAME",
+            "geometry": "CHANGED"
+          },
+          "anchor": "b30a1b41d06ab852a244263d3b24151b93c7a174a69bc7ce137158baa0c4f5b5",
+          "receipt": {
+            "attempt": "step-FBX7400-3",
+            "converted": "1c858fc1d2d303b89ea8bba5f66ba7b4e34731a3c79c89be27e3d7c026a6f01e",
+            "downstream": true,
+            "generator": "005021d59769a1b5e75a485b12bc166eea64e634a88c9c05018dc684b5f59397",
+            "manifest": "23e89f7be2330e5308edf45c5c29372d01325e94e1d287dae58f360e195da8c6",
+            "method": "divide",
+            "output": "985a3b1e6f95657dddb23a8ab246d46dd4bb5103df3ca62d41bc88950898d9cb",
+            "source": "8a86dd040fa99adddb8b3e3b2202cead515141a316e8c30cb8a49cc466839d04"
+          },
+          "scored": [
+            {
+              "case": "thicken-ulp",
+              "dimension": "geometry",
+              "expected": "CHANGED",
+              "r1": "CHANGED"
+            }
+          ]
+        },
+        {
+          "actual": {
+            "camera": "SAME",
+            "geometry": "CHANGED"
+          },
+          "anchor": "f203b6313d7e1f4c405ffb9cd359f2251018586f92f7255b7cef091715b3a10f",
+          "receipt": {
+            "attempt": "step-FBX7400-4",
+            "converted": "1c858fc1d2d303b89ea8bba5f66ba7b4e34731a3c79c89be27e3d7c026a6f01e",
+            "downstream": true,
+            "generator": "005021d59769a1b5e75a485b12bc166eea64e634a88c9c05018dc684b5f59397",
+            "manifest": "23e89f7be2330e5308edf45c5c29372d01325e94e1d287dae58f360e195da8c6",
+            "method": "divide",
+            "output": "4c5ed41c061bb1ea7bd98a7bd9e7d991a347f93cee855d3e8f7dd9fdec378e7f",
+            "source": "8a86dd040fa99adddb8b3e3b2202cead515141a316e8c30cb8a49cc466839d04"
+          },
+          "scored": [
+            {
+              "case": "slide-1mm",
+              "dimension": "geometry",
+              "expected": "CHANGED",
+              "r1": "CHANGED"
+            }
+          ]
+        },
+        {
+          "actual": {
+            "camera": "CHANGED",
+            "geometry": "SAME"
+          },
+          "anchor": "1ae46beaa1de3140750a0dd58a6386c9a531f5b6fa3584374096a7fc2a075d62",
+          "receipt": {
+            "attempt": "step-FBX7400-5",
+            "converted": "1c858fc1d2d303b89ea8bba5f66ba7b4e34731a3c79c89be27e3d7c026a6f01e",
+            "downstream": true,
+            "generator": "005021d59769a1b5e75a485b12bc166eea64e634a88c9c05018dc684b5f59397",
+            "manifest": "23e89f7be2330e5308edf45c5c29372d01325e94e1d287dae58f360e195da8c6",
+            "method": "divide",
+            "output": "9d122bd7bead5c81d2490058f6cd61468c28ca7c27f6ca603b45e39051017d09",
+            "source": "8a86dd040fa99adddb8b3e3b2202cead515141a316e8c30cb8a49cc466839d04"
+          },
+          "scored": [
+            {
+              "case": "near-ulp",
+              "dimension": "camera",
+              "expected": "CHANGED",
+              "r1": "CHANGED"
+            }
+          ]
+        },
+        {
+          "actual": {
+            "camera": "SAME",
+            "geometry": "BLOCKED"
+          },
+          "anchor": "883255f9edba620d8acc4709c55166d9ae42b7ff77dca025676327dacfe419bd",
+          "receipt": {
+            "attempt": "step-FBX7400-6",
+            "converted": "1c858fc1d2d303b89ea8bba5f66ba7b4e34731a3c79c89be27e3d7c026a6f01e",
+            "downstream": true,
+            "generator": "005021d59769a1b5e75a485b12bc166eea64e634a88c9c05018dc684b5f59397",
+            "manifest": "23e89f7be2330e5308edf45c5c29372d01325e94e1d287dae58f360e195da8c6",
+            "method": "divide",
+            "output": "522bffeec413c202a1055f33ef3f11a9bbe03b8d205547af20c0847e40745ada",
+            "source": "8a86dd040fa99adddb8b3e3b2202cead515141a316e8c30cb8a49cc466839d04"
+          },
+          "scored": [
+            {
+              "case": "incomplete-shell",
+              "dimension": "geometry",
+              "expected": "BLOCKED",
+              "r1": "BLOCKED"
+            }
+          ]
+        }
+      ],
+      "mock": "FBX7400",
+      "model": "step"
+    },
+    {
+      "challenges": [
+        {
+          "actual": {
+            "camera": "BLOCKED",
+            "geometry": "BLOCKED"
+          },
+          "candidate": "fb86f9c656323659c2ca498f0d9649b8834fdecec6bccbffc53af3365c934f18",
+          "case": "missing"
+        },
+        {
+          "actual": {
+            "camera": "BLOCKED",
+            "geometry": "BLOCKED"
+          },
+          "candidate": "fb86f9c656323659c2ca498f0d9649b8834fdecec6bccbffc53af3365c934f18",
+          "case": "unobservable-step"
+        },
+        {
+          "actual": {
+            "camera": "BLOCKED",
+            "geometry": "BLOCKED"
+          },
+          "candidate": "c882119a368ffca2e422c3827a3e97de98bf8e305500a131bd711dcd1a8a5cb3",
+          "case": "swapped-receipt"
+        },
+        {
+          "actual": {
+            "camera": "BLOCKED",
+            "geometry": "BLOCKED"
+          },
+          "candidate": "fb86f9c656323659c2ca498f0d9649b8834fdecec6bccbffc53af3365c934f18",
+          "case": "stale-attempt"
+        },
+        {
+          "actual": {
+            "camera": "BLOCKED",
+            "geometry": "BLOCKED"
+          },
+          "candidate": "fb86f9c656323659c2ca498f0d9649b8834fdecec6bccbffc53af3365c934f18",
+          "case": "rewritten-method"
+        },
+        {
+          "actual": {
+            "camera": "BLOCKED",
+            "geometry": "BLOCKED"
+          },
+          "candidate": "3d683087d6c94c7c1b17b9c1294c361d684c41511d535d73bc7ae9958257d502",
+          "case": "unrecorded-post-edit"
+        },
+        {
+          "actual": {
+            "camera": "BLOCKED",
+            "geometry": "BLOCKED"
+          },
+          "candidate": "3d683087d6c94c7c1b17b9c1294c361d684c41511d535d73bc7ae9958257d502",
+          "case": "false-conversion-only"
+        },
+        {
+          "actual": {
+            "camera": "BLOCKED",
+            "geometry": "BLOCKED"
+          },
+          "candidate": "fb86f9c656323659c2ca498f0d9649b8834fdecec6bccbffc53af3365c934f18",
+          "case": "wrong-source"
+        },
+        {
+          "actual": {
+            "camera": "CHANGED",
+            "geometry": "BLOCKED"
+          },
+          "candidate": "3d683087d6c94c7c1b17b9c1294c361d684c41511d535d73bc7ae9958257d502",
+          "case": "post-edit"
+        },
+        {
+          "actual": {
+            "camera": "BLOCKED",
+            "geometry": "BLOCKED"
+          },
+          "candidate": "c882119a368ffca2e422c3827a3e97de98bf8e305500a131bd711dcd1a8a5cb3",
+          "case": "ambiguous-near"
+        }
+      ],
+      "jobs": [
+        {
+          "actual": {
+            "camera": "SAME",
+            "geometry": "SAME"
+          },
+          "anchor": "36008c33f49d810c19654e5dbb2bbe208ad4074ca5f70e31545ac56063e29d6e",
+          "receipt": {
+            "attempt": "chamfer-FBX7400-0",
+            "converted": "e3bfd4c4e91b828946a4b8db116370660cf9f81921b1c59691ebb0124fa3b12e",
+            "downstream": false,
+            "generator": "005021d59769a1b5e75a485b12bc166eea64e634a88c9c05018dc684b5f59397",
+            "manifest": "0e3f915b95443cb349d3caa9952ae8bfffc1cfbffc76353d557485e803aa2271",
+            "method": "divide",
+            "output": "e3bfd4c4e91b828946a4b8db116370660cf9f81921b1c59691ebb0124fa3b12e",
+            "source": "6c1fb7883616c04f40f203ad5d4dccfeec119e702bc17e5c18d5b001573ef618"
+          },
+          "scored": [
+            {
+              "case": "repeat",
+              "dimension": "geometry",
+              "expected": "SAME",
+              "r1": "SAME"
+            },
+            {
+              "case": "repeat",
+              "dimension": "camera",
+              "expected": "SAME",
+              "r1": "SAME"
+            }
+          ]
+        },
+        {
+          "actual": {
+            "camera": "SAME",
+            "geometry": "SAME"
+          },
+          "anchor": "2adba5fe84cdadd29c8c8c13dcd30ea1e075658d1dd169c9dcb248506bb387d5",
+          "receipt": {
+            "attempt": "chamfer-FBX7400-1",
+            "converted": "fb86f9c656323659c2ca498f0d9649b8834fdecec6bccbffc53af3365c934f18",
+            "downstream": false,
+            "generator": "005021d59769a1b5e75a485b12bc166eea64e634a88c9c05018dc684b5f59397",
+            "manifest": "0e3f915b95443cb349d3caa9952ae8bfffc1cfbffc76353d557485e803aa2271",
+            "method": "multiply",
+            "output": "fb86f9c656323659c2ca498f0d9649b8834fdecec6bccbffc53af3365c934f18",
+            "source": "6c1fb7883616c04f40f203ad5d4dccfeec119e702bc17e5c18d5b001573ef618"
+          },
+          "scored": [
+            {
+              "case": "multiply",
+              "dimension": "geometry",
+              "expected": "SAME",
+              "r1": "CHANGED"
+            },
+            {
+              "case": "multiply",
+              "dimension": "camera",
+              "expected": "SAME",
+              "r1": "CHANGED"
+            }
+          ]
+        },
+        {
+          "actual": {
+            "camera": "SAME",
+            "geometry": "SAME"
+          },
+          "anchor": "655a32f2e94bae725b6ea63e36b86ac61f227a97e33698b89440650b2b9a522f",
+          "receipt": {
+            "attempt": "chamfer-FBX7400-2",
+            "converted": "1d92bef16708b41681f42928548d02d4906af2e74a3ed362c2c30d29aa6eb9ca",
+            "downstream": false,
+            "generator": "005021d59769a1b5e75a485b12bc166eea64e634a88c9c05018dc684b5f59397",
+            "manifest": "0e3f915b95443cb349d3caa9952ae8bfffc1cfbffc76353d557485e803aa2271",
+            "method": "via-cm",
+            "output": "1d92bef16708b41681f42928548d02d4906af2e74a3ed362c2c30d29aa6eb9ca",
+            "source": "6c1fb7883616c04f40f203ad5d4dccfeec119e702bc17e5c18d5b001573ef618"
+          },
+          "scored": [
+            {
+              "case": "via-cm",
+              "dimension": "geometry",
+              "expected": "SAME",
+              "r1": "CHANGED"
+            },
+            {
+              "case": "via-cm",
+              "dimension": "camera",
+              "expected": "SAME",
+              "r1": "SAME"
+            }
+          ]
+        },
+        {
+          "actual": {
+            "camera": "SAME",
+            "geometry": "CHANGED"
+          },
+          "anchor": "6883422b477f6e68ffd5496c0159fb4f6dd942ea8e3e4ac2177d17db6e79e90b",
+          "receipt": {
+            "attempt": "chamfer-FBX7400-3",
+            "converted": "e3bfd4c4e91b828946a4b8db116370660cf9f81921b1c59691ebb0124fa3b12e",
+            "downstream": true,
+            "generator": "005021d59769a1b5e75a485b12bc166eea64e634a88c9c05018dc684b5f59397",
+            "manifest": "0e3f915b95443cb349d3caa9952ae8bfffc1cfbffc76353d557485e803aa2271",
+            "method": "divide",
+            "output": "4eea91b518afba04584a01e927d84dd89ad3991a6dd831985d1d8d1a421cf3d1",
+            "source": "6c1fb7883616c04f40f203ad5d4dccfeec119e702bc17e5c18d5b001573ef618"
+          },
+          "scored": [
+            {
+              "case": "thicken-ulp",
+              "dimension": "geometry",
+              "expected": "CHANGED",
+              "r1": "CHANGED"
+            }
+          ]
+        },
+        {
+          "actual": {
+            "camera": "SAME",
+            "geometry": "CHANGED"
+          },
+          "anchor": "2936f4a7a95850e9a2c11b3a3d6ab251231755aca5f33c921687e72c42277525",
+          "receipt": {
+            "attempt": "chamfer-FBX7400-4",
+            "converted": "e3bfd4c4e91b828946a4b8db116370660cf9f81921b1c59691ebb0124fa3b12e",
+            "downstream": true,
+            "generator": "005021d59769a1b5e75a485b12bc166eea64e634a88c9c05018dc684b5f59397",
+            "manifest": "0e3f915b95443cb349d3caa9952ae8bfffc1cfbffc76353d557485e803aa2271",
+            "method": "divide",
+            "output": "3a4327cce025ca7434733ef6f7472b00c19f90ce2a04c5dc663acabfbbefbb5a",
+            "source": "6c1fb7883616c04f40f203ad5d4dccfeec119e702bc17e5c18d5b001573ef618"
+          },
+          "scored": [
+            {
+              "case": "slide-1mm",
+              "dimension": "geometry",
+              "expected": "CHANGED",
+              "r1": "CHANGED"
+            }
+          ]
+        },
+        {
+          "actual": {
+            "camera": "CHANGED",
+            "geometry": "SAME"
+          },
+          "anchor": "219174fe6daa21a15f9395334108736f37c0d7ef9733582b88125bd7237ec5d6",
+          "receipt": {
+            "attempt": "chamfer-FBX7400-5",
+            "converted": "e3bfd4c4e91b828946a4b8db116370660cf9f81921b1c59691ebb0124fa3b12e",
+            "downstream": true,
+            "generator": "005021d59769a1b5e75a485b12bc166eea64e634a88c9c05018dc684b5f59397",
+            "manifest": "0e3f915b95443cb349d3caa9952ae8bfffc1cfbffc76353d557485e803aa2271",
+            "method": "divide",
+            "output": "c882119a368ffca2e422c3827a3e97de98bf8e305500a131bd711dcd1a8a5cb3",
+            "source": "6c1fb7883616c04f40f203ad5d4dccfeec119e702bc17e5c18d5b001573ef618"
+          },
+          "scored": [
+            {
+              "case": "near-ulp",
+              "dimension": "camera",
+              "expected": "CHANGED",
+              "r1": "CHANGED"
+            }
+          ]
+        },
+        {
+          "actual": {
+            "camera": "SAME",
+            "geometry": "BLOCKED"
+          },
+          "anchor": "2971bd8b6f8637b8ba042336fe89570ee7f3b1fa1be9859943b18f35ab0018e5",
+          "receipt": {
+            "attempt": "chamfer-FBX7400-6",
+            "converted": "e3bfd4c4e91b828946a4b8db116370660cf9f81921b1c59691ebb0124fa3b12e",
+            "downstream": true,
+            "generator": "005021d59769a1b5e75a485b12bc166eea64e634a88c9c05018dc684b5f59397",
+            "manifest": "0e3f915b95443cb349d3caa9952ae8bfffc1cfbffc76353d557485e803aa2271",
+            "method": "divide",
+            "output": "0a01aced15e8b09cd7fdf570f4fb3d2cebc5e6f467c255c642b046eccd4883a2",
+            "source": "6c1fb7883616c04f40f203ad5d4dccfeec119e702bc17e5c18d5b001573ef618"
+          },
+          "scored": [
+            {
+              "case": "incomplete-shell",
+              "dimension": "geometry",
+              "expected": "BLOCKED",
+              "r1": "BLOCKED"
+            }
+          ]
+        }
+      ],
+      "mock": "FBX7400",
+      "model": "chamfer"
+    }
+  ],
+  "scope": "simulated conversion provenance only",
+  "scores": {
+    "camera": {
+      "TN": 18,
+      "TP": 6
+    },
+    "geometry": {
+      "TN": 18,
+      "TP": 12,
+      "blocked": 6
+    }
+  }
+}

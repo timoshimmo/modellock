@@ -1,0 +1,55 @@
+{
+  "host": "local TCG",
+  "independent": false,
+  "sha256": {
+    "vmlinuz-6.12.117+deb13-cloud-amd64": "ed8f0dbdbefe3994093937f5ee934818ae902b88cb0b6bc423811c10d55b87b0",
+    "qemu-system-x86_64": "d3c1a558ad220e77a4412048c8d96b44f8c2b41c7ad2a4ecfe522a4b122fe067",
+    "bios-256k.bin": "fc6d2ea888862e6b26d53fb877ab712324726eb8f44eb6baf076c64a31f1c3fb",
+    "linuxboot_dma.bin": "08e33c5b398f5115bcce1312a7144f6b52cd140a4300de9b9a115d243f195983",
+    "ifc.img": "1f8a1fc92e0ee0cba702889a86ff4769890b9f24e92e28263f5612815d754bb6",
+    "fbx.img": "1ddb890a6ed1b8def68a7be6f1561abd4cbbb57e543f08d507c92e4f1cdfda02"
+  },
+  "runs": [
+    {
+      "kind": "ifc",
+      "begin": 0.001723126999422675,
+      "end": 39.73784798899942,
+      "uid": 2001,
+      "checks": "R3_BOUNDARY 2001 guard-read guard-write input-write socket denied",
+      "bytes": 1065,
+      "digest": "88d8dafe4ab80d552160c492c8f7ecc2555ea8391b7c21bc4d1019708bfb2fd7",
+      "delivery": "BLOCKED"
+    },
+    {
+      "kind": "fbx",
+      "begin": 0.0036342160019557923,
+      "end": 80.8241860340022,
+      "uid": 2002,
+      "checks": "R3_BOUNDARY 2002 guard-read guard-write input-write socket denied",
+      "bytes": 2458,
+      "digest": "49ffd837c64d4f62a17d8dbf30e28ccd2cc9b06f8764bd8bcbffbd47e0277c1d",
+      "delivery": "BLOCKED"
+    },
+    {
+      "kind": "ifc",
+      "begin": 80.82514643700051,
+      "end": 116.23035513700233,
+      "uid": 2001,
+      "checks": "R3_BOUNDARY 2001 guard-read guard-write input-write socket denied",
+      "bytes": 1065,
+      "digest": "88d8dafe4ab80d552160c492c8f7ecc2555ea8391b7c21bc4d1019708bfb2fd7",
+      "delivery": "BLOCKED"
+    },
+    {
+      "kind": "fbx",
+      "begin": 80.82541453000158,
+      "end": 145.96564295600183,
+      "uid": 2002,
+      "checks": "R3_BOUNDARY 2002 guard-read guard-write input-write socket denied",
+      "bytes": 2458,
+      "digest": "49ffd837c64d4f62a17d8dbf30e28ccd2cc9b06f8764bd8bcbffbd47e0277c1d",
+      "delivery": "BLOCKED"
+    }
+  ],
+  "guard": false
+}

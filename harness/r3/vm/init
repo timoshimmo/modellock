@@ -1,0 +1,31 @@
+#!/bin/sh
+set -eu
+export PATH=/bin
+/bin/busybox --install -s /bin
+mount -t devtmpfs devtmpfs /dev
+mount -t proc proc /proc
+mount -t sysfs sysfs /sys
+mount -t tmpfs -o nosuid,nodev,size=64m,nr_inodes=2048,mode=1777 tmpfs /tmp
+mount -t tmpfs -o nosuid,nodev,size=1m,nr_inodes=32,mode=1777 tmpfs /job
+chmod 700 /private
+echo guard > /private/sibling
+cd /job
+for f in /inputs/*; do cp "$f" .; done
+chmod 444 model.*
+if test -f texture.png; then chmod 444 texture.png; fi
+if test -f model.ifc; then user=2001; else user=2002; fi
+echo "R3_BOOT $user"
+if /launch "$user" >/tmp/log 2>&1; then
+    test -f result.json
+    test ! -L result.json
+    test "$(stat -c %s result.json)" -lt 4096
+    test "$(cat /private/sibling)" = guard
+    for f in /inputs/*; do cmp "$f" "$(basename "$f")"; done
+    echo "R3_CHECKS"
+    grep '^R3_BOUNDARY' /tmp/log
+    echo "R3_RESULT $(base64 -w 0 result.json)"
+else
+    tail -c 1300 /tmp/log
+    echo R3_FAILED
+fi
+poweroff -f

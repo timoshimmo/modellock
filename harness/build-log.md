@@ -103,3 +103,10 @@ isolation failure and fenced an interrupted local verification. Stage 1 stays on
 access on two generated controls. [QA challenges](code_review/remediation-r2.md)
 exposed conversion false alarms and led to stricter local staging checks.
 Five bounded passes and nine failures. Stage 1 remains on hold.
+
+## 2026-12-29 — Stage 0 remediation R3 and Prompt 10 repeat
+
+[Local VM imports](../docs/stage-0/remediation-r3.md) matched native controls.
+[Validation](code_review/remediation-r3.md) challenged conversion evidence,
+controller loss and private publication. Independent host validation remains
+pending. Five bounded passes and nine failures keep Stage 1 on hold.

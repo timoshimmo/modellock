@@ -1,0 +1,203 @@
+{
+  "code": {
+    "private_store.py": "c76be8446a70d08d0474f50bf9904bf51e6633ba1449c9cb2d5c0704ba163cd3",
+    "replay_publication.py": "980b7e3e23ab777fe317e3623e5d7c4071292980a579b9615939b1025eba1f46",
+    "trial.py": "85ae3f50305e79e2bd07edb757c8241ff839e72f211bb3fa570b3f718bc871c0"
+  },
+  "inputs": {
+    "cycles-finish": "1eabe00bf74f13577eb0d05bb6f04058fc025205a9d7f88177d8c94a287f82c3",
+    "cycles-lens": "943789adb59606908cbf83caf22b0d688c03e9e69a8582495e623ae449d3fae0",
+    "cycles-plain": "6f538bc328aa293a2d5e74838d46979576160699bcb9d08368ce506e3389d2d2"
+  },
+  "kind": "raw.exr",
+  "scope": "single local trust domain",
+  "trials": {
+    "after-commit": {
+      "counts": {
+        "journal": 1,
+        "private_object": 1,
+        "receipt": 1
+      },
+      "delivery": "BLOCKED",
+      "read": "private-read",
+      "trace": [
+        "local-only",
+        74,
+        {
+          "journal": 1,
+          "private_object": 1,
+          "receipt": 1
+        },
+        "private-read",
+        "duplicate",
+        "duplicate"
+      ]
+    },
+    "before-commit": {
+      "counts": {
+        "journal": 0,
+        "private_object": 0,
+        "receipt": 1
+      },
+      "delivery": "BLOCKED",
+      "read": "fenced",
+      "trace": [
+        "local-only",
+        73,
+        {
+          "journal": 0,
+          "private_object": 0,
+          "receipt": 1
+        },
+        "absent",
+        "fenced",
+        "fenced"
+      ]
+    },
+    "drift": {
+      "counts": {
+        "journal": 0,
+        "private_object": 0,
+        "receipt": 1
+      },
+      "delivery": "BLOCKED",
+      "read": "stage-drift",
+      "trace": [
+        "local-only",
+        "stage-drift",
+        "stage-drift"
+      ]
+    },
+    "expired": {
+      "counts": {
+        "journal": 0,
+        "private_object": 0,
+        "receipt": 1
+      },
+      "delivery": "BLOCKED",
+      "read": "expired",
+      "trace": [
+        "local-only",
+        "expired",
+        "clock-invalid",
+        "expired"
+      ]
+    },
+    "lens": {
+      "counts": {
+        "journal": 0,
+        "private_object": 0,
+        "receipt": 0
+      },
+      "delivery": "BLOCKED",
+      "read": "missing-receipt",
+      "trace": [
+        "inconclusive",
+        "missing-receipt",
+        "missing-receipt"
+      ]
+    },
+    "missing": {
+      "counts": {
+        "journal": 0,
+        "private_object": 0,
+        "receipt": 0
+      },
+      "delivery": "BLOCKED",
+      "read": "missing-receipt",
+      "trace": [
+        "missing-receipt",
+        "missing-receipt"
+      ]
+    },
+    "plain": {
+      "counts": {
+        "journal": 1,
+        "private_object": 1,
+        "receipt": 1
+      },
+      "delivery": "BLOCKED",
+      "read": "private-read",
+      "trace": [
+        "local-only",
+        "private-insert",
+        "duplicate"
+      ]
+    },
+    "restart": {
+      "counts": {
+        "journal": 0,
+        "private_object": 0,
+        "receipt": 1
+      },
+      "delivery": "BLOCKED",
+      "read": "fenced",
+      "trace": [
+        "local-only",
+        "fenced",
+        "fenced"
+      ]
+    },
+    "revoke-after": {
+      "counts": {
+        "journal": 1,
+        "private_object": 1,
+        "receipt": 1
+      },
+      "delivery": "BLOCKED",
+      "read": "revoked",
+      "trace": [
+        "local-only",
+        "private-insert",
+        "private-read",
+        "revoked"
+      ]
+    },
+    "revoked": {
+      "counts": {
+        "journal": 0,
+        "private_object": 0,
+        "receipt": 1
+      },
+      "delivery": "BLOCKED",
+      "read": "revoked",
+      "trace": [
+        "local-only",
+        "revoked",
+        "revoked"
+      ]
+    },
+    "rollback": {
+      "counts": {
+        "journal": 0,
+        "private_object": 0,
+        "receipt": 1
+      },
+      "delivery": "BLOCKED",
+      "read": "revoked",
+      "trace": [
+        "local-only",
+        "revoked",
+        "revoked"
+      ]
+    },
+    "superseded": {
+      "counts": {
+        "journal": 1,
+        "private_object": 1,
+        "receipt": 1
+      },
+      "delivery": "BLOCKED",
+      "read": "private-read",
+      "trace": [
+        "fenced",
+        "fenced",
+        "fenced",
+        "local-only",
+        "private-insert",
+        "fenced",
+        "duplicate"
+      ]
+    }
+  }
+}
