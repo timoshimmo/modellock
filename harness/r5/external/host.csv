@@ -1,0 +1,1 @@
+campaign,run,owner,independent_witness,host_domain,revision,toolchain_manifest,scanner_build,scanner_timestamp,policy_digest,job_identity,cpu_limit,memory_bytes,storage_bytes,wall_seconds,sibling_denied,network_denied,input_immutable,oversize_denied,malformed_denied,controller_loss,aggregate_peak_ref,cleanup_ref,attestation_ref

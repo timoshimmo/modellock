@@ -1,6 +1,6 @@
 # MODELLOCK by Echiche · Stage 0 feasibility programme
 
-**Current decision · 29 December 2026.** [R4 route trials and exit review](remediation-r4.md) retain HOLD. Two Blender format cells have partial controls. Independent host validation is pending. [R3](remediation-r3.md), [R2](remediation-r2.md), [R1](remediation.md), the [first review](exit-review.md) and original plan below are historical snapshots.
+**Current decision · 30 December 2026.** [R5 engineering review](remediation-r5.md) retains HOLD. The [external programme](external-validation-r5.md) is prepared. Independent host validation remains pending. [R4](remediation-r4.md), [R3](remediation-r3.md), [R2](remediation-r2.md), [R1](remediation.md), the [first review](exit-review.md) and original plan below are historical snapshots.
 
 **Planning checkpoint · 27 December 2026 · baseline 3c9086e.** [Prompt 05](../../prompts/05-stage-0-program-plan.md) asks whether a controlled Mode A workflow can preserve an imported model and locked view through a reversible appearance edit and produce a credible still at a measurable cost. The answer is open. All trials are NOT_RUN. Stage 0 exit and Stage 1 entry are **BLOCKED**.
 

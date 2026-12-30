@@ -1,0 +1,756 @@
+{
+  "delivery": "BLOCKED",
+  "fixture": {
+    "fbx": "d273b7d9c22c13fa276a0f8a12904513d8d446ffef9fe5b922c20d3800fc2a0a",
+    "source": "1c6a718a18a6a995a2985b8c91f3e32399a23019ebd6636ac8e615fbaf8a6811"
+  },
+  "producer": "4f062ff68e9c700ee8858598a02effea40f11f48dd703ac9b2a472fbed1a712c",
+  "raw_R4": {
+    "camera": "BLOCKED",
+    "geometry": "CHANGED"
+  },
+  "runs": [
+    {
+      "converted": "8387de7a72af2dafc9e7dbf493e3beb70bce33eedd632ca30b0e582d4c8afc27",
+      "design": [
+        -4117,
+        337,
+        701,
+        43
+      ],
+      "method": "divide",
+      "observations": [
+        {
+          "actual": {
+            "camera": "SAME",
+            "geometry": "SAME"
+          },
+          "case": "control",
+          "snapshot": "8387de7a72af2dafc9e7dbf493e3beb70bce33eedd632ca30b0e582d4c8afc27"
+        },
+        {
+          "actual": {
+            "camera": "SAME",
+            "geometry": "CHANGED"
+          },
+          "case": "vertex",
+          "snapshot": "514cdecec0de12de197dca61a1d9837bba3c4f17263249c91941759573304b5f"
+        },
+        {
+          "actual": {
+            "camera": "SAME",
+            "geometry": "CHANGED"
+          },
+          "case": "winding",
+          "snapshot": "2588c7d92e9089b7394fd8b7b756b779155962ed946538a0f5c24ff72ad65e00"
+        },
+        {
+          "actual": {
+            "camera": "CHANGED",
+            "geometry": "SAME"
+          },
+          "case": "pose",
+          "snapshot": "ee06b797e0a4c3e15895d149f90e23ad16bd3fd3dc47c6b9b9d7b830a64c8519"
+        },
+        {
+          "actual": {
+            "camera": "CHANGED",
+            "geometry": "SAME"
+          },
+          "case": "near",
+          "snapshot": "284b0a3d819e136840115206c40d7a30b84a2b0d82d2c9eee5b0e36ced5d80fd"
+        },
+        {
+          "actual": {
+            "camera": "CHANGED",
+            "geometry": "SAME"
+          },
+          "case": "selection",
+          "snapshot": "7c62d4de52a0d2a8776d30935a19521ede33f9f307e030b467f39a0044c6cf05"
+        },
+        {
+          "actual": {
+            "camera": "SAME",
+            "geometry": "BLOCKED"
+          },
+          "case": "open",
+          "snapshot": "a8db0c93d27d2f2c28886396b486529ed7df31a44c9178d3b50fcbd57e0d75c9"
+        },
+        {
+          "actual": {
+            "camera": "BLOCKED",
+            "geometry": "SAME"
+          },
+          "case": "unbound",
+          "snapshot": "12a6f0abddea8bdccd532f2d668514b09be8a0b9c1e3e48b59f5fa6eead9810d"
+        }
+      ],
+      "source": "3b669b918d87f1e0269d58d4dedbd1001ef0142fa5e8961e0afd85bc8ea43142",
+      "vs_division": {
+        "camera": "SAME",
+        "geometry": "SAME"
+      }
+    },
+    {
+      "converted": "e95892e1fa35e30d9426c1ff72807df1239c95cd737fd183d7d5abd7c28763ee",
+      "design": [
+        -4117,
+        337,
+        701,
+        43
+      ],
+      "method": "multiply",
+      "observations": [
+        {
+          "actual": {
+            "camera": "SAME",
+            "geometry": "SAME"
+          },
+          "case": "control",
+          "snapshot": "e95892e1fa35e30d9426c1ff72807df1239c95cd737fd183d7d5abd7c28763ee"
+        },
+        {
+          "actual": {
+            "camera": "SAME",
+            "geometry": "CHANGED"
+          },
+          "case": "vertex",
+          "snapshot": "673a64792b423c0eccf020f6e854d114c23053d7dc04153ff6baf654cf64b610"
+        },
+        {
+          "actual": {
+            "camera": "SAME",
+            "geometry": "CHANGED"
+          },
+          "case": "winding",
+          "snapshot": "b181eba34690bd324b1bb43e7f65775081928258cf48052ec794c9c8a1cc513b"
+        },
+        {
+          "actual": {
+            "camera": "CHANGED",
+            "geometry": "SAME"
+          },
+          "case": "pose",
+          "snapshot": "571c3634c1d9c9b69c8ce9c9e378437634fceaff5a1b3e305879e34609706865"
+        },
+        {
+          "actual": {
+            "camera": "CHANGED",
+            "geometry": "SAME"
+          },
+          "case": "near",
+          "snapshot": "0275f88c46bbde2a0431ff6928394415efdab4b5adbe2cfafb755ce2fef53039"
+        },
+        {
+          "actual": {
+            "camera": "CHANGED",
+            "geometry": "SAME"
+          },
+          "case": "selection",
+          "snapshot": "c4df85c38bd321480d382359ece89293dfaf5596ebda1c91fdf8b466de74a769"
+        },
+        {
+          "actual": {
+            "camera": "SAME",
+            "geometry": "BLOCKED"
+          },
+          "case": "open",
+          "snapshot": "7cfe354d7256c26b4477b3befe979161274afc62c7211a7ae789ae60a0878991"
+        },
+        {
+          "actual": {
+            "camera": "BLOCKED",
+            "geometry": "SAME"
+          },
+          "case": "unbound",
+          "snapshot": "c8eb099cd71a71b7f1036920043b5c65ffd3c3dbba5d6af1cc5293493ee380e3"
+        }
+      ],
+      "source": "3b669b918d87f1e0269d58d4dedbd1001ef0142fa5e8961e0afd85bc8ea43142",
+      "vs_division": {
+        "camera": "CHANGED",
+        "geometry": "CHANGED"
+      }
+    },
+    {
+      "converted": "0efa51f55f819ae04623ab85616c3ae9667372d7f334c5aeeefaa56b8e0e438a",
+      "design": [
+        -4117,
+        337,
+        701,
+        43
+      ],
+      "method": "via-cm",
+      "observations": [
+        {
+          "actual": {
+            "camera": "SAME",
+            "geometry": "SAME"
+          },
+          "case": "control",
+          "snapshot": "0efa51f55f819ae04623ab85616c3ae9667372d7f334c5aeeefaa56b8e0e438a"
+        },
+        {
+          "actual": {
+            "camera": "SAME",
+            "geometry": "CHANGED"
+          },
+          "case": "vertex",
+          "snapshot": "1d0dbdb475ff88ff814a897794651a621ef7ee4e9a92fadc62af8a54e30cbe69"
+        },
+        {
+          "actual": {
+            "camera": "SAME",
+            "geometry": "CHANGED"
+          },
+          "case": "winding",
+          "snapshot": "854b90d29dec042e0e06c99c9f2c31ccbb155aaf33e619b2be54ae45c9372388"
+        },
+        {
+          "actual": {
+            "camera": "CHANGED",
+            "geometry": "SAME"
+          },
+          "case": "pose",
+          "snapshot": "0ed1e0968099bbae197e04a69834380108ee6cfd23c979709aa67182fa109f2f"
+        },
+        {
+          "actual": {
+            "camera": "CHANGED",
+            "geometry": "SAME"
+          },
+          "case": "near",
+          "snapshot": "0511adb73c1aacdb1cd35303ec3e25cf425c802a4646d22fc6ad7c4b3c342626"
+        },
+        {
+          "actual": {
+            "camera": "CHANGED",
+            "geometry": "SAME"
+          },
+          "case": "selection",
+          "snapshot": "ffd17e8ef2cd37b3dfac19669b78994ef958850424311b2d05a3ab441c21a46c"
+        },
+        {
+          "actual": {
+            "camera": "SAME",
+            "geometry": "BLOCKED"
+          },
+          "case": "open",
+          "snapshot": "84e3aa7db5fb3dc1c80ea9a38b5543a1ceee11ce921fc61aec091780d3bab3d1"
+        },
+        {
+          "actual": {
+            "camera": "BLOCKED",
+            "geometry": "SAME"
+          },
+          "case": "unbound",
+          "snapshot": "73e73b40d92dc84c388402a14f3922aefbf263afb0012e2c669e43d27af25252"
+        }
+      ],
+      "source": "3b669b918d87f1e0269d58d4dedbd1001ef0142fa5e8961e0afd85bc8ea43142",
+      "vs_division": {
+        "camera": "CHANGED",
+        "geometry": "CHANGED"
+      }
+    },
+    {
+      "converted": "bd4d49e27394a5b6f1624a31685695b272095ca6c6e2ae99d7478ba9ece212a5",
+      "design": [
+        698342019,
+        -123931227,
+        2163,
+        181
+      ],
+      "method": "divide",
+      "observations": [
+        {
+          "actual": {
+            "camera": "SAME",
+            "geometry": "SAME"
+          },
+          "case": "control",
+          "snapshot": "bd4d49e27394a5b6f1624a31685695b272095ca6c6e2ae99d7478ba9ece212a5"
+        },
+        {
+          "actual": {
+            "camera": "SAME",
+            "geometry": "CHANGED"
+          },
+          "case": "vertex",
+          "snapshot": "e114680912af6d3da17b72be4c46154472b39ab75e4573895967f00c6acc1810"
+        },
+        {
+          "actual": {
+            "camera": "SAME",
+            "geometry": "CHANGED"
+          },
+          "case": "winding",
+          "snapshot": "619f379c5c4aa5527d3830fcf1a5c985d8c7042a58c9857b5767fee992c5efab"
+        },
+        {
+          "actual": {
+            "camera": "CHANGED",
+            "geometry": "SAME"
+          },
+          "case": "pose",
+          "snapshot": "8f51bf341e4d90e3e484048ae93b11db6c6724156c1f9217b848fbf730cd56f2"
+        },
+        {
+          "actual": {
+            "camera": "CHANGED",
+            "geometry": "SAME"
+          },
+          "case": "near",
+          "snapshot": "63cf14e671dc410ef9e5a7f468c91a7fff803be83ab9948cedaf5e8670803d36"
+        },
+        {
+          "actual": {
+            "camera": "CHANGED",
+            "geometry": "SAME"
+          },
+          "case": "selection",
+          "snapshot": "866cb9e2447e9f147976c767d9ba9ffd8a074261dca34570cd2f593aac6fbb62"
+        },
+        {
+          "actual": {
+            "camera": "SAME",
+            "geometry": "BLOCKED"
+          },
+          "case": "open",
+          "snapshot": "b74d5f44e45354115f75ebaf6b84a684dde63272cc3870417491b585d9d31b2d"
+        },
+        {
+          "actual": {
+            "camera": "BLOCKED",
+            "geometry": "SAME"
+          },
+          "case": "unbound",
+          "snapshot": "4eca87e8e7f36d47fbcf8339078afa922a79971e702da17f7fe7c3a6cdbaf686"
+        }
+      ],
+      "source": "26b87261a2873e2e2b1dc344f14c765586b59a4f252a209dbbb194b2a52af81e",
+      "vs_division": {
+        "camera": "SAME",
+        "geometry": "SAME"
+      }
+    },
+    {
+      "converted": "eef41c5d4b1a0e7717da930d089e561b8d559354549ab2066fcbb6a8bfc5acd9",
+      "design": [
+        698342019,
+        -123931227,
+        2163,
+        181
+      ],
+      "method": "multiply",
+      "observations": [
+        {
+          "actual": {
+            "camera": "SAME",
+            "geometry": "SAME"
+          },
+          "case": "control",
+          "snapshot": "eef41c5d4b1a0e7717da930d089e561b8d559354549ab2066fcbb6a8bfc5acd9"
+        },
+        {
+          "actual": {
+            "camera": "SAME",
+            "geometry": "CHANGED"
+          },
+          "case": "vertex",
+          "snapshot": "7c73071b12c3def00c6b0de9fbdabfea297c206dc5da556658c4efae077ab1c4"
+        },
+        {
+          "actual": {
+            "camera": "SAME",
+            "geometry": "CHANGED"
+          },
+          "case": "winding",
+          "snapshot": "279fa786f4c7af04a9b3f3b05a1e53a5bf41cb7ad8febdf79edb340eca8484d2"
+        },
+        {
+          "actual": {
+            "camera": "CHANGED",
+            "geometry": "SAME"
+          },
+          "case": "pose",
+          "snapshot": "3971a406f6086a4488c9e78908d2a8851604aa3070793df9d72772ab9cf72f35"
+        },
+        {
+          "actual": {
+            "camera": "CHANGED",
+            "geometry": "SAME"
+          },
+          "case": "near",
+          "snapshot": "c8d747fe11450ac71654b944d14d4fae0c9b4cdc883c3c08e3bdec34098c48ec"
+        },
+        {
+          "actual": {
+            "camera": "CHANGED",
+            "geometry": "SAME"
+          },
+          "case": "selection",
+          "snapshot": "d812c82e6f25f814d802216068a7dff2f2999ac77cf16ebefafb2a4302e28ceb"
+        },
+        {
+          "actual": {
+            "camera": "SAME",
+            "geometry": "BLOCKED"
+          },
+          "case": "open",
+          "snapshot": "45913eb1484a281517100226c9cbe8a4c2f40d4a39a68bf8681df94779ef636f"
+        },
+        {
+          "actual": {
+            "camera": "BLOCKED",
+            "geometry": "SAME"
+          },
+          "case": "unbound",
+          "snapshot": "606df1b38611ca8815bb0afb5e0f6603b9aaacc14506d60cf49674fd94521a75"
+        }
+      ],
+      "source": "26b87261a2873e2e2b1dc344f14c765586b59a4f252a209dbbb194b2a52af81e",
+      "vs_division": {
+        "camera": "SAME",
+        "geometry": "CHANGED"
+      }
+    },
+    {
+      "converted": "3f99291387b2642c0468e1b4fc3a13f5cc7c3132835daa956fc03614bf7bdfd6",
+      "design": [
+        698342019,
+        -123931227,
+        2163,
+        181
+      ],
+      "method": "via-cm",
+      "observations": [
+        {
+          "actual": {
+            "camera": "SAME",
+            "geometry": "SAME"
+          },
+          "case": "control",
+          "snapshot": "3f99291387b2642c0468e1b4fc3a13f5cc7c3132835daa956fc03614bf7bdfd6"
+        },
+        {
+          "actual": {
+            "camera": "SAME",
+            "geometry": "CHANGED"
+          },
+          "case": "vertex",
+          "snapshot": "97770ebeffb2ea69ccd796a49b0ac836ce83b99986b15d1a3ab809122d527970"
+        },
+        {
+          "actual": {
+            "camera": "SAME",
+            "geometry": "CHANGED"
+          },
+          "case": "winding",
+          "snapshot": "c52a064b72045a99a6832b41628724379d71279812b1ab1de02a199ed8d1c458"
+        },
+        {
+          "actual": {
+            "camera": "CHANGED",
+            "geometry": "SAME"
+          },
+          "case": "pose",
+          "snapshot": "405d7ca8439bb36902a041d5db408b654073fe97eb6efd0813f28e50008d4539"
+        },
+        {
+          "actual": {
+            "camera": "CHANGED",
+            "geometry": "SAME"
+          },
+          "case": "near",
+          "snapshot": "f87fd30b0fedea21301a40822e162e2f5d10c7a675450de591ea4696f89d1c12"
+        },
+        {
+          "actual": {
+            "camera": "CHANGED",
+            "geometry": "SAME"
+          },
+          "case": "selection",
+          "snapshot": "dd128a29d3df850627bfc4b9bd14732aa3cc881b1a575782be7714069ffca78e"
+        },
+        {
+          "actual": {
+            "camera": "SAME",
+            "geometry": "BLOCKED"
+          },
+          "case": "open",
+          "snapshot": "72caf2c4983561caba4b52a9ad88acee1db1c20f54f3c0dc5ccf55d95408eae1"
+        },
+        {
+          "actual": {
+            "camera": "BLOCKED",
+            "geometry": "SAME"
+          },
+          "case": "unbound",
+          "snapshot": "b207dbb05ee746156153e479f27c247f79b17d8ec4b0cc275099a1ce4663c96e"
+        }
+      ],
+      "source": "26b87261a2873e2e2b1dc344f14c765586b59a4f252a209dbbb194b2a52af81e",
+      "vs_division": {
+        "camera": "CHANGED",
+        "geometry": "CHANGED"
+      }
+    },
+    {
+      "converted": "cbe23dc7e048cb8f79d17351a6ccc3cc92502d1bf8c40758f434c9cb859fb76a",
+      "design": [
+        197,
+        -941,
+        -314,
+        747
+      ],
+      "method": "divide",
+      "observations": [
+        {
+          "actual": {
+            "camera": "SAME",
+            "geometry": "SAME"
+          },
+          "case": "control",
+          "snapshot": "cbe23dc7e048cb8f79d17351a6ccc3cc92502d1bf8c40758f434c9cb859fb76a"
+        },
+        {
+          "actual": {
+            "camera": "SAME",
+            "geometry": "CHANGED"
+          },
+          "case": "vertex",
+          "snapshot": "03f3187d921cce82ddea9df3b9a4ede4753b700c915cd2fa08789a914292bf86"
+        },
+        {
+          "actual": {
+            "camera": "SAME",
+            "geometry": "CHANGED"
+          },
+          "case": "winding",
+          "snapshot": "62a52c99a9f4576214fb5a8f0e428c73b7839f0391649887a79357d004da9bec"
+        },
+        {
+          "actual": {
+            "camera": "CHANGED",
+            "geometry": "SAME"
+          },
+          "case": "pose",
+          "snapshot": "7295ed461330623b7817ee56d44d263cfcc621e321701f49905e86bbf7aee41e"
+        },
+        {
+          "actual": {
+            "camera": "CHANGED",
+            "geometry": "SAME"
+          },
+          "case": "near",
+          "snapshot": "1c2d718913e6c7fe7dd4bf0b1bc03603b87b65c4a0eb606dd677ab84ab07ded3"
+        },
+        {
+          "actual": {
+            "camera": "CHANGED",
+            "geometry": "SAME"
+          },
+          "case": "selection",
+          "snapshot": "501c8e6d6a6a04f0c90722cc04884e06a072335b1e71b46491a529c613498c6e"
+        },
+        {
+          "actual": {
+            "camera": "SAME",
+            "geometry": "BLOCKED"
+          },
+          "case": "open",
+          "snapshot": "faa2a185c56ff7eb186f58384e04749408e6decd49ce39859eee29ef339ca545"
+        },
+        {
+          "actual": {
+            "camera": "BLOCKED",
+            "geometry": "SAME"
+          },
+          "case": "unbound",
+          "snapshot": "621a60ae47f6cf0584328d5574e1d5c236bee75b7d6ae02ab8a7915854e6e671"
+        }
+      ],
+      "source": "8d259d75050f5c7f156e52d5fb40fa1cf58870c65ddc234825fea3c26230870a",
+      "vs_division": {
+        "camera": "SAME",
+        "geometry": "SAME"
+      }
+    },
+    {
+      "converted": "710580f2cfa4117038ad1cae84788ffea0950dc547b74dbac5c7dbb6050acaa2",
+      "design": [
+        197,
+        -941,
+        -314,
+        747
+      ],
+      "method": "multiply",
+      "observations": [
+        {
+          "actual": {
+            "camera": "SAME",
+            "geometry": "SAME"
+          },
+          "case": "control",
+          "snapshot": "710580f2cfa4117038ad1cae84788ffea0950dc547b74dbac5c7dbb6050acaa2"
+        },
+        {
+          "actual": {
+            "camera": "SAME",
+            "geometry": "CHANGED"
+          },
+          "case": "vertex",
+          "snapshot": "6aa748ac32c5c8ba67d82ce8c1b71e5d10f735e70f8cda7b7ee4e28dfcc5603e"
+        },
+        {
+          "actual": {
+            "camera": "SAME",
+            "geometry": "CHANGED"
+          },
+          "case": "winding",
+          "snapshot": "3c292ceab14356a75c93b74d9dac88780f0596642904b50c871406f20509f38c"
+        },
+        {
+          "actual": {
+            "camera": "CHANGED",
+            "geometry": "SAME"
+          },
+          "case": "pose",
+          "snapshot": "f88dc4ff5bfdbd4c30df065cc47d9f6398719f9e3c57d1ff5404860237e8d4b2"
+        },
+        {
+          "actual": {
+            "camera": "CHANGED",
+            "geometry": "SAME"
+          },
+          "case": "near",
+          "snapshot": "4d359516445f89d79a629f062dd037e98a4e8b41937b1d49a06641bd1a2b5ac0"
+        },
+        {
+          "actual": {
+            "camera": "CHANGED",
+            "geometry": "SAME"
+          },
+          "case": "selection",
+          "snapshot": "1ac8d2121713d9c2617dd7fe65e6855847354b45d55a1ad43fc1b701c7998af4"
+        },
+        {
+          "actual": {
+            "camera": "SAME",
+            "geometry": "BLOCKED"
+          },
+          "case": "open",
+          "snapshot": "f71d8f27224adf5abfdbfbf1b4bd16d07391e7730a09a7f4a04741ffd2838f40"
+        },
+        {
+          "actual": {
+            "camera": "BLOCKED",
+            "geometry": "SAME"
+          },
+          "case": "unbound",
+          "snapshot": "50536a05f3492c22adc27eb2adb2384b99b69d9bf9dce47cc4dad3b28f6f9bfe"
+        }
+      ],
+      "source": "8d259d75050f5c7f156e52d5fb40fa1cf58870c65ddc234825fea3c26230870a",
+      "vs_division": {
+        "camera": "SAME",
+        "geometry": "CHANGED"
+      }
+    },
+    {
+      "converted": "22f5ef7fd2135d4321d57c5ce3cc753237a90f48661154d14b76ebe46aabfcf7",
+      "design": [
+        197,
+        -941,
+        -314,
+        747
+      ],
+      "method": "via-cm",
+      "observations": [
+        {
+          "actual": {
+            "camera": "SAME",
+            "geometry": "SAME"
+          },
+          "case": "control",
+          "snapshot": "22f5ef7fd2135d4321d57c5ce3cc753237a90f48661154d14b76ebe46aabfcf7"
+        },
+        {
+          "actual": {
+            "camera": "SAME",
+            "geometry": "CHANGED"
+          },
+          "case": "vertex",
+          "snapshot": "cd1244eb959798fbdfd53fe92230fdaafed4abe34c26a4f24f65a92d00657936"
+        },
+        {
+          "actual": {
+            "camera": "SAME",
+            "geometry": "CHANGED"
+          },
+          "case": "winding",
+          "snapshot": "fc1b21828cbd18485a00b7fbce6422815cdf4f86e4c5cc72a925d2a7ace7cf21"
+        },
+        {
+          "actual": {
+            "camera": "CHANGED",
+            "geometry": "SAME"
+          },
+          "case": "pose",
+          "snapshot": "e1a298184ed9b0a695d4570d601aee6c7dde928732b244bc1e7f6b48c6572489"
+        },
+        {
+          "actual": {
+            "camera": "CHANGED",
+            "geometry": "SAME"
+          },
+          "case": "near",
+          "snapshot": "9b956e7b42c7f30184d1e12e81d8297fd29ecb86bd6c2ec576cfa4f8144dea95"
+        },
+        {
+          "actual": {
+            "camera": "CHANGED",
+            "geometry": "SAME"
+          },
+          "case": "selection",
+          "snapshot": "0279ef83bbbc146f932e239a3f7e807848663412c57cf28e2bbce47d43ba507f"
+        },
+        {
+          "actual": {
+            "camera": "SAME",
+            "geometry": "BLOCKED"
+          },
+          "case": "open",
+          "snapshot": "a79988ed49ad2c4752ae7d4eee07fd2cf5c7fd60d21745f9a8f4c11fcec04e98"
+        },
+        {
+          "actual": {
+            "camera": "BLOCKED",
+            "geometry": "SAME"
+          },
+          "case": "unbound",
+          "snapshot": "1be19aefd25534805c3279460a93736e1c8f0ef9de450903b6224ee8c79539a3"
+        }
+      ],
+      "source": "8d259d75050f5c7f156e52d5fb40fa1cf58870c65ddc234825fea3c26230870a",
+      "vs_division": {
+        "camera": "CHANGED",
+        "geometry": "CHANGED"
+      }
+    }
+  ],
+  "scope": "local post-conversion diagnostic only",
+  "scores": {
+    "camera": {
+      "TN": 36,
+      "TP": 27,
+      "withheld": 9
+    },
+    "geometry": {
+      "TN": 45,
+      "TP": 18,
+      "withheld": 9
+    }
+  }
+}

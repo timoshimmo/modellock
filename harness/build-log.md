@@ -116,3 +116,9 @@ pending. Five bounded passes and nine failures keep Stage 1 on hold.
 From 607dabd, added [licensed route evidence](r4/README.md), paired original Blender controls, headless Bonsai IFC4, custom conversion and packaged FBX results, plus a rights metadata rehearsal. [Review and replay](code_review/remediation-r4.md) supplements frozen prior registers. [Prompt 10](../docs/stage-0/remediation-r4.md) retains HOLD with five bounded passes and nine failures. Independent host validation remains pending. Next obtain an operator-attested commercial build, exporter and fixture permissions before any new route trial.
 
 The clean staged suite passed 140 tests with native replay enabled. Ruff, source manifests, gate and evidence checks and whitespace checks passed. A third fresh paired run matched the frozen observations and custom IFC bytes, with new native GUIDs checked against the author. The comparator rejected ten injected digest changes across the five stable outputs of each case.
+
+## 30 December 2026 · Stage 0 remediation R5
+
+From c95c785, advanced local VM imports, signed conversion checks, paired CPU camera and coat controls, separate private publication processes and a local custody rehearsal. Added [external validation](../docs/stage-0/external-validation-r5.md), source joins and a pending decision queue. [Review](code_review/remediation-r5.md) and [Prompt 10](../docs/stage-0/remediation-r5.md) retain HOLD pending witnessed evidence, external measurements and human decisions. No outstanding source register item promoted.
+
+Clean staged replay with native checks enabled passed 170 tests including 30 R5 methods. Source digests, retained evidence, trace and queue regeneration, review links, Ruff and whitespace checks passed. Live local guest, route, browser, geometry and CPU replays are recorded in the review. No signed exit approval or budget authorization received.

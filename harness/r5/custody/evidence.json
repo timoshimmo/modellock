@@ -1,0 +1,21 @@
+{
+  "cases": {
+    "delayed-after-revoke": "BLOCKED",
+    "private-control": "STORED_PRIVATE"
+  },
+  "digests": {
+    "native.json": "e4e3e1711426d31890069afe1e1ed4da26db36841e04d0a5767f4eecf095b8d5",
+    "publication.json": "41d9e379c51189d9a0f3d80f069e52a1314179e4014af7c533daca43641c777f",
+    "runs.json": "a789cb4da5156f664c123fbf97a225386450923715daac21717d59a0a2477f55",
+    "source.json": "905789681fe52d91a4c874254d26b798c25c07d6f2752de4470eec35487fd67f"
+  },
+  "external_delivery": "BLOCKED",
+  "result": "REHEARSAL_MATCH",
+  "review": "PENDING",
+  "scope": "R5/E07/R07-IFC/FX01/B",
+  "trace": [
+    "MODELLOCK-PRD-008 v1.3",
+    "RND-FR-008",
+    "RND-QA-008"
+  ]
+}

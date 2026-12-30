@@ -1,0 +1,1 @@
+campaign,run,job,attempt,site_slot,region,instance,gpu,driver,renderer_build,profile,scene_digest,view_digest,seed,cache,concurrency,queue_ms,boot_ms,render_ms,total_ms,peak_vram_bytes,peak_ram_bytes,window_start_s,window_finish_s,status,output_digest,geometry_ref,camera_ref,visual_reviews,authorization_ref,invoice_ref,teardown_ref

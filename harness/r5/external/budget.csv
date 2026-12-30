@@ -1,0 +1,1 @@
+provider,account_ref,region,resource,operator,teardown_owner,authorization_ref,privacy_clearance,terms_ref,data_scope,valid_from_utc,expires_utc,currency,all_in_cap_micro,gpu_second_cap,cleanup_reserve_micro,rate_sheet_ref,host_rate_micro_per_hour,minimum_seconds,increment_seconds,shutdown_ref,telemetry_ref
