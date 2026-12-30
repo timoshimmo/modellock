@@ -1,0 +1,53 @@
+{
+  "embedded": {
+    "delivery": "BLOCKED",
+    "images": {
+      "chart.bmp": {
+        "external_exists": false,
+        "packed": true,
+        "sha256": "5022a1b21f33b277b73a9f8b0ddc57c31222f4d3182db34317771ee41db66d21",
+        "size": [
+          8,
+          8
+        ]
+      },
+      "roughness.bmp": {
+        "external_exists": false,
+        "packed": true,
+        "sha256": "04d7dc65f395a6f85c037f09336eecb261dd97f98a932e52899ec65371596ab4",
+        "size": [
+          8,
+          8
+        ]
+      }
+    },
+    "matches_with_companions": true,
+    "meshes": 12,
+    "source": "be30f4131b2d2f0f63e00681a1dff818c9340a6bb6f96e13820a49e81ca5414c"
+  },
+  "relative": {
+    "delivery": "BLOCKED",
+    "images": {
+      "chart.bmp": {
+        "external_exists": false,
+        "packed": false,
+        "sha256": null,
+        "size": [
+          0,
+          0
+        ]
+      },
+      "roughness.bmp": {
+        "external_exists": false,
+        "packed": false,
+        "sha256": null,
+        "size": [
+          0,
+          0
+        ]
+      }
+    },
+    "meshes": 12,
+    "source": "d2121552e39e7a777773c57c648b9f3e1797754cd0139f682e725558084d68c6"
+  }
+}

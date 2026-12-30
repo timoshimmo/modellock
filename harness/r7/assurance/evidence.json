@@ -1,0 +1,574 @@
+{
+  "approval": "PENDING",
+  "comparisons": {
+    "author/FX01": {
+      "counts": {
+        "CHANGED": 12
+      },
+      "objects": {
+        "deck": {
+          "inward": 0,
+          "max_corner_m": 6.106567855858821e-07,
+          "result": "CHANGED",
+          "triangles": 12
+        },
+        "east": {
+          "inward": 0,
+          "max_corner_m": 4.88612688348751e-07,
+          "result": "CHANGED",
+          "triangles": 12
+        },
+        "left": {
+          "inward": 0,
+          "max_corner_m": 6.750077984949488e-08,
+          "result": "CHANGED",
+          "triangles": 12
+        },
+        "lid": {
+          "inward": 0,
+          "max_corner_m": 6.180515957690111e-07,
+          "result": "CHANGED",
+          "triangles": 12
+        },
+        "lintel": {
+          "inward": 0,
+          "max_corner_m": 6.750077984949488e-08,
+          "result": "CHANGED",
+          "triangles": 12
+        },
+        "rear": {
+          "inward": 0,
+          "max_corner_m": 6.125084201343218e-07,
+          "result": "CHANGED",
+          "triangles": 12
+        },
+        "right": {
+          "inward": 0,
+          "max_corner_m": 4.792246800456489e-07,
+          "result": "CHANGED",
+          "triangles": 12
+        },
+        "unit0.arm": {
+          "inward": 0,
+          "max_corner_m": 2.534424260272843e-07,
+          "result": "CHANGED",
+          "triangles": 12
+        },
+        "unit0.seat": {
+          "inward": 0,
+          "max_corner_m": 2.786158535618225e-07,
+          "result": "CHANGED",
+          "triangles": 12
+        },
+        "unit1.arm": {
+          "inward": 0,
+          "max_corner_m": 2.6117446768289226e-07,
+          "result": "CHANGED",
+          "triangles": 12
+        },
+        "unit1.seat": {
+          "inward": 0,
+          "max_corner_m": 2.5740650754433726e-07,
+          "result": "CHANGED",
+          "triangles": 12
+        },
+        "west": {
+          "inward": 0,
+          "max_corner_m": 1.0666567187381529e-07,
+          "result": "CHANGED",
+          "triangles": 12
+        }
+      },
+      "result": "CHANGED"
+    },
+    "author/FX02": {
+      "counts": {
+        "CHANGED": 12
+      },
+      "objects": {
+        "deck": {
+          "inward": 0,
+          "max_corner_m": 6.106567855858821e-07,
+          "result": "CHANGED",
+          "triangles": 12
+        },
+        "east": {
+          "inward": 0,
+          "max_corner_m": 4.88612688348751e-07,
+          "result": "CHANGED",
+          "triangles": 12
+        },
+        "left": {
+          "inward": 0,
+          "max_corner_m": 6.750077984949488e-08,
+          "result": "CHANGED",
+          "triangles": 12
+        },
+        "lid": {
+          "inward": 0,
+          "max_corner_m": 6.180515957690111e-07,
+          "result": "CHANGED",
+          "triangles": 12
+        },
+        "lintel": {
+          "inward": 0,
+          "max_corner_m": 6.750077984949488e-08,
+          "result": "CHANGED",
+          "triangles": 12
+        },
+        "rear": {
+          "inward": 0,
+          "max_corner_m": 6.125084201343218e-07,
+          "result": "CHANGED",
+          "triangles": 12
+        },
+        "right": {
+          "inward": 0,
+          "max_corner_m": 4.792246800456489e-07,
+          "result": "CHANGED",
+          "triangles": 12
+        },
+        "unit0.arm": {
+          "inward": 0,
+          "max_corner_m": 2.534424260272843e-07,
+          "result": "CHANGED",
+          "triangles": 12
+        },
+        "unit0.seat": {
+          "inward": 0,
+          "max_corner_m": 2.786158535618225e-07,
+          "result": "CHANGED",
+          "triangles": 12
+        },
+        "unit1.arm": {
+          "inward": 0,
+          "max_corner_m": 2.6117446768289226e-07,
+          "result": "CHANGED",
+          "triangles": 12
+        },
+        "unit1.seat": {
+          "inward": 0,
+          "max_corner_m": 2.5740650754433726e-07,
+          "result": "CHANGED",
+          "triangles": 12
+        },
+        "west": {
+          "inward": 0,
+          "max_corner_m": 1.0666567187381529e-07,
+          "result": "CHANGED",
+          "triangles": 12
+        }
+      },
+      "result": "CHANGED"
+    },
+    "embedded/FX02": {
+      "counts": {
+        "CHANGED": 12
+      },
+      "objects": {
+        "deck": {
+          "inward": 0,
+          "max_corner_m": 9.091418138162119e-07,
+          "result": "CHANGED",
+          "triangles": 12
+        },
+        "east": {
+          "inward": 0,
+          "max_corner_m": 1.0002220614888647e-06,
+          "result": "CHANGED",
+          "triangles": 12
+        },
+        "left": {
+          "inward": 0,
+          "max_corner_m": 5.288379910434037e-07,
+          "result": "CHANGED",
+          "triangles": 12
+        },
+        "lid": {
+          "inward": 0,
+          "max_corner_m": 9.047348960352171e-07,
+          "result": "CHANGED",
+          "triangles": 12
+        },
+        "lintel": {
+          "inward": 0,
+          "max_corner_m": 5.288379910434037e-07,
+          "result": "CHANGED",
+          "triangles": 12
+        },
+        "rear": {
+          "inward": 0,
+          "max_corner_m": 1.187314949200536e-06,
+          "result": "CHANGED",
+          "triangles": 12
+        },
+        "right": {
+          "inward": 0,
+          "max_corner_m": 7.104713642754279e-07,
+          "result": "CHANGED",
+          "triangles": 12
+        },
+        "unit0.arm": {
+          "inward": 0,
+          "max_corner_m": 5.484922919470485e-07,
+          "result": "CHANGED",
+          "triangles": 12
+        },
+        "unit0.seat": {
+          "inward": 0,
+          "max_corner_m": 5.623125922755182e-07,
+          "result": "CHANGED",
+          "triangles": 12
+        },
+        "unit1.arm": {
+          "inward": 0,
+          "max_corner_m": 4.7478382750573604e-07,
+          "result": "CHANGED",
+          "triangles": 12
+        },
+        "unit1.seat": {
+          "inward": 0,
+          "max_corner_m": 4.865445841749165e-07,
+          "result": "CHANGED",
+          "triangles": 12
+        },
+        "west": {
+          "inward": 0,
+          "max_corner_m": 8.792493267725219e-07,
+          "result": "CHANGED",
+          "triangles": 12
+        }
+      },
+      "result": "CHANGED"
+    },
+    "fbx/FX01": {
+      "counts": {
+        "CHANGED": 12
+      },
+      "objects": {
+        "deck": {
+          "inward": 0,
+          "max_corner_m": 9.091418138162119e-07,
+          "result": "CHANGED",
+          "triangles": 12
+        },
+        "east": {
+          "inward": 0,
+          "max_corner_m": 1.0002220614888647e-06,
+          "result": "CHANGED",
+          "triangles": 12
+        },
+        "left": {
+          "inward": 0,
+          "max_corner_m": 5.288379910434037e-07,
+          "result": "CHANGED",
+          "triangles": 12
+        },
+        "lid": {
+          "inward": 0,
+          "max_corner_m": 9.047348960352171e-07,
+          "result": "CHANGED",
+          "triangles": 12
+        },
+        "lintel": {
+          "inward": 0,
+          "max_corner_m": 5.288379910434037e-07,
+          "result": "CHANGED",
+          "triangles": 12
+        },
+        "rear": {
+          "inward": 0,
+          "max_corner_m": 1.187314949200536e-06,
+          "result": "CHANGED",
+          "triangles": 12
+        },
+        "right": {
+          "inward": 0,
+          "max_corner_m": 7.104713642754279e-07,
+          "result": "CHANGED",
+          "triangles": 12
+        },
+        "unit0.arm": {
+          "inward": 0,
+          "max_corner_m": 5.484922919470485e-07,
+          "result": "CHANGED",
+          "triangles": 12
+        },
+        "unit0.seat": {
+          "inward": 0,
+          "max_corner_m": 5.623125922755182e-07,
+          "result": "CHANGED",
+          "triangles": 12
+        },
+        "unit1.arm": {
+          "inward": 0,
+          "max_corner_m": 4.7478382750573604e-07,
+          "result": "CHANGED",
+          "triangles": 12
+        },
+        "unit1.seat": {
+          "inward": 0,
+          "max_corner_m": 4.865445841749165e-07,
+          "result": "CHANGED",
+          "triangles": 12
+        },
+        "west": {
+          "inward": 0,
+          "max_corner_m": 8.792493267725219e-07,
+          "result": "CHANGED",
+          "triangles": 12
+        }
+      },
+      "result": "CHANGED"
+    },
+    "fbx/FX02": {
+      "counts": {
+        "CHANGED": 12
+      },
+      "objects": {
+        "deck": {
+          "inward": 0,
+          "max_corner_m": 9.091418138162119e-07,
+          "result": "CHANGED",
+          "triangles": 12
+        },
+        "east": {
+          "inward": 0,
+          "max_corner_m": 1.0002220614888647e-06,
+          "result": "CHANGED",
+          "triangles": 12
+        },
+        "left": {
+          "inward": 0,
+          "max_corner_m": 5.288379910434037e-07,
+          "result": "CHANGED",
+          "triangles": 12
+        },
+        "lid": {
+          "inward": 0,
+          "max_corner_m": 9.047348960352171e-07,
+          "result": "CHANGED",
+          "triangles": 12
+        },
+        "lintel": {
+          "inward": 0,
+          "max_corner_m": 5.288379910434037e-07,
+          "result": "CHANGED",
+          "triangles": 12
+        },
+        "rear": {
+          "inward": 0,
+          "max_corner_m": 1.187314949200536e-06,
+          "result": "CHANGED",
+          "triangles": 12
+        },
+        "right": {
+          "inward": 0,
+          "max_corner_m": 7.104713642754279e-07,
+          "result": "CHANGED",
+          "triangles": 12
+        },
+        "unit0.arm": {
+          "inward": 0,
+          "max_corner_m": 5.484922919470485e-07,
+          "result": "CHANGED",
+          "triangles": 12
+        },
+        "unit0.seat": {
+          "inward": 0,
+          "max_corner_m": 5.623125922755182e-07,
+          "result": "CHANGED",
+          "triangles": 12
+        },
+        "unit1.arm": {
+          "inward": 0,
+          "max_corner_m": 4.7478382750573604e-07,
+          "result": "CHANGED",
+          "triangles": 12
+        },
+        "unit1.seat": {
+          "inward": 0,
+          "max_corner_m": 4.865445841749165e-07,
+          "result": "CHANGED",
+          "triangles": 12
+        },
+        "west": {
+          "inward": 0,
+          "max_corner_m": 8.792493267725219e-07,
+          "result": "CHANGED",
+          "triangles": 12
+        }
+      },
+      "result": "CHANGED"
+    },
+    "ifc/FX01": {
+      "counts": {
+        "CHANGED": 12
+      },
+      "objects": {
+        "deck": {
+          "inward": 0,
+          "max_corner_m": 9.541398605077494e-08,
+          "result": "CHANGED",
+          "triangles": 12
+        },
+        "east": {
+          "inward": 0,
+          "max_corner_m": 2.1851423731839847e-07,
+          "result": "CHANGED",
+          "triangles": 12
+        },
+        "left": {
+          "inward": 0,
+          "max_corner_m": 4.924151772351983e-08,
+          "result": "CHANGED",
+          "triangles": 12
+        },
+        "lid": {
+          "inward": 0,
+          "max_corner_m": 1.348699150464498e-07,
+          "result": "CHANGED",
+          "triangles": 12
+        },
+        "lintel": {
+          "inward": 0,
+          "max_corner_m": 4.924151772351983e-08,
+          "result": "CHANGED",
+          "triangles": 12
+        },
+        "rear": {
+          "inward": 0,
+          "max_corner_m": 1.066240299940009e-07,
+          "result": "CHANGED",
+          "triangles": 12
+        },
+        "right": {
+          "inward": 0,
+          "max_corner_m": 4.7776757127524764e-08,
+          "result": "CHANGED",
+          "triangles": 12
+        },
+        "unit0.arm": {
+          "inward": 0,
+          "max_corner_m": 4.9151249283046744e-08,
+          "result": "CHANGED",
+          "triangles": 12
+        },
+        "unit0.seat": {
+          "inward": 0,
+          "max_corner_m": 9.610960192450418e-08,
+          "result": "CHANGED",
+          "triangles": 12
+        },
+        "unit1.arm": {
+          "inward": 0,
+          "max_corner_m": 9.610960148384429e-08,
+          "result": "CHANGED",
+          "triangles": 12
+        },
+        "unit1.seat": {
+          "inward": 0,
+          "max_corner_m": 9.610960192450418e-08,
+          "result": "CHANGED",
+          "triangles": 12
+        },
+        "west": {
+          "inward": 0,
+          "max_corner_m": 1.0666567187381529e-07,
+          "result": "CHANGED",
+          "triangles": 12
+        }
+      },
+      "result": "CHANGED"
+    },
+    "ifc/FX02": {
+      "counts": {
+        "CHANGED": 12
+      },
+      "objects": {
+        "deck": {
+          "inward": 0,
+          "max_corner_m": 9.541398605077494e-08,
+          "result": "CHANGED",
+          "triangles": 12
+        },
+        "east": {
+          "inward": 0,
+          "max_corner_m": 2.1851423731839847e-07,
+          "result": "CHANGED",
+          "triangles": 12
+        },
+        "left": {
+          "inward": 0,
+          "max_corner_m": 4.924151772351983e-08,
+          "result": "CHANGED",
+          "triangles": 12
+        },
+        "lid": {
+          "inward": 0,
+          "max_corner_m": 1.348699150464498e-07,
+          "result": "CHANGED",
+          "triangles": 12
+        },
+        "lintel": {
+          "inward": 0,
+          "max_corner_m": 4.924151772351983e-08,
+          "result": "CHANGED",
+          "triangles": 12
+        },
+        "rear": {
+          "inward": 0,
+          "max_corner_m": 1.066240299940009e-07,
+          "result": "CHANGED",
+          "triangles": 12
+        },
+        "right": {
+          "inward": 0,
+          "max_corner_m": 4.7776757127524764e-08,
+          "result": "CHANGED",
+          "triangles": 12
+        },
+        "unit0.arm": {
+          "inward": 0,
+          "max_corner_m": 4.9151249283046744e-08,
+          "result": "CHANGED",
+          "triangles": 12
+        },
+        "unit0.seat": {
+          "inward": 0,
+          "max_corner_m": 9.610960192450418e-08,
+          "result": "CHANGED",
+          "triangles": 12
+        },
+        "unit1.arm": {
+          "inward": 0,
+          "max_corner_m": 9.610960148384429e-08,
+          "result": "CHANGED",
+          "triangles": 12
+        },
+        "unit1.seat": {
+          "inward": 0,
+          "max_corner_m": 9.610960192450418e-08,
+          "result": "CHANGED",
+          "triangles": 12
+        },
+        "west": {
+          "inward": 0,
+          "max_corner_m": 1.0666567187381529e-07,
+          "result": "CHANGED",
+          "triangles": 12
+        }
+      },
+      "result": "CHANGED"
+    }
+  },
+  "delivery": "BLOCKED",
+  "inputs": {
+    "fbx": "3686714b0048ad1a50251e6fedad63f0af6e62a652a66006eae5d9493a2ac52b",
+    "ifc": "36a25eb8018753210da3be9ab68046f1c6f56f1a2ee231278442209dc78bbc12",
+    "oracle": "cdb5ce6d0a37919e598d7ba199aa2f0822a50699550b3e37cc2058c57d119a76",
+    "plate": "a2cf2d434a3b31079627b2fe58a9e6048eb4825b4ee8dd7828dd942df034641c",
+    "render": "5615dce0750bad73943bf66cbe26290070c1b426c17893f95997cf856ebccdda"
+  },
+  "render_scope": "design bounds only"
+}

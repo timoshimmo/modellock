@@ -1,6 +1,6 @@
 # MODELLOCK by Echiche · Stage 0 feasibility programme
 
-**Current decision · 30 December 2026.** [R6 Revit review](remediation-r6.md) retains HOLD. [Programme A](../../harness/r6/revit/README.md) awaits operator evidence. Independent host validation remains pending. [R5](remediation-r5.md), [R4](remediation-r4.md), [R3](remediation-r3.md), [R2](remediation-r2.md), [R1](remediation.md), the [first review](exit-review.md) and original plan below are historical snapshots.
+**Current decision · 30 December 2026.** [R7 room trials and exit review](remediation-r7.md) retain HOLD. [Programme A](../../harness/r6/revit/README.md) awaits operator evidence. Independent host validation remains pending. [R6](remediation-r6.md), [R5](remediation-r5.md), [R4](remediation-r4.md), [R3](remediation-r3.md), [R2](remediation-r2.md), [R1](remediation.md), the [first review](exit-review.md) and original plan below are historical snapshots.
 
 **Planning checkpoint · 27 December 2026 · baseline 3c9086e.** [Prompt 05](../../prompts/05-stage-0-program-plan.md) asks whether a controlled Mode A workflow can preserve an imported model and locked view through a reversible appearance edit and produce a credible still at a measurable cost. The answer is open. All trials are NOT_RUN. Stage 0 exit and Stage 1 entry are **BLOCKED**.
 

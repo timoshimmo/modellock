@@ -1,0 +1,15 @@
+{
+  "cases": {
+    "changed": "BLOCKED",
+    "control": "DIAGNOSTIC_ONLY",
+    "cross_attempt": "BLOCKED",
+    "expired": "BLOCKED",
+    "interrupted": "BLOCKED",
+    "lost": "BLOCKED",
+    "replay": "BLOCKED",
+    "tampered": "BLOCKED"
+  },
+  "delivery": "BLOCKED",
+  "plate": "a2cf2d434a3b31079627b2fe58a9e6048eb4825b4ee8dd7828dd942df034641c",
+  "report": "6254097d6b37aa3214fa508ae67bc6f9e89184a4b386fc549d96a3f120dcfd68"
+}

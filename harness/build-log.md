@@ -128,3 +128,9 @@ Clean staged replay with native checks enabled passed 170 tests including 30 R5 
 From 6767318, prepared [Revit metadata checks](r6/revit/README.md), vendor references, paired authoring controls and private revocation ordering tests. [Review](code_review/remediation-r6.md) and [Prompt 10](../docs/stage-0/remediation-r6.md) retain HOLD. Operator evidence absent, all four Revit fixture requests NOT_RUN, independent host validation pending. No scope or governance promotion.
 
 The clean staged archive passed 189 tests including 19 new methods, with native replay enabled. Source and evidence checks, Ruff, local links, decision consistency and whitespace passed. Additional CLI probes rejected blank, absent and swapped reviews. Complete synthetic metadata reached REVIEW_ONLY with intake still blocked.
+
+## 30 December 2026 · R7 local engineering
+
+From 7aeaf0e, added Blender/Bonsai room trials, separate texture transport, oriented surface and precision checks, repeated CPU renders and interrupted verification. [Review](code_review/remediation-r7.md) and [Prompt 10](../docs/stage-0/remediation-r7.md) retain HOLD. Commercial coverage, independent host validation, human approvals and GPU economics remain pending. No change to authorized intake or publication.
+
+Clean archive with native replay enabled passed 213 tests, including 24 new R7 methods. Source digests, replay checks, local links, Ruff and whitespace passed. Final FBX and standalone texture replays matched stable observations. The IFC-backed render matched the CPU plate and frame evidence. These checks provide no approval for delivery.

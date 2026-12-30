@@ -1,0 +1,86 @@
+[
+  {
+    "FX01": {
+      "control.blend": {
+        "bytes": 461672,
+        "sha256": "e73a3ba15fc056076f80a63d53d8e31133ff5830b0b3d17853f132afec38fbf9"
+      },
+      "relative.fbx": {
+        "bytes": 29788,
+        "sha256": "54c183bbe26f1ccc2464f9bc49a7b3fdca21ad41e38fe1b041e6d5db606a960d"
+      },
+      "report.json": {
+        "bytes": 19079,
+        "sha256": "07fe0ea25b20e69798fd62fc88511768b4222fbdab4c23f0b3d15dafa67f8e27"
+      }
+    },
+    "FX02": {
+      "chart.bmp": {
+        "bytes": 246,
+        "sha256": "5022a1b21f33b277b73a9f8b0ddc57c31222f4d3182db34317771ee41db66d21"
+      },
+      "control.blend": {
+        "bytes": 578592,
+        "sha256": "d1f9f26d2a787e685ffe1a6f8d6e355f7ee38ca3aef94fb6c9e16b9b92ffef87"
+      },
+      "embedded.fbx": {
+        "bytes": 65692,
+        "sha256": "4d2574189e06e905e3f4120dcdc726dabba8ba24f3261d4cf92e3fe57c638f21"
+      },
+      "relative.fbx": {
+        "bytes": 65020,
+        "sha256": "9260afd610040c392079aa444557b338facde14b2715b06f2a08a4ca41af39a4"
+      },
+      "report.json": {
+        "bytes": 34930,
+        "sha256": "7c74dcb1a02b76292286a6389b7cef35fcd4025fb7b41d715e88ef82768855fb"
+      },
+      "roughness.bmp": {
+        "bytes": 246,
+        "sha256": "04d7dc65f395a6f85c037f09336eecb261dd97f98a932e52899ec65371596ab4"
+      }
+    }
+  },
+  {
+    "FX01": {
+      "control.blend": {
+        "bytes": 461672,
+        "sha256": "b17bf52dd3d195210df148359a1c5342091e51618e21e6f85a5f7eab10ee2722"
+      },
+      "relative.fbx": {
+        "bytes": 29788,
+        "sha256": "2431908103a0fe33124497cce21595c083e01c7ab6de0bfce65d8e6674089b33"
+      },
+      "report.json": {
+        "bytes": 19079,
+        "sha256": "07fe0ea25b20e69798fd62fc88511768b4222fbdab4c23f0b3d15dafa67f8e27"
+      }
+    },
+    "FX02": {
+      "chart.bmp": {
+        "bytes": 246,
+        "sha256": "5022a1b21f33b277b73a9f8b0ddc57c31222f4d3182db34317771ee41db66d21"
+      },
+      "control.blend": {
+        "bytes": 578592,
+        "sha256": "a4e0a471081abd28f0f29e86c3179bb06b777a9dbb7a274008b226c209b78b75"
+      },
+      "embedded.fbx": {
+        "bytes": 65692,
+        "sha256": "8c6deb8b451224426c665dbfafabe3e5b532b2aa6e0cfffeadb6d9528e284d65"
+      },
+      "relative.fbx": {
+        "bytes": 65020,
+        "sha256": "e5b7e1de135e47e549ec240e6c8fef83f31113defdc2456ec36d65fc3df5dc87"
+      },
+      "report.json": {
+        "bytes": 34930,
+        "sha256": "7c74dcb1a02b76292286a6389b7cef35fcd4025fb7b41d715e88ef82768855fb"
+      },
+      "roughness.bmp": {
+        "bytes": 246,
+        "sha256": "04d7dc65f395a6f85c037f09336eecb261dd97f98a932e52899ec65371596ab4"
+      }
+    }
+  }
+]
