@@ -1,0 +1,277 @@
+{
+  "approval": "PENDING",
+  "bench_pixels": 5464,
+  "delivery": "BLOCKED",
+  "oidn_sha256": "24a4fe3c27926e585762386e911eab0dddf581b4dab8cc8118302beed30348f0",
+  "plate": "b17ef660721a49d0677e6cfc485da15615ccddea271fce99ad8b57fb5e530c61",
+  "profiles": {
+    "cycles-192": {
+      "capture": {
+        "clip": [
+          0.10000000149011612,
+          10.0
+        ],
+        "fov": 1.819506287574768,
+        "fov_delta_radians": -2.831365142341724e-08,
+        "objects": "db60d4e92edca01288d8f3354bb2c8a18e7e5e952bc1dab0d33f9f239880f657",
+        "version": "4.3.2",
+        "world": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            3.0
+          ],
+          [
+            0.0,
+            -4.371138828673793e-08,
+            -1.0,
+            0.6499999761581421
+          ],
+          [
+            0.0,
+            1.0,
+            -4.371138828673793e-08,
+            1.5
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "filter_change": {
+        "mae": 0.00010580797672608987,
+        "p95": 0.0003713499521836636
+      },
+      "filtered": {
+        "bench_median_code": 75.868,
+        "bench_p90_minus_p10": 58.30195999999998,
+        "saturated_pixels": 0
+      },
+      "job": "bcd8625d4b16ef99ac341a02a8ff5fbcef800cfb4d80c59740ffa41adc54e87f",
+      "legacy": {
+        "bench_median_code": 38.909,
+        "bench_p90_minus_p10": 38.188159999999996,
+        "saturated_pixels": 369
+      },
+      "mapped": {
+        "bench_median_code": 75.7998,
+        "bench_p90_minus_p10": 57.46489999999999,
+        "saturated_pixels": 0
+      },
+      "png": "a81261c21c0fc290a30e36a0a5267e0424de877aa2411d2de10be3081ba0f9c4",
+      "raw_seed_delta": {
+        "mae": 0.00022217124681862325,
+        "p95": 0.0007877349853515625
+      },
+      "rgb16": [
+        "0d70f22107532b65c6ae9d6e0e87d98b29eb16588d459914483825ab37a1bf3e",
+        "afbef3127a5641f158559805400d7446cf860b0f0d04e5c58c42da29c1074b69"
+      ]
+    },
+    "cycles-24": {
+      "capture": {
+        "clip": [
+          0.10000000149011612,
+          10.0
+        ],
+        "fov": 1.819506287574768,
+        "fov_delta_radians": -2.831365142341724e-08,
+        "objects": "db60d4e92edca01288d8f3354bb2c8a18e7e5e952bc1dab0d33f9f239880f657",
+        "version": "4.3.2",
+        "world": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            3.0
+          ],
+          [
+            0.0,
+            -4.371138828673793e-08,
+            -1.0,
+            0.6499999761581421
+          ],
+          [
+            0.0,
+            1.0,
+            -4.371138828673793e-08,
+            1.5
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "filter_change": {
+        "mae": 0.0003317734985954176,
+        "p95": 0.0011388038168661295
+      },
+      "filtered": {
+        "bench_median_code": 76.00840000000001,
+        "bench_p90_minus_p10": 57.30548,
+        "saturated_pixels": 0
+      },
+      "job": "dbb04557b6bb2c06c1527b5b5738dff7cd2b844cf14c2ab1c0835c76b3784432",
+      "legacy": {
+        "bench_median_code": 38.056,
+        "bench_p90_minus_p10": 38.82513999999999,
+        "saturated_pixels": 364
+      },
+      "mapped": {
+        "bench_median_code": 74.448,
+        "bench_p90_minus_p10": 59.09939999999999,
+        "saturated_pixels": 0
+      },
+      "png": "fe3946ba0f9c2e032c2e7b92a38f8ec14cd137a1d52b20ee561af12d0b7532a5",
+      "raw_seed_delta": {
+        "mae": 0.000638859256323036,
+        "p95": 0.002490997314453125
+      },
+      "rgb16": [
+        "aaed87f433dd1d86473c1354e7dac31196b277355e9a3115fa27cd3ce54e22b3",
+        "f84695a02f601a1dceed3687afa8c2a6bee01bceeec09e967c92b56ce0699ea9"
+      ]
+    },
+    "mitsuba-192": {
+      "capture": {
+        "clip": [
+          0.10000000149011612,
+          10.0
+        ],
+        "fov": 1.8195062778363065,
+        "fov_delta_radians": -3.8052113016107114e-08,
+        "objects": "db60d4e92edca01288d8f3354bb2c8a18e7e5e952bc1dab0d33f9f239880f657",
+        "version": "3.7.1",
+        "world": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            3.0
+          ],
+          [
+            0.0,
+            0.0,
+            -1.0,
+            0.6499999761581421
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            1.5
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "filter_change": {
+        "mae": 0.000155376102332497,
+        "p95": 0.0005459966138005256
+      },
+      "filtered": {
+        "bench_median_code": 79.2577,
+        "bench_p90_minus_p10": 62.603699999999975,
+        "saturated_pixels": 0
+      },
+      "job": "bcd8625d4b16ef99ac341a02a8ff5fbcef800cfb4d80c59740ffa41adc54e87f",
+      "legacy": {
+        "bench_median_code": 41.3368,
+        "bench_p90_minus_p10": 40.93942,
+        "saturated_pixels": 424
+      },
+      "mapped": {
+        "bench_median_code": 79.7958,
+        "bench_p90_minus_p10": 60.62199999999999,
+        "saturated_pixels": 0
+      },
+      "png": "f024c3a19a97ba400ddf1cadc1b9f490fb3fb2921ccb87a01e63984e52b83235",
+      "raw_seed_delta": {
+        "mae": 0.0003308853350815444,
+        "p95": 0.001186370849609375
+      },
+      "rgb16": [
+        "e5c026141bcb245037527439a5f2eb07b3741067065ecd4d5359ab0db378bcc3",
+        "100cedb4ea6e21ad574e319237f36e714313580dd1ea238b93df4ceaee0142e7"
+      ]
+    },
+    "mitsuba-24": {
+      "capture": {
+        "clip": [
+          0.10000000149011612,
+          10.0
+        ],
+        "fov": 1.8195062778363065,
+        "fov_delta_radians": -3.8052113016107114e-08,
+        "objects": "db60d4e92edca01288d8f3354bb2c8a18e7e5e952bc1dab0d33f9f239880f657",
+        "version": "3.7.1",
+        "world": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            3.0
+          ],
+          [
+            0.0,
+            0.0,
+            -1.0,
+            0.6499999761581421
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            1.5
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "filter_change": {
+        "mae": 0.0004310116193811681,
+        "p95": 0.0014967760303989032
+      },
+      "filtered": {
+        "bench_median_code": 79.36139999999999,
+        "bench_p90_minus_p10": 61.36924,
+        "saturated_pixels": 0
+      },
+      "job": "dbb04557b6bb2c06c1527b5b5738dff7cd2b844cf14c2ab1c0835c76b3784432",
+      "legacy": {
+        "bench_median_code": 40.7712,
+        "bench_p90_minus_p10": 40.50994,
+        "saturated_pixels": 422
+      },
+      "mapped": {
+        "bench_median_code": 78.6554,
+        "bench_p90_minus_p10": 60.11717999999999,
+        "saturated_pixels": 0
+      },
+      "png": "91067637f58c4f258907dee715d7f4c0c7b44d6f36c2260f1478615800697d32",
+      "raw_seed_delta": {
+        "mae": 0.0008307310779877927,
+        "p95": 0.003246307373046875
+      },
+      "rgb16": [
+        "20e83776ad44a00d7823b2188b14ac160ec617d77796a1392918d27dd54bdb31",
+        "dbbfeacbd84c1489f5d8fb1fa03e613fcf451386df83da21a285d90a62ba948a"
+      ]
+    }
+  }
+}

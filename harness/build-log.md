@@ -134,3 +134,9 @@ The clean staged archive passed 189 tests including 19 new methods, with native 
 From 7aeaf0e, added Blender/Bonsai room trials, separate texture transport, oriented surface and precision checks, repeated CPU renders and interrupted verification. [Review](code_review/remediation-r7.md) and [Prompt 10](../docs/stage-0/remediation-r7.md) retain HOLD. Commercial coverage, independent host validation, human approvals and GPU economics remain pending. No change to authorized intake or publication.
 
 Clean archive with native replay enabled passed 213 tests, including 24 new R7 methods. Source digests, replay checks, local links, Ruff and whitespace passed. Final FBX and standalone texture replays matched stable observations. The IFC-backed render matched the CPU plate and frame evidence. These checks provide no approval for delivery.
+
+## 30 December 2026 · Stage 0 R8
+
+From adbd8b9, repeated two CPU renderers at two sample counts, recorded raw frames, tested projected bench visibility and material readback, and rehearsed masked scoring. [Review](code_review/remediation-r8.md) and [Prompt 10](../docs/stage-0/remediation-r8.md) retain HOLD. Revit, independent isolation, calibrated appearance, human review, GPU costs and signed decisions remain open.
+
+Clean archive passed 230 tests including 17 new R8 methods. Native replay, VM comparisons, both material readbacks, EXR report regeneration, source and evidence digests, local links, Ruff and staged whitespace checks passed. No human review scores were supplied.

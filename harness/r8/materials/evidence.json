@@ -1,0 +1,370 @@
+{
+  "delivery": "BLOCKED",
+  "engines": {
+    "cycles": {
+      "runtime": {
+        "lights": [
+          {
+            "color": [
+              1.0,
+              0.6200000047683716,
+              0.33000001311302185
+            ],
+            "kind": "POINT",
+            "position": [
+              3.0,
+              2.200000047683716,
+              2.799999952316284
+            ],
+            "power": 1.7228845357894897,
+            "radius": 0.0
+          }
+        ],
+        "materials": {
+          "chart": {
+            "Base Color": {
+              "buffer": "562073149bbfccdf8fc7ebac6eb873c7b9509ded67224ea5f702aa978fd06aae",
+              "decoded8": "8873e0f3c16839ab32f15b3368f65dbf7d16b5acb7fc6f2454ccceeabc8eae7e",
+              "sampling": [
+                "Closest",
+                "EXTEND"
+              ],
+              "space": "sRGB"
+            },
+            "Metallic": 0.0,
+            "Roughness": 0.800000011920929,
+            "slot": "chart"
+          },
+          "deck": {
+            "Base Color": [
+              0.31854677200317383,
+              0.1384316086769104,
+              0.045186202973127365
+            ],
+            "Metallic": 0.0,
+            "Roughness": {
+              "buffer": "d4c978fb98660b5818574752b03df46da67dd53779ebde9bcdd20fd1b5609542",
+              "decoded8": "ce9c5a2bf508a96186f540e92dcd048d5243b9114c7a3f35306d266edf1eb939",
+              "sampling": [
+                "Closest",
+                "EXTEND"
+              ],
+              "space": "Non-Color"
+            },
+            "slot": "oak"
+          },
+          "east": {
+            "Base Color": [
+              0.7304607629776001,
+              0.6795424818992615,
+              0.6444796919822693
+            ],
+            "Metallic": 0.0,
+            "Roughness": 0.800000011920929,
+            "slot": "plaster"
+          },
+          "left": {
+            "Base Color": [
+              0.7304607629776001,
+              0.6795424818992615,
+              0.6444796919822693
+            ],
+            "Metallic": 0.0,
+            "Roughness": 0.800000011920929,
+            "slot": "plaster"
+          },
+          "lid": {
+            "Base Color": [
+              0.7304607629776001,
+              0.6795424818992615,
+              0.6444796919822693
+            ],
+            "Metallic": 0.0,
+            "Roughness": 0.800000011920929,
+            "slot": "plaster"
+          },
+          "lintel": {
+            "Base Color": [
+              0.7304607629776001,
+              0.6795424818992615,
+              0.6444796919822693
+            ],
+            "Metallic": 0.0,
+            "Roughness": 0.800000011920929,
+            "slot": "plaster"
+          },
+          "rear": {
+            "Base Color": [
+              0.7304607629776001,
+              0.6795424818992615,
+              0.6444796919822693
+            ],
+            "Metallic": 0.0,
+            "Roughness": 0.800000011920929,
+            "slot": "plaster"
+          },
+          "right": {
+            "Base Color": [
+              0.7304607629776001,
+              0.6795424818992615,
+              0.6444796919822693
+            ],
+            "Metallic": 0.0,
+            "Roughness": 0.800000011920929,
+            "slot": "plaster"
+          },
+          "unit0_arm": {
+            "Base Color": [
+              0.3613067865371704,
+              0.15292614698410034,
+              0.10224173218011856
+            ],
+            "Metallic": 1.0,
+            "Roughness": 0.23999999463558197,
+            "slot": "metal"
+          },
+          "unit0_seat": {
+            "Base Color": [
+              0.31854677200317383,
+              0.1384316086769104,
+              0.045186202973127365
+            ],
+            "Metallic": 0.0,
+            "Roughness": {
+              "buffer": "d4c978fb98660b5818574752b03df46da67dd53779ebde9bcdd20fd1b5609542",
+              "decoded8": "ce9c5a2bf508a96186f540e92dcd048d5243b9114c7a3f35306d266edf1eb939",
+              "sampling": [
+                "Closest",
+                "EXTEND"
+              ],
+              "space": "Non-Color"
+            },
+            "slot": "oak"
+          },
+          "unit1_arm": {
+            "Base Color": [
+              0.3613067865371704,
+              0.15292614698410034,
+              0.10224173218011856
+            ],
+            "Metallic": 1.0,
+            "Roughness": 0.23999999463558197,
+            "slot": "metal"
+          },
+          "unit1_seat": {
+            "Base Color": [
+              0.31854677200317383,
+              0.1384316086769104,
+              0.045186202973127365
+            ],
+            "Metallic": 0.0,
+            "Roughness": {
+              "buffer": "d4c978fb98660b5818574752b03df46da67dd53779ebde9bcdd20fd1b5609542",
+              "decoded8": "ce9c5a2bf508a96186f540e92dcd048d5243b9114c7a3f35306d266edf1eb939",
+              "sampling": [
+                "Closest",
+                "EXTEND"
+              ],
+              "space": "Non-Color"
+            },
+            "slot": "oak"
+          },
+          "west": {
+            "Base Color": [
+              0.7304607629776001,
+              0.6795424818992615,
+              0.6444796919822693
+            ],
+            "Metallic": 0.0,
+            "Roughness": 0.800000011920929,
+            "slot": "plaster"
+          }
+        }
+      },
+      "state": "MATCHED_SUBSET",
+      "version": "4.3.2"
+    },
+    "mitsuba": {
+      "runtime": {
+        "lights": [
+          {
+            "intensity": [
+              0.13710279762744904,
+              0.08500373363494873,
+              0.045243922621011734
+            ],
+            "kind": "PointLight",
+            "position": [
+              3.0,
+              2.200000047683716,
+              2.799999952316284
+            ]
+          }
+        ],
+        "materials": {
+          "chart": {
+            "Base Color": {
+              "buffer": "4c464cfbafa3a99659e3c0092928979b4e110e011daa5fa1fba99b0d8e72980e",
+              "decoded8": "8873e0f3c16839ab32f15b3368f65dbf7d16b5acb7fc6f2454ccceeabc8eae7e",
+              "sampling": [
+                "nearest",
+                "clamp"
+              ],
+              "space": "linearized sRGB"
+            },
+            "Metallic": 0.0,
+            "Roughness": 0.800000011920929,
+            "slot": "chart"
+          },
+          "deck": {
+            "Base Color": [
+              0.31854677200317383,
+              0.1384316086769104,
+              0.045186202973127365
+            ],
+            "Metallic": 0.0,
+            "Roughness": {
+              "buffer": "9137831f85f376e2dad7ef0d08324f38442ae13baac313d178dd0aa09bec5bf6",
+              "decoded8": "ce9c5a2bf508a96186f540e92dcd048d5243b9114c7a3f35306d266edf1eb939",
+              "sampling": [
+                "nearest",
+                "clamp"
+              ],
+              "space": "raw"
+            },
+            "slot": "oak"
+          },
+          "east": {
+            "Base Color": [
+              0.7304607629776001,
+              0.6795424818992615,
+              0.6444796919822693
+            ],
+            "Metallic": 0.0,
+            "Roughness": 0.800000011920929,
+            "slot": "plaster"
+          },
+          "left": {
+            "Base Color": [
+              0.7304607629776001,
+              0.6795424818992615,
+              0.6444796919822693
+            ],
+            "Metallic": 0.0,
+            "Roughness": 0.800000011920929,
+            "slot": "plaster"
+          },
+          "lid": {
+            "Base Color": [
+              0.7304607629776001,
+              0.6795424818992615,
+              0.6444796919822693
+            ],
+            "Metallic": 0.0,
+            "Roughness": 0.800000011920929,
+            "slot": "plaster"
+          },
+          "lintel": {
+            "Base Color": [
+              0.7304607629776001,
+              0.6795424818992615,
+              0.6444796919822693
+            ],
+            "Metallic": 0.0,
+            "Roughness": 0.800000011920929,
+            "slot": "plaster"
+          },
+          "rear": {
+            "Base Color": [
+              0.7304607629776001,
+              0.6795424818992615,
+              0.6444796919822693
+            ],
+            "Metallic": 0.0,
+            "Roughness": 0.800000011920929,
+            "slot": "plaster"
+          },
+          "right": {
+            "Base Color": [
+              0.7304607629776001,
+              0.6795424818992615,
+              0.6444796919822693
+            ],
+            "Metallic": 0.0,
+            "Roughness": 0.800000011920929,
+            "slot": "plaster"
+          },
+          "unit0_arm": {
+            "Base Color": [
+              0.3613067865371704,
+              0.15292614698410034,
+              0.10224173218011856
+            ],
+            "Metallic": 1.0,
+            "Roughness": 0.23999999463558197,
+            "slot": "metal"
+          },
+          "unit0_seat": {
+            "Base Color": [
+              0.31854677200317383,
+              0.1384316086769104,
+              0.045186202973127365
+            ],
+            "Metallic": 0.0,
+            "Roughness": {
+              "buffer": "9137831f85f376e2dad7ef0d08324f38442ae13baac313d178dd0aa09bec5bf6",
+              "decoded8": "ce9c5a2bf508a96186f540e92dcd048d5243b9114c7a3f35306d266edf1eb939",
+              "sampling": [
+                "nearest",
+                "clamp"
+              ],
+              "space": "raw"
+            },
+            "slot": "oak"
+          },
+          "unit1_arm": {
+            "Base Color": [
+              0.3613067865371704,
+              0.15292614698410034,
+              0.10224173218011856
+            ],
+            "Metallic": 1.0,
+            "Roughness": 0.23999999463558197,
+            "slot": "metal"
+          },
+          "unit1_seat": {
+            "Base Color": [
+              0.31854677200317383,
+              0.1384316086769104,
+              0.045186202973127365
+            ],
+            "Metallic": 0.0,
+            "Roughness": {
+              "buffer": "9137831f85f376e2dad7ef0d08324f38442ae13baac313d178dd0aa09bec5bf6",
+              "decoded8": "ce9c5a2bf508a96186f540e92dcd048d5243b9114c7a3f35306d266edf1eb939",
+              "sampling": [
+                "nearest",
+                "clamp"
+              ],
+              "space": "raw"
+            },
+            "slot": "oak"
+          },
+          "west": {
+            "Base Color": [
+              0.7304607629776001,
+              0.6795424818992615,
+              0.6444796919822693
+            ],
+            "Metallic": 0.0,
+            "Roughness": 0.800000011920929,
+            "slot": "plaster"
+          }
+        }
+      },
+      "state": "MATCHED_SUBSET",
+      "version": "3.7.1"
+    }
+  },
+  "job": "dbb04557b6bb2c06c1527b5b5738dff7cd2b844cf14c2ab1c0835c76b3784432"
+}

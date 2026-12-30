@@ -1,0 +1,29 @@
+{
+  "counts": {
+    "deck": 6716,
+    "east": 6583,
+    "left": 0,
+    "lid": 9326,
+    "lintel": 0,
+    "rear": 20742,
+    "right": 0,
+    "unit0.arm": 448,
+    "unit0.seat": 2358,
+    "unit1.arm": 394,
+    "unit1.seat": 2264,
+    "unresolved": 4,
+    "west": 6461
+  },
+  "delivery": "BLOCKED",
+  "inputs": {
+    "r6/oracle": "cdb5ce6d0a37919e598d7ba199aa2f0822a50699550b3e37cc2058c57d119a76",
+    "r7/ifc": "36a25eb8018753210da3be9ab68046f1c6f56f1a2ee231278442209dc78bbc12",
+    "r7/render": "5615dce0750bad73943bf66cbe26290070c1b426c17893f95997cf856ebccdda"
+  },
+  "mask_sha256": "89dc459f22ad0788620949e2b657512e5d5a7fde8e335aa516e6ca00beb07b10",
+  "shape": [
+    192,
+    288
+  ],
+  "unresolved": 4
+}

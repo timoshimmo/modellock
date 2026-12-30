@@ -1,0 +1,26 @@
+{
+  "cycles-192": {
+    "engine": "cycles",
+    "peak_rss_kib": 263176,
+    "seconds": 145.34632110700113,
+    "spp": 192
+  },
+  "cycles-24": {
+    "engine": "cycles",
+    "peak_rss_kib": 249536,
+    "seconds": 21.074513634999676,
+    "spp": 24
+  },
+  "mitsuba-192": {
+    "engine": "mitsuba",
+    "peak_rss_kib": 121644,
+    "seconds": 21.397585161999814,
+    "spp": 192
+  },
+  "mitsuba-24": {
+    "engine": "mitsuba",
+    "peak_rss_kib": 121408,
+    "seconds": 4.0443799719996605,
+    "spp": 24
+  }
+}

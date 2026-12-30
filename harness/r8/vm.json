@@ -1,0 +1,36 @@
+{
+  "host": "local TCG",
+  "independent": false,
+  "sha256": {
+    "ifc.img": "5f8eda71050009f041bd47432607c0ceec672aa7451278a355487be693391273",
+    "fbx.img": "79b2b99b25916dc48208863792ddd7b0d07ebb92c71ad90831a2d81c3c68831e",
+    "qemu-system-x86_64": "d3c1a558ad220e77a4412048c8d96b44f8c2b41c7ad2a4ecfe522a4b122fe067",
+    "bios-256k.bin": "fc6d2ea888862e6b26d53fb877ab712324726eb8f44eb6baf076c64a31f1c3fb",
+    "linuxboot_dma.bin": "08e33c5b398f5115bcce1312a7144f6b52cd140a4300de9b9a115d243f195983",
+    "vmlinuz-6.12.117+deb13-cloud-amd64": "ed8f0dbdbefe3994093937f5ee934818ae902b88cb0b6bc423811c10d55b87b0"
+  },
+  "runs": [
+    {
+      "kind": "ifc",
+      "begin": 0.003466797999863047,
+      "end": 86.90363234899996,
+      "serial": "R3_BOOT 2001\r\nR3_CHECKS\r\nR3_BOUNDARY 2001 guard-read guard-write input-write socket denied\r\nR3_RESULT eyJidWlsZCI6ICIwLjguNCIsICJwcm9qZWN0aW9uIjogIjc5NGZiZGQ0ODg5NjA2OWVlNzVkMmViMzlkYTI5OWZiYmU4ODZhZmY3MjdiNzk5ODZjZjA4YzJmOWVmZmRjNzUiLCAic291cmNlIjogIjllZWY3N2NjNDFmZDY4YjZlMDViZTZjNzM4ZmIyZGUwNzAyZGY2MzE1NDQ3ZjA2ODU2ODQxMzMwODEzYjkyZGEifQ==\r\n[   82.099144] reboot: Power down\r\n",
+      "uid": 2001,
+      "checks": "R3_BOUNDARY 2001 guard-read guard-write input-write socket denied",
+      "bytes": 178,
+      "digest": "fa6ac3198ecf14c7b1b37197eb7a5b58e4154c42dab577fcd17ea1720f1c5f72",
+      "delivery": "BLOCKED"
+    },
+    {
+      "kind": "fbx",
+      "begin": 0.00592143999892869,
+      "end": 178.3428964479972,
+      "serial": "R3_BOOT 2002\r\nR3_CHECKS\r\nR3_BOUNDARY 2002 guard-read guard-write input-write socket denied\r\nR3_RESULT eyJidWlsZCI6ICI0LjMuMiIsICJwcm9qZWN0aW9uIjogIjgxNzI4YmU3ZGIyMzRiMmFjYTNiN2RkZjEwOGI2YmJkNDMxYjdiMzAwZWJiMzQwMDY0ZmZmYjFiYjU3YjU2NWQiLCAic291cmNlIjogIjlmMGYzMjBhNTkwMGY4OTAxMmQwMzljM2M5NTAwMzBhOWQ4OWVhY2EwM2VlYjc1NTBlNWU2N2Y0OWY5YjgwMzUifQ==\r\n[  169.828857] reboot: Power down\r\n",
+      "uid": 2002,
+      "checks": "R3_BOUNDARY 2002 guard-read guard-write input-write socket denied",
+      "bytes": 178,
+      "digest": "3adf8619692b963fccc5664d24964db44c5af53f343ec56c906fe6cd96b6218d",
+      "delivery": "BLOCKED"
+    }
+  ]
+}
