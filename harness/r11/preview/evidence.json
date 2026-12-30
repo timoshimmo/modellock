@@ -1,0 +1,443 @@
+{
+  "approval": "PENDING",
+  "delivery": "BLOCKED",
+  "oidn": "24a4fe3c27926e585762386e911eab0dddf581b4dab8cc8118302beed30348f0",
+  "order": {
+    "711": [
+      [
+        "FX01",
+        "mitsuba"
+      ],
+      [
+        "FX01",
+        "cycles"
+      ],
+      [
+        "FX02",
+        "mitsuba"
+      ],
+      [
+        "FX02",
+        "cycles"
+      ],
+      [
+        "FX03",
+        "cycles"
+      ],
+      [
+        "FX03",
+        "mitsuba"
+      ],
+      [
+        "FX04A",
+        "cycles"
+      ],
+      [
+        "FX04A",
+        "mitsuba"
+      ],
+      [
+        "FX04B",
+        "mitsuba"
+      ],
+      [
+        "FX04B",
+        "cycles"
+      ]
+    ],
+    "712": [
+      [
+        "FX01",
+        "mitsuba"
+      ],
+      [
+        "FX01",
+        "cycles"
+      ],
+      [
+        "FX02",
+        "mitsuba"
+      ],
+      [
+        "FX02",
+        "cycles"
+      ],
+      [
+        "FX03",
+        "mitsuba"
+      ],
+      [
+        "FX03",
+        "cycles"
+      ],
+      [
+        "FX04A",
+        "cycles"
+      ],
+      [
+        "FX04A",
+        "mitsuba"
+      ],
+      [
+        "FX04B",
+        "mitsuba"
+      ],
+      [
+        "FX04B",
+        "cycles"
+      ]
+    ]
+  },
+  "pooled": "8e5d0bb14c3bb6678202f42c26a57b5f52e15bbe4f3040a4b00c90177fa8f721",
+  "reference": "db651c70c4511e60ffee8c27f0fa6aa64f8cab23f712bc52f20fa2848b461eca",
+  "split": {
+    "pooled": [
+      710,
+      711
+    ],
+    "reference": 712,
+    "single": 710
+  },
+  "views": {
+    "FX01": {
+      "cycles": {
+        "frames": {
+          "710": {
+            "capture": "54f2bd68284203402fd15f96e74eb9e4d68a3265a175700b92ac99f05e79467f",
+            "job": "6a7504fee992d158011adad627720a6d84650afde2a76483e494d366cb42f22d",
+            "rgb16": "2a47060db3b013c69e2f8922926971c93566dd523635a911b544e5ac86cab91d"
+          },
+          "711": {
+            "capture": "54f2bd68284203402fd15f96e74eb9e4d68a3265a175700b92ac99f05e79467f",
+            "job": "210dd223222acb74320d03c8fb02362ad1a69a94db954883f945f24fd7449a68",
+            "rgb16": "5ef25579928fa600d6d41c20844b2456414d93e680469ceb88fb381e14daa631"
+          },
+          "712": {
+            "capture": "54f2bd68284203402fd15f96e74eb9e4d68a3265a175700b92ac99f05e79467f",
+            "job": "b122a3170ef80b6c274cdbf7759414801a0d291e6908546d9651a47364588c90",
+            "rgb16": "de5fe61ede21aaddb8bc8d5b4b89daa508e59d5031c6fc9e63cbb361f6a0cb42"
+          }
+        },
+        "scores": {
+          "pooled": {
+            "mae": 3.3726302083333333,
+            "p95": 10.0
+          },
+          "raw": {
+            "mae": 4.677974537037037,
+            "p95": 14.0
+          },
+          "single": {
+            "mae": 3.3772063078703702,
+            "p95": 10.0
+          }
+        }
+      },
+      "mitsuba": {
+        "frames": {
+          "710": {
+            "capture": "3b6a306f802b4ef7a05b24eaffc547b3443936641649aef9149c0a8d43538385",
+            "job": "6a7504fee992d158011adad627720a6d84650afde2a76483e494d366cb42f22d",
+            "rgb16": "342c8be9f0280aaeffb484a0c64b5ca9cc27ec04131e929215cf7e14b5b0acf3"
+          },
+          "711": {
+            "capture": "3b6a306f802b4ef7a05b24eaffc547b3443936641649aef9149c0a8d43538385",
+            "job": "210dd223222acb74320d03c8fb02362ad1a69a94db954883f945f24fd7449a68",
+            "rgb16": "433c3cf414de0fea57f7535cab441c64f6a053176a35145388b6c78fd669e956"
+          },
+          "712": {
+            "capture": "3b6a306f802b4ef7a05b24eaffc547b3443936641649aef9149c0a8d43538385",
+            "job": "b122a3170ef80b6c274cdbf7759414801a0d291e6908546d9651a47364588c90",
+            "rgb16": "c1148e190843cfb81b4b691af091c56ade513c151c2b7c16a24c1bff814f3b89"
+          }
+        },
+        "scores": {
+          "pooled": {
+            "mae": 5.986545138888889,
+            "p95": 19.0
+          },
+          "raw": {
+            "mae": 8.243343460648148,
+            "p95": 26.0
+          },
+          "single": {
+            "mae": 5.98828125,
+            "p95": 19.0
+          }
+        }
+      }
+    },
+    "FX02": {
+      "cycles": {
+        "frames": {
+          "710": {
+            "capture": "d4ef1447d99d2ad530f4558f7cbaaf1f94540b54bf21b557ed24b98242c395f4",
+            "job": "313920b7ec92aadaa0e16300a4eeb3f157e92abf45c68c25093d77bfbc71c9d8",
+            "rgb16": "f22375ab03333642bcbc7a0288c900c02019c75f565a86ab3a8b50f194821fe8"
+          },
+          "711": {
+            "capture": "d4ef1447d99d2ad530f4558f7cbaaf1f94540b54bf21b557ed24b98242c395f4",
+            "job": "270a19faf6a5cc10d916647b538ddf131caed3bfe245454fd2251096ad3943f6",
+            "rgb16": "5b8d40fe5a11bef133cc74820f908395aa5080d050c3ee703a8e6771c087fb2e"
+          },
+          "712": {
+            "capture": "d4ef1447d99d2ad530f4558f7cbaaf1f94540b54bf21b557ed24b98242c395f4",
+            "job": "70475bcc11b0b27206c0886ba77ffaa23fba74f1cf492c97ca407674d41ea144",
+            "rgb16": "7da76ac7ea7e6992a75ca713950d205187f09c59191f1e4a5c07bbc038c35fcc"
+          }
+        },
+        "scores": {
+          "pooled": {
+            "mae": 8.727473958333333,
+            "p95": 23.0
+          },
+          "raw": {
+            "mae": 11.361951678240741,
+            "p95": 35.0
+          },
+          "single": {
+            "mae": 8.740034722222223,
+            "p95": 23.0
+          }
+        }
+      },
+      "mitsuba": {
+        "frames": {
+          "710": {
+            "capture": "e398794e3e8e8b901df50b248d4911bc7c504d76d0232f44fc93c5bb357bbc50",
+            "job": "313920b7ec92aadaa0e16300a4eeb3f157e92abf45c68c25093d77bfbc71c9d8",
+            "rgb16": "645af37864753f58e5f46d7a76867c00243dfab30c7ef19e3bf7645d10616d6c"
+          },
+          "711": {
+            "capture": "e398794e3e8e8b901df50b248d4911bc7c504d76d0232f44fc93c5bb357bbc50",
+            "job": "270a19faf6a5cc10d916647b538ddf131caed3bfe245454fd2251096ad3943f6",
+            "rgb16": "ec52658c9cc8c17375f6f99d2f032ac443b009cc677d9ba8a9db975b2787a87e"
+          },
+          "712": {
+            "capture": "e398794e3e8e8b901df50b248d4911bc7c504d76d0232f44fc93c5bb357bbc50",
+            "job": "70475bcc11b0b27206c0886ba77ffaa23fba74f1cf492c97ca407674d41ea144",
+            "rgb16": "03016c16cdc6fd2bf730c6be4a929916d1b2f25053dc1417762fc94e054de97a"
+          }
+        },
+        "scores": {
+          "pooled": {
+            "mae": 9.925251736111111,
+            "p95": 27.0
+          },
+          "raw": {
+            "mae": 13.002408854166667,
+            "p95": 39.0
+          },
+          "single": {
+            "mae": 9.91650462962963,
+            "p95": 27.0
+          }
+        }
+      }
+    },
+    "FX03": {
+      "cycles": {
+        "frames": {
+          "710": {
+            "capture": "8d43decbbec18136ad119d359ce564da8161e72f93c03ec993df3749303b846f",
+            "job": "440a9f24f7d7758ab1883d8d48905f6c8af209b72cce9abf1fea9365d7b8bd41",
+            "rgb16": "b269f448a69683aadb1172650a72e60330ae771883d65c415382dca4a568dcfa"
+          },
+          "711": {
+            "capture": "8d43decbbec18136ad119d359ce564da8161e72f93c03ec993df3749303b846f",
+            "job": "69e140f0f4a6b07edab5e29aeece599021f391b608973d6f31ab048a7ffd8c42",
+            "rgb16": "0fd727819572dc6e6390210834a13d7d760dee7129903780dd021a9b3fa2cf71"
+          },
+          "712": {
+            "capture": "8d43decbbec18136ad119d359ce564da8161e72f93c03ec993df3749303b846f",
+            "job": "796a35ea35460f08ac96fcd513259c5c0dfafe27f73e9e2f27c8e9a89fc9dad2",
+            "rgb16": "81517e64fec801765b381846409310243f5e5f77156e9305f5d41f24fa400249"
+          }
+        },
+        "scores": {
+          "pooled": {
+            "mae": 3.292337962962963,
+            "p95": 11.0
+          },
+          "raw": {
+            "mae": 4.5237832754629625,
+            "p95": 15.0
+          },
+          "single": {
+            "mae": 3.3341782407407408,
+            "p95": 11.0
+          }
+        }
+      },
+      "mitsuba": {
+        "frames": {
+          "710": {
+            "capture": "ec07a684ca6da3b89eed1b4ca885d52d2dd78c5a2b2f4e4569454e3e4c99bfb4",
+            "job": "440a9f24f7d7758ab1883d8d48905f6c8af209b72cce9abf1fea9365d7b8bd41",
+            "rgb16": "2d1feb792caf11029cea0a3cbb0abcfeebd1d310b1b1865a7ccb909e4a01d268"
+          },
+          "711": {
+            "capture": "ec07a684ca6da3b89eed1b4ca885d52d2dd78c5a2b2f4e4569454e3e4c99bfb4",
+            "job": "69e140f0f4a6b07edab5e29aeece599021f391b608973d6f31ab048a7ffd8c42",
+            "rgb16": "7188afc62f42ab3080a12f9bfefed869bf88589d6f41025437ce5955eb843394"
+          },
+          "712": {
+            "capture": "ec07a684ca6da3b89eed1b4ca885d52d2dd78c5a2b2f4e4569454e3e4c99bfb4",
+            "job": "796a35ea35460f08ac96fcd513259c5c0dfafe27f73e9e2f27c8e9a89fc9dad2",
+            "rgb16": "12a22eaa3e1af8509442e81536dcf6591232d7abf3f306492c19893367a2fb31"
+          }
+        },
+        "scores": {
+          "pooled": {
+            "mae": 6.010047743055556,
+            "p95": 18.0
+          },
+          "raw": {
+            "mae": 8.341879340277778,
+            "p95": 26.0
+          },
+          "single": {
+            "mae": 6.0579644097222225,
+            "p95": 19.0
+          }
+        }
+      }
+    },
+    "FX04A": {
+      "cycles": {
+        "frames": {
+          "710": {
+            "capture": "897d52350abbf38fe6aad2672a334aa2ccaca4fa4dfbe4e4c5866e2734a3c6e6",
+            "job": "2392f05d09c5ba8974ea269a3c23ad3a4e896ffc56ddecedfa6930f2fbce6a5a",
+            "rgb16": "fd4dfd8ce4e34d728467b2a05b5b93156fbc82bb42166d157cba71460bd57336"
+          },
+          "711": {
+            "capture": "897d52350abbf38fe6aad2672a334aa2ccaca4fa4dfbe4e4c5866e2734a3c6e6",
+            "job": "f82bb762e82ace5c4786ba0efd34dda31969640056d469b9a6de3eda3f9b8736",
+            "rgb16": "ea70d1a01bc8ac61e6c1610c8a74751e7ce8e52f3faf30f953d00696bcf0378c"
+          },
+          "712": {
+            "capture": "897d52350abbf38fe6aad2672a334aa2ccaca4fa4dfbe4e4c5866e2734a3c6e6",
+            "job": "8e1ab1d969be315f864b06021906810b366a85c3359e69856f837e8a5ab13d9c",
+            "rgb16": "00a4ba28447d2e3581fdb36ccf315336618453fcd8110f0671148fc39bbba526"
+          }
+        },
+        "scores": {
+          "pooled": {
+            "mae": 8.49601707175926,
+            "p95": 28.0
+          },
+          "raw": {
+            "mae": 11.030638020833333,
+            "p95": 37.0
+          },
+          "single": {
+            "mae": 8.564965277777778,
+            "p95": 28.0
+          }
+        }
+      },
+      "mitsuba": {
+        "frames": {
+          "710": {
+            "capture": "d6ab308d56592bb92c7db0a06abb9cabff233f1fdc1b658cf55311ce34dd5f7c",
+            "job": "2392f05d09c5ba8974ea269a3c23ad3a4e896ffc56ddecedfa6930f2fbce6a5a",
+            "rgb16": "67be2600075473141f49fa19319c6f5b520a960c2f028e071f7fa8d98e84b98e"
+          },
+          "711": {
+            "capture": "d6ab308d56592bb92c7db0a06abb9cabff233f1fdc1b658cf55311ce34dd5f7c",
+            "job": "f82bb762e82ace5c4786ba0efd34dda31969640056d469b9a6de3eda3f9b8736",
+            "rgb16": "92a4658959db92ad708d669aa58260163fab901a713957e93daa04c1e6be2f6f"
+          },
+          "712": {
+            "capture": "d6ab308d56592bb92c7db0a06abb9cabff233f1fdc1b658cf55311ce34dd5f7c",
+            "job": "8e1ab1d969be315f864b06021906810b366a85c3359e69856f837e8a5ab13d9c",
+            "rgb16": "d6c3d271b472a74198e524f97f647e71655e1d8e4e3f38a385455e47bbd07381"
+          }
+        },
+        "scores": {
+          "pooled": {
+            "mae": 12.19515769675926,
+            "p95": 35.0
+          },
+          "raw": {
+            "mae": 15.741947337962962,
+            "p95": 47.0
+          },
+          "single": {
+            "mae": 12.287706886574075,
+            "p95": 35.0
+          }
+        }
+      }
+    },
+    "FX04B": {
+      "cycles": {
+        "frames": {
+          "710": {
+            "capture": "1e151ce887fab24825d7681c0d3264919bb81f977a2d376d2adad22b2799ae3a",
+            "job": "dcd1f6baa43b1a53f7350c6edc32a8d9195306ec402900e8e2e996ff74517936",
+            "rgb16": "c0926aa7bc96f037368fcad9893a9d2bf323943c67c7f3e23ccaba31958a77e4"
+          },
+          "711": {
+            "capture": "1e151ce887fab24825d7681c0d3264919bb81f977a2d376d2adad22b2799ae3a",
+            "job": "7861d1bc1f4b8d0e94609eedf22cc91d9a20906c7ed273b77e13a73f65977e01",
+            "rgb16": "29a046a21233807fa0667de38ffd6f295f71b85ef1d3d02361657d6b3dee7d89"
+          },
+          "712": {
+            "capture": "1e151ce887fab24825d7681c0d3264919bb81f977a2d376d2adad22b2799ae3a",
+            "job": "02ea89b42552d85bfdc05b0fa36a696303eb9dff6ef8beb53528be5056e2e34b",
+            "rgb16": "b1cc6c91c150b547cfdfa01f8a5794049a66891e4c0a1c5ea405917adefc07b5"
+          }
+        },
+        "scores": {
+          "pooled": {
+            "mae": 8.025755208333333,
+            "p95": 25.0
+          },
+          "raw": {
+            "mae": 10.556520543981481,
+            "p95": 34.0
+          },
+          "single": {
+            "mae": 8.081014178240741,
+            "p95": 26.0
+          }
+        }
+      },
+      "mitsuba": {
+        "frames": {
+          "710": {
+            "capture": "8d9797f71efcefd80b879e2b5ff138bd2aea430b21efd9d5712befd748f0f86e",
+            "job": "dcd1f6baa43b1a53f7350c6edc32a8d9195306ec402900e8e2e996ff74517936",
+            "rgb16": "bdf17d16ae1e6048f77833e420b1bf113a35e1532137184e16e94bb6df939925"
+          },
+          "711": {
+            "capture": "8d9797f71efcefd80b879e2b5ff138bd2aea430b21efd9d5712befd748f0f86e",
+            "job": "7861d1bc1f4b8d0e94609eedf22cc91d9a20906c7ed273b77e13a73f65977e01",
+            "rgb16": "8829cc5e8c535c502b5e79e687824497ae354a44f0e7a6671491b5351e65b991"
+          },
+          "712": {
+            "capture": "8d9797f71efcefd80b879e2b5ff138bd2aea430b21efd9d5712befd748f0f86e",
+            "job": "02ea89b42552d85bfdc05b0fa36a696303eb9dff6ef8beb53528be5056e2e34b",
+            "rgb16": "7951b2e342463b463409a83feec9e29c67c540c97fa8eaf9d332b6e21c6cdbbe"
+          }
+        },
+        "scores": {
+          "pooled": {
+            "mae": 11.690973668981481,
+            "p95": 32.0
+          },
+          "raw": {
+            "mae": 15.13568287037037,
+            "p95": 44.0
+          },
+          "single": {
+            "mae": 11.758401331018518,
+            "p95": 33.0
+          }
+        }
+      }
+    }
+  }
+}

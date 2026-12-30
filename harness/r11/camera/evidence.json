@@ -1,0 +1,295 @@
+{
+  "delivery": "BLOCKED",
+  "frames": {
+    "control": {
+      "imported": {
+        "camera_changes": [
+          "active",
+          "clip",
+          "projection",
+          "resolution",
+          "world"
+        ],
+        "changed_labels": 2831,
+        "compared_pixels": 21600,
+        "counts": {
+          "deck": 6323,
+          "east": 11496,
+          "lid": 9190,
+          "rear": 36985,
+          "unit0.arm": 784,
+          "unit0.seat": 3161,
+          "unit1.arm": 694,
+          "unit1.seat": 3015,
+          "west": 11296
+        },
+        "rgb8": "78c1bd3cd71a3f9ac1e0676a1d3c73e984f9bbcda8076ba5d761adf1f368f2e6",
+        "size": [
+          384,
+          216
+        ]
+      },
+      "source": {
+        "camera_changes": [],
+        "changed_labels": 0,
+        "compared_pixels": 21600,
+        "counts": {
+          "deck": 2641,
+          "east": 2571,
+          "lid": 3628,
+          "rear": 8086,
+          "unit0.arm": 170,
+          "unit0.seat": 927,
+          "unit1.arm": 154,
+          "unit1.seat": 898,
+          "west": 2525
+        },
+        "rgb8": "dfe425e5505b923b7a9771357de72422518f0ddd0d091307817a0ad66fb70fbe",
+        "size": [
+          180,
+          120
+        ]
+      },
+      "staged": {
+        "camera_changes": [
+          "active",
+          "clip",
+          "projection",
+          "world"
+        ],
+        "changed_labels": 0,
+        "compared_pixels": 21600,
+        "counts": {
+          "deck": 2641,
+          "east": 2571,
+          "lid": 3628,
+          "rear": 8086,
+          "unit0.arm": 170,
+          "unit0.seat": 927,
+          "unit1.arm": 154,
+          "unit1.seat": 898,
+          "west": 2525
+        },
+        "rgb8": "dfe425e5505b923b7a9771357de72422518f0ddd0d091307817a0ad66fb70fbe",
+        "size": [
+          180,
+          120
+        ]
+      }
+    },
+    "crop": {
+      "imported": {
+        "camera_changes": [
+          "active",
+          "border",
+          "clip",
+          "crop",
+          "fit",
+          "percent",
+          "pixel_aspect",
+          "projection",
+          "region",
+          "resolution",
+          "world"
+        ],
+        "changed_labels": 2132,
+        "compared_pixels": 5184,
+        "counts": {
+          "deck": 12380,
+          "east": 20268,
+          "lid": 1602,
+          "rear": 36985,
+          "unit0.arm": 763,
+          "unit0.seat": 4116,
+          "unit1.arm": 694,
+          "unit1.seat": 3993,
+          "west": 2143
+        },
+        "rgb8": "798ec101e7b9c2747c8311b1cb80e6e563f91b28e66fd15d37a23387c82790de",
+        "size": [
+          384,
+          216
+        ]
+      },
+      "source": {
+        "camera_changes": [],
+        "changed_labels": 0,
+        "compared_pixels": 5184,
+        "counts": {
+          "deck": 213,
+          "east": 411,
+          "rear": 4248,
+          "unit0.seat": 60,
+          "unit1.arm": 114,
+          "unit1.seat": 138
+        },
+        "rgb8": "94e12b7fced50bed151fe73c6c19e05b8dadea0e1cc838dae8912079bb105ab3",
+        "size": [
+          108,
+          48
+        ]
+      },
+      "staged": {
+        "camera_changes": [
+          "active",
+          "clip",
+          "projection",
+          "world"
+        ],
+        "changed_labels": 0,
+        "compared_pixels": 5184,
+        "counts": {
+          "deck": 213,
+          "east": 411,
+          "rear": 4248,
+          "unit0.seat": 60,
+          "unit1.arm": 114,
+          "unit1.seat": 138
+        },
+        "rgb8": "94e12b7fced50bed151fe73c6c19e05b8dadea0e1cc838dae8912079bb105ab3",
+        "size": [
+          108,
+          48
+        ]
+      }
+    },
+    "shift": {
+      "imported": {
+        "camera_changes": [
+          "active",
+          "clip",
+          "projection",
+          "resolution",
+          "world"
+        ],
+        "changed_labels": 2854,
+        "compared_pixels": 21600,
+        "counts": {
+          "deck": 12380,
+          "east": 20268,
+          "lid": 1602,
+          "rear": 36985,
+          "unit0.arm": 763,
+          "unit0.seat": 4116,
+          "unit1.arm": 694,
+          "unit1.seat": 3993,
+          "west": 2143
+        },
+        "rgb8": "798ec101e7b9c2747c8311b1cb80e6e563f91b28e66fd15d37a23387c82790de",
+        "size": [
+          384,
+          216
+        ]
+      },
+      "source": {
+        "camera_changes": [],
+        "changed_labels": 0,
+        "compared_pixels": 21600,
+        "counts": {
+          "deck": 4374,
+          "east": 4827,
+          "lid": 1641,
+          "rear": 8141,
+          "unit0.arm": 164,
+          "unit0.seat": 931,
+          "unit1.arm": 150,
+          "unit1.seat": 901,
+          "west": 471
+        },
+        "rgb8": "072a2f429589389b948c458c6165474707464e2c6b568f98cbd0ea217508b852",
+        "size": [
+          180,
+          120
+        ]
+      },
+      "staged": {
+        "camera_changes": [
+          "active",
+          "clip",
+          "projection",
+          "world"
+        ],
+        "changed_labels": 0,
+        "compared_pixels": 21600,
+        "counts": {
+          "deck": 4374,
+          "east": 4827,
+          "lid": 1641,
+          "rear": 8141,
+          "unit0.arm": 164,
+          "unit0.seat": 931,
+          "unit1.arm": 150,
+          "unit1.seat": 901,
+          "west": 471
+        },
+        "rgb8": "072a2f429589389b948c458c6165474707464e2c6b568f98cbd0ea217508b852",
+        "size": [
+          180,
+          120
+        ]
+      }
+    }
+  },
+  "labels": {
+    "deck": [
+      85,
+      85,
+      85
+    ],
+    "east": [
+      170,
+      170,
+      85
+    ],
+    "left": [
+      85,
+      170,
+      255
+    ],
+    "lid": [
+      255,
+      170,
+      85
+    ],
+    "lintel": [
+      85,
+      255,
+      170
+    ],
+    "rear": [
+      255,
+      255,
+      170
+    ],
+    "right": [
+      170,
+      255,
+      255
+    ],
+    "unit0.arm": [
+      170,
+      85,
+      85
+    ],
+    "unit0.seat": [
+      255,
+      85,
+      85
+    ],
+    "unit1.arm": [
+      85,
+      85,
+      255
+    ],
+    "unit1.seat": [
+      85,
+      255,
+      85
+    ],
+    "west": [
+      170,
+      85,
+      255
+    ]
+  }
+}

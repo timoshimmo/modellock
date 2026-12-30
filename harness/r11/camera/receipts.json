@@ -1,0 +1,26 @@
+{
+  "control.blend": {
+    "bytes": 578592,
+    "sha256": "62c3fbafa67c19290794fe81ac5b6f33f58affba52bf64d960f6be6da3384e69"
+  },
+  "control.fbx": {
+    "bytes": 65756,
+    "sha256": "b40da4040a0b58f6e1dc01739375a2f3202fe5efda35b716c4791916451b381b"
+  },
+  "crop.blend": {
+    "bytes": 578592,
+    "sha256": "85cf6276ee65bda662e832b99f0bb41497bd0dca9308ce26489fbf3e07564b55"
+  },
+  "crop.fbx": {
+    "bytes": 65724,
+    "sha256": "a0bd734cfba1f959b4e702051c4f97c0431da98cd396ecbeb203c1953ba4dfb2"
+  },
+  "shift.blend": {
+    "bytes": 578592,
+    "sha256": "fc4ad4c5691b0edaeae50a598a0d9175fe3b677bf598af1fe7bc7f410d2b2be2"
+  },
+  "shift.fbx": {
+    "bytes": 65740,
+    "sha256": "7bbab7532171aaa89c98ab96cd0728c0409a774b38279ceb9e7c9c7a307f1696"
+  }
+}

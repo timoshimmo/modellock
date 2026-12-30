@@ -152,3 +152,9 @@ Clean archive passed 250 tests including 20 new R9 methods. Native replay, live 
 From bc11cc3, tested five paired preview views, off-camera illumination, glass response, FBX projection settings and accepted stop requests through interrupted commits. [Review](code_review/remediation-r10.md) and [Prompt 10](../docs/stage-0/remediation-r10.md) retain HOLD. No new licence, commercial import, spending or delivery authority.
 
 Clean archive passed 273 tests including 23 new R10 methods. Native replay, fresh FBX and glass trials, interruption recovery, original EXR report regeneration, source and evidence digests, local links, Ruff and whitespace checks passed. Human scoring, licensed coverage, independent host verification and GPU validation remain pending.
+
+## 30 December 2026 · Stage 0 R11
+
+From a2a21e1, extended paired previews, tested a warm camera switch, rendered FBX camera labels, challenged large textures and rehearsed blinded review. [Engineering review](code_review/remediation-r11.md) and [Prompt 10](../docs/stage-0/remediation-r11.md) retain HOLD. No new approval, external project, spending or delivery authorization.
+
+Clean archive passed 301 tests including 28 new R11 methods. Native replay, fresh camera frames, texture and warm-view trials, review packet regeneration, preview replay from original EXRs, evidence manifests, local links, Ruff and whitespace checks passed. Independent engineering review recomputed all ten PNG comparisons and retained HOLD. Human review remains pending.

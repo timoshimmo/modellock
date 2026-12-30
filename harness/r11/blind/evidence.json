@@ -1,0 +1,25 @@
+{
+  "candidates": 10,
+  "delivery": "BLOCKED",
+  "dimensions": [
+    "material_uv",
+    "lighting_shadow",
+    "reflection_transparency",
+    "detail_noise",
+    "colour"
+  ],
+  "human_returns": 0,
+  "plate": "d83d1b572a15124298426824efc8596dc65c2241843907ac785c042408b10394",
+  "profile": "Quick Preview",
+  "report": "d9e8222a338e565958c184658689a31fe9b6416dcb22257d8e07482afd91944c",
+  "review": "NOT_RUN",
+  "reviewers_required": 2,
+  "tile_set": "2b8ed375281ed0ad350ac7e7e224f0286637731a34c2d099fbe14ccf4e45cb97",
+  "views": [
+    "FX01",
+    "FX02",
+    "FX03",
+    "FX04A",
+    "FX04B"
+  ]
+}

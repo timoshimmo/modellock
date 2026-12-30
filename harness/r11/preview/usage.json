@@ -1,0 +1,272 @@
+{
+  "FX01-cycles": {
+    "batches": {
+      "710": {
+        "engine": "cycles",
+        "job": "6a7504fee992d158011adad627720a6d84650afde2a76483e494d366cb42f22d",
+        "peak_rss_kib": 254320,
+        "seconds": 30.97355314699962
+      },
+      "711": {
+        "engine": "cycles",
+        "job": "210dd223222acb74320d03c8fb02362ad1a69a94db954883f945f24fd7449a68",
+        "peak_rss_kib": 244472,
+        "seconds": 44.984763819000364
+      },
+      "712": {
+        "engine": "cycles",
+        "job": "b122a3170ef80b6c274cdbf7759414801a0d291e6908546d9651a47364588c90",
+        "peak_rss_kib": 239524,
+        "seconds": 47.83194976000232
+      }
+    },
+    "filter_seconds": 1.6122966900002211,
+    "seconds": {
+      "p50": 44.984763819000364,
+      "p95": 47.54723116590212
+    }
+  },
+  "FX01-mitsuba": {
+    "batches": {
+      "710": {
+        "engine": "mitsuba",
+        "job": "6a7504fee992d158011adad627720a6d84650afde2a76483e494d366cb42f22d",
+        "peak_rss_kib": 129840,
+        "seconds": 3.8159712230008154
+      },
+      "711": {
+        "engine": "mitsuba",
+        "job": "210dd223222acb74320d03c8fb02362ad1a69a94db954883f945f24fd7449a68",
+        "peak_rss_kib": 129380,
+        "seconds": 5.954580605997762
+      },
+      "712": {
+        "engine": "mitsuba",
+        "job": "b122a3170ef80b6c274cdbf7759414801a0d291e6908546d9651a47364588c90",
+        "peak_rss_kib": 129972,
+        "seconds": 6.103743375999329
+      }
+    },
+    "filter_seconds": 1.4420976179972058,
+    "seconds": {
+      "p50": 5.954580605997762,
+      "p95": 6.088827098999173
+    }
+  },
+  "FX02-cycles": {
+    "batches": {
+      "710": {
+        "engine": "cycles",
+        "job": "313920b7ec92aadaa0e16300a4eeb3f157e92abf45c68c25093d77bfbc71c9d8",
+        "peak_rss_kib": 244188,
+        "seconds": 63.80806976200256
+      },
+      "711": {
+        "engine": "cycles",
+        "job": "270a19faf6a5cc10d916647b538ddf131caed3bfe245454fd2251096ad3943f6",
+        "peak_rss_kib": 246564,
+        "seconds": 97.07260648800002
+      },
+      "712": {
+        "engine": "cycles",
+        "job": "70475bcc11b0b27206c0886ba77ffaa23fba74f1cf492c97ca407674d41ea144",
+        "peak_rss_kib": 242776,
+        "seconds": 98.29965428099968
+      }
+    },
+    "filter_seconds": 0.9747804910002742,
+    "seconds": {
+      "p50": 97.07260648800002,
+      "p95": 98.17694950169971
+    }
+  },
+  "FX02-mitsuba": {
+    "batches": {
+      "710": {
+        "engine": "mitsuba",
+        "job": "313920b7ec92aadaa0e16300a4eeb3f157e92abf45c68c25093d77bfbc71c9d8",
+        "peak_rss_kib": 134260,
+        "seconds": 10.425587014000484
+      },
+      "711": {
+        "engine": "mitsuba",
+        "job": "270a19faf6a5cc10d916647b538ddf131caed3bfe245454fd2251096ad3943f6",
+        "peak_rss_kib": 134268,
+        "seconds": 15.617887611999322
+      },
+      "712": {
+        "engine": "mitsuba",
+        "job": "70475bcc11b0b27206c0886ba77ffaa23fba74f1cf492c97ca407674d41ea144",
+        "peak_rss_kib": 134460,
+        "seconds": 19.275148099000944
+      }
+    },
+    "filter_seconds": 1.1993274759988708,
+    "seconds": {
+      "p50": 15.617887611999322,
+      "p95": 18.909422050300783
+    }
+  },
+  "FX03-cycles": {
+    "batches": {
+      "710": {
+        "engine": "cycles",
+        "job": "440a9f24f7d7758ab1883d8d48905f6c8af209b72cce9abf1fea9365d7b8bd41",
+        "peak_rss_kib": 241980,
+        "seconds": 31.832750210000086
+      },
+      "711": {
+        "engine": "cycles",
+        "job": "69e140f0f4a6b07edab5e29aeece599021f391b608973d6f31ab048a7ffd8c42",
+        "peak_rss_kib": 245312,
+        "seconds": 58.58104123099838
+      },
+      "712": {
+        "engine": "cycles",
+        "job": "796a35ea35460f08ac96fcd513259c5c0dfafe27f73e9e2f27c8e9a89fc9dad2",
+        "peak_rss_kib": 250104,
+        "seconds": 65.77228326400291
+      }
+    },
+    "filter_seconds": 1.5755216580000706,
+    "seconds": {
+      "p50": 58.58104123099838,
+      "p95": 65.05315906070246
+    }
+  },
+  "FX03-mitsuba": {
+    "batches": {
+      "710": {
+        "engine": "mitsuba",
+        "job": "440a9f24f7d7758ab1883d8d48905f6c8af209b72cce9abf1fea9365d7b8bd41",
+        "peak_rss_kib": 135752,
+        "seconds": 10.049863846001244
+      },
+      "711": {
+        "engine": "mitsuba",
+        "job": "69e140f0f4a6b07edab5e29aeece599021f391b608973d6f31ab048a7ffd8c42",
+        "peak_rss_kib": 135880,
+        "seconds": 18.4173035040003
+      },
+      "712": {
+        "engine": "mitsuba",
+        "job": "796a35ea35460f08ac96fcd513259c5c0dfafe27f73e9e2f27c8e9a89fc9dad2",
+        "peak_rss_kib": 135484,
+        "seconds": 13.030853060998197
+      }
+    },
+    "filter_seconds": 0.8637990970019018,
+    "seconds": {
+      "p50": 13.030853060998197,
+      "p95": 17.87865845970009
+    }
+  },
+  "FX04A-cycles": {
+    "batches": {
+      "710": {
+        "engine": "cycles",
+        "job": "2392f05d09c5ba8974ea269a3c23ad3a4e896ffc56ddecedfa6930f2fbce6a5a",
+        "peak_rss_kib": 242080,
+        "seconds": 73.8313588480014
+      },
+      "711": {
+        "engine": "cycles",
+        "job": "f82bb762e82ace5c4786ba0efd34dda31969640056d469b9a6de3eda3f9b8736",
+        "peak_rss_kib": 254920,
+        "seconds": 90.96497180599908
+      },
+      "712": {
+        "engine": "cycles",
+        "job": "8e1ab1d969be315f864b06021906810b366a85c3359e69856f837e8a5ab13d9c",
+        "peak_rss_kib": 244440,
+        "seconds": 73.84487371700016
+      }
+    },
+    "filter_seconds": 1.5638661600023624,
+    "seconds": {
+      "p50": 73.84487371700016,
+      "p95": 89.25296199709919
+    }
+  },
+  "FX04A-mitsuba": {
+    "batches": {
+      "710": {
+        "engine": "mitsuba",
+        "job": "2392f05d09c5ba8974ea269a3c23ad3a4e896ffc56ddecedfa6930f2fbce6a5a",
+        "peak_rss_kib": 146904,
+        "seconds": 11.56150651200005
+      },
+      "711": {
+        "engine": "mitsuba",
+        "job": "f82bb762e82ace5c4786ba0efd34dda31969640056d469b9a6de3eda3f9b8736",
+        "peak_rss_kib": 147144,
+        "seconds": 13.213393911999447
+      },
+      "712": {
+        "engine": "mitsuba",
+        "job": "8e1ab1d969be315f864b06021906810b366a85c3359e69856f837e8a5ab13d9c",
+        "peak_rss_kib": 146824,
+        "seconds": 15.101494439000817
+      }
+    },
+    "filter_seconds": 0.9733793420018628,
+    "seconds": {
+      "p50": 13.213393911999447,
+      "p95": 14.912684386300679
+    }
+  },
+  "FX04B-cycles": {
+    "batches": {
+      "710": {
+        "engine": "cycles",
+        "job": "dcd1f6baa43b1a53f7350c6edc32a8d9195306ec402900e8e2e996ff74517936",
+        "peak_rss_kib": 247260,
+        "seconds": 40.928383033999125
+      },
+      "711": {
+        "engine": "cycles",
+        "job": "7861d1bc1f4b8d0e94609eedf22cc91d9a20906c7ed273b77e13a73f65977e01",
+        "peak_rss_kib": 251436,
+        "seconds": 69.19797375800044
+      },
+      "712": {
+        "engine": "cycles",
+        "job": "02ea89b42552d85bfdc05b0fa36a696303eb9dff6ef8beb53528be5056e2e34b",
+        "peak_rss_kib": 251460,
+        "seconds": 74.3187843329979
+      }
+    },
+    "filter_seconds": 0.8673855800007004,
+    "seconds": {
+      "p50": 69.19797375800044,
+      "p95": 73.80670327549815
+    }
+  },
+  "FX04B-mitsuba": {
+    "batches": {
+      "710": {
+        "engine": "mitsuba",
+        "job": "dcd1f6baa43b1a53f7350c6edc32a8d9195306ec402900e8e2e996ff74517936",
+        "peak_rss_kib": 147100,
+        "seconds": 5.861759534000157
+      },
+      "711": {
+        "engine": "mitsuba",
+        "job": "7861d1bc1f4b8d0e94609eedf22cc91d9a20906c7ed273b77e13a73f65977e01",
+        "peak_rss_kib": 146764,
+        "seconds": 12.577002638001431
+      },
+      "712": {
+        "engine": "mitsuba",
+        "job": "02ea89b42552d85bfdc05b0fa36a696303eb9dff6ef8beb53528be5056e2e34b",
+        "peak_rss_kib": 146740,
+        "seconds": 12.574797503999434
+      }
+    },
+    "filter_seconds": 1.2136794380021456,
+    "seconds": {
+      "p50": 12.574797503999434,
+      "p95": 12.576782124601232
+    }
+  }
+}

@@ -1,0 +1,30 @@
+# MODELLOCK Stage 0 · R11 repeated previews and Prompt 10
+
+**30 December 2026 · HOLD Stage 1. Five bounded passes, zero conditional passes and nine failures.** R11 repeats five generated preview views in two CPU renderers. Only R07-FBX and R07-IFC have local route evidence. The other 16 cells remain untested. All four Revit requests remain NOT_RUN. No intake, spending, verified delivery or compatibility approval.
+
+Reviewed a2a21e1 and [R11 engineering evidence](../../harness/code_review/remediation-r11.md) against [Prompt 10](../../prompts/10-stage-0-exit-review.md), Master v1.3 §§6.3, 7 and 15, PRD-003 v1.3 §3, PRD-008 v1.3 §5 and [original thresholds](exit-review.md). Retain the [R10 findings](remediation-r10.md) where evidence is unchanged. See [approval matrix](../governance/approval-matrix.md) and [blocker review](exit-blockers.md) for required authorities. No signed waiver or human entry decision is recorded.
+
+## Exit matrix
+
+| ID | Result | Evidence and residual risk | Owner and smallest next check |
+|---|---|---|---|
+| 01 | PASS | [Current register](../../harness/r4/routes.csv) covers nine applications × two formats against the [original slots](route-access.csv). REG-FR-008 / REG-QA-008 | Product to identify licensed operators and approved build ranges. |
+| 02 | FAIL | [Ten exports](../../harness/r7/fixtures.csv) from two local campaigns. The [FBX variants](../../harness/r7/fbx/README.md) lose active selection. [IFC](../../harness/r7/ifc/README.md) bakes the hierarchy and omits camera and textures. | BIM to challenge an independently measured complete authoring pair and document each remaining build. |
+| 03 | FAIL | [FBX inventories](../../harness/r7/fbx/runs.json) and [IFC records](../../harness/r7/ifc/evidence.json) cover local generated assets. No independently witnessed operator grants or custody. | Licensing and QA to verify the pending [programme A records](../../harness/r6/revit/README.md). |
+| 04 | FAIL | [Guest replay](../../harness/r8/vm.json) matched historical R4 controls only. New room workers share the host filesystem. Independent host tests remain pending by direction. SEC-FR-010 / SEC-QA-010 | Security to verify new generation pins, scanner, quotas, concurrent jobs and cleanup under independent administration. |
+| 05 | PASS | [ADR-006](../architecture/adr/ADR-006.md) permits provisional investigation. Coordinate and site controls repeated. | Architecture to review independent site landmarks before adoption. |
+| 06 | PASS | [R1 baseline](../../harness/remediation/bridge/README.md) and immutable source digests retained. Guest supervisor checked copies after import. | Scene lead to verify recovery from independent sealed storage. |
+| 07 | PASS | [Baseline inventory](../../harness/remediation/ifc/README.md) retained. The [R7 FBX tests](../../harness/r7/fbx/test_roundtrip.py) also check ancestor links and mirrored placements. | Scene and QA to verify full hierarchy against a separately authored source. |
+| 08 | PASS | [Scoped tint and rollback](geometry/evidence/lineage.json) and shared-mesh checks remain bounded to lab authority. | QA to witness live authority and a separate shared mesh. |
+| 09 | FAIL | [Rendered FBX controls](../../harness/r11/camera/README.md) show framing changes. After reversible staging all three reduced label images match but camera selection, clipping, projection and pose still differ. GEO-FR-004 / GEO-QA-004 | BIM, Geometry and QA to compare witnessed full-resolution views with independent manifests and approved precision policy. |
+| 10 | FAIL | [Eight interruptions](../../harness/r10/publication/README.md) kept delivery blocked. The accepted stop receipt suppresses local matches through recovery. Uncommitted requests can be lost. No cross-service live verification. RND-FR-008 / RND-QA-008 | Platform and Security to interrupt the live verifier during commit and revocation with independent storage, delayed acknowledgement and retry. |
+| 11 | FAIL | [Five paired previews](../../harness/r11/preview/README.md) now have three seeds. [Texture controls](../../harness/r11/textures/README.md) and [Mitsuba reuse](../../harness/r11/reuse/README.md) are local only. No approved imported camera, calibrated room, Final series or [human scores](../../harness/r11/blind/README.md). RND-FR-005 / RND-QA-005 | Rendering and QA to verify one imported camera and evaluated manifest, calibrate the room, obtain two independent reviews and finish the [paired benchmark](benchmark.md). |
+| 12 | FAIL | [Three CPU samples per arm](../../harness/r11/preview/usage.json) include contention and do not establish tail latency. [Offline schedule and accounting](../../harness/r5/external/gpu.py) tested retries, caps and reconciliation. No GPU trial, invoice, operational tail or measured cost. | Finance and SRE to authorize one capped cold/warm pair plus cancellation with independently witnessed shutdown. |
+| 13 | FAIL | [Decision queue](../../harness/r5/external/decisions.csv) records 182 unresolved items including all six Critical findings. No signatures or waivers. | Product Owner to route AUD-C-01 through AUD-C-06 to the listed authorities with evidence and conditions. |
+| 14 | FAIL | [Preview hashes](../../harness/r11/preview/evidence.json) bind local jobs and observations. The [171 planned rows](../../harness/r5/external/trace.csv) lack complete independently signed assertion histories. VER-FR-009 / VER-QA-009 | QA to replay successful and denied signed runs both ways across the controlled store. |
+
+## Disposition
+
+G0 needs licensed coverage and independent isolation. G1 needs controlled precision and delivery across separately managed services. G2 needs calibrated appearance, scored images and actual GPU economics. The [external programme](external-validation-r5.md) remains pending. Preserve the original thresholds and register. On drift stop the affected path, keep outputs private and retain the prior evidence for investigation.
+
+Only the FX02 room uses the prior IFC triangle binding. Other view fixtures are generated controls. No independent host, Revit operator, paid dispatch, customer file or approval was involved.

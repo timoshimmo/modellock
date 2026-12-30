@@ -1,0 +1,28 @@
+{
+  "delivery": "BLOCKED",
+  "runs": [
+    {
+      "capture": "d6ab308d56592bb92c7db0a06abb9cabff233f1fdc1b658cf55311ce34dd5f7c",
+      "cold_match": true,
+      "job": "2392f05d09c5ba8974ea269a3c23ad3a4e896ffc56ddecedfa6930f2fbce6a5a",
+      "rgb16": "67be2600075473141f49fa19319c6f5b520a960c2f028e071f7fa8d98e84b98e",
+      "view": "FX04A"
+    },
+    {
+      "capture": "8d9797f71efcefd80b879e2b5ff138bd2aea430b21efd9d5712befd748f0f86e",
+      "cold_match": true,
+      "job": "dcd1f6baa43b1a53f7350c6edc32a8d9195306ec402900e8e2e996ff74517936",
+      "rgb16": "bdf17d16ae1e6048f77833e420b1bf113a35e1532137184e16e94bb6df939925",
+      "view": "FX04B"
+    },
+    {
+      "capture": "d6ab308d56592bb92c7db0a06abb9cabff233f1fdc1b658cf55311ce34dd5f7c",
+      "cold_match": true,
+      "job": "2392f05d09c5ba8974ea269a3c23ad3a4e896ffc56ddecedfa6930f2fbce6a5a",
+      "rgb16": "67be2600075473141f49fa19319c6f5b520a960c2f028e071f7fa8d98e84b98e",
+      "view": "FX04A"
+    }
+  ],
+  "scene": "f7d70e4defa8a954b6005a7d61fb2e2ae5108b6cc81363b28b7c304a302be4ba",
+  "worker": "2c1c02cd434ed87db4c8a7acd16aff893037deb26571eca4d41a2a0da84a0944"
+}

@@ -1,0 +1,79 @@
+{
+  "assets": [
+    {
+      "decoded": "c137bc20888439c8b9133c09a6f1ae2f039c20bab467a390b2e65ef6f632b049",
+      "png": "1cedb47e41f3a8a25e7610f03c9ca780b23be0375374a181c84a1e7ffb54b70e"
+    },
+    {
+      "decoded": "dda4f9aa72cc09da684dd96e07d55c9f0ce8dfbe2c9ffdfea0cbf5d071f36fd4",
+      "png": "9413b50f02ac10401b037c4eb864f3325fba57664eeacca0fee12f4a2ff799e6"
+    },
+    {
+      "decoded": "06bf681184bca14b2614014d00c928e824b86be771cbbe4deccd1551d8739f2f",
+      "png": "5722d39cadc8a0c8347422e7ad39c186ee125eed3452dd361c96e635f4d6b156"
+    },
+    {
+      "decoded": "cc893d0eb2745b76b3cc3b81d991e630e750b980b2969d7b11b4f292dd8559c7",
+      "png": "64e531bdee8fbeabd2e65bb42662f402048157ff8b68ce824cb3d29107b304ac"
+    }
+  ],
+  "config": {
+    "frame": 128,
+    "positions": [
+      [
+        -1,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        -1,
+        -1,
+        0
+      ],
+      [
+        1,
+        -1,
+        0
+      ]
+    ],
+    "seed": 811,
+    "side": 2048,
+    "spp": 2
+  },
+  "delivery": "BLOCKED",
+  "engines": {
+    "cycles": {
+      "decoded": [
+        "c137bc20888439c8b9133c09a6f1ae2f039c20bab467a390b2e65ef6f632b049",
+        "dda4f9aa72cc09da684dd96e07d55c9f0ce8dfbe2c9ffdfea0cbf5d071f36fd4",
+        "06bf681184bca14b2614014d00c928e824b86be771cbbe4deccd1551d8739f2f",
+        "cc893d0eb2745b76b3cc3b81d991e630e750b980b2969d7b11b4f292dd8559c7"
+      ],
+      "frame": {
+        "changed_pixels": 0,
+        "max_code_error": 1.8715858459472656e-05,
+        "sha256": "64c548cb35a03eb0197c9ffda805ee0ff56e74e8d61bae9f1dbf4e3f07e08b7f"
+      },
+      "version": "4.3.2"
+    },
+    "mitsuba": {
+      "decoded": [
+        "c137bc20888439c8b9133c09a6f1ae2f039c20bab467a390b2e65ef6f632b049",
+        "dda4f9aa72cc09da684dd96e07d55c9f0ce8dfbe2c9ffdfea0cbf5d071f36fd4",
+        "06bf681184bca14b2614014d00c928e824b86be771cbbe4deccd1551d8739f2f",
+        "cc893d0eb2745b76b3cc3b81d991e630e750b980b2969d7b11b4f292dd8559c7"
+      ],
+      "frame": {
+        "changed_pixels": 0,
+        "max_code_error": 0.04443359375,
+        "sha256": "0827718d7392adba8729f7a5efd93192bd15b08c95a0681eea0a35962c64d064"
+      },
+      "version": "3.7.1"
+    }
+  }
+}

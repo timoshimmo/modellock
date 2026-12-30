@@ -1,0 +1,10 @@
+{
+  "cycles": {
+    "peak_rss_kib": 474136,
+    "seconds": 28.692740408001555
+  },
+  "mitsuba": {
+    "peak_rss_kib": 518532,
+    "seconds": 18.99951022299865
+  }
+}
