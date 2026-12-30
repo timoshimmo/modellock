@@ -1,0 +1,5 @@
+# R13 plan · 95e4e86
+
+Exercise one complete native FX04A raster at 1920 × 1080 and 128 samples per pixel in Mitsuba, partitioned into 24 fixed 480 × 180 regions, seeds 1300–1323. Two concurrent lanes, fresh R12 limited workers (540 seconds wall, 600 CPU seconds, 16 GiB address and 64 MiB per file each). No automatic retries or scored attempts. Check all identities, holes, seams and camera/geometry readbacks. Compare to R12 full frames and disjoint high-sample references plus Cycles controls at [420,180], [840,810], [1140,360] of size 120 × 90 at seed 913. Freeze rectangles before comparison. Check local evidence lineage, rerun the full regression chain and request independent Prompt 10 review. No external data, GPU, authoring seat, dispatch or approval.
+
+Supplement before measuring the assembled film, after early Cycles observations. Repeat the three fixed Cycles rectangles in Mitsuba at seed 914 to separate sampling change from renderer differences. Report all regions regardless of direction. The retained R12 seed 813 rectangle crosses both joins at (960,360). Compare residual steps there with the immediately adjacent steps. No acceptance threshold inferred.

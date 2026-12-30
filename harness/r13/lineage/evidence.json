@@ -1,0 +1,44 @@
+{
+  "approval": "PENDING",
+  "delivery": "BLOCKED",
+  "engines": {
+    "cycles": {
+      "capture": "897d52350abbf38fe6aad2672a334aa2ccaca4fa4dfbe4e4c5866e2734a3c6e6",
+      "display": "b09a90181974e1b658ca4445d40fdedb94e2e8342dfa6760cb06fba20d48aa48",
+      "exr": "7157eb2ccc238a1fdb692149fe9f9032d4731a50236951c806d2001e7023d37a",
+      "full_job": "4090f698d054f29c7518df95b4be5f2af1440fe563c60e78934ff22abe0f9b1b",
+      "measures": "a1d4ba907b020286e2733bcbf4c060a546a8e1d826e033cf5b9ea789ea832fa3",
+      "region_812": {
+        "job": "145d21386a4d13bdbb6c149649b81b8158f671f2c54ef294df9d794a96197d90",
+        "rgb16": "31ff1978455530104e296299a6a924b8cee88dabca987aa4a9ba24024de75fe5"
+      },
+      "region_813": {
+        "job": "98099620b179a24cc6c2500de0362a0f631cfe872d3036f2fe72220ab2871f34",
+        "rgb16": "e314872be2dd7e717a1d4d236ac6f9ff0ac1d2df3a1317937041f149f79e5093",
+        "scores": "be4b3ea8497040f88522f8b37e6184c4f5c191080b68342b4a92bc3344a3d819"
+      },
+      "rgb16": "1b96b1b8b6304378ab940980a57451b5aa79ac121e02a11b8cbcac456c914b1d"
+    },
+    "mitsuba": {
+      "capture": "d6ab308d56592bb92c7db0a06abb9cabff233f1fdc1b658cf55311ce34dd5f7c",
+      "display": "358d7b50661b9c1420cc0054d3d2e445e3f964cccbad7acc68915f3d237e4aa8",
+      "exr": "ef8e5d740da3a0e32a63057b03212639a1957a912d4ac0e7de8ebc37e59282ea",
+      "full_job": "4090f698d054f29c7518df95b4be5f2af1440fe563c60e78934ff22abe0f9b1b",
+      "measures": "bbc19f0dd7da54af22e0c4508f5b89387897c6720dff4038e4a2b3ff1eb0f04c",
+      "region_812": {
+        "job": "145d21386a4d13bdbb6c149649b81b8158f671f2c54ef294df9d794a96197d90",
+        "rgb16": "d5d09c3365d1e8a24d6ce167b9f21e7713a2c41d1b9c54f54fed001d37bc1b92"
+      },
+      "region_813": {
+        "job": "98099620b179a24cc6c2500de0362a0f631cfe872d3036f2fe72220ab2871f34",
+        "rgb16": "cd0bf654272541ab042274845c8f2265e4ea01807891badd99c2cd6d22850a17",
+        "scores": "8f5a9e7c1a8b5e20492af4da4900aafa89c7d9ed34fc58a904f9871258daa9ca"
+      },
+      "rgb16": "be21469ccaaab346ba177d0b65a1c1fec23bc698e3ac382e85d12692a9e24ec3"
+    }
+  },
+  "oidn": "24a4fe3c27926e585762386e911eab0dddf581b4dab8cc8118302beed30348f0",
+  "r12_manifest": "6978035cea208de29efd85dcccfcdd291e6285df90f917c9f119a3c0b69132f9",
+  "scope": "LOCAL_SYNTHETIC_REPLAY",
+  "source_job": "2392f05d09c5ba8974ea269a3c23ad3a4e896ffc56ddecedfa6930f2fbce6a5a"
+}

@@ -164,3 +164,9 @@ Clean archive passed 301 tests including 28 new R11 methods. Native replay, fres
 From b5c72b0, ran full-raster FX04A diagnostics, two native high-sample region pairs, exact tagged EXR round trips and analytical camera challenges. [Engineering review](code_review/remediation-r12.md) and [Prompt 10](../docs/stage-0/remediation-r12.md) retain HOLD. No human scoring, commercial access, GPU spend or release approval.
 
 Clean archive passed 323 tests including 22 new R12 methods. Native replay, EXR and PNG regeneration, both crop records, camera witness replay, historical bridge comparisons, source and evidence hashes, local links, Ruff and staged whitespace checks passed. The independent reviewer reproduced the seed 813 measurements. No human signoff or Final-profile decision.
+
+## 30 December 2026 · Stage 0 R13
+
+From 95e4e86, rendered FX04A in 24 native 128-sample Mitsuba tiles, checked three further regions per engine, archived 30 worker records and replayed R12 lineage. [Engineering review](code_review/remediation-r13.md) and [Prompt 10](../docs/stage-0/remediation-r13.md) retain HOLD. No licensed intake, GPU spend or human approval.
+
+Clean archives passed 345 tests (323 inherited and 22 new). The two readiness timeouts documented in the review cleared on rerun without limit changes. R13 worker replay reproduced the EXR, PNGs, region pixels, measurements and readback archive exactly. Historical replay matched four renders with zero changed channels, both bridge files, 38 geometry reports and two manifests. Phone and laptop browser checks, source and evidence hashes, local links, Ruff and staged whitespace passed. Prompt 10 retains five bounded passes, nine failures and no conditional passes.
