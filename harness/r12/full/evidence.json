@@ -1,0 +1,121 @@
+{
+  "approval": "PENDING",
+  "comparison": "7eb6b13603da771297bbef330951ac4f35a2d7c68a772492c11e69c46d078110",
+  "delivery": "BLOCKED",
+  "detail": "f6b693b0b7468563ed6e7ae5d8f98e75c494ede746216db1b8ae5aa623c1626c",
+  "engines": {
+    "cycles": {
+      "display": "b09a90181974e1b658ca4445d40fdedb94e2e8342dfa6760cb06fba20d48aa48",
+      "format": {
+        "chromaticities": [
+          0.6399999856948853,
+          0.33000001311302185,
+          0.30000001192092896,
+          0.6000000238418579,
+          0.15000000596046448,
+          0.05999999865889549,
+          0.3127000033855438,
+          0.32899999618530273
+        ],
+        "colour": "scene-linear RGB / Rec.709 primaries / D65",
+        "delivery": "BLOCKED",
+        "engine": "cycles",
+        "exr_sha256": "7157eb2ccc238a1fdb692149fe9f9032d4731a50236951c806d2001e7023d37a",
+        "height": 1080,
+        "job": "4090f698d054f29c7518df95b4be5f2af1440fe563c60e78934ff22abe0f9b1b",
+        "openexr": "3.3.7",
+        "rgb16": "1b96b1b8b6304378ab940980a57451b5aa79ac121e02a11b8cbcac456c914b1d",
+        "spp": 8,
+        "width": 1920
+      },
+      "measures": {
+        "crop": {
+          "filtered": {
+            "mae": 1.7125925925925927,
+            "p95": 5.0
+          },
+          "raw": {
+            "mae": 7.857078189300411,
+            "p95": 23.0
+          }
+        },
+        "reduced": {
+          "native_filtered": {
+            "mae": 8.33160445601852,
+            "p95": 27.0
+          },
+          "native_raw": {
+            "mae": 9.039263599537037,
+            "p95": 30.0
+          },
+          "preview_filtered": {
+            "mae": 8.564965277777778,
+            "p95": 28.0
+          },
+          "preview_raw": {
+            "mae": 11.030638020833333,
+            "p95": 37.0
+          }
+        },
+        "region_rgb16": "31ff1978455530104e296299a6a924b8cee88dabca987aa4a9ba24024de75fe5"
+      }
+    },
+    "mitsuba": {
+      "display": "358d7b50661b9c1420cc0054d3d2e445e3f964cccbad7acc68915f3d237e4aa8",
+      "format": {
+        "chromaticities": [
+          0.6399999856948853,
+          0.33000001311302185,
+          0.30000001192092896,
+          0.6000000238418579,
+          0.15000000596046448,
+          0.05999999865889549,
+          0.3127000033855438,
+          0.32899999618530273
+        ],
+        "colour": "scene-linear RGB / Rec.709 primaries / D65",
+        "delivery": "BLOCKED",
+        "engine": "mitsuba",
+        "exr_sha256": "ef8e5d740da3a0e32a63057b03212639a1957a912d4ac0e7de8ebc37e59282ea",
+        "height": 1080,
+        "job": "4090f698d054f29c7518df95b4be5f2af1440fe563c60e78934ff22abe0f9b1b",
+        "openexr": "3.3.7",
+        "rgb16": "be21469ccaaab346ba177d0b65a1c1fec23bc698e3ac382e85d12692a9e24ec3",
+        "spp": 8,
+        "width": 1920
+      },
+      "measures": {
+        "crop": {
+          "filtered": {
+            "mae": 3.2424554183813443,
+            "p95": 9.0
+          },
+          "raw": {
+            "mae": 12.52997256515775,
+            "p95": 37.0
+          }
+        },
+        "reduced": {
+          "native_filtered": {
+            "mae": 11.98757523148148,
+            "p95": 34.0
+          },
+          "native_raw": {
+            "mae": 13.071922743055556,
+            "p95": 39.0
+          },
+          "preview_filtered": {
+            "mae": 12.287706886574075,
+            "p95": 35.0
+          },
+          "preview_raw": {
+            "mae": 15.741947337962962,
+            "p95": 47.0
+          }
+        },
+        "region_rgb16": "d5d09c3365d1e8a24d6ce167b9f21e7713a2c41d1b9c54f54fed001d37bc1b92"
+      }
+    }
+  },
+  "oidn": "24a4fe3c27926e585762386e911eab0dddf581b4dab8cc8118302beed30348f0"
+}

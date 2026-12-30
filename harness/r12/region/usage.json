@@ -1,0 +1,14 @@
+{
+  "cycles": {
+    "engine": "cycles",
+    "job": "145d21386a4d13bdbb6c149649b81b8158f671f2c54ef294df9d794a96197d90",
+    "peak_rss_kib": 243224,
+    "seconds": 56.337079539000115
+  },
+  "mitsuba": {
+    "engine": "mitsuba",
+    "job": "145d21386a4d13bdbb6c149649b81b8158f671f2c54ef294df9d794a96197d90",
+    "peak_rss_kib": 131344,
+    "seconds": 24.160654108000017
+  }
+}

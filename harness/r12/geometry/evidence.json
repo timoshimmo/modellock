@@ -1,0 +1,699 @@
+{
+  "delivery": "BLOCKED",
+  "sources": {
+    "r10": "23ad803b2808fe96ba514d9594b6bee62e8f89c7f1ba231fc0fbde31569fb862",
+    "r11": "20c4e1bcec1844aa45872d2ca02c20442c85d7c69fc1b8bbc2a2a5becef1d96a"
+  },
+  "witnesses": {
+    "control": {
+      "imported": {
+        "matrix": {
+          "bottom": {
+            "other_inside": false,
+            "source_inside": true,
+            "world_m": [
+              3.000000238418579,
+              2.6500002932357325,
+              -0.08035717231541244
+            ]
+          },
+          "far": {
+            "other_inside": false,
+            "source_inside": true,
+            "world_m": [
+              3.000000238418579,
+              10.64999007807207,
+              1.5000017484145167
+            ]
+          },
+          "left": {
+            "other_inside": false,
+            "source_inside": true,
+            "world_m": [
+              0.42857192852053605,
+              2.650000035762787,
+              1.5000004450506594
+            ]
+          },
+          "near": {
+            "other_inside": true,
+            "source_inside": false,
+            "world_m": [
+              3.000000238418579,
+              0.7500000365003959,
+              1.5000001355013581
+            ]
+          },
+          "right": {
+            "other_inside": true,
+            "source_inside": false,
+            "world_m": [
+              5.571429180855659,
+              2.650000035762787,
+              1.5000004450506594
+            ]
+          },
+          "top": {
+            "other_inside": false,
+            "source_inside": true,
+            "world_m": [
+              3.000000238418579,
+              2.64999977828996,
+              3.080357336175171
+            ]
+          }
+        },
+        "settings": {
+          "bottom": {
+            "other_inside": false,
+            "source_inside": true,
+            "world_m": [
+              3.000000238418579,
+              2.6500002932357143,
+              -0.08035706092731776
+            ]
+          },
+          "far": {
+            "other_inside": false,
+            "source_inside": true,
+            "world_m": [
+              3.000000238418579,
+              10.64999955892579,
+              1.5000017484160613
+            ]
+          },
+          "left": {
+            "other_inside": false,
+            "source_inside": true,
+            "world_m": [
+              0.4285719832595072,
+              2.650000035762787,
+              1.5000004450506594
+            ]
+          },
+          "near": {
+            "other_inside": true,
+            "source_inside": false,
+            "world_m": [
+              3.000000238418579,
+              0.7500000335276144,
+              1.5000001355013577
+            ]
+          },
+          "right": {
+            "other_inside": true,
+            "source_inside": false,
+            "world_m": [
+              5.5714291261167,
+              2.650000035762787,
+              1.5000004450506594
+            ]
+          },
+          "top": {
+            "other_inside": false,
+            "source_inside": true,
+            "world_m": [
+              3.000000238418579,
+              2.649999778289978,
+              3.0803572247870727
+            ]
+          }
+        }
+      },
+      "staged": {
+        "matrix": {
+          "bottom": {
+            "other_inside": true,
+            "source_inside": false,
+            "world_m": [
+              3.000000238418579,
+              2.650000315055495,
+              -0.21428591637136235
+            ]
+          },
+          "far": {
+            "other_inside": false,
+            "source_inside": true,
+            "world_m": [
+              3.000000238418579,
+              10.64999007807207,
+              1.5000017484145167
+            ]
+          },
+          "left": {
+            "other_inside": false,
+            "source_inside": true,
+            "world_m": [
+              0.42857192852053605,
+              2.650000035762787,
+              1.5000004450506594
+            ]
+          },
+          "near": {
+            "other_inside": true,
+            "source_inside": false,
+            "world_m": [
+              3.000000238418579,
+              0.7500000365003959,
+              1.5000001355013581
+            ]
+          },
+          "right": {
+            "other_inside": true,
+            "source_inside": false,
+            "world_m": [
+              5.571429180855659,
+              2.650000035762787,
+              1.5000004450506594
+            ]
+          },
+          "top": {
+            "other_inside": false,
+            "source_inside": true,
+            "world_m": [
+              3.000000238418579,
+              2.6499997564702134,
+              3.2142859793060623
+            ]
+          }
+        },
+        "settings": {
+          "bottom": {
+            "other_inside": true,
+            "source_inside": false,
+            "world_m": [
+              3.000000238418579,
+              2.650000315055457,
+              -0.21428568281838897
+            ]
+          },
+          "far": {
+            "other_inside": false,
+            "source_inside": true,
+            "world_m": [
+              3.000000238418579,
+              10.64999955892579,
+              1.5000017484160613
+            ]
+          },
+          "left": {
+            "other_inside": false,
+            "source_inside": true,
+            "world_m": [
+              0.4285719832595072,
+              2.650000035762787,
+              1.5000004450506594
+            ]
+          },
+          "near": {
+            "other_inside": true,
+            "source_inside": false,
+            "world_m": [
+              3.000000238418579,
+              0.7500000335276144,
+              1.5000001355013577
+            ]
+          },
+          "right": {
+            "other_inside": true,
+            "source_inside": false,
+            "world_m": [
+              5.5714291261167,
+              2.650000035762787,
+              1.5000004450506594
+            ]
+          },
+          "top": {
+            "other_inside": false,
+            "source_inside": true,
+            "world_m": [
+              3.000000238418579,
+              2.6499997564702515,
+              3.2142857457531844
+            ]
+          }
+        }
+      }
+    },
+    "crop": {
+      "imported": {
+        "matrix": {
+          "bottom": {
+            "other_inside": true,
+            "source_inside": false,
+            "world_m": [
+              3.000000238418579,
+              2.650000267052053,
+              0.080357101339154
+            ]
+          },
+          "far": {
+            "other_inside": false,
+            "source_inside": true,
+            "world_m": [
+              3.000000238418579,
+              10.64999007807207,
+              1.5000017484145167
+            ]
+          },
+          "left": {
+            "other_inside": true,
+            "source_inside": false,
+            "world_m": [
+              1.4785719390851746,
+              2.650000035762787,
+              1.5000004450506594
+            ]
+          },
+          "near": {
+            "other_inside": true,
+            "source_inside": false,
+            "world_m": [
+              3.000000238418579,
+              0.7500000365003959,
+              1.5000001355013581
+            ]
+          },
+          "right": {
+            "other_inside": true,
+            "source_inside": false,
+            "world_m": [
+              5.592857827659804,
+              2.650000035762787,
+              1.5000004450506594
+            ]
+          },
+          "top": {
+            "other_inside": true,
+            "source_inside": false,
+            "world_m": [
+              3.000000238418579,
+              2.6499998917525907,
+              2.38392869629435
+            ]
+          }
+        },
+        "settings": {
+          "bottom": {
+            "other_inside": true,
+            "source_inside": false,
+            "world_m": [
+              3.000000238418579,
+              2.6500002670520426,
+              0.08035716320561209
+            ]
+          },
+          "far": {
+            "other_inside": false,
+            "source_inside": true,
+            "world_m": [
+              3.000000238418579,
+              10.64999955892579,
+              1.5000017484160613
+            ]
+          },
+          "left": {
+            "other_inside": true,
+            "source_inside": false,
+            "world_m": [
+              1.4785718970456674,
+              2.650000035762787,
+              1.5000004450506594
+            ]
+          },
+          "near": {
+            "other_inside": true,
+            "source_inside": false,
+            "world_m": [
+              3.000000238418579,
+              0.7500000335276144,
+              1.5000001355013577
+            ]
+          },
+          "right": {
+            "other_inside": true,
+            "source_inside": false,
+            "world_m": [
+              5.5928578083916864,
+              2.650000035762787,
+              1.5000004450506594
+            ]
+          },
+          "top": {
+            "other_inside": true,
+            "source_inside": false,
+            "world_m": [
+              3.000000238418579,
+              2.6499998917525898,
+              2.383928702623548
+            ]
+          }
+        }
+      },
+      "staged": {
+        "matrix": {
+          "bottom": {
+            "other_inside": true,
+            "source_inside": false,
+            "world_m": [
+              3.000000238418579,
+              2.650000210320723,
+              0.42857150839152913
+            ]
+          },
+          "far": {
+            "other_inside": false,
+            "source_inside": true,
+            "world_m": [
+              3.000000238418579,
+              10.64999007807207,
+              1.5000017484145167
+            ]
+          },
+          "left": {
+            "other_inside": false,
+            "source_inside": true,
+            "world_m": [
+              1.885714620789696,
+              2.650000035762787,
+              1.5000004450506594
+            ]
+          },
+          "near": {
+            "other_inside": true,
+            "source_inside": false,
+            "world_m": [
+              3.000000238418579,
+              0.7500000365003959,
+              1.5000001355013581
+            ]
+          },
+          "right": {
+            "other_inside": true,
+            "source_inside": false,
+            "world_m": [
+              4.97142912195655,
+              2.650000035762787,
+              1.5000004450506594
+            ]
+          },
+          "top": {
+            "other_inside": false,
+            "source_inside": true,
+            "world_m": [
+              3.000000238418579,
+              2.649999931028118,
+              2.1428572372743715
+            ]
+          }
+        },
+        "settings": {
+          "bottom": {
+            "other_inside": true,
+            "source_inside": false,
+            "world_m": [
+              3.000000238418579,
+              2.6500002103207136,
+              0.4285715667797688
+            ]
+          },
+          "far": {
+            "other_inside": false,
+            "source_inside": true,
+            "world_m": [
+              3.000000238418579,
+              10.64999955892579,
+              1.5000017484160613
+            ]
+          },
+          "left": {
+            "other_inside": false,
+            "source_inside": true,
+            "world_m": [
+              1.8857146803456812,
+              2.650000035762787,
+              1.5000004450506594
+            ]
+          },
+          "near": {
+            "other_inside": true,
+            "source_inside": false,
+            "world_m": [
+              3.000000238418579,
+              0.7500000335276144,
+              1.5000001355013577
+            ]
+          },
+          "right": {
+            "other_inside": true,
+            "source_inside": false,
+            "world_m": [
+              4.971429044884074,
+              2.650000035762787,
+              1.5000004450506594
+            ]
+          },
+          "top": {
+            "other_inside": false,
+            "source_inside": true,
+            "world_m": [
+              3.000000238418579,
+              2.6499999310281037,
+              2.142857324856699
+            ]
+          }
+        }
+      }
+    },
+    "shift": {
+      "imported": {
+        "matrix": {
+          "bottom": {
+            "other_inside": false,
+            "source_inside": true,
+            "world_m": [
+              3.000000238418579,
+              2.6500003456031216,
+              -0.4017859054235465
+            ]
+          },
+          "far": {
+            "other_inside": false,
+            "source_inside": true,
+            "world_m": [
+              3.000000238418579,
+              10.64999007807207,
+              1.5000017484145167
+            ]
+          },
+          "left": {
+            "other_inside": false,
+            "source_inside": true,
+            "world_m": [
+              1.0714290371658453,
+              2.650000035762787,
+              1.5000004450506594
+            ]
+          },
+          "near": {
+            "other_inside": true,
+            "source_inside": false,
+            "world_m": [
+              3.000000238418579,
+              0.7500000365003959,
+              1.5000001355013581
+            ]
+          },
+          "right": {
+            "other_inside": true,
+            "source_inside": false,
+            "world_m": [
+              6.214286486561238,
+              2.650000035762787,
+              1.5000004450506594
+            ]
+          },
+          "top": {
+            "other_inside": false,
+            "source_inside": true,
+            "world_m": [
+              3.000000238418579,
+              2.6499998306573107,
+              2.7589288386156516
+            ]
+          }
+        },
+        "settings": {
+          "bottom": {
+            "other_inside": false,
+            "source_inside": true,
+            "world_m": [
+              3.000000238418579,
+              2.6500003456030874,
+              -0.40178569393724506
+            ]
+          },
+          "far": {
+            "other_inside": false,
+            "source_inside": true,
+            "world_m": [
+              3.000000238418579,
+              10.64999955892579,
+              1.5000017484160613
+            ]
+          },
+          "left": {
+            "other_inside": false,
+            "source_inside": true,
+            "world_m": [
+              1.0714290399028101,
+              2.650000035762787,
+              1.5000004450506594
+            ]
+          },
+          "near": {
+            "other_inside": true,
+            "source_inside": false,
+            "world_m": [
+              3.000000238418579,
+              0.7500000335276144,
+              1.5000001355013577
+            ]
+          },
+          "right": {
+            "other_inside": true,
+            "source_inside": false,
+            "world_m": [
+              6.2142863798202574,
+              2.650000035762787,
+              1.5000004450506594
+            ]
+          },
+          "top": {
+            "other_inside": false,
+            "source_inside": true,
+            "world_m": [
+              3.000000238418579,
+              2.649999830657333,
+              2.758928702623548
+            ]
+          }
+        }
+      },
+      "staged": {
+        "matrix": {
+          "bottom": {
+            "other_inside": true,
+            "source_inside": false,
+            "world_m": [
+              3.000000238418579,
+              2.6500003674228623,
+              -0.5357145122043788
+            ]
+          },
+          "far": {
+            "other_inside": false,
+            "source_inside": true,
+            "world_m": [
+              3.000000238418579,
+              10.64999007807207,
+              1.5000017484145167
+            ]
+          },
+          "left": {
+            "other_inside": false,
+            "source_inside": true,
+            "world_m": [
+              1.0714289988485832,
+              2.650000035762787,
+              1.5000004450506594
+            ]
+          },
+          "near": {
+            "other_inside": true,
+            "source_inside": false,
+            "world_m": [
+              3.000000238418579,
+              0.7500000365003959,
+              1.5000001355013581
+            ]
+          },
+          "right": {
+            "other_inside": true,
+            "source_inside": false,
+            "world_m": [
+              6.214286448243953,
+              2.650000035762787,
+              1.5000004450506594
+            ]
+          },
+          "top": {
+            "other_inside": false,
+            "source_inside": true,
+            "world_m": [
+              3.000000238418579,
+              2.6499998088375873,
+              2.8928573396818686
+            ]
+          }
+        },
+        "settings": {
+          "bottom": {
+            "other_inside": true,
+            "source_inside": false,
+            "world_m": [
+              3.000000238418579,
+              2.6500003674228316,
+              -0.5357143260918779
+            ]
+          },
+          "far": {
+            "other_inside": false,
+            "source_inside": true,
+            "world_m": [
+              3.000000238418579,
+              10.64999955892579,
+              1.5000017484160613
+            ]
+          },
+          "left": {
+            "other_inside": false,
+            "source_inside": true,
+            "world_m": [
+              1.0714290399028101,
+              2.650000035762787,
+              1.5000004450506594
+            ]
+          },
+          "near": {
+            "other_inside": true,
+            "source_inside": false,
+            "world_m": [
+              3.000000238418579,
+              0.7500000335276144,
+              1.5000001355013577
+            ]
+          },
+          "right": {
+            "other_inside": true,
+            "source_inside": false,
+            "world_m": [
+              6.2142863798202574,
+              2.650000035762787,
+              1.5000004450506594
+            ]
+          },
+          "top": {
+            "other_inside": false,
+            "source_inside": true,
+            "world_m": [
+              3.000000238418579,
+              2.6499998088376047,
+              2.8928572338532095
+            ]
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,5 @@
+# R12 plan · from b5c72b0
+
+Test native 1920 × 1080 output on the locked R10 FX04A scene in both CPU engines. Seed 812, eight samples per pixel, no adaptive sampling or in-engine filtering. Compare against the R11 held-out 640 × 360 frame after 3 × 3 linear reduction. Independently run a 128-sample native crop [870,1050) × [270,405) in top-left coordinates and inspect a separate OIDN arm. No scored Final claim. Freeze jobs and check colour metadata and lossless linear handoff. Use R10 limits per worker (540 s wall, Lab09 600 CPU seconds, 16 GiB address space, 64 MiB per file). No automatic retries. Test framing and clipping analytically, replay regressions and repeat Prompt 10 independently. Only synthetic controls. No GPU spend, external projects, independent dispatch or acceptance.
+
+After reviewing the identical seed in the original pair, freeze the full images and add one unscored crop per engine with seed 813. Same settings, workers, bounds and limits. Compare the unchanged candidates to this disjoint sample without fitting parameters.

@@ -158,3 +158,9 @@ Clean archive passed 273 tests including 23 new R10 methods. Native replay, fres
 From a2a21e1, extended paired previews, tested a warm camera switch, rendered FBX camera labels, challenged large textures and rehearsed blinded review. [Engineering review](code_review/remediation-r11.md) and [Prompt 10](../docs/stage-0/remediation-r11.md) retain HOLD. No new approval, external project, spending or delivery authorization.
 
 Clean archive passed 301 tests including 28 new R11 methods. Native replay, fresh camera frames, texture and warm-view trials, review packet regeneration, preview replay from original EXRs, evidence manifests, local links, Ruff and whitespace checks passed. Independent engineering review recomputed all ten PNG comparisons and retained HOLD. Human review remains pending.
+
+## 30 December 2026 · Stage 0 R12
+
+From b5c72b0, ran full-raster FX04A diagnostics, two native high-sample region pairs, exact tagged EXR round trips and analytical camera challenges. [Engineering review](code_review/remediation-r12.md) and [Prompt 10](../docs/stage-0/remediation-r12.md) retain HOLD. No human scoring, commercial access, GPU spend or release approval.
+
+Clean archive passed 323 tests including 22 new R12 methods. Native replay, EXR and PNG regeneration, both crop records, camera witness replay, historical bridge comparisons, source and evidence hashes, local links, Ruff and staged whitespace checks passed. The independent reviewer reproduced the seed 813 measurements. No human signoff or Final-profile decision.

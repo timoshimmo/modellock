@@ -1,0 +1,20 @@
+{
+  "cycles": {
+    "filter_seconds": 15.926478405002854,
+    "render": {
+      "engine": "cycles",
+      "job": "4090f698d054f29c7518df95b4be5f2af1440fe563c60e78934ff22abe0f9b1b",
+      "peak_rss_kib": 364164,
+      "seconds": 206.82912647299963
+    }
+  },
+  "mitsuba": {
+    "filter_seconds": 12.021619424005621,
+    "render": {
+      "engine": "mitsuba",
+      "job": "4090f698d054f29c7518df95b4be5f2af1440fe563c60e78934ff22abe0f9b1b",
+      "peak_rss_kib": 218136,
+      "seconds": 46.37565161300154
+    }
+  }
+}
