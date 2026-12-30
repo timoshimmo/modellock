@@ -1,0 +1,74 @@
+{
+  "FX01-cycles": {
+    "engine": "cycles",
+    "job": "6a7504fee992d158011adad627720a6d84650afde2a76483e494d366cb42f22d",
+    "peak_rss_kib": 254320,
+    "seconds": 30.97355314699962
+  },
+  "FX01-mitsuba": {
+    "engine": "mitsuba",
+    "job": "6a7504fee992d158011adad627720a6d84650afde2a76483e494d366cb42f22d",
+    "peak_rss_kib": 129840,
+    "seconds": 3.8159712230008154
+  },
+  "FX02-cycles": {
+    "engine": "cycles",
+    "job": "313920b7ec92aadaa0e16300a4eeb3f157e92abf45c68c25093d77bfbc71c9d8",
+    "peak_rss_kib": 244188,
+    "seconds": 63.80806976200256
+  },
+  "FX02-mitsuba": {
+    "engine": "mitsuba",
+    "job": "313920b7ec92aadaa0e16300a4eeb3f157e92abf45c68c25093d77bfbc71c9d8",
+    "peak_rss_kib": 134260,
+    "seconds": 10.425587014000484
+  },
+  "FX03-cycles": {
+    "engine": "cycles",
+    "job": "440a9f24f7d7758ab1883d8d48905f6c8af209b72cce9abf1fea9365d7b8bd41",
+    "peak_rss_kib": 241980,
+    "seconds": 31.832750210000086
+  },
+  "FX03-mitsuba": {
+    "engine": "mitsuba",
+    "job": "440a9f24f7d7758ab1883d8d48905f6c8af209b72cce9abf1fea9365d7b8bd41",
+    "peak_rss_kib": 135752,
+    "seconds": 10.049863846001244
+  },
+  "FX04A-cycles": {
+    "engine": "cycles",
+    "job": "2392f05d09c5ba8974ea269a3c23ad3a4e896ffc56ddecedfa6930f2fbce6a5a",
+    "peak_rss_kib": 242080,
+    "seconds": 73.8313588480014
+  },
+  "FX04A-mitsuba": {
+    "engine": "mitsuba",
+    "job": "2392f05d09c5ba8974ea269a3c23ad3a4e896ffc56ddecedfa6930f2fbce6a5a",
+    "peak_rss_kib": 146904,
+    "seconds": 11.56150651200005
+  },
+  "FX04B-cycles": {
+    "engine": "cycles",
+    "job": "dcd1f6baa43b1a53f7350c6edc32a8d9195306ec402900e8e2e996ff74517936",
+    "peak_rss_kib": 247260,
+    "seconds": 40.928383033999125
+  },
+  "FX04B-mitsuba": {
+    "engine": "mitsuba",
+    "job": "dcd1f6baa43b1a53f7350c6edc32a8d9195306ec402900e8e2e996ff74517936",
+    "peak_rss_kib": 147100,
+    "seconds": 5.861759534000157
+  },
+  "omitted-cycles": {
+    "engine": "cycles",
+    "job": "2ce7891124cdca3fa01c6b812e3390196a9b5ec7f2486e3097bc75ccc1307f4c",
+    "peak_rss_kib": 253704,
+    "seconds": 17.744266065001284
+  },
+  "omitted-mitsuba": {
+    "engine": "mitsuba",
+    "job": "2ce7891124cdca3fa01c6b812e3390196a9b5ec7f2486e3097bc75ccc1307f4c",
+    "peak_rss_kib": 135308,
+    "seconds": 4.541768045997742
+  }
+}

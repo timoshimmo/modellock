@@ -146,3 +146,9 @@ Clean archive passed 230 tests including 17 new R8 methods. Native replay, VM co
 From 1d7ccbe, measured filtering against disjoint seeds, exercised shader readback around live renders, compared point-light transfer with analytic radiance and challenged imported camera state. [Engineering review](code_review/remediation-r9.md) and [Prompt 10](../docs/stage-0/remediation-r9.md) retain HOLD. No production filter, licence grant or delivery approval.
 
 Clean archive passed 250 tests including 20 new R9 methods. Native replay, live CPU shader and lighting trials, both detail comparisons with OIDN and offline, camera replay, source and evidence digests, local links, Ruff and whitespace checks passed. Private replay matched after the startup retry. Retain R8 while human scoring, independent administration and GPU validation remain pending.
+
+## 30 December 2026 · Stage 0 R10
+
+From bc11cc3, tested five paired preview views, off-camera illumination, glass response, FBX projection settings and accepted stop requests through interrupted commits. [Review](code_review/remediation-r10.md) and [Prompt 10](../docs/stage-0/remediation-r10.md) retain HOLD. No new licence, commercial import, spending or delivery authority.
+
+Clean archive passed 273 tests including 23 new R10 methods. Native replay, fresh FBX and glass trials, interruption recovery, original EXR report regeneration, source and evidence digests, local links, Ruff and whitespace checks passed. Human scoring, licensed coverage, independent host verification and GPU validation remain pending.

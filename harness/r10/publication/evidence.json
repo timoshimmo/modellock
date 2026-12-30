@@ -1,0 +1,302 @@
+{
+  "acknowledged": {
+    "after": {
+      "at_kill": {
+        "delivery": "BLOCKED",
+        "history": [
+          "index",
+          "stop"
+        ],
+        "inspection": "BLOCKED",
+        "receipt": "0492531a5219cdc2f0cbd34eeff9780b1c279a2baf01af8b0af674aaed075b27",
+        "records": 1,
+        "state": "STOPPING"
+      },
+      "during": {
+        "delivery": "BLOCKED",
+        "inspection": "BLOCKED"
+      },
+      "final": {
+        "delivery": "BLOCKED",
+        "history": [
+          "index",
+          "stop",
+          "revoke"
+        ],
+        "inspection": "BLOCKED",
+        "receipt": "0492531a5219cdc2f0cbd34eeff9780b1c279a2baf01af8b0af674aaed075b27",
+        "records": 1,
+        "state": "REVOKED"
+      },
+      "reopened": {
+        "delivery": "BLOCKED",
+        "history": [
+          "index",
+          "stop"
+        ],
+        "inspection": "BLOCKED",
+        "receipt": "0492531a5219cdc2f0cbd34eeff9780b1c279a2baf01af8b0af674aaed075b27",
+        "records": 1,
+        "state": "STOPPING"
+      }
+    },
+    "before": {
+      "at_kill": {
+        "delivery": "BLOCKED",
+        "inspection": "BLOCKED"
+      },
+      "during": {
+        "delivery": "BLOCKED",
+        "inspection": "BLOCKED"
+      },
+      "final": {
+        "delivery": "BLOCKED",
+        "history": [
+          "index",
+          "stop",
+          "revoke"
+        ],
+        "inspection": "BLOCKED",
+        "receipt": "0492531a5219cdc2f0cbd34eeff9780b1c279a2baf01af8b0af674aaed075b27",
+        "records": 1,
+        "state": "REVOKED"
+      },
+      "reopened": {
+        "delivery": "BLOCKED",
+        "history": [
+          "index"
+        ],
+        "inspection": "BLOCKED",
+        "receipt": "0492531a5219cdc2f0cbd34eeff9780b1c279a2baf01af8b0af674aaed075b27",
+        "records": 1,
+        "state": "OPEN"
+      }
+    }
+  },
+  "cases": {
+    "index_after": {
+      "at_kill": {
+        "delivery": "BLOCKED",
+        "history": [
+          "index"
+        ],
+        "inspection": "PRIVATE_MATCH",
+        "receipt": "NONE",
+        "records": 1,
+        "state": "OPEN"
+      },
+      "during": {
+        "delivery": "BLOCKED",
+        "inspection": "BLOCKED"
+      },
+      "final": {
+        "delivery": "BLOCKED",
+        "history": [
+          "index",
+          "stop",
+          "revoke"
+        ],
+        "inspection": "BLOCKED",
+        "receipt": "NONE",
+        "records": 1,
+        "state": "REVOKED"
+      },
+      "late_index": "BLOCKED",
+      "reopened": {
+        "delivery": "BLOCKED",
+        "history": [
+          "index"
+        ],
+        "inspection": "PRIVATE_MATCH",
+        "receipt": "NONE",
+        "records": 1,
+        "state": "OPEN"
+      }
+    },
+    "index_before": {
+      "at_kill": {
+        "delivery": "BLOCKED",
+        "inspection": "BLOCKED"
+      },
+      "during": {
+        "delivery": "BLOCKED",
+        "inspection": "BLOCKED"
+      },
+      "final": {
+        "delivery": "BLOCKED",
+        "history": [
+          "index",
+          "stop",
+          "revoke"
+        ],
+        "inspection": "BLOCKED",
+        "receipt": "NONE",
+        "records": 1,
+        "state": "REVOKED"
+      },
+      "late_index": "BLOCKED",
+      "reopened": {
+        "delivery": "BLOCKED",
+        "history": [],
+        "inspection": "BLOCKED",
+        "receipt": "NONE",
+        "records": 0,
+        "state": "OPEN"
+      }
+    },
+    "revoke_after": {
+      "at_kill": {
+        "delivery": "BLOCKED",
+        "history": [
+          "index",
+          "stop",
+          "revoke"
+        ],
+        "inspection": "BLOCKED",
+        "receipt": "NONE",
+        "records": 1,
+        "state": "REVOKED"
+      },
+      "during": {
+        "delivery": "BLOCKED",
+        "inspection": "BLOCKED"
+      },
+      "final": {
+        "delivery": "BLOCKED",
+        "history": [
+          "index",
+          "stop",
+          "revoke"
+        ],
+        "inspection": "BLOCKED",
+        "receipt": "NONE",
+        "records": 1,
+        "state": "REVOKED"
+      },
+      "late_index": "BLOCKED",
+      "reopened": {
+        "delivery": "BLOCKED",
+        "history": [
+          "index",
+          "stop",
+          "revoke"
+        ],
+        "inspection": "BLOCKED",
+        "receipt": "NONE",
+        "records": 1,
+        "state": "REVOKED"
+      }
+    },
+    "revoke_before": {
+      "at_kill": {
+        "delivery": "BLOCKED",
+        "inspection": "BLOCKED"
+      },
+      "during": {
+        "delivery": "BLOCKED",
+        "inspection": "BLOCKED"
+      },
+      "final": {
+        "delivery": "BLOCKED",
+        "history": [
+          "index",
+          "stop",
+          "revoke"
+        ],
+        "inspection": "BLOCKED",
+        "receipt": "NONE",
+        "records": 1,
+        "state": "REVOKED"
+      },
+      "late_index": "BLOCKED",
+      "reopened": {
+        "delivery": "BLOCKED",
+        "history": [
+          "index",
+          "stop"
+        ],
+        "inspection": "BLOCKED",
+        "receipt": "NONE",
+        "records": 1,
+        "state": "STOPPING"
+      }
+    },
+    "stop_after": {
+      "at_kill": {
+        "delivery": "BLOCKED",
+        "history": [
+          "index",
+          "stop"
+        ],
+        "inspection": "BLOCKED",
+        "receipt": "NONE",
+        "records": 1,
+        "state": "STOPPING"
+      },
+      "during": {
+        "delivery": "BLOCKED",
+        "inspection": "BLOCKED"
+      },
+      "final": {
+        "delivery": "BLOCKED",
+        "history": [
+          "index",
+          "stop",
+          "revoke"
+        ],
+        "inspection": "BLOCKED",
+        "receipt": "NONE",
+        "records": 1,
+        "state": "REVOKED"
+      },
+      "late_index": "BLOCKED",
+      "reopened": {
+        "delivery": "BLOCKED",
+        "history": [
+          "index",
+          "stop"
+        ],
+        "inspection": "BLOCKED",
+        "receipt": "NONE",
+        "records": 1,
+        "state": "STOPPING"
+      }
+    },
+    "stop_before": {
+      "at_kill": {
+        "delivery": "BLOCKED",
+        "inspection": "BLOCKED"
+      },
+      "during": {
+        "delivery": "BLOCKED",
+        "inspection": "BLOCKED"
+      },
+      "final": {
+        "delivery": "BLOCKED",
+        "history": [
+          "index",
+          "stop",
+          "revoke"
+        ],
+        "inspection": "BLOCKED",
+        "receipt": "NONE",
+        "records": 1,
+        "state": "REVOKED"
+      },
+      "late_index": "BLOCKED",
+      "reopened": {
+        "delivery": "BLOCKED",
+        "history": [
+          "index"
+        ],
+        "inspection": "PRIVATE_MATCH",
+        "receipt": "NONE",
+        "records": 1,
+        "state": "OPEN"
+      }
+    }
+  },
+  "delivery": "BLOCKED",
+  "plate": "ea49ee84b0bbe3b965e8e5fcbfd9e5ce57a53a9aa742414fe0af62924f2b99ca",
+  "report": "0492531a5219cdc2f0cbd34eeff9780b1c279a2baf01af8b0af674aaed075b27"
+}

@@ -1,0 +1,792 @@
+{
+  "approval": "PENDING",
+  "caster": {
+    "cycles": {
+      "mae": 2.973773148148148,
+      "p95": 12.0
+    },
+    "mitsuba": {
+      "mae": 3.0612340856481484,
+      "p95": 17.0
+    }
+  },
+  "delivery": "BLOCKED",
+  "oidn": "24a4fe3c27926e585762386e911eab0dddf581b4dab8cc8118302beed30348f0",
+  "order": [
+    [
+      "FX01",
+      "cycles"
+    ],
+    [
+      "FX01",
+      "mitsuba"
+    ],
+    [
+      "FX02",
+      "mitsuba"
+    ],
+    [
+      "FX02",
+      "cycles"
+    ],
+    [
+      "FX03",
+      "cycles"
+    ],
+    [
+      "FX03",
+      "mitsuba"
+    ],
+    [
+      "FX04A",
+      "mitsuba"
+    ],
+    [
+      "FX04A",
+      "cycles"
+    ],
+    [
+      "FX04B",
+      "cycles"
+    ],
+    [
+      "FX04B",
+      "mitsuba"
+    ],
+    [
+      "omitted",
+      "mitsuba"
+    ],
+    [
+      "omitted",
+      "cycles"
+    ]
+  ],
+  "plates": {
+    "caster": "b710a84f35b54cc2aecb22c71d7f5d96b40254ab8b2e36582ef59c33fd158141",
+    "filtered": "5d9300dd7c29235f08b3f614308a853d4b4867d49b217d25fed5040d291dbee8",
+    "raw": "d83d1b572a15124298426824efc8596dc65c2241843907ac785c042408b10394"
+  },
+  "views": {
+    "FX01": {
+      "cycles": {
+        "capture": {
+          "clip": [
+            0.10000000149011612,
+            10.0
+          ],
+          "fov": 1.819506287574768,
+          "fov_delta_radians": -2.831365142341724e-08,
+          "objects": "51ad70d2c55d70f0e4de658743ac9ef35837df67b61abff8bbb1364b8b64ef06",
+          "version": "4.3.2",
+          "world": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              3.0
+            ],
+            [
+              0.0,
+              -4.371138828673793e-08,
+              -1.0,
+              0.6499999761581421
+            ],
+            [
+              0.0,
+              1.0,
+              -4.371138828673793e-08,
+              1.5
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "change": {
+          "mae": 3.3228428819444447,
+          "p95": 10.0
+        },
+        "filtered": {
+          "black": 0,
+          "median": 64.0,
+          "saturated": 0
+        },
+        "job": "6a7504fee992d158011adad627720a6d84650afde2a76483e494d366cb42f22d",
+        "raw": {
+          "black": 4,
+          "median": 64.0,
+          "saturated": 0
+        },
+        "rgb16": "2a47060db3b013c69e2f8922926971c93566dd523635a911b544e5ac86cab91d",
+        "worker": "fd4af56dd15d9a84f669b79a806dc41d47cb970402f311dc87cab26dcf7b4f73"
+      },
+      "filtered_gap": {
+        "mae": 3.072420428240741,
+        "p95": 7.0
+      },
+      "mitsuba": {
+        "capture": {
+          "clip": [
+            0.10000000149011612,
+            10.0
+          ],
+          "fov": 1.8195062778363065,
+          "fov_delta_radians": -3.8052113016107114e-08,
+          "objects": "51ad70d2c55d70f0e4de658743ac9ef35837df67b61abff8bbb1364b8b64ef06",
+          "version": "3.7.1",
+          "world": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              3.0
+            ],
+            [
+              0.0,
+              0.0,
+              -1.0,
+              0.6499999761581421
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              1.5
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "change": {
+          "mae": 5.9239453125,
+          "p95": 19.0
+        },
+        "filtered": {
+          "black": 0,
+          "median": 68.0,
+          "saturated": 0
+        },
+        "job": "6a7504fee992d158011adad627720a6d84650afde2a76483e494d366cb42f22d",
+        "raw": {
+          "black": 578,
+          "median": 68.0,
+          "saturated": 0
+        },
+        "rgb16": "342c8be9f0280aaeffb484a0c64b5ca9cc27ec04131e929215cf7e14b5b0acf3",
+        "worker": "43bfe133cb1cc645861c222de112e178519e9a5efd7e6e047cad1b98ead586f0"
+      },
+      "raw_gap": {
+        "mae": 7.280201099537037,
+        "p95": 22.0
+      }
+    },
+    "FX02": {
+      "cycles": {
+        "capture": {
+          "clip": [
+            0.10000000149011612,
+            10.0
+          ],
+          "fov": 1.819506287574768,
+          "fov_delta_radians": -2.831365142341724e-08,
+          "objects": "db60d4e92edca01288d8f3354bb2c8a18e7e5e952bc1dab0d33f9f239880f657",
+          "version": "4.3.2",
+          "world": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              3.0
+            ],
+            [
+              0.0,
+              -4.371138828673793e-08,
+              -1.0,
+              0.6499999761581421
+            ],
+            [
+              0.0,
+              1.0,
+              -4.371138828673793e-08,
+              1.5
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "change": {
+          "mae": 8.529350405092593,
+          "p95": 23.0
+        },
+        "filtered": {
+          "black": 0,
+          "median": 128.0,
+          "saturated": 0
+        },
+        "job": "313920b7ec92aadaa0e16300a4eeb3f157e92abf45c68c25093d77bfbc71c9d8",
+        "raw": {
+          "black": 0,
+          "median": 126.0,
+          "saturated": 0
+        },
+        "rgb16": "f22375ab03333642bcbc7a0288c900c02019c75f565a86ab3a8b50f194821fe8",
+        "worker": "fd4af56dd15d9a84f669b79a806dc41d47cb970402f311dc87cab26dcf7b4f73"
+      },
+      "filtered_gap": {
+        "mae": 3.424887152777778,
+        "p95": 9.0
+      },
+      "mitsuba": {
+        "capture": {
+          "clip": [
+            0.10000000149011612,
+            10.0
+          ],
+          "fov": 1.8195062778363065,
+          "fov_delta_radians": -3.8052113016107114e-08,
+          "objects": "db60d4e92edca01288d8f3354bb2c8a18e7e5e952bc1dab0d33f9f239880f657",
+          "version": "3.7.1",
+          "world": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              3.0
+            ],
+            [
+              0.0,
+              0.0,
+              -1.0,
+              0.6499999761581421
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              1.5
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "change": {
+          "mae": 9.64337818287037,
+          "p95": 26.0
+        },
+        "filtered": {
+          "black": 0,
+          "median": 132.0,
+          "saturated": 0
+        },
+        "job": "313920b7ec92aadaa0e16300a4eeb3f157e92abf45c68c25093d77bfbc71c9d8",
+        "raw": {
+          "black": 0,
+          "median": 129.0,
+          "saturated": 0
+        },
+        "rgb16": "645af37864753f58e5f46d7a76867c00243dfab30c7ef19e3bf7645d10616d6c",
+        "worker": "43bfe133cb1cc645861c222de112e178519e9a5efd7e6e047cad1b98ead586f0"
+      },
+      "raw_gap": {
+        "mae": 12.616701388888888,
+        "p95": 37.0
+      }
+    },
+    "FX03": {
+      "cycles": {
+        "capture": {
+          "clip": [
+            0.10000000149011612,
+            10.0
+          ],
+          "fov": 1.819506287574768,
+          "fov_delta_radians": -2.831365142341724e-08,
+          "objects": "5be721d2651eb9fbea1c45a89798b68bd60fe6fda1dca23f443c95f1c581a472",
+          "version": "4.3.2",
+          "world": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              3.0
+            ],
+            [
+              0.0,
+              -4.371138828673793e-08,
+              -1.0,
+              0.6499999761581421
+            ],
+            [
+              0.0,
+              1.0,
+              -4.371138828673793e-08,
+              1.5
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "change": {
+          "mae": 3.1016218171296295,
+          "p95": 10.0
+        },
+        "filtered": {
+          "black": 0,
+          "median": 103.0,
+          "saturated": 0
+        },
+        "job": "440a9f24f7d7758ab1883d8d48905f6c8af209b72cce9abf1fea9365d7b8bd41",
+        "raw": {
+          "black": 16,
+          "median": 102.0,
+          "saturated": 0
+        },
+        "rgb16": "b269f448a69683aadb1172650a72e60330ae771883d65c415382dca4a568dcfa",
+        "worker": "fd4af56dd15d9a84f669b79a806dc41d47cb970402f311dc87cab26dcf7b4f73"
+      },
+      "filtered_gap": {
+        "mae": 4.080405092592593,
+        "p95": 9.0
+      },
+      "mitsuba": {
+        "capture": {
+          "clip": [
+            0.10000000149011612,
+            10.0
+          ],
+          "fov": 1.8195062778363065,
+          "fov_delta_radians": -3.8052113016107114e-08,
+          "objects": "5be721d2651eb9fbea1c45a89798b68bd60fe6fda1dca23f443c95f1c581a472",
+          "version": "3.7.1",
+          "world": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              3.0
+            ],
+            [
+              0.0,
+              0.0,
+              -1.0,
+              0.6499999761581421
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              1.5
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "change": {
+          "mae": 5.733512731481482,
+          "p95": 18.0
+        },
+        "filtered": {
+          "black": 0,
+          "median": 109.0,
+          "saturated": 0
+        },
+        "job": "440a9f24f7d7758ab1883d8d48905f6c8af209b72cce9abf1fea9365d7b8bd41",
+        "raw": {
+          "black": 0,
+          "median": 106.0,
+          "saturated": 0
+        },
+        "rgb16": "2d1feb792caf11029cea0a3cbb0abcfeebd1d310b1b1865a7ccb909e4a01d268",
+        "worker": "43bfe133cb1cc645861c222de112e178519e9a5efd7e6e047cad1b98ead586f0"
+      },
+      "raw_gap": {
+        "mae": 7.520886863425926,
+        "p95": 22.0
+      }
+    },
+    "FX04A": {
+      "cycles": {
+        "capture": {
+          "clip": [
+            0.10000000149011612,
+            10.0
+          ],
+          "fov": 1.819506287574768,
+          "fov_delta_radians": -2.831365142341724e-08,
+          "objects": "b086f357cbf9b3e5f430623bf4dca6e36a0a8843afa241b59ccadd73e73fb7b6",
+          "version": "4.3.2",
+          "world": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              3.0
+            ],
+            [
+              0.0,
+              -4.371138828673793e-08,
+              -1.0,
+              0.6499999761581421
+            ],
+            [
+              0.0,
+              1.0,
+              -4.371138828673793e-08,
+              1.5
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "change": {
+          "mae": 8.061650752314815,
+          "p95": 26.0
+        },
+        "filtered": {
+          "black": 0,
+          "median": 189.0,
+          "saturated": 0
+        },
+        "job": "2392f05d09c5ba8974ea269a3c23ad3a4e896ffc56ddecedfa6930f2fbce6a5a",
+        "raw": {
+          "black": 270,
+          "median": 188.0,
+          "saturated": 0
+        },
+        "rgb16": "fd4dfd8ce4e34d728467b2a05b5b93156fbc82bb42166d157cba71460bd57336",
+        "worker": "fd4af56dd15d9a84f669b79a806dc41d47cb970402f311dc87cab26dcf7b4f73"
+      },
+      "filtered_gap": {
+        "mae": 4.105506365740741,
+        "p95": 11.0
+      },
+      "mitsuba": {
+        "capture": {
+          "clip": [
+            0.10000000149011612,
+            10.0
+          ],
+          "fov": 1.8195062778363065,
+          "fov_delta_radians": -3.8052113016107114e-08,
+          "objects": "b086f357cbf9b3e5f430623bf4dca6e36a0a8843afa241b59ccadd73e73fb7b6",
+          "version": "3.7.1",
+          "world": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              3.0
+            ],
+            [
+              0.0,
+              0.0,
+              -1.0,
+              0.6499999761581421
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              1.5
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "change": {
+          "mae": 11.710461516203704,
+          "p95": 33.0
+        },
+        "filtered": {
+          "black": 0,
+          "median": 193.0,
+          "saturated": 0
+        },
+        "job": "2392f05d09c5ba8974ea269a3c23ad3a4e896ffc56ddecedfa6930f2fbce6a5a",
+        "raw": {
+          "black": 21,
+          "median": 189.0,
+          "saturated": 0
+        },
+        "rgb16": "67be2600075473141f49fa19319c6f5b520a960c2f028e071f7fa8d98e84b98e",
+        "worker": "43bfe133cb1cc645861c222de112e178519e9a5efd7e6e047cad1b98ead586f0"
+      },
+      "raw_gap": {
+        "mae": 13.860671296296296,
+        "p95": 43.0
+      }
+    },
+    "FX04B": {
+      "cycles": {
+        "capture": {
+          "clip": [
+            0.10000000149011612,
+            10.0
+          ],
+          "fov": 1.819506287574768,
+          "fov_delta_radians": -2.831365142341724e-08,
+          "objects": "b086f357cbf9b3e5f430623bf4dca6e36a0a8843afa241b59ccadd73e73fb7b6",
+          "version": "4.3.2",
+          "world": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              4.0
+            ],
+            [
+              0.0,
+              -4.371138828673793e-08,
+              -1.0,
+              0.25
+            ],
+            [
+              0.0,
+              1.0,
+              -4.371138828673793e-08,
+              1.25
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "change": {
+          "mae": 7.580642361111111,
+          "p95": 24.0
+        },
+        "filtered": {
+          "black": 0,
+          "median": 198.0,
+          "saturated": 0
+        },
+        "job": "dcd1f6baa43b1a53f7350c6edc32a8d9195306ec402900e8e2e996ff74517936",
+        "raw": {
+          "black": 244,
+          "median": 195.0,
+          "saturated": 0
+        },
+        "rgb16": "c0926aa7bc96f037368fcad9893a9d2bf323943c67c7f3e23ccaba31958a77e4",
+        "worker": "fd4af56dd15d9a84f669b79a806dc41d47cb970402f311dc87cab26dcf7b4f73"
+      },
+      "filtered_gap": {
+        "mae": 4.135244502314815,
+        "p95": 11.0
+      },
+      "mitsuba": {
+        "capture": {
+          "clip": [
+            0.10000000149011612,
+            10.0
+          ],
+          "fov": 1.8195062778363065,
+          "fov_delta_radians": -3.8052113016107114e-08,
+          "objects": "b086f357cbf9b3e5f430623bf4dca6e36a0a8843afa241b59ccadd73e73fb7b6",
+          "version": "3.7.1",
+          "world": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              4.0
+            ],
+            [
+              0.0,
+              0.0,
+              -1.0,
+              0.25
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              1.25
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "change": {
+          "mae": 11.149584780092592,
+          "p95": 31.0
+        },
+        "filtered": {
+          "black": 0,
+          "median": 202.0,
+          "saturated": 0
+        },
+        "job": "dcd1f6baa43b1a53f7350c6edc32a8d9195306ec402900e8e2e996ff74517936",
+        "raw": {
+          "black": 23,
+          "median": 196.0,
+          "saturated": 0
+        },
+        "rgb16": "bdf17d16ae1e6048f77833e420b1bf113a35e1532137184e16e94bb6df939925",
+        "worker": "43bfe133cb1cc645861c222de112e178519e9a5efd7e6e047cad1b98ead586f0"
+      },
+      "raw_gap": {
+        "mae": 13.278995949074075,
+        "p95": 40.0
+      }
+    },
+    "omitted": {
+      "cycles": {
+        "capture": {
+          "clip": [
+            0.10000000149011612,
+            10.0
+          ],
+          "fov": 1.819506287574768,
+          "fov_delta_radians": -2.831365142341724e-08,
+          "objects": "5607e429b976e9a9efbc97e547823cbbb3c9fe3d409cad797dce6f7523bd78cf",
+          "version": "4.3.2",
+          "world": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              3.0
+            ],
+            [
+              0.0,
+              -4.371138828673793e-08,
+              -1.0,
+              0.6499999761581421
+            ],
+            [
+              0.0,
+              1.0,
+              -4.371138828673793e-08,
+              1.5
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "change": {
+          "mae": 2.8714366319444444,
+          "p95": 10.0
+        },
+        "filtered": {
+          "black": 0,
+          "median": 106.0,
+          "saturated": 0
+        },
+        "job": "2ce7891124cdca3fa01c6b812e3390196a9b5ec7f2486e3097bc75ccc1307f4c",
+        "raw": {
+          "black": 14,
+          "median": 106.0,
+          "saturated": 0
+        },
+        "rgb16": "5b547a85c0a93f89de06f3a640c0ee4bd37b1a362f35a9a3f689ac1147951d87",
+        "worker": "fd4af56dd15d9a84f669b79a806dc41d47cb970402f311dc87cab26dcf7b4f73"
+      },
+      "filtered_gap": {
+        "mae": 4.166827256944444,
+        "p95": 9.0
+      },
+      "mitsuba": {
+        "capture": {
+          "clip": [
+            0.10000000149011612,
+            10.0
+          ],
+          "fov": 1.8195062778363065,
+          "fov_delta_radians": -3.8052113016107114e-08,
+          "objects": "5607e429b976e9a9efbc97e547823cbbb3c9fe3d409cad797dce6f7523bd78cf",
+          "version": "3.7.1",
+          "world": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              3.0
+            ],
+            [
+              0.0,
+              0.0,
+              -1.0,
+              0.6499999761581421
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              1.5
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "change": {
+          "mae": 5.647699652777778,
+          "p95": 17.0
+        },
+        "filtered": {
+          "black": 0,
+          "median": 113.0,
+          "saturated": 0
+        },
+        "job": "2ce7891124cdca3fa01c6b812e3390196a9b5ec7f2486e3097bc75ccc1307f4c",
+        "raw": {
+          "black": 0,
+          "median": 112.0,
+          "saturated": 0
+        },
+        "rgb16": "1a5db88777425c10fc82049844c712e464a97c71cc113d4a9a1c8a81fb3b1b54",
+        "worker": "43bfe133cb1cc645861c222de112e178519e9a5efd7e6e047cad1b98ead586f0"
+      },
+      "raw_gap": {
+        "mae": 7.400584490740741,
+        "p95": 22.0
+      }
+    }
+  }
+}

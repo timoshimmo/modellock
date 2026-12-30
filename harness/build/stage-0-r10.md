@@ -1,0 +1,3 @@
+# Stage 0 R10 plan
+
+From bc11cc3. Expand single-view evidence using both CPU adapters on five local views, one unscored Quick Preview pass at 640 × 360, 16 samples, seed 710. Begin with the neutral pair as smoke. Freeze generated jobs before rendering. Randomize engine order per view with seed 10. Add a separate omitted-caster challenge. Use the existing Lab09 limits, 540 s wall per process and private temporary files. No denoising in comparisons. Retain failed outcomes. Separately challenge optical transfer, full FBX camera state and interrupted publication. Run regressions and separate Prompt 10 review. No external files, GPU spend, independent dispatch or approval.
