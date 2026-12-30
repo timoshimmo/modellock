@@ -140,3 +140,9 @@ Clean archive with native replay enabled passed 213 tests, including 24 new R7 m
 From adbd8b9, repeated two CPU renderers at two sample counts, recorded raw frames, tested projected bench visibility and material readback, and rehearsed masked scoring. [Review](code_review/remediation-r8.md) and [Prompt 10](../docs/stage-0/remediation-r8.md) retain HOLD. Revit, independent isolation, calibrated appearance, human review, GPU costs and signed decisions remain open.
 
 Clean archive passed 230 tests including 17 new R8 methods. Native replay, VM comparisons, both material readbacks, EXR report regeneration, source and evidence digests, local links, Ruff and staged whitespace checks passed. No human review scores were supplied.
+
+## 30 December 2026 · Stage 0 R9
+
+From 1d7ccbe, measured filtering against disjoint seeds, exercised shader readback around live renders, compared point-light transfer with analytic radiance and challenged imported camera state. [Engineering review](code_review/remediation-r9.md) and [Prompt 10](../docs/stage-0/remediation-r9.md) retain HOLD. No production filter, licence grant or delivery approval.
+
+Clean archive passed 250 tests including 20 new R9 methods. Native replay, live CPU shader and lighting trials, both detail comparisons with OIDN and offline, camera replay, source and evidence digests, local links, Ruff and whitespace checks passed. Private replay matched after the startup retry. Retain R8 while human scoring, independent administration and GPU validation remain pending.

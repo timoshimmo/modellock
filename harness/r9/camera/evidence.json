@@ -1,0 +1,70 @@
+{
+  "delivery": "BLOCKED",
+  "embedded": {
+    "boundary_probes": {
+      "far": {
+        "import_in_depth": false,
+        "source_axis_m": 9.999999523162842,
+        "source_in_depth": true
+      },
+      "near": {
+        "import_in_depth": true,
+        "source_axis_m": 0.09999999776482582,
+        "source_in_depth": false
+      }
+    },
+    "camera": "DRIFT",
+    "changed": [
+      "clip",
+      "world"
+    ],
+    "delivery": "BLOCKED",
+    "projection": {
+      "depth_transitions": 0,
+      "in_both_depth_ranges": 56,
+      "location": [
+        "unit1.seat",
+        0,
+        "v"
+      ],
+      "max_abs_axis_px": 5.303516356817042e-05,
+      "raster_transitions": 0
+    },
+    "selection": "MISSING_ACTIVE"
+  },
+  "fixture": "FX02",
+  "input_sha256": "3686714b0048ad1a50251e6fedad63f0af6e62a652a66006eae5d9493a2ac52b",
+  "relative": {
+    "boundary_probes": {
+      "far": {
+        "import_in_depth": false,
+        "source_axis_m": 9.999999523162842,
+        "source_in_depth": true
+      },
+      "near": {
+        "import_in_depth": true,
+        "source_axis_m": 0.09999999776482582,
+        "source_in_depth": false
+      }
+    },
+    "camera": "DRIFT",
+    "changed": [
+      "clip",
+      "world"
+    ],
+    "delivery": "BLOCKED",
+    "projection": {
+      "depth_transitions": 0,
+      "in_both_depth_ranges": 56,
+      "location": [
+        "unit1.seat",
+        0,
+        "v"
+      ],
+      "max_abs_axis_px": 5.303516356817042e-05,
+      "raster_transitions": 0
+    },
+    "selection": "MISSING_ACTIVE"
+  },
+  "route": "R07-FBX"
+}

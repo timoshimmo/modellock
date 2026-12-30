@@ -1,0 +1,144 @@
+{
+  "delivery": "BLOCKED",
+  "engines": {
+    "cycles": {
+      "adapter": "c8ed051abcff77027ce87a372dd6cfabfdf7ee1270dbf398ab04b40889f60149",
+      "capture": {
+        "clip": [
+          0.10000000149011612,
+          10.0
+        ],
+        "fov": 1.819506287574768,
+        "fov_delta_radians": -2.831365142341724e-08,
+        "objects": "db60d4e92edca01288d8f3354bb2c8a18e7e5e952bc1dab0d33f9f239880f657",
+        "version": "4.3.2",
+        "world": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            3.0
+          ],
+          [
+            0.0,
+            -4.371138828673793e-08,
+            -1.0,
+            0.6499999761581421
+          ],
+          [
+            0.0,
+            1.0,
+            -4.371138828673793e-08,
+            1.5
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "observations": [
+        {
+          "phase": "before",
+          "runtime": "a9131e205afd197d8517c8b9cbc9a13045ca6938f15bad74b31a4a796fe941af",
+          "samples": 24,
+          "seed": 101
+        },
+        {
+          "phase": "after",
+          "runtime": "a9131e205afd197d8517c8b9cbc9a13045ca6938f15bad74b31a4a796fe941af",
+          "samples": 24,
+          "seed": 101
+        },
+        {
+          "phase": "before",
+          "runtime": "a9131e205afd197d8517c8b9cbc9a13045ca6938f15bad74b31a4a796fe941af",
+          "samples": 24,
+          "seed": 202
+        },
+        {
+          "phase": "after",
+          "runtime": "a9131e205afd197d8517c8b9cbc9a13045ca6938f15bad74b31a4a796fe941af",
+          "samples": 24,
+          "seed": 202
+        }
+      ],
+      "rgb16": [
+        "aaed87f433dd1d86473c1354e7dac31196b277355e9a3115fa27cd3ce54e22b3",
+        "f84695a02f601a1dceed3687afa8c2a6bee01bceeec09e967c92b56ce0699ea9"
+      ]
+    },
+    "mitsuba": {
+      "adapter": "ca27d2a614fcfe75147d3471bfadac1126188d0f0a4a1915cb2bd65086721dbf",
+      "capture": {
+        "clip": [
+          0.10000000149011612,
+          10.0
+        ],
+        "fov": 1.8195062778363065,
+        "fov_delta_radians": -3.8052113016107114e-08,
+        "objects": "db60d4e92edca01288d8f3354bb2c8a18e7e5e952bc1dab0d33f9f239880f657",
+        "version": "3.7.1",
+        "world": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            3.0
+          ],
+          [
+            0.0,
+            0.0,
+            -1.0,
+            0.6499999761581421
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            1.5
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "observations": [
+        {
+          "phase": "before",
+          "runtime": "85e81400b99546bae3d527ffedf0c6e62d04fe9e2f012ff96d48a032040ed611",
+          "samples": 24,
+          "seed": 101
+        },
+        {
+          "phase": "after",
+          "runtime": "85e81400b99546bae3d527ffedf0c6e62d04fe9e2f012ff96d48a032040ed611",
+          "samples": 24,
+          "seed": 101
+        },
+        {
+          "phase": "before",
+          "runtime": "85e81400b99546bae3d527ffedf0c6e62d04fe9e2f012ff96d48a032040ed611",
+          "samples": 24,
+          "seed": 202
+        },
+        {
+          "phase": "after",
+          "runtime": "85e81400b99546bae3d527ffedf0c6e62d04fe9e2f012ff96d48a032040ed611",
+          "samples": 24,
+          "seed": 202
+        }
+      ],
+      "rgb16": [
+        "20e83776ad44a00d7823b2188b14ac160ec617d77796a1392918d27dd54bdb31",
+        "dbbfeacbd84c1489f5d8fb1fa03e613fcf451386df83da21a285d90a62ba948a"
+      ]
+    }
+  },
+  "job": "dbb04557b6bb2c06c1527b5b5738dff7cd2b844cf14c2ab1c0835c76b3784432"
+}
