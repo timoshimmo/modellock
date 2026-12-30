@@ -122,3 +122,9 @@ The clean staged suite passed 140 tests with native replay enabled. Ruff, source
 From c95c785, advanced local VM imports, signed conversion checks, paired CPU camera and coat controls, separate private publication processes and a local custody rehearsal. Added [external validation](../docs/stage-0/external-validation-r5.md), source joins and a pending decision queue. [Review](code_review/remediation-r5.md) and [Prompt 10](../docs/stage-0/remediation-r5.md) retain HOLD pending witnessed evidence, external measurements and human decisions. No outstanding source register item promoted.
 
 Clean staged replay with native checks enabled passed 170 tests including 30 R5 methods. Source digests, retained evidence, trace and queue regeneration, review links, Ruff and whitespace checks passed. Live local guest, route, browser, geometry and CPU replays are recorded in the review. No signed exit approval or budget authorization received.
+
+## 30 December 2026 · R6 programme A
+
+From 6767318, prepared [Revit metadata checks](r6/revit/README.md), vendor references, paired authoring controls and private revocation ordering tests. [Review](code_review/remediation-r6.md) and [Prompt 10](../docs/stage-0/remediation-r6.md) retain HOLD. Operator evidence absent, all four Revit fixture requests NOT_RUN, independent host validation pending. No scope or governance promotion.
+
+The clean staged archive passed 189 tests including 19 new methods, with native replay enabled. Source and evidence checks, Ruff, local links, decision consistency and whitespace passed. Additional CLI probes rejected blank, absent and swapped reviews. Complete synthetic metadata reached REVIEW_ONLY with intake still blocked.

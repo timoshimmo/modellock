@@ -1,0 +1,102 @@
+{
+  "scope": "R6-A-original-controls-metadata-v1",
+  "application": "Autodesk Revit",
+  "route": "R01-IFC",
+  "workstation": {
+    "operator": "",
+    "sponsor": "",
+    "reviewer": "",
+    "station_ref": "",
+    "edition": "",
+    "release": "",
+    "build": "",
+    "os_build": "",
+    "about_evidence_ref": "",
+    "seat_ref": "",
+    "seat_scope_ref": "",
+    "region": "",
+    "retention_until": "",
+    "valid_from": "",
+    "expires": ""
+  },
+  "path": {
+    "exporter": "",
+    "exporter_build": "",
+    "exporter_rights_ref": "",
+    "adapter_build": "",
+    "import_rights_ref": "",
+    "profile": "",
+    "configuration_ref": "",
+    "vendor_ref": ""
+  },
+  "controls": {
+    "FX01-R01-IFC": {
+      "source": {
+        "design_ref": "",
+        "rights_holder_ref": "",
+        "source_rights_ref": "",
+        "derivative_rights_ref": "",
+        "companion_inventory_ref": "",
+        "companion_rights_ref": "",
+        "oracle_ref": "",
+        "storage_ref": "",
+        "deletion_ref": "",
+        "disclosure_ref": ""
+      },
+      "settings": {
+        "schema": "",
+        "view_id": "",
+        "phase": "",
+        "quantity_policy": "",
+        "mapping_ref": "",
+        "exclusions": "",
+        "packaging": "",
+        "exchange_requirement": "",
+        "active_view_geometry": "",
+        "model_view": "",
+        "property_sets": "",
+        "coordinate_base": "",
+        "site": "",
+        "space_boundaries": "",
+        "geometry_detail": "",
+        "links": "",
+        "visible_elements": "",
+        "guid_policy": ""
+      }
+    },
+    "FX02-R01-IFC": {
+      "source": {
+        "design_ref": "",
+        "rights_holder_ref": "",
+        "source_rights_ref": "",
+        "derivative_rights_ref": "",
+        "companion_inventory_ref": "",
+        "companion_rights_ref": "",
+        "oracle_ref": "",
+        "storage_ref": "",
+        "deletion_ref": "",
+        "disclosure_ref": ""
+      },
+      "settings": {
+        "schema": "",
+        "view_id": "",
+        "phase": "",
+        "quantity_policy": "",
+        "mapping_ref": "",
+        "exclusions": "",
+        "packaging": "",
+        "exchange_requirement": "",
+        "active_view_geometry": "",
+        "model_view": "",
+        "property_sets": "",
+        "coordinate_base": "",
+        "site": "",
+        "space_boundaries": "",
+        "geometry_detail": "",
+        "links": "",
+        "visible_elements": "",
+        "guid_policy": ""
+      }
+    }
+  }
+}

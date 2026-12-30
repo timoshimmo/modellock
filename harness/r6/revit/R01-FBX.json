@@ -1,0 +1,88 @@
+{
+  "scope": "R6-A-original-controls-metadata-v1",
+  "application": "Autodesk Revit",
+  "route": "R01-FBX",
+  "workstation": {
+    "operator": "",
+    "sponsor": "",
+    "reviewer": "",
+    "station_ref": "",
+    "edition": "",
+    "release": "",
+    "build": "",
+    "os_build": "",
+    "about_evidence_ref": "",
+    "seat_ref": "",
+    "seat_scope_ref": "",
+    "region": "",
+    "retention_until": "",
+    "valid_from": "",
+    "expires": ""
+  },
+  "path": {
+    "exporter": "",
+    "exporter_build": "",
+    "exporter_rights_ref": "",
+    "adapter_build": "",
+    "import_rights_ref": "",
+    "profile": "",
+    "configuration_ref": "",
+    "vendor_ref": ""
+  },
+  "controls": {
+    "FX01-R01-FBX": {
+      "source": {
+        "design_ref": "",
+        "rights_holder_ref": "",
+        "source_rights_ref": "",
+        "derivative_rights_ref": "",
+        "companion_inventory_ref": "",
+        "companion_rights_ref": "",
+        "oracle_ref": "",
+        "storage_ref": "",
+        "deletion_ref": "",
+        "disclosure_ref": ""
+      },
+      "settings": {
+        "variant_policy": "",
+        "view_id": "",
+        "projection": "",
+        "clipping": "",
+        "module_evidence_ref": "",
+        "visibility": "",
+        "detail": "",
+        "linked_models": "",
+        "material_paths": "",
+        "edge_policy": "",
+        "level_of_detail": ""
+      }
+    },
+    "FX02-R01-FBX": {
+      "source": {
+        "design_ref": "",
+        "rights_holder_ref": "",
+        "source_rights_ref": "",
+        "derivative_rights_ref": "",
+        "companion_inventory_ref": "",
+        "companion_rights_ref": "",
+        "oracle_ref": "",
+        "storage_ref": "",
+        "deletion_ref": "",
+        "disclosure_ref": ""
+      },
+      "settings": {
+        "variant_policy": "",
+        "view_id": "",
+        "projection": "",
+        "clipping": "",
+        "module_evidence_ref": "",
+        "visibility": "",
+        "detail": "",
+        "linked_models": "",
+        "material_paths": "",
+        "edge_policy": "",
+        "level_of_detail": ""
+      }
+    }
+  }
+}

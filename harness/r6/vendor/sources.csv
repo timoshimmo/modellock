@@ -1,0 +1,6 @@
+reference,checked_utc,origin,url,response_bytes,sha256
+A,2026-12-30,Autodesk GitHub,https://api.github.com/repos/Autodesk/revit-ifc/releases/tags/IFC_v25.4.40,4301,175a0db18780164a994b5203216f5945fcb9ac9d0187dd69dc0c9aafc109b420
+B,2026-12-30,Autodesk GitHub,https://api.github.com/repos/Autodesk/revit-ifc/commits/IFC_v25.4.40,52727,aa920d7769e6d605036aee4fa2edec387a875c4e425803ef34906cf1a5751b79
+C,2026-12-30,Autodesk GitHub,https://raw.githubusercontent.com/Autodesk/revit-ifc/0ecee2f3523c7295279fe68609c36dcd15c65675/README.md,4342,6e044a693f7de2abd0f74a921aacb56cb9289ee6f93cb505a9f78437c58e4ae7
+D,2026-12-30,Autodesk GitHub,https://raw.githubusercontent.com/Autodesk/revit-ifc/0ecee2f3523c7295279fe68609c36dcd15c65675/Source/IFCExporterUIOverride/IFCExportConfiguration.cs,36350,b3ae97d364325b1a95a249ad36e7ee7166d30fa5fecbc058294a8d23482db4c8
+E,2026-12-30,Third-party documentation mirror,https://raw.githubusercontent.com/dosymep/Autodesk.Revit.Sdk.Refs/4b6caa9eade2439d07a1538687b1e482b0bd0eed/libs/2025/net8.0-windows/RevitAPI.xml,12005781,2b68222811bb9bb914ba9688a6e0b8f8cec559f55aa565354469a90d5ec85d7d

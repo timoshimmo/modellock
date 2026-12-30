@@ -1,0 +1,30 @@
+# MODELLOCK Stage 0 · R6 Revit programme A and Prompt 10
+
+**30 December 2026 · HOLD Stage 1. Five bounded passes, zero conditional passes and nine failures.** Programme A is blocked on operator metadata. R01-IFC and R01-FBX remain Not Yet Tested. Each has two planned controls. No customer intake, commercial compatibility, publication, spending or Stage 1 authority.
+
+Reviewed 6767318 and [R6 engineering evidence](../../harness/code_review/remediation-r6.md) against [Prompt 10](../../prompts/10-stage-0-exit-review.md), Master v1.3 §§6.3, 7 and 15, PRD-003 v1.3 §3 and the [original exit thresholds](exit-review.md). Retain the [R5 record](remediation-r5.md) for unchanged evidence. Missing critical evidence fails the gate. No signed waiver or human decision was received. See the [approval matrix](../governance/approval-matrix.md) and [blocker review](exit-blockers.md).
+
+## Exit matrix
+
+| ID | Result | Evidence and residual risk | Owner and smallest next check |
+|---|---|---|---|
+| 01 | PASS | [Current register](../../harness/r4/routes.csv) covers nine applications × two formats against the [original slots](route-access.csv). REG-FR-008 / REG-QA-008 | Product to identify licensed operators and approved build ranges. |
+| 02 | FAIL | [Vendor evidence](../../harness/r6/vendor/README.md) documents an IFC option. First-party FBX confirmation is pending. No operator build. [Four Revit requests](../../harness/r6/revit/evidence.json) remain NOT_RUN. Two partial Blender cells and sixteen untested cells overall. | BIM to match a permitted workstation and actual exporter builds before the complete pair, then repeat by path. |
+| 03 | FAIL | [Metadata checks](../../harness/r6/revit/README.md) cover seat, exporter, importer and separate fixture grants. No operator record, independently verified rights or custody. | Licensing and QA to check the first private proposal against original grants, storage and expiry. |
+| 04 | FAIL | [Concurrent guests](../../harness/r6/vm.json) reproduced both R4 FX02 projections and boundary denials. Independent host, scanner and aggregate controls remain pending by direction. SEC-FR-010 / SEC-QA-010 | Security to witness interruption, isolation and cleanup under separate administration when authorized. |
+| 05 | PASS | [ADR-006](../architecture/adr/ADR-006.md) permits provisional investigation. Coordinate and site controls repeated. | Architecture to review independent site landmarks before adoption. |
+| 06 | PASS | [R1 baseline](../../harness/remediation/bridge/README.md) and immutable source digests retained. Guest supervisor checked copies after import. | Scene lead to verify recovery from independent sealed storage. |
+| 07 | PASS | [IFC source inventory](../../harness/remediation/ifc/README.md) and FBX occurrence checks retained. Six IFC identities and ten FBX objects observed. | Geometry to repeat the ancestor challenge on a separately authored model. |
+| 08 | PASS | [Scoped tint and rollback](geometry/evidence/lineage.json) and shared-mesh checks remain bounded to lab authority. | QA to witness live authority and a separate shared mesh. |
+| 09 | FAIL | [Design controls](../../harness/r6/oracle/README.md) matched twelve synthetic unit and axis variants. Ten diagnostic changes surfaced and four incomplete cases were blocked. [R5 calibration](../../harness/r5/geometry/README.md) still lacks independent export histories. GEO-FR-004 / GEO-QA-004 | Geometry, QA and Product to qualify actual export mutations and agree tolerances against blinded labels. |
+| 10 | FAIL | [Issuer transaction](../../harness/r6/fence/README.md) denied delayed indexing and inspection after committed revocation before store acknowledgement. Quarantine writes and delayed prior replies remain possible. RND-FR-008 / RND-QA-008 | Platform and Security to test both sides of commit under real partitions, separate authority and delayed delivery. |
+| 11 | FAIL | [Paired CPU trial](../../harness/r5/appearance/README.md) matched the proposed view, geometry and shader subset on both engines. Screen cropped, speckles visible, mapping pending and no blind scoring. | Rendering to validate broader materials and approved camera transfer, then obtain two architectural reviews. |
+| 12 | FAIL | [Offline schedule and accounting](../../harness/r5/external/gpu.py) tested retries, caps and reconciliation. No GPU trial, invoice, operational tail or measured cost. | Finance and SRE to authorize one capped cold/warm pair plus cancellation with independently witnessed shutdown. |
+| 13 | FAIL | [Decision queue](../../harness/r5/external/decisions.csv) records 182 unresolved items including all six Critical findings. No signatures or waivers. | Product Owner to route AUD-C-01 through AUD-C-06 to the listed authorities with evidence and conditions. |
+| 14 | FAIL | [171 source rows](../../harness/r5/external/trace.csv) have locators and reference digests. Seven scoped observations, 164 context references. [Two receipt cases](../../harness/r5/custody/evidence.json) use ephemeral local identities. VER-FR-009 / VER-QA-009 | Independent QA to sign and replay accepted and denied histories both ways and expand to every required assertion. |
+
+## Programme A decision
+
+The sponsor confirmed no operator record is available. No named build, entitlement or external fixture was inferred from the documentation. Start with the [restricted operator handoff](../../harness/r6/revit/README.md). Keep any populated material out of Git. Programme B stays pending. Programme C cannot start before both A and B. Publication is withheld. Quarantine discrepancies and preserve R5 evidence for rollback.
+
+G0 requires licensed repeatable routes and independently controlled ingestion. G1 needs independent geometry qualification and delivery controls. G2 requires scored fidelity, measured GPU throughput and approved cost. No original requirement, test, blocker or approval changed status. Follow [external validation A–F](external-validation-r5.md) for the authorities, stop rules and retests.

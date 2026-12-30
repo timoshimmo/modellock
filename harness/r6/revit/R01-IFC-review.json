@@ -1,0 +1,61 @@
+{
+  "digest": "",
+  "reviewer": "",
+  "receipt_ref": "",
+  "grants": {
+    "seat_ref": {
+      "ref": "",
+      "valid_from": "",
+      "expires": "",
+      "current": false
+    },
+    "exporter_rights_ref": {
+      "ref": "",
+      "valid_from": "",
+      "expires": "",
+      "current": false
+    },
+    "import_rights_ref": {
+      "ref": "",
+      "valid_from": "",
+      "expires": "",
+      "current": false
+    },
+    "FX01-R01-IFC/source_rights_ref": {
+      "ref": "",
+      "valid_from": "",
+      "expires": "",
+      "current": false
+    },
+    "FX01-R01-IFC/derivative_rights_ref": {
+      "ref": "",
+      "valid_from": "",
+      "expires": "",
+      "current": false
+    },
+    "FX01-R01-IFC/companion_rights_ref": {
+      "ref": "",
+      "valid_from": "",
+      "expires": "",
+      "current": false
+    },
+    "FX02-R01-IFC/source_rights_ref": {
+      "ref": "",
+      "valid_from": "",
+      "expires": "",
+      "current": false
+    },
+    "FX02-R01-IFC/derivative_rights_ref": {
+      "ref": "",
+      "valid_from": "",
+      "expires": "",
+      "current": false
+    },
+    "FX02-R01-IFC/companion_rights_ref": {
+      "ref": "",
+      "valid_from": "",
+      "expires": "",
+      "current": false
+    }
+  }
+}

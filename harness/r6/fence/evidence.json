@@ -1,0 +1,52 @@
+{
+  "cases": {
+    "altered": "BLOCKED",
+    "direct-read": "BLOCKED",
+    "duplicate": "BLOCKED",
+    "incomplete": "BLOCKED",
+    "inspect": "INSPECTED_PRIVATE",
+    "inspect-late": "BLOCKED",
+    "inspect-new": "BLOCKED",
+    "inspect-offline": "BLOCKED",
+    "inspect-old": "BLOCKED",
+    "inspect-partition": "BLOCKED",
+    "inspect-post-ack": "BLOCKED",
+    "inspect-pre-ack": "BLOCKED",
+    "inspect-restart": {
+      "current": false,
+      "indexed": 1,
+      "revoked": 1
+    },
+    "inspect-status": {
+      "current": true,
+      "indexed": 1,
+      "revoked": 1
+    },
+    "inspect-stop": "STOPPED",
+    "inspect-timeout": "BLOCKED",
+    "lost-proof": "BLOCKED",
+    "record": "INDEXED_PRIVATE",
+    "record-late": "BLOCKED",
+    "record-new": "BLOCKED",
+    "record-offline": "BLOCKED",
+    "record-old": "BLOCKED",
+    "record-partition": "BLOCKED",
+    "record-post-ack": "BLOCKED",
+    "record-pre-ack": "BLOCKED",
+    "record-restart": {
+      "current": false,
+      "indexed": 0,
+      "revoked": 1
+    },
+    "record-status": {
+      "current": true,
+      "indexed": 0,
+      "revoked": 1
+    },
+    "record-stop": "STOPPED",
+    "record-timeout": "BLOCKED",
+    "retry-stale": "BLOCKED"
+  },
+  "delivery": "BLOCKED",
+  "scope": "R07-IFC/FX01/B private diagnostic"
+}

@@ -1,0 +1,755 @@
+{
+  "delivery": "BLOCKED",
+  "designs": {
+    "FX01": {
+      "appearance": {},
+      "camera": {},
+      "family": "FX01",
+      "inventory": {
+        "groups": {
+          "unit0": {
+            "mirrorX": false,
+            "parent": "L00",
+            "symbol": "Bench"
+          },
+          "unit1": {
+            "mirrorX": true,
+            "parent": "L00",
+            "symbol": "Bench"
+          }
+        },
+        "levels": {
+          "L00": "origin",
+          "L01": "Z"
+        },
+        "solids": {
+          "deck": {
+            "mirrorX": false,
+            "parent": "L00",
+            "symbol": "solid"
+          },
+          "east": {
+            "mirrorX": false,
+            "parent": "L00",
+            "symbol": "solid"
+          },
+          "left": {
+            "mirrorX": false,
+            "parent": "L00",
+            "symbol": "solid"
+          },
+          "lid": {
+            "mirrorX": false,
+            "parent": "L01",
+            "symbol": "solid"
+          },
+          "lintel": {
+            "mirrorX": false,
+            "parent": "L00",
+            "symbol": "solid"
+          },
+          "rear": {
+            "mirrorX": false,
+            "parent": "L00",
+            "symbol": "solid"
+          },
+          "right": {
+            "mirrorX": false,
+            "parent": "L00",
+            "symbol": "solid"
+          },
+          "unit0.arm": {
+            "mirrorX": false,
+            "parent": "unit0",
+            "symbol": "Arm"
+          },
+          "unit0.seat": {
+            "mirrorX": false,
+            "parent": "unit0",
+            "symbol": "Seat"
+          },
+          "unit1.arm": {
+            "mirrorX": false,
+            "parent": "unit1",
+            "symbol": "Arm"
+          },
+          "unit1.seat": {
+            "mirrorX": false,
+            "parent": "unit1",
+            "symbol": "Seat"
+          },
+          "west": {
+            "mirrorX": false,
+            "parent": "L00",
+            "symbol": "solid"
+          }
+        },
+        "void": [
+          "void_low",
+          "void_high"
+        ]
+      },
+      "points": {
+        "X": [
+          6000,
+          0,
+          0
+        ],
+        "Y": [
+          0,
+          4100,
+          0
+        ],
+        "Z": [
+          0,
+          0,
+          3200
+        ],
+        "deck.max": [
+          6000,
+          4100,
+          0
+        ],
+        "deck.min": [
+          0,
+          0,
+          -200
+        ],
+        "east.max": [
+          6000,
+          3900,
+          3200
+        ],
+        "east.min": [
+          5800,
+          200,
+          0
+        ],
+        "left.max": [
+          950,
+          200,
+          3200
+        ],
+        "left.min": [
+          0,
+          0,
+          0
+        ],
+        "lid.max": [
+          6000,
+          4100,
+          3400
+        ],
+        "lid.min": [
+          0,
+          0,
+          3200
+        ],
+        "lintel.max": [
+          2000,
+          200,
+          3200
+        ],
+        "lintel.min": [
+          950,
+          0,
+          2200
+        ],
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "rear.max": [
+          6000,
+          4100,
+          3200
+        ],
+        "rear.min": [
+          0,
+          3900,
+          0
+        ],
+        "right.max": [
+          6000,
+          200,
+          3200
+        ],
+        "right.min": [
+          2000,
+          0,
+          0
+        ],
+        "unit0.arm.max": [
+          1300,
+          3000,
+          700
+        ],
+        "unit0.arm.min": [
+          1200,
+          2500,
+          450
+        ],
+        "unit0.seat.max": [
+          2100,
+          3000,
+          450
+        ],
+        "unit0.seat.min": [
+          1200,
+          2500,
+          0
+        ],
+        "unit1.arm.max": [
+          4500,
+          3000,
+          700
+        ],
+        "unit1.arm.min": [
+          4400,
+          2500,
+          450
+        ],
+        "unit1.seat.max": [
+          4500,
+          3000,
+          450
+        ],
+        "unit1.seat.min": [
+          3600,
+          2500,
+          0
+        ],
+        "void_high": [
+          2000,
+          200,
+          2200
+        ],
+        "void_low": [
+          950,
+          0,
+          0
+        ],
+        "west.max": [
+          200,
+          3900,
+          3200
+        ],
+        "west.min": [
+          0,
+          200,
+          0
+        ]
+      }
+    },
+    "FX02": {
+      "appearance": {
+        "assets": {
+          "chart": {
+            "bytes": 246,
+            "sha256": "5022a1b21f33b277b73a9f8b0ddc57c31222f4d3182db34317771ee41db66d21",
+            "space": "sRGB",
+            "transport": "embedded"
+          },
+          "roughness": {
+            "bytes": 246,
+            "sha256": "04d7dc65f395a6f85c037f09336eecb261dd97f98a932e52899ec65371596ab4",
+            "space": "linear",
+            "transport": "linked"
+          }
+        },
+        "chartFace": {
+          "channel": "baseColor",
+          "corners": [
+            "left-bottom",
+            "right-bottom",
+            "right-top",
+            "left-top"
+          ],
+          "face": "rear.-Y",
+          "texture": "chart",
+          "uv": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              0,
+              1
+            ]
+          ]
+        },
+        "light": {
+          "kelvin": 3500,
+          "lumens": 800,
+          "position": "lamp",
+          "type": "point"
+        },
+        "slots": {
+          "deck": "oak",
+          "east": "plaster",
+          "left": "plaster",
+          "lid": "plaster",
+          "lintel": "plaster",
+          "rear": "plaster",
+          "right": "plaster",
+          "unit0.arm": "metal",
+          "unit0.seat": "oak",
+          "unit1.arm": "metal",
+          "unit1.seat": "oak",
+          "west": "plaster"
+        },
+        "swatches": {
+          "metal": {
+            "metallic": 1,
+            "rgb8": [
+              162,
+              109,
+              90
+            ],
+            "roughness": 0.24
+          },
+          "oak": {
+            "metallic": 0,
+            "rgb8": [
+              153,
+              104,
+              60
+            ],
+            "roughnessMap": "roughness"
+          },
+          "plaster": {
+            "metallic": 0,
+            "rgb8": [
+              222,
+              215,
+              210
+            ],
+            "roughness": 0.8
+          }
+        }
+      },
+      "camera": {
+        "Primary": {
+          "active": true,
+          "eye": "eye",
+          "far_mm": 10000,
+          "lens_mm": 14,
+          "near_mm": 100,
+          "projection": "perspective",
+          "sensor_mm": [
+            36,
+            24
+          ],
+          "shift": [
+            0,
+            0
+          ],
+          "target": "target",
+          "upLandmark": "Z"
+        }
+      },
+      "family": "FX02",
+      "inventory": {
+        "groups": {
+          "unit0": {
+            "mirrorX": false,
+            "parent": "L00",
+            "symbol": "Bench"
+          },
+          "unit1": {
+            "mirrorX": true,
+            "parent": "L00",
+            "symbol": "Bench"
+          }
+        },
+        "levels": {
+          "L00": "origin",
+          "L01": "Z"
+        },
+        "solids": {
+          "deck": {
+            "mirrorX": false,
+            "parent": "L00",
+            "symbol": "solid"
+          },
+          "east": {
+            "mirrorX": false,
+            "parent": "L00",
+            "symbol": "solid"
+          },
+          "left": {
+            "mirrorX": false,
+            "parent": "L00",
+            "symbol": "solid"
+          },
+          "lid": {
+            "mirrorX": false,
+            "parent": "L01",
+            "symbol": "solid"
+          },
+          "lintel": {
+            "mirrorX": false,
+            "parent": "L00",
+            "symbol": "solid"
+          },
+          "rear": {
+            "mirrorX": false,
+            "parent": "L00",
+            "symbol": "solid"
+          },
+          "right": {
+            "mirrorX": false,
+            "parent": "L00",
+            "symbol": "solid"
+          },
+          "unit0.arm": {
+            "mirrorX": false,
+            "parent": "unit0",
+            "symbol": "Arm"
+          },
+          "unit0.seat": {
+            "mirrorX": false,
+            "parent": "unit0",
+            "symbol": "Seat"
+          },
+          "unit1.arm": {
+            "mirrorX": false,
+            "parent": "unit1",
+            "symbol": "Arm"
+          },
+          "unit1.seat": {
+            "mirrorX": false,
+            "parent": "unit1",
+            "symbol": "Seat"
+          },
+          "west": {
+            "mirrorX": false,
+            "parent": "L00",
+            "symbol": "solid"
+          }
+        },
+        "void": [
+          "void_low",
+          "void_high"
+        ]
+      },
+      "points": {
+        "X": [
+          6000,
+          0,
+          0
+        ],
+        "Y": [
+          0,
+          4100,
+          0
+        ],
+        "Z": [
+          0,
+          0,
+          3200
+        ],
+        "deck.max": [
+          6000,
+          4100,
+          0
+        ],
+        "deck.min": [
+          0,
+          0,
+          -200
+        ],
+        "east.max": [
+          6000,
+          3900,
+          3200
+        ],
+        "east.min": [
+          5800,
+          200,
+          0
+        ],
+        "eye": [
+          3000,
+          650,
+          1500
+        ],
+        "lamp": [
+          3000,
+          2200,
+          2800
+        ],
+        "left.max": [
+          950,
+          200,
+          3200
+        ],
+        "left.min": [
+          0,
+          0,
+          0
+        ],
+        "lid.max": [
+          6000,
+          4100,
+          3400
+        ],
+        "lid.min": [
+          0,
+          0,
+          3200
+        ],
+        "lintel.max": [
+          2000,
+          200,
+          3200
+        ],
+        "lintel.min": [
+          950,
+          0,
+          2200
+        ],
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "rear.max": [
+          6000,
+          4100,
+          3200
+        ],
+        "rear.min": [
+          0,
+          3900,
+          0
+        ],
+        "right.max": [
+          6000,
+          200,
+          3200
+        ],
+        "right.min": [
+          2000,
+          0,
+          0
+        ],
+        "target": [
+          3000,
+          3100,
+          1500
+        ],
+        "unit0.arm.max": [
+          1300,
+          3000,
+          700
+        ],
+        "unit0.arm.min": [
+          1200,
+          2500,
+          450
+        ],
+        "unit0.seat.max": [
+          2100,
+          3000,
+          450
+        ],
+        "unit0.seat.min": [
+          1200,
+          2500,
+          0
+        ],
+        "unit1.arm.max": [
+          4500,
+          3000,
+          700
+        ],
+        "unit1.arm.min": [
+          4400,
+          2500,
+          450
+        ],
+        "unit1.seat.max": [
+          4500,
+          3000,
+          450
+        ],
+        "unit1.seat.min": [
+          3600,
+          2500,
+          0
+        ],
+        "void_high": [
+          2000,
+          200,
+          2200
+        ],
+        "void_low": [
+          950,
+          0,
+          0
+        ],
+        "west.max": [
+          200,
+          3900,
+          3200
+        ],
+        "west.min": [
+          0,
+          200,
+          0
+        ]
+      }
+    }
+  },
+  "diagnostics": {
+    "asset": {
+      "appearance": "CHANGED",
+      "camera": "EXACT_CONTROL",
+      "geometry": "EXACT_CONTROL"
+    },
+    "axis": {
+      "appearance": "CHANGED",
+      "camera": "CHANGED",
+      "geometry": "CHANGED"
+    },
+    "binding": {
+      "appearance": "CHANGED",
+      "camera": "EXACT_CONTROL",
+      "geometry": "EXACT_CONTROL"
+    },
+    "eye": {
+      "appearance": "EXACT_CONTROL",
+      "camera": "CHANGED",
+      "geometry": "EXACT_CONTROL"
+    },
+    "lens": {
+      "appearance": "EXACT_CONTROL",
+      "camera": "CHANGED",
+      "geometry": "EXACT_CONTROL"
+    },
+    "mirror": {
+      "appearance": "EXACT_CONTROL",
+      "camera": "EXACT_CONTROL",
+      "geometry": "CHANGED"
+    },
+    "missing_look": {
+      "appearance": "BLOCKED",
+      "camera": "EXACT_CONTROL",
+      "geometry": "EXACT_CONTROL"
+    },
+    "missing_mesh": {
+      "appearance": "EXACT_CONTROL",
+      "camera": "EXACT_CONTROL",
+      "geometry": "BLOCKED"
+    },
+    "missing_view": {
+      "appearance": "EXACT_CONTROL",
+      "camera": "BLOCKED",
+      "geometry": "EXACT_CONTROL"
+    },
+    "opening": {
+      "appearance": "EXACT_CONTROL",
+      "camera": "EXACT_CONTROL",
+      "geometry": "CHANGED"
+    },
+    "parent": {
+      "appearance": "EXACT_CONTROL",
+      "camera": "EXACT_CONTROL",
+      "geometry": "CHANGED"
+    },
+    "scale": {
+      "appearance": "CHANGED",
+      "camera": "CHANGED",
+      "geometry": "CHANGED"
+    },
+    "unknown_basis": {
+      "appearance": "BLOCKED",
+      "camera": "BLOCKED",
+      "geometry": "BLOCKED"
+    },
+    "uv": {
+      "appearance": "CHANGED",
+      "camera": "EXACT_CONTROL",
+      "geometry": "EXACT_CONTROL"
+    }
+  },
+  "requests": {
+    "FX01-R01-FBX": "NOT_RUN",
+    "FX01-R01-IFC": "NOT_RUN",
+    "FX02-R01-FBX": "NOT_RUN",
+    "FX02-R01-IFC": "NOT_RUN"
+  },
+  "scope": "authoring specification only",
+  "synthetic": {
+    "FX01-ft-RH_Y_UP": {
+      "appearance": "EXACT_CONTROL",
+      "camera": "EXACT_CONTROL",
+      "geometry": "EXACT_CONTROL"
+    },
+    "FX01-ft-RH_Z_UP": {
+      "appearance": "EXACT_CONTROL",
+      "camera": "EXACT_CONTROL",
+      "geometry": "EXACT_CONTROL"
+    },
+    "FX01-m-RH_Y_UP": {
+      "appearance": "EXACT_CONTROL",
+      "camera": "EXACT_CONTROL",
+      "geometry": "EXACT_CONTROL"
+    },
+    "FX01-m-RH_Z_UP": {
+      "appearance": "EXACT_CONTROL",
+      "camera": "EXACT_CONTROL",
+      "geometry": "EXACT_CONTROL"
+    },
+    "FX01-mm-RH_Y_UP": {
+      "appearance": "EXACT_CONTROL",
+      "camera": "EXACT_CONTROL",
+      "geometry": "EXACT_CONTROL"
+    },
+    "FX01-mm-RH_Z_UP": {
+      "appearance": "EXACT_CONTROL",
+      "camera": "EXACT_CONTROL",
+      "geometry": "EXACT_CONTROL"
+    },
+    "FX02-ft-RH_Y_UP": {
+      "appearance": "EXACT_CONTROL",
+      "camera": "EXACT_CONTROL",
+      "geometry": "EXACT_CONTROL"
+    },
+    "FX02-ft-RH_Z_UP": {
+      "appearance": "EXACT_CONTROL",
+      "camera": "EXACT_CONTROL",
+      "geometry": "EXACT_CONTROL"
+    },
+    "FX02-m-RH_Y_UP": {
+      "appearance": "EXACT_CONTROL",
+      "camera": "EXACT_CONTROL",
+      "geometry": "EXACT_CONTROL"
+    },
+    "FX02-m-RH_Z_UP": {
+      "appearance": "EXACT_CONTROL",
+      "camera": "EXACT_CONTROL",
+      "geometry": "EXACT_CONTROL"
+    },
+    "FX02-mm-RH_Y_UP": {
+      "appearance": "EXACT_CONTROL",
+      "camera": "EXACT_CONTROL",
+      "geometry": "EXACT_CONTROL"
+    },
+    "FX02-mm-RH_Z_UP": {
+      "appearance": "EXACT_CONTROL",
+      "camera": "EXACT_CONTROL",
+      "geometry": "EXACT_CONTROL"
+    }
+  }
+}
