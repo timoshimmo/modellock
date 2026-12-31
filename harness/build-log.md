@@ -170,3 +170,7 @@ Clean archive passed 323 tests including 22 new R12 methods. Native replay, EXR 
 From 95e4e86, rendered FX04A in 24 native 128-sample Mitsuba tiles, checked three further regions per engine, archived 30 worker records and replayed R12 lineage. [Engineering review](code_review/remediation-r13.md) and [Prompt 10](../docs/stage-0/remediation-r13.md) retain HOLD. No licensed intake, GPU spend or human approval.
 
 Clean archives passed 345 tests (323 inherited and 22 new). The two readiness timeouts documented in the review cleared on rerun without limit changes. R13 worker replay reproduced the EXR, PNGs, region pixels, measurements and readback archive exactly. Historical replay matched four renders with zero changed channels, both bridge files, 38 geometry reports and two manifests. Phone and laptop browser checks, source and evidence hashes, local links, Ruff and staged whitespace passed. Prompt 10 retains five bounded passes, nine failures and no conditional passes.
+
+## 31 December 2026 · Stage 1 prompt transition
+
+Moved the active plan to [Prompt 11](../docs/stage-1/README.md) by user direction. Retained R13 evidence and its nine open criteria. Identified R7-FX02-relative-1 as a candidate negative control. No product test or release decision was made.
