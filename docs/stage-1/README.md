@@ -2,7 +2,9 @@
 
 [Prompt 11](../../prompts/11-stage-1-flagship-technical-prototype.md) runs as a **single-user synthetic test**. The [architecture approval](../architecture/adr/ADR-015.md) covers this local prototype. The [R13 engineering hold](../stage-0/remediation-r13.md) remains recorded with nine failed criteria. The generated fixture, tint and CPU settings are engineering test controls. The approval event in the evidence was performed by browser automation. Separate human acceptance of these controls, production use and Stage 1 exit are pending.
 
-![Sage Accent test render](../../harness/stage1/evidence/still.png)
+**Current workflow** · [Prompt 12 conversation, approval lifecycle and test results](conversation.md)
+
+![Sage Accent test render](../../harness/stage1/ai/evidence/still.png)
 
 ## Try it locally
 
@@ -12,22 +14,22 @@ The tested Linux setup has Python 3.11+, libseccomp.so.2 and Debian Blender 4.3.
 python -B -m prototype.server
 ```
 
-Open the one-use address printed in the terminal on that computer. Keep the link private. Only loopback is served. The local session stands in for an account. Restarting opens the current project in ~/.modellock-demo. Use `--directory` with a new private path for a separate workspace. New project retains prior history locally. There is no gallery or remote storage.
+Open the one-use address printed in the terminal on that computer. Keep the link private. Only loopback is served. The local session stands in for an account. Restarting opens the current project in ~/.modellock-dialogue. Use `--directory` with a new private path for a separate workspace. Prompt 11 stores remain separate in ~/.modellock-demo. Use checkout 0bd8687 to inspect them. New project retains prior history locally. There is no gallery or remote storage.
 
 1. Choose **Load sample room** or select the exact [Atrium 01 FBX](../../prototype/importer/room.fbx). No other model is eligible. Never select customer files.
 2. Inspect the audit, orbit or pick an object, and select Interior. Mesh inspection uses simplified shading. Moving the inspection view leaves the rendering camera unchanged.
-3. Enter sage, clay or blue, optionally prefixed by “make Accent”. Inspect the proposed colour, target and baseline. Reject or approve explicitly. The scene-grounded matcher is a deterministic stand-in for the AI planner. It cannot run arbitrary instructions.
+3. Ask about the scene or request “Make Accent sage”. A colour alone prompts for the target. Inspect the proposed colour, target and baseline. Reject or approve explicitly. The local planner uses a bounded English grammar and an optional learned help classifier. It cannot run arbitrary instructions.
 4. Render and inspect the three checks and lineage. Revert to restore the baseline and withdraw the current still. A fresh render requires another approval. Use Ctrl+C to stop.
 
 ## Implementation and evidence
 
 | Prompt steps and source references | Implementation | Executable evidence |
 |---|---|---|
-| 1–4 · ING-FR-001, ING-FR-002, ING-FR-003, ING-FR-005 | [Loopback session](../../prototype/server.py), [limited launchers](../../prototype/jobs.py), [real FBX adapter](../../prototype/importer/README.md) | [Importer tests](../../prototype/importer/test_room.py), [denied R7 fixture](../../harness/stage1/evidence/blocked.png) |
-| 5–9 · ING-FR-006, SCN-FR-001, GEO-FR-001, GEO-FR-002 | [Project store](../../prototype/project.py), immutable room/1 candidate, world metres Z-up, protected identities, hierarchy, faces, positions and camera | [Baseline](../../harness/stage1/evidence/baseline.json), [manifest](../../harness/stage1/evidence/manifest.json), [audit](../../harness/stage1/evidence/audit.png) |
-| 10–11 · SCN-FR-003, SCN-FR-005, SCN-FR-007 | [Provisional responsive viewer](../../prototype/web/index.html) with depth-buffer picking and explicit camera selection | [Browser scenario](../../harness/stage1/browser.py), [phone](../../harness/stage1/evidence/phone.png) |
-| 12–15 · AI-FR-004, AI-FR-005, AI-FR-006, AI-FR-013, GEO-FR-007 | [Grounding, policy and executor](../../prototype/project.py) validate a single versioned colour change. Stale and duplicate submissions are refused. | [Policy tests](../../prototype/tests/test_project.py), [event history](../../harness/stage1/evidence/history.json) |
-| 16–18 · RND-FR-001, RND-FR-008, GEO-FR-004, GEO-FR-008, VER-FR-008 | [Cycles and verification](../../prototype/render/README.md), [mutation tests](../../prototype/render/test_render.py) | [Evaluated capture](../../harness/stage1/evidence/capture.json), [report](../../harness/stage1/evidence/report.json), [laptop](../../harness/stage1/evidence/laptop.png), [phone](../../harness/stage1/evidence/phone-render.png) |
+| 1–4 · ING-FR-001, ING-FR-002, ING-FR-003, ING-FR-005 | [Loopback session](../../prototype/server.py), [limited launchers](../../prototype/jobs.py), [real FBX adapter](../../prototype/importer/README.md) | [Importer tests](../../prototype/importer/test_room.py), [denied R7 fixture](../../harness/stage1/ai/evidence/blocked.png) |
+| 5–9 · ING-FR-006, SCN-FR-001, GEO-FR-001, GEO-FR-002 | [Project store](../../prototype/project.py), immutable room/1 candidate, world metres Z-up, protected identities, hierarchy, faces, positions and camera | [Baseline](../../harness/stage1/ai/evidence/baseline.json), [manifest](../../harness/stage1/ai/evidence/manifest.json), [audit](../../harness/stage1/ai/evidence/audit.png) |
+| 10–11 · SCN-FR-003, SCN-FR-005, SCN-FR-007 | [Provisional responsive viewer](../../prototype/web/index.html) with depth-buffer picking and explicit camera selection | [Browser scenario](../../harness/stage1/browser.py), [phone](../../harness/stage1/ai/evidence/phone.png) |
+| 12–15 · AI-FR-004, AI-FR-005, AI-FR-006, AI-FR-013, GEO-FR-007 | [Grounding, policy and executor](../../prototype/project.py) validate a single versioned colour change. Stale and duplicate submissions are refused. | [Policy tests](../../prototype/tests/test_project.py), [event history](../../harness/stage1/ai/evidence/history.json) |
+| 16–18 · RND-FR-001, RND-FR-008, GEO-FR-004, GEO-FR-008, VER-FR-008 | [Cycles and verification](../../prototype/render/README.md), [mutation tests](../../prototype/render/test_render.py) | [Evaluated capture](../../harness/stage1/ai/evidence/capture.json), [report](../../harness/stage1/ai/evidence/report.json), [laptop](../../harness/stage1/ai/evidence/laptop.png), [phone](../../harness/stage1/ai/evidence/phone-render.png) |
 
 These are partial implementation links to the [source index](../requirements/requirements-traceability.csv). No PRD test is promoted to accepted. The [replay](../../harness/stage1/replay.py) checks each referenced requirement and QA ID pair, reconstructs the event history and verifies the stored image against the capture.
 
@@ -37,4 +39,4 @@ The imported room has 79 mesh objects, 68 parent links, 2,948 triangles and one 
 
 The sage test changed only Accent. Geometry, camera and appearance matched their expected evaluated inputs for this still. The report binds the source, baseline, operation, profile, scripts, capture and PNG hashes. The verifier checks the trusted worker's dependency graph and image structure. It cannot attest to ray-tracer internals. All processes share one filesystem and trust domain. Preview lighting is uncalibrated and the profile has no Final approval.
 
-Run `bash harness/stage1/check.sh` from the root with the above dependencies plus Python Playwright, Pillow and /usr/bin/chromium. The tests use temporary stores, including a restart and rollback. Render metadata contains timing information, so the fresh comparison uses decoded RGB and separately checks each file against its own local report. See the [engineering review](../../harness/code_review/prompt-11.md). Next scope is [Prompt 12](../../prompts/12-stage-1-ai-plan-and-approval-workflow.md) for stronger grounded planning and approval tests. External isolation, licensed validation, provider terms and the G0–G3 evidence remain open.
+Run `bash harness/stage1/check.sh` from the root with the above dependencies plus Python Playwright, Pillow and /usr/bin/chromium. The tests use temporary stores, including a restart and rollback. Render metadata contains timing information, so the fresh comparison uses decoded RGB and separately checks each file against its own local report. See the [engineering review](../../harness/code_review/prompt-11.md). Next scope is [Prompt 13](../../prompts/13-stage-1-render-verify-end-to-end.md). The [Prompt 12 review](../../harness/code_review/prompt-12.md) records approval and recovery checks. External isolation, licensed validation, provider terms and G0–G3 evidence remain open.

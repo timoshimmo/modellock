@@ -89,7 +89,36 @@ main { padding-bottom:48px }
 .stack { display:grid; min-width:0; gap:14px }
 #workflow section { padding-top:18px; border-top:1px solid var(--line) }
 #workflow section h3 { margin:0 0 2px }
+#workflow { grid-template-columns:minmax(0,1fr); overflow-wrap:anywhere }
+#workflow .stack { gap:12px }
+#thread h3 { font-size:20px }
+#thread,#decision,#planner { scroll-margin-top:14px }
+#conversation { margin:0; padding:0 5px 0 0; list-style:none; max-height:260px; overflow-y:auto; scrollbar-width:thin }
+#conversation:empty { display:none }
+#conversation li+li { margin-top:16px }
+#conversation .query { margin:0 0 8px 18px; padding:9px 12px; border-radius:8px 8px 0 8px; color:var(--ink); background:var(--soft); white-space:pre-wrap }
+#conversation small { display:block; font-weight:bold; color:var(--blue); margin-bottom:3px }
+#conversation [data-kind=refuse] small,#expiry.expired { color:var(--error) }
+#conversation p { color:var(--ink); white-space:pre-wrap }
+#questions { display:grid; gap:6px }
+#questions button { text-align:left; font-size:13px; padding:8px 12px; font-weight:normal }
+#questions button::after { content:"→"; float:right }
 #prompt { width:100%; font-size:16px }
+#request label { font-weight:600 }
+#thread .small { color:var(--sub) }
+#binding,#change { background:var(--bg); border-radius:6px; padding:12px }
+#change { display:grid; grid-template-columns:1fr auto 1fr; gap:10px; align-items:center }
+#change .color { width:100%; height:24px; margin:0 0 4px; display:block; border-radius:3px }
+#change code { display:block }
+#planDetails { margin:0; padding:0; font-size:13px }
+#planDetails summary { color:var(--blue); padding:12px 0 }
+#binding { gap:8px; grid-template-columns:auto minmax(0,1fr); font-size:12px }
+#planId { display:block; margin-top:8px }
+#planWarnings { margin:0; padding-left:16px; color:var(--sub) }
+#expiry { color:var(--sub); font-size:13px }
+#approve:disabled { cursor:not-allowed }
+#verification { color:var(--ok); font-size:13px; border-left:3px solid currentColor; padding-left:10px }
+#verification.failed { color:var(--error) }
 .color { display:inline-block; width:18px; height:18px; margin-right:6px; vertical-align:middle; border:1px solid var(--line); border-radius:50% }
 .swatches { gap:6px }
 .swatches button { flex:1; font-size:13px; padding:6px; white-space:nowrap }
@@ -221,27 +250,49 @@ footer { margin-top:20px; color:var(--sub) }
         <button class="primary" id="select">Use Interior camera</button>
         <small>Orbiting the model changes only your inspection view. The source camera stays locked.</small>
       </section>
+      <!-- CHAT-001 · AI-FR-001–003, AI-FR-007, AI-FR-011–012 / corresponding AI-QA cases -->
+      <p id="verification" hidden role="status"></p>
+      <section class="stack" id="thread" hidden aria-labelledby="threadTitle">
+        <h3 id="threadTitle">Scene conversation</h3>
+        <p class="small" id="boundScene"></p>
+        <ol id="conversation" aria-label="Project conversation" aria-live="polite" tabindex="0"></ol>
+      </section>
       <section class="stack" id="planner" hidden>
-        <h3>Recolour Accent</h3>
-        <p>The local rule-based planner can propose one wall finish. Geometry and camera stay locked.</p>
+        <p id="guide">Ask about the imported room or propose a colour for Accent. This local assistant uses rules. Geometry and camera stay locked.</p>
+        <div id="questions" aria-label="Suggested questions">
+          <button>How many objects?</button>
+          <button>What colour is Accent?</button>
+        </div>
         <div class="row swatches" aria-label="Available colours">
           <button data-color="sage"><span class="color" style="background:#668676"></span>Sage</button>
           <button data-color="clay"><span class="color" style="background:#ba684c"></span>Clay</button>
           <button data-color="blue"><span class="color" style="background:#436486"></span>Blue</button>
         </div>
         <form class="stack" id="request">
-          <label for="prompt">Appearance request</label>
-          <input id="prompt" value="sage" maxlength="80" required autocomplete="off">
-          <button class="primary" id="propose">Review proposal</button>
+          <label for="prompt">Message</label>
+          <input id="prompt" placeholder="Make Accent sage" maxlength="256" required autocomplete="off" aria-describedby="privacy">
+          <small id="privacy">Messages stay in this local project. Use test data only.</small>
+          <button class="primary" id="propose">Send message</button>
+          <button type="button" id="cancelEdit" hidden>Keep current proposal</button>
         </form>
       </section>
-      <section id="decision" class="stack" hidden>
-        <h3>Approve the change?</h3>
+      <!-- CHAT-002 · AI-FR-004–006, AI-FR-008, AI-FR-010, AI-FR-013 / corresponding AI-QA cases -->
+      <section id="decision" class="stack" hidden aria-labelledby="reviewHeading">
+        <h3 id="reviewHeading" tabindex="-1">Review the change</h3>
         <p id="summary"></p>
-        <div class="row" id="change"></div>
-        <code id="planId"></code>
-        <button class="primary" id="approve">Approve &amp; apply</button>
-        <button id="reject">Reject proposal</button>
+        <div id="change"></div>
+        <small id="scope"></small>
+        <ul id="planWarnings" class="small"></ul>
+        <details id="planDetails">
+          <summary>Target evidence &amp; approval scope</summary>
+          <dl id="binding"></dl>
+          <code id="planId"></code>
+          <pre id="planData"></pre>
+          <button id="inspectTarget">Inspect Accent in 3D</button>
+        </details>
+        <p id="expiry" role="status"></p>
+        <button class="primary" id="approve" aria-describedby="expiry">Approve &amp; apply</button>
+        <div class="row split"><button id="revise">Revise</button><button id="reject">Reject proposal</button></div>
       </section>
       <section id="output" class="stack" hidden>
         <h3 id="outputTitle">Preview still</h3>
@@ -476,27 +527,104 @@ function hierarchy(){
   $("objectCount").textContent="Hierarchy · "+objects.length;
   inspect();
 }
+// Local-only text, including prompts and model facts, is always rendered as data.
+function node(tag,text){
+  const element=document.createElement(tag);
+  element.textContent=text;
+  return element;
+}
+function transcript(){
+  const turns=state.turns||[];
+  $("thread").hidden=!state.camera;
+  $("boundScene").textContent=state.camera?
+    "Local rules · "+state.camera+" · Baseline "+state.baseline.slice(0,10):"";
+  const list=$("conversation");
+  list.replaceChildren();
+  const headings={answer:"Scene answer",clarify:"Clarification needed",refuse:"Request declined",propose:"Proposal"};
+  for(const turn of turns){
+    const entry=document.createElement("li"), response=turn.response;
+    entry.dataset.kind=response.kind;
+    const message=node("p",turn.prompt);
+    message.className="query";
+    message.setAttribute("aria-label","You");
+    const heading=node("small",headings[response.kind]+" · "+new Date(turn.at*1000).toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"}));
+    entry.append(message,heading,node("p",response.text));
+    list.append(entry);
+  }
+  list.scrollTop=list.scrollHeight;
+}
+let serverExpired=false;
+function updateExpiry(){
+  const plan=state?.proposal;
+  if(!plan) return;
+  const expired=serverExpired||Date.now()>=plan.expires*1000;
+  const text=expired?"Expired. Revise and resend to request a new approval.":
+    "Approve once before "+new Date(plan.expires*1000).toLocaleTimeString()+" local time.";
+  if($("expiry").textContent!==text) $("expiry").textContent=text;
+  $("expiry").classList.toggle("expired",expired);
+  $("approve").disabled=expired||busy;
+}
+setInterval(updateExpiry,1000);
 function proposal(){
   const plan=state.proposal;
-  const before=state.scene.objects.find(o=>o.id===plan.target).color;
-  $("summary").textContent=plan.operation+" · Only "+plan.target+" changes. Uses "+plan.camera+", version "+plan.version+".";
+  $("summary").textContent=plan.impact;
   $("change").replaceChildren();
-  for(const color of [before,plan.color]){
+  for(const [stage,color] of [["Current",plan.before],["Proposed",plan.color]]){
+    const tile=document.createElement("div");
     const dot=document.createElement("span");
     dot.className="color";
     dot.style.backgroundColor=color;
-    if(color!==before) $("change").append(" → ");
-    $("change").append(dot,color);
+    if(stage==="Proposed") $("change").append("→");
+    tile.append(dot,node("small",stage),node("code",color));
+    $("change").append(tile);
   }
-  $("planId").textContent="Proposal "+plan.id+" · Baseline "+plan.baseline.slice(0,12);
+  $("scope").textContent=plan.actor+" · "+plan.camera+" · Based on version "+plan.version+". "+plan.confidence;
+  $("planWarnings").replaceChildren(...plan.warnings.map(t=>node("li",t)));
+  $("planDetails").open=false;
+  listing("binding",[["Target",plan.target+" · "+plan.property],["Authority",plan.permission],
+    ["Operation",plan.operation],["Baseline",plan.baseline],["Project",plan.project],
+    ["Source",plan.source],["Manifest",plan.manifest]]);
+  $("planId").textContent="Plan SHA-256 · "+plan.id;
+  $("planData").textContent=JSON.stringify({evidence:plan.evidence,dependencies:plan.dependencies,
+    assumptions:plan.assumptions,versions:plan.versions},null,2);
+  $("inspectTarget").textContent="Inspect "+plan.target+" in 3D";
+  updateExpiry();
+}
+function compose(edit){
+  $("planner").hidden=!edit&&!(state.phase==="READY"&&state.camera);
+  $("decision").hidden=edit||state.phase!=="PROPOSED";
+  $("cancelEdit").hidden=!edit;
+  $("questions").hidden=edit||!!state.turns?.length;
+  $("guide").textContent=edit?"Sending a message withdraws this proposal. Review any replacement before applying it.":
+    "Ask about the room or propose a colour for Accent. Geometry and camera stay locked.";
+  $("propose").textContent=edit?"Send revision":"Send message";
+  $("prompt").value=edit?state.turns.at(-1).prompt:"";
+  syncSwatches();
+}
+function verification(){
+  const checks=state.verification;
+  const rejected=state.receipt?.action==="reject" && state.receipt.version+1===state.version;
+  $("verification").hidden=!checks&&!rejected;
+  if(rejected){
+    $("verification").classList.remove("failed");
+    $("verification").textContent="Proposal rejected. No appearance change was applied.";
+    return;
+  }
+  if(!checks) return;
+  const matched=["geometry","camera","appearance"].every(key=>checks[key]===true);
+  $("verification").classList.toggle("failed",!matched);
+  $("verification").textContent=matched?
+    (state.override?"Override applied. ":"Baseline restored. ")+"Geometry, camera and appearance matched the expected scene.":
+    "Scene checks incomplete. Refresh the project before continuing.";
 }
 function display(next){
   if(state?.project!==next.project){
     home();
     $("objects").replaceChildren();
-    $("prompt").value="sage";
+
     $("audit").open=$("evidence").open=false;
   }
+  if(state?.proposal?.id!==next.proposal?.id) serverExpired=false;
   state=next;
   const {scene,camera,phase,report,version}=state;
   $("projectName").textContent=phase==="BLOCKED"?"R7-FX02-relative-1":"Atrium 01";
@@ -511,8 +639,9 @@ function display(next){
   $("upload").hidden=phase!=="EMPTY";
   $("blocked").hidden=phase!=="BLOCKED";
   $("cameraChoice").hidden=phase!=="READY"||!!camera;
-  $("planner").hidden=!planning;
-  $("decision").hidden=phase!=="PROPOSED";
+  compose(false);
+  transcript();
+  verification();
   $("output").hidden=phase!=="APPLIED"&&phase!=="RENDERED";
   $("render").hidden=phase!=="APPLIED";
   $("camera").hidden=!camera;
@@ -573,7 +702,9 @@ async function act(action,fields={},file){
   busy=true;
   $("failure").textContent="";
   $("busy").textContent=action==="render"?"Rendering and checking the still…":
-    action==="upload"?"Checking and importing the sample…":"Opening project state…";
+    action==="upload"?"Checking and importing the sample…":
+    action==="propose"?"Checking your request against the scene…":
+    action==="approve"||action==="rollback"?"Checking the scene version…":"Opening project state…";
   const controls=document.querySelectorAll("button, input, select");
   controls.forEach(el=>el.disabled=true);
   try{
@@ -596,19 +727,29 @@ async function act(action,fields={},file){
     const next=await (await request(action,options)).json();
     display(next);
     if(next.report) await preview();
+    if(action==="propose"){
+      if(next.proposal) $("reviewHeading").focus();
+      else $("conversation").focus();
+    }
     if(action==="render"||action==="upload") $("viewport").scrollIntoView({block:"nearest"});
   }catch(error){
     const msg={
-      UNSUPPORTED_REQUEST:"Choose sage, clay or blue for Accent.",
+      UNSUPPORTED_REQUEST:"Ask about a scene fact or choose sage, clay or blue for Accent.",
+      PLAN_EXPIRED:"The proposal expired. Revise and send it again.",
+      STALE_PROJECT:"This project has changed. Refresh the project and check the current version.",
+      STALE_PLAN:"This proposal has changed. Refresh the project to see the latest version.",
+      INVALID_PLAN:"The change could not be validated. Refresh the project before continuing.",
       UNSUPPORTED_FIXTURE:"This FBX is outside the local allowlist. Load the sample room.",
       SIZE_LIMIT:"The local sample must be between 1 and 250,000 bytes.",
       FORBIDDEN:"The session is unavailable. Open a new local launch link."
     }[error.message];
+    if(error.message==="PLAN_EXPIRED") serverExpired=true;
     $("failure").textContent=msg||error.message+". Refresh the project to confirm its current state.";
   }finally{
     $("busy").textContent="";
     controls.forEach(el=>el.disabled=false);
     busy=false;
+    updateExpiry();
   }
 }
 $("sample").onclick=()=>act("upload");
@@ -620,7 +761,24 @@ $("file").onchange=e=>{
 $("select").onclick=()=>act("select",{camera:state.scene.cameras[0].id});
 $("request").onsubmit=e=>{e.preventDefault();act("propose",{prompt:$("prompt").value});};
 for(const id of ["approve","reject"]) $(id).onclick=()=>act(id,{id:state.proposal.id});
-for(const id of ["render","rollback"]) $(id).onclick=()=>act(id);
+$("render").onclick=()=>act("render");
+$("rollback").onclick=()=>{
+  if(confirm("Restore the imported appearance as a new version and withdraw the current preview?")) act("rollback");
+};
+$("revise").onclick=()=>{
+  compose(true);
+  $("prompt").focus();
+  $("prompt").select();
+};
+$("cancelEdit").onclick=()=>{
+  compose(false);
+  $("reviewHeading").focus();
+};
+$("inspectTarget").onclick=()=>{
+  $("objects").value=state.proposal.target;
+  inspect();
+  canvas.focus();
+};
 $("refresh").onclick=()=>act("state");
 $("reset").onclick=()=>{
   if(confirm("Start a new local project? The current project will leave this workspace.")) act("reset");
@@ -632,9 +790,15 @@ $("theme").onclick=()=>{
 $("switchView").onclick=()=>showView($("still").hidden);
 const swatches=document.querySelectorAll("[data-color]");
 function syncSwatches(){
-  swatches.forEach(btn=>btn.setAttribute("aria-pressed",String(btn.dataset.color===$("prompt").value)));
+  swatches.forEach(btn=>btn.setAttribute("aria-pressed",String("Make Accent "+btn.dataset.color===$("prompt").value)));
 }
-swatches.forEach(btn=>btn.onclick=()=>{$("prompt").value=btn.dataset.color;syncSwatches();});
+function draft(text){
+  $("prompt").value=text;
+  syncSwatches();
+  $("prompt").focus();
+}
+swatches.forEach(btn=>btn.onclick=()=>draft("Make Accent "+btn.dataset.color));
+document.querySelectorAll("#questions button").forEach(btn=>btn.onclick=()=>draft(btn.textContent));
 $("prompt").oninput=syncSwatches;
 act("state");
 </script>

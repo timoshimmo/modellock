@@ -2,31 +2,22 @@
 
 from __future__ import annotations
 import json
+from copy import deepcopy
 import secrets
 import sqlite3
 from pathlib import Path
-from typing import TypedDict
+import time
+from . import approval, dialogue, guidance
+from .approval import Proposal, OWNER
 
 from . import jobs
 from .jobs import need, Denied, encode, sha, digest
 
-COLORS = {"clay": "#ba684c", "sage": "#668676", "blue": "#436486"}
 ROUTE = "Blender 4.3.2 · io_scene_fbx 5.12.5 · Binary FBX 7400"
 WARNINGS = [
     "Synthetic preview only. No compatibility or delivery approval.",
     "FBX lost active camera selection. Choose Interior explicitly. Vertex, pose and clip drift occurred. Checks use the imported baseline.",
 ]
-
-
-class Proposal(TypedDict):
-    id: str
-    target: str
-    color: str
-    version: int
-    baseline: str
-    camera: str
-    project: str
-    operation: str
 
 
 def protected(scene: dict) -> dict:
@@ -43,63 +34,136 @@ def protected(scene: dict) -> dict:
 
 def context(state: dict) -> dict:
     """Minimal read-only planner projection. No files, mesh or executable access."""
+    need(
+        state["phase"] in ("READY", "PROPOSED") and state["camera"] == "Interior",
+        "CAMERA_REQUIRED",
+    )
+    surfaces = {o["id"]: o["color"] for o in state["scene"]["objects"]}
+    need(
+        len(surfaces) == len(state["scene"]["objects"]) and "Accent" in surfaces,
+        "INVALID_CONTEXT",
+    )
     return dict(
         project=state["project"],
+        source=state["source"],
+        manifest=state["manifest"],
         baseline=state["baseline"],
         version=state["version"],
         camera=state["camera"],
-        surfaces={o["id"]: o["color"] for o in state["scene"]["objects"]},
+        surfaces=surfaces,
+        prior=state["clarification"],
     )
 
 
-def plan(view: dict, prompt: str) -> Proposal:
-    need(isinstance(prompt, str) and len(prompt) <= 80, "UNSUPPORTED_REQUEST")
-    name = prompt.strip().lower().removeprefix("make accent ")
+def turn(state: dict, prompt: str, at: int, *, recorded: dict | None = None) -> dict:
     need(
-        name in COLORS
-        and view["camera"] == "Interior"
-        and "Accent" in view["surfaces"],
-        "UNSUPPORTED_REQUEST",
+        type(prompt) is str
+        and 0 < len(prompt) <= 256
+        and prompt.strip()
+        and prompt.isprintable(),
+        "INVALID_REQUEST",
     )
-    need(COLORS[name] != view["surfaces"]["Accent"], "UNCHANGED")
-    body = dict(
-        project=view["project"],
-        baseline=view["baseline"],
-        version=view["version"],
-        camera=view["camera"],
-        operation="appearance.tint/1",
-        target="Accent",
-        color=COLORS[name],
+    view = context(state)
+    need(type(at) is int and at >= 0, "INVALID_TIME")
+    if recorded is None:
+        isolated = deepcopy(view)
+        try:
+            reply = dialogue.respond(isolated, prompt, isolated["prior"])
+        except (TimeoutError, ConnectionError) as exc:
+            raise Denied("PLANNER_UNAVAILABLE") from exc
+    else:
+        # History is data. Never contact a provider to open, reject or revert.
+        reply = recorded
+    need(
+        type(reply) is dict
+        and set(reply) == {"kind", "text", "target", "color"}
+        and reply["kind"] in ("answer", "clarify", "refuse", "propose")
+        and type(reply["text"]) is str,
+        "INVALID_REPLY",
     )
-    return dict(body, id=digest(body))
+    need(
+        dialogue.MODEL == approval.VERSIONS["model"]
+        and guidance.MODEL == approval.VERSIONS["guidance"],
+        "MODEL_DRIFT",
+    )
+    approval.validate_slots(prompt, reply)
+    if recorded is None and reply["kind"] == "refuse":
+        category = guidance.classify(prompt)
+        if category:
+            reply = dict(reply, text="Request declined. " + guidance.HELP[category])
+    proposal = None
+    if reply["kind"] == "propose":
+        proposal = approval.build(view, reply, prompt, at)
+        approval.validate(context(state), proposal, prompt, at)
+        need(proposal["color"] == reply["color"], "INVALID_PLAN")
+    return dict(
+        action="propose",
+        at=at,
+        actor=OWNER,
+        prompt=prompt,
+        response=reply,
+        versions=approval.VERSIONS,
+        proposal=proposal,
+        replaces=state["proposal"]["id"] if state["proposal"] else None,
+        grounding={
+            k: view[k]
+            for k in ("project", "source", "baseline", "manifest", "version", "camera")
+        },
+    )
 
 
-def policy(state: dict, proposal: Proposal):
-    # Treat the planner as untrusted, including a future remote implementation.
-    need(
-        type(proposal) is dict
-        and state["phase"] == "READY"
-        and state["camera"] == "Interior",
-        "INVALID_PLAN",
+def verify_result(
+    base: dict, result: dict, manifest: str, override: Proposal | None
+) -> dict:
+    expected = {o["id"]: o["color"] for o in base["objects"]}
+    if override:
+        expected["Accent"] = override["color"]
+    checks = dict(
+        geometry=protected(result)["objects"] == protected(base)["objects"]
+        and len(result["objects"]) == len(base["objects"]),
+        camera=encode(result["cameras"]) == encode(base["cameras"]),
+        appearance={o["id"]: o["color"] for o in result["objects"]} == expected,
     )
-    color = proposal.get("color")
-    targets = [o for o in state["scene"]["objects"] if o["id"] == "Accent"]
     need(
-        len(targets) == 1 and color in COLORS.values() and color != targets[0]["color"],
-        "INVALID_PLAN",
+        all(checks.values()) and digest(protected(result)) == manifest,
+        "VERIFICATION_BLOCKED",
     )
-    expected = dict(
+    return checks
+
+
+def decision(state: dict, action: str, at: int, base: dict) -> tuple[dict, dict]:
+    proposal = state["proposal"] if action != "rollback" else state["override"]
+    need(proposal is not None, "WRONG_PHASE")
+    event = dict(
+        action=action,
+        id=proposal["id"],
+        at=at,
+        actor=OWNER,
         project=state["project"],
-        baseline=state["baseline"],
         version=state["version"],
-        camera="Interior",
-        operation="appearance.tint/1",
-        target="Accent",
-        color=color,
+        baseline=state["baseline"],
+        scope=proposal["permission"],
     )
-    need(
-        encode(proposal) == encode(dict(expected, id=digest(expected))), "INVALID_PLAN"
-    )
+    if action == "reject":
+        return event, base
+    if action == "approve":
+        last = state["turns"][-1]
+        view = context(state)
+        view.update(version=state["version"] - 1, prior=last["prior"])
+        approval.validate(view, proposal, last["prompt"], at)
+        need(
+            proposal["issued"] == last["at"]
+            and proposal["color"] == last["response"]["color"],
+            "STALE_PLAN",
+        )
+    active = proposal if action == "approve" else None
+    result = effective(deepcopy(base), deepcopy(active))
+    return dict(
+        event,
+        verification=verify_result(base, result, state["manifest"], active),
+        result=digest(result),
+        resultVersion=state["version"] + 1,
+    ), result
 
 
 def effective(base: dict, override: Proposal | None) -> dict:
@@ -122,6 +186,9 @@ def version_info():
             ("renderer", jobs.RENDER),
             ("verifier", jobs.VERIFY),
             ("executor", Path(__file__)),
+            ("policy", Path(approval.__file__)),
+            ("planner", Path(dialogue.__file__)),
+            ("guidance", Path(guidance.__file__)),
         ]
     }
 
@@ -174,6 +241,10 @@ class Project:
         state = dict(
             project=events[0]["project"],
             phase="EMPTY",
+            turns=[],
+            clarification=None,
+            verification=None,
+            receipt=None,
             source=None,
             baseline=None,
             scene=None,
@@ -226,25 +297,58 @@ class Project:
                     and [c["id"] for c in base["cameras"]] == [event["camera"]]
                 )
                 state["camera"] = event["camera"]
+                state["clarification"] = None
             elif action == "propose":
-                need(state["phase"] == "READY")
-                policy(state, event["proposal"])
-                state.update(phase="PROPOSED", proposal=event["proposal"])
-            elif action in ("approve", "reject"):
                 need(
-                    state["phase"] == "PROPOSED"
-                    and state["proposal"]["id"] == event["id"]
-                )
-                if action == "approve":
-                    state.update(
-                        phase="APPLIED",
-                        override=state["proposal"],
-                        scene=effective(base, state["proposal"]),
-                        approval=i,
+                    encode(event)
+                    == encode(
+                        turn(
+                            state,
+                            event["prompt"],
+                            event["at"],
+                            recorded=event["response"],
+                        )
                     )
-                else:
-                    state.update(phase="READY")
-                state["proposal"] = None
+                )
+                reply = event["response"]
+                state["turns"].append(
+                    dict(
+                        prompt=event["prompt"],
+                        response=reply,
+                        at=event["at"],
+                        prior=state["clarification"],
+                        grounding=event["grounding"],
+                    )
+                )
+                state.update(
+                    proposal=event["proposal"],
+                    phase="PROPOSED" if event["proposal"] else "READY",
+                    clarification=reply if reply["kind"] == "clarify" else None,
+                    verification=None,
+                )
+            elif action in ("approve", "reject", "rollback"):
+                need(
+                    state["phase"]
+                    in (
+                        ("APPLIED", "RENDERED")
+                        if action == "rollback"
+                        else ("PROPOSED",)
+                    )
+                )
+                expected, verified = decision(state, action, event["at"], base)
+                need(encode(expected) == encode(event))
+                active = state["proposal"] if action == "approve" else None
+                state.update(
+                    phase="APPLIED" if active else "READY",
+                    override=active,
+                    proposal=None,
+                    scene=verified,
+                    approval=i if active else None,
+                    report=None,
+                    verification=event.get("verification"),
+                    receipt=event,
+                    clarification=None,
+                )
             elif action == "render":
                 report = event["report"]
                 need(
@@ -261,11 +365,6 @@ class Project:
                     {k: report[k] for k in ("png", "geometry", "appearance", "camera")},
                 )
                 state.update(phase="RENDERED", report=report)
-            elif action == "rollback":
-                need(state["phase"] in ("APPLIED", "RENDERED"))
-                state.update(
-                    phase="READY", override=None, report=None, scene=base, approval=None
-                )
             else:
                 raise Denied("INVALID_HISTORY")
             state["version"] = i
@@ -281,7 +380,7 @@ class Project:
             manifest=state["manifest"],
             scene=digest(state["scene"]),
             operation=state["override"],
-            approval=state["approval"],
+            approval=state["receipt"],
             version=state["version"],
             camera=state["camera"],
             route=ROUTE,
@@ -309,6 +408,16 @@ class Project:
                 and set(request) == fields[action] | {"project", "version"},
                 "INVALID_REQUEST",
             )
+            # A lost response may be retried with the same one-use plan key.
+            if (
+                action == "approve"
+                and state["phase"] == "APPLIED"
+                and request["project"] == state["project"]
+                and type(request["version"]) is int
+                and request["version"] == state["receipt"]["version"]
+                and request["id"] == state["receipt"]["id"]
+            ):
+                return state
             need(
                 type(request["version"]) is int
                 and request["version"] == state["version"]
@@ -318,7 +427,7 @@ class Project:
             allowed = {
                 "upload": ["EMPTY"],
                 "select": ["READY"],
-                "propose": ["READY"],
+                "propose": ["READY", "PROPOSED"],
                 "approve": ["PROPOSED"],
                 "reject": ["PROPOSED"],
                 "render": ["APPLIED"],
@@ -345,11 +454,14 @@ class Project:
                 need(request["camera"] == "Interior", "UNKNOWN_CAMERA")
                 event["camera"] = request["camera"]
             elif action == "propose":
-                event["proposal"] = plan(context(state), request["prompt"])
-                policy(state, event["proposal"])
-            elif action in ("approve", "reject"):
-                need(request["id"] == state["proposal"]["id"], "STALE_PLAN")
-                event["id"] = request["id"]
+                event = turn(state, request["prompt"], int(time.time()))
+            elif action in ("approve", "reject", "rollback"):
+                if action != "rollback":
+                    need(request["id"] == state["proposal"]["id"], "STALE_PLAN")
+                base = json.loads(
+                    self.read(json.loads(self.read(state["baseline"]))["scene"])
+                )
+                event, _ = decision(state, action, int(time.time()), base)
             elif action == "render":
                 lineage = self.lineage(state)
                 png, capture, checks = jobs.still(state["scene"])

@@ -1,0 +1,96 @@
+{
+  "appearance": true,
+  "camera": true,
+  "capture": "14be08fcf2bbbe8c6df43f229d69839ae3cb20f32d2b6591374362b3c926c8cc",
+  "geometry": true,
+  "lineage": {
+    "approval": {
+      "action": "approve",
+      "actor": "local-owner",
+      "at": 1798723934,
+      "baseline": "e60f667a16e1d2abd26dd9062c651e14594bc87453ecd100f47bd5e65b87b477",
+      "id": "ad090846fcb7d063666654d8ae6c28fb09857509b4ee3bd04063f099955c7e15",
+      "project": "b20e04aa93be5417a8fb99f26d1f03a5",
+      "result": "e03358a5b355d8b6ac5a27d9e557c7f35889940e2aec42e43e764740bc690d95",
+      "resultVersion": 10,
+      "scope": "owner.explicit-once",
+      "verification": {
+        "appearance": true,
+        "camera": true,
+        "geometry": true
+      },
+      "version": 9
+    },
+    "baseline": "e60f667a16e1d2abd26dd9062c651e14594bc87453ecd100f47bd5e65b87b477",
+    "camera": "Interior",
+    "delivery": "BLOCKED",
+    "manifest": "d4c7f502379db155ebc6ec052a85524c94f49b22d85a1622f765299abed85e26",
+    "operation": {
+      "actor": "local-owner",
+      "assumptions": [
+        "Imported world-space scene is the reference."
+      ],
+      "baseline": "e60f667a16e1d2abd26dd9062c651e14594bc87453ecd100f47bd5e65b87b477",
+      "before": "#d7bc94",
+      "camera": "Interior",
+      "color": "#668676",
+      "confidence": "Exact ID and palette match. No probability assigned.",
+      "dependencies": {
+        "camera": "Interior",
+        "mode": "Strict Render",
+        "palette": "atrium/1",
+        "scene": "room/1"
+      },
+      "evidence": {
+        "field": "objects[Accent].color",
+        "object": "Accent",
+        "source": "f47c9ebac52ed9cbe7e5631c69c463e1e753391967c4d48f65ff9f158d52ea15",
+        "value": "#d7bc94"
+      },
+      "expires": 1798724233,
+      "id": "ad090846fcb7d063666654d8ae6c28fb09857509b4ee3bd04063f099955c7e15",
+      "impact": "Recolour Accent from #d7bc94 to sage (#668676). Geometry, other surfaces and camera stay locked.",
+      "instruction": "ca1ab2091b23131114b51730c1f3d208e5b45b14b382355ae8528772102afd18",
+      "issued": 1798723933,
+      "manifest": "d4c7f502379db155ebc6ec052a85524c94f49b22d85a1622f765299abed85e26",
+      "operation": "appearance.tint/1",
+      "permission": "owner.explicit-once",
+      "project": "b20e04aa93be5417a8fb99f26d1f03a5",
+      "property": "color",
+      "rollback": "e60f667a16e1d2abd26dd9062c651e14594bc87453ecd100f47bd5e65b87b477",
+      "source": "f47c9ebac52ed9cbe7e5631c69c463e1e753391967c4d48f65ff9f158d52ea15",
+      "status": "pending",
+      "target": "Accent",
+      "version": 8,
+      "versions": {
+        "catalogue": "strict/1",
+        "guidance": "refusal-nb/1",
+        "model": "room-grammar/1",
+        "policy": "approval/1",
+        "prompt": "scene-dialogue/1",
+        "provider": "local",
+        "schema": "visual-plan/2"
+      },
+      "warnings": [
+        "Synthetic preview only. FBX import drift remains."
+      ]
+    },
+    "profile": "room-cpu-v1",
+    "project": "b20e04aa93be5417a8fb99f26d1f03a5",
+    "route": "Blender 4.3.2 \u00b7 io_scene_fbx 5.12.5 \u00b7 Binary FBX 7400",
+    "scene": "e03358a5b355d8b6ac5a27d9e557c7f35889940e2aec42e43e764740bc690d95",
+    "schema": "local-report/1",
+    "source": "f47c9ebac52ed9cbe7e5631c69c463e1e753391967c4d48f65ff9f158d52ea15",
+    "version": 10,
+    "workers": {
+      "executor": "e9601f0b6c7b535ac5c684012033e72e827ae4e06837e6445570be6dd8dd0ab4",
+      "guidance": "a836c689fc334539316c2579be68c9f8e0450ddd59e9454c34d12557ddc18892",
+      "importer": "39f5223e9ec8fea55ab6d101f88eb90bb1d31e8cb5165ec07252b4e63433ae69",
+      "planner": "bd1a190eb5f4da5086bfb138d0ffbf2d842cfe8cb1bd433212362e2ac9cac67f",
+      "policy": "53cdaecbd87fd40504a61049d57d69c3d9de7d92d0313f429e938414b4d98093",
+      "renderer": "840cf4554644837330c13a5ff61968d38f6d79baa864538959c209954c35f31e",
+      "verifier": "692ded59597af74fadd95ff1659b5e92b57c7b38d6881e877f2a6fe28c7dfa75"
+    }
+  },
+  "png": "b34380b8e7ff96e98a520e10faae7036cf3052bd69769e496d8ecc6ce98ef029"
+}

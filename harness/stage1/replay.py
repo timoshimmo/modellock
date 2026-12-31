@@ -15,7 +15,9 @@ def replay(folder: Path):
     history = json.loads((folder / "history.json").read_bytes())
     report = json.loads((folder / "report.json").read_bytes())
     assert history[-2] == dict(action="render", report=report)
-    assert history[-1] == dict(action="rollback")
+    assert history[-1]["action"] == "rollback" and all(
+        history[-1]["verification"].values()
+    )
     assert history[1] == dict(action="upload", source=jobs.BLOCKED)
     png = (folder / "still.png").read_bytes()
     capture = (folder / "capture.json").read_bytes()
@@ -62,12 +64,15 @@ def trace():
     with index.open(newline="") as f:
         pairs = {(r["Requirement ID"], r["QA test ID"]) for r in csv.DictReader(f)}
     text = (docs / "stage-1/README.md").read_text()
+    text += (docs / "stage-1/conversation.md").read_text()
     ids = set(re.findall(r"[A-Z]+-FR-\d{3}", text))
-    assert len(ids) >= 15
+    assert len(ids) >= 30
     for code in ids:
         assert (code, code.replace("-FR-", "-QA-")) in pairs, code
     for page in [
         docs / "stage-1/README.md",
+        docs / "stage-1/conversation.md",
+        jobs.LAB / "stage1/ai/eval/README.md",
         jobs.ROOT.parent / "PLANS.md",
         *jobs.ROOT.rglob("*.md"),
     ]:

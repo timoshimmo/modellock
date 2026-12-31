@@ -138,7 +138,7 @@ class Local(HTTPServer):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument(
-        "--directory", type=Path, default=Path.home() / ".modellock-demo"
+        "--directory", type=Path, default=Path.home() / ".modellock-dialogue"
     )
     parser.add_argument("--port", type=int, default=0)
     args = parser.parse_args()

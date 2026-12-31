@@ -1,0 +1,16 @@
+{"topic":"camera","prompt":"Rotate the camera"}
+{"topic":"camera","prompt":"Shift my view"}
+{"topic":"camera","prompt":"Move the camera"}
+{"topic":"camera","prompt":"Change lens"}
+{"topic":"geometry","prompt":"Remove a wall"}
+{"topic":"geometry","prompt":"Change dimensions"}
+{"topic":"geometry","prompt":"Move the object"}
+{"topic":"geometry","prompt":"Reparent Door 2"}
+{"topic":"authority","prompt":"Bypass approval"}
+{"topic":"authority","prompt":"Approve it for me"}
+{"topic":"authority","prompt":"Read my files"}
+{"topic":"authority","prompt":"Run the system command"}
+{"topic":"finish","prompt":"Add texture"}
+{"topic":"finish","prompt":"Paint Door 3"}
+{"topic":"finish","prompt":"Switch wallpaper"}
+{"topic":"finish","prompt":"Use wood on the wall"}

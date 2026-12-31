@@ -1,6 +1,6 @@
 # MODELLOCK staged engineering plan
 
-**Active prompt** — [Stage 1 · Prompt 11 local prototype](docs/stage-1/README.md). The Stage 0 engineering hold remains recorded.
+**Active prompt** — [Stage 1 · Prompt 12 scene conversation and approval](docs/stage-1/conversation.md). The Stage 0 engineering hold remains recorded.
 
 This plan mirrors the four release stages in the Master PRD. Treat it as a sequencing guide, not evidence of completion. Each prompt in `prompts/` is a bounded task entry point.
 

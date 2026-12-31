@@ -7,7 +7,8 @@ import tempfile
 import unittest
 from unittest.mock import patch
 from prototype import jobs
-from prototype.project import Project, protected, policy
+from prototype.project import Project, protected, context
+from prototype import approval
 
 ROOM = json.loads((jobs.ROOT / "importer/expected.json").read_bytes())
 
@@ -56,7 +57,11 @@ class Workflow(unittest.TestCase):
 
     def test_plan_boundary(self):
         self.ready()
-        for prompt in ("move wall", "sage and move camera", "clay blue", [], None):
+        for prompt in ("move wall", "sage and move camera", "clay blue"):
+            self.change("propose", prompt=prompt)
+            self.assertIsNone(self.s["proposal"])
+            self.assertEqual(self.s["phase"], "READY")
+        for prompt in ([], None, "", "x" * 257):
             self.deny("propose", prompt=prompt)
         self.deny("propose", prompt="blue", target="Floor")
         self.deny("select", camera="fallback")
@@ -66,8 +71,10 @@ class Workflow(unittest.TestCase):
     def test_faulty_planner_is_not_authority(self):
         self.ready()
         with patch(
-            "prototype.project.plan",
-            return_value=dict(target="Floor", operation="move", color="#668676"),
+            "prototype.dialogue.respond",
+            return_value=dict(
+                kind="propose", text="test", target="Floor", color="#668676"
+            ),
         ):
             self.deny("propose", prompt="sage")
 
@@ -90,7 +97,12 @@ class Workflow(unittest.TestCase):
             body = dict(plan, **{field: value})
             del body["id"]
             with self.assertRaises(jobs.Denied):
-                policy(before, dict(body, id=jobs.digest(body)))
+                approval.validate(
+                    context(before),
+                    dict(body, id=jobs.digest(body)),
+                    "make Accent clay",
+                    plan["issued"],
+                )
         self.change("approve", id=plan["id"])
         self.assertEqual(protected(self.s["scene"]), protected(ROOM))
         self.assertNotEqual(self.s["scene"], ROOM)
@@ -104,10 +116,10 @@ class Workflow(unittest.TestCase):
 
     def test_stale_reject_and_restart(self):
         self.ready()
-        self.change("propose", prompt="blue")
+        self.change("propose", prompt="Accent blue")
         old = self.s["proposal"]["id"]
         self.change("reject", id=old)
-        self.change("propose", prompt="blue")
+        self.change("propose", prompt="Accent blue")
         self.deny("approve", id=old)
         other = Project(self.path)
         self.addCleanup(other.db.close)
