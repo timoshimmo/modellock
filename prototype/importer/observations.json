@@ -1,0 +1,13 @@
+{
+  "camera_delta": {
+    "far": -7.62939453125e-06,
+    "fov": 0.0,
+    "near": -7.450580596923828e-09
+  },
+  "matrix_max_abs": 5.960464477539063e-08,
+  "maximum_vertex_displacement_metres": 6.743495761743046e-07,
+  "objects": 79,
+  "parent_links": 68,
+  "triangles": 2948,
+  "vertices": 1632
+}

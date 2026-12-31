@@ -174,3 +174,9 @@ Clean archives passed 345 tests (323 inherited and 22 new). The two readiness ti
 ## 31 December 2026 · Stage 1 prompt transition
 
 Moved the active plan to [Prompt 11](../docs/stage-1/README.md) by user direction. Retained R13 evidence and its nine open criteria. Identified R7-FX02-relative-1 as a candidate negative control. No product test or release decision was made.
+
+## 31 December 2026 · Prompt 11 local synthetic prototype
+
+From 0c22186, recorded the user's limited architecture approval in [ADR-015](../docs/architecture/adr/ADR-015.md). [Implementation map](../docs/stage-1/README.md), [QA review](code_review/prompt-11.md) and [report](stage1/evidence/report.json). The automated test approved a sage tint on Atrium 01, matched geometry, camera and appearance, reopened the project and reverted. The R7 control stayed blocked. Human acceptance of test controls and the Stage 0 engineering holds remain open.
+
+In clean staged archives, `bash harness/stage1/check.sh` passed 8 policy/store, 4 importer and 7 render/verification tests plus Chromium 156 phone and laptop flows, source and evidence digests, two replays, 21 trace pairs and local links. The fresh image reproduced all decoded pixels. `ruff check prototype harness/stage1`, `ruff format --check prototype harness/stage1` and `git diff --cached --check` passed. Additional regression checks passed via `python -B harness/code_review/check_prompt_05.py`, `python -B harness/code_review/check_prompt_06.py`, `python -B -m unittest discover -s harness/labNN -q` for 07–09, `python -B harness/lab10/check.py` and Lab 10 and R2–R13 evidence manifests. These included 61 additional tests. No production gate changed.

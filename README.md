@@ -1,5 +1,7 @@
 # MODELLOCK ChatGPT Astra + Codex Prompt Engineering Kit
 
+**Run the local synthetic prototype** · [Stage 1 instructions, limitations and evidence](docs/stage-1/README.md).
+
 **Purpose:** a staged engineering prompt system for building MODELLOCK by Echiche with ChatGPT Codex and the current GPT Astra model available to the engineer.
 
 **Reference baseline:** Master PRD v1.3; feature PRDs 001–012 v1.3; PRD-013 v1.1; complete documentation pack v1.3; and the supplied independent audit/revision materials. The source documents are preserved under `docs/product-source/`.

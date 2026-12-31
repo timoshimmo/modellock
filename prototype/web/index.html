@@ -1,0 +1,642 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MODELLOCK by Echiche · Local studio</title>
+<style>
+/* Provisional Datum study, adapted from docs/design/prototype/concept-tokens.css. */
+:root {
+  color-scheme: light;
+  --bg: #eef1f5;
+  --paper: #fff;
+  --ink: #101928;
+  --sub: #465467;
+  --blue: #144dd4;
+  --soft: #dce7ff;
+  --on: #fff;
+  --edge: #667387;
+  --error: #962831;
+  --ok: #14603d;
+  --line: color-mix(in srgb,var(--ink) 17%,var(--paper));
+}
+:root.dark {
+  color-scheme: dark;
+  --bg: #0c1627;
+  --paper: #14243b;
+  --ink: #f3f7ff;
+  --sub: #b2c4dc;
+  --blue: #93baff;
+  --soft: #1d3863;
+  --on: #07172e;
+  --edge: #8299b8;
+  --error: #ffa59b;
+  --ok: #95e3b5;
+}
+* { box-sizing: border-box }
+[hidden] { display:none !important }
+body { margin:0; font:14px/1.5 Arial,sans-serif; color:var(--ink); background:var(--bg) }
+header { background:var(--paper); border-bottom:1px solid var(--line) }
+.wrap { width:min(94%,1560px); margin:auto }
+.row { display:flex; flex-wrap:wrap; align-items:center; gap:12px }
+.split { justify-content:space-between }
+header .wrap { min-height:72px }
+.brand { font-size:20px; letter-spacing:-.035em }
+.brand span { color:var(--sub); font-size:14px; letter-spacing:0 }
+button, input, select, .file { font:inherit; color:inherit; min-height:44px; border:1px solid var(--edge); border-radius:4px; background:var(--paper); padding:10px 14px; max-width:100% }
+button,.file { cursor:pointer; font-weight:600; line-height:1.4; text-align:center }
+button.primary { color:var(--on); background:var(--blue); border-color:var(--blue) }
+button.quiet { border-color:transparent; color:var(--blue); background:none }
+button:hover:not(:disabled),.file:hover { color:var(--paper); background:var(--ink) }
+button:disabled,.file:has(input:disabled) { opacity:.65; cursor:wait }
+:focus-visible,.file:focus-within { outline:3px solid var(--blue); outline-offset:3px }
+.file input { width:1px;height:1px;min-height:0;padding:0;border:0;position:absolute;clip-path:inset(50%) }
+h1,h2,h3,p { margin:0 }
+h1 { font-size:clamp(24px,3vw,32px); letter-spacing:-.035em; line-height:1.2 }
+h2 { font-size:18px; letter-spacing:-.02em }
+h3 { font-size:24px; letter-spacing:-.035em; line-height:1.15 }
+p,small { color:var(--sub) }
+small,.small { font-size:12px }
+code,pre,.meta { font:12px/1.5 "Liberation Mono",monospace; overflow-wrap:anywhere }
+.meta { letter-spacing:.09em; text-transform:uppercase; color:var(--sub) }
+pre { white-space:pre-wrap }
+.badge { font-size:12px; font-weight:600; background:var(--soft); color:var(--blue); padding:5px 10px; border-radius:4px }
+.title { margin:28px 0 20px }
+.title .meta { margin-bottom:5px }
+main { padding-bottom:48px }
+.layout { display:grid; grid-template-columns:minmax(0,1fr) 370px; align-items:start; gap:20px }
+.panel { min-width:0; background:var(--paper); border:1px solid var(--line); border-radius:8px }
+.bar { padding:8px 18px; min-height:60px }
+.bar button { font-size:13px }
+#viewport { position:relative; width:100%; aspect-ratio:16/9; background:var(--bg); isolation:isolate; border-block:1px solid var(--line) }
+#placeholder { position:absolute; inset:0; background:linear-gradient(135deg,var(--paper),transparent 70%),radial-gradient(var(--line) 1px,transparent 1px) 0 0/16px 16px }
+#placeholder svg { width:100%;height:100%; color:var(--blue) }
+#scene,#still { display:block; width:100%; height:100%; position:absolute; inset:0; object-fit:contain }
+#scene { cursor:grab; touch-action:none }
+#scene:active { cursor:grabbing }
+#scene:focus-visible { outline-offset:-4px }
+#inspector { padding:16px 18px; gap:12px }
+#inspector > div { flex:1; min-width:145px }
+#objects { width:100% }
+#controls { gap:4px }
+#controls button { min-width:44px; padding:4px; border:0; font-size:20px }
+#controls #home { font-size:14px; padding:6px }
+#inspectName { overflow-wrap:anywhere }
+#workflow { padding:24px; display:grid; gap:18px }
+.steps { display:flex; gap:4px }
+.steps span { height:4px; flex:1; background:var(--line) }
+.steps .active { background:var(--blue) }
+.stack { display:grid; min-width:0; gap:14px }
+#workflow section { padding-top:18px; border-top:1px solid var(--line) }
+#workflow section h3 { margin:0 0 2px }
+#prompt { width:100%; font-size:16px }
+.color { display:inline-block; width:18px; height:18px; margin-right:6px; vertical-align:middle; border:1px solid var(--line); border-radius:50% }
+.swatches { gap:6px }
+.swatches button { flex:1; font-size:13px; padding:6px; white-space:nowrap }
+.swatches [aria-pressed=true] { border-color:var(--blue); box-shadow:inset 0 0 0 1px var(--blue); color:var(--blue); background:var(--soft) }
+dl { margin:0; display:grid; gap:10px 12px; grid-template-columns:auto minmax(0,1fr) }
+dt { color:var(--sub) }
+dd { margin:0; overflow-wrap:anywhere }
+#checks dd { font-weight:bold; color:var(--ok) }
+#busy, #failure { margin-bottom:16px; padding:12px 18px; background:var(--paper); border-left:4px solid var(--blue) }
+#failure { border-left-color:var(--error); color:var(--error); overflow-wrap:anywhere }
+#busy:empty,#failure:empty { display:none }
+#busy,#failure { position:sticky; top:0; z-index:2 }
+details { margin-top:16px; padding:0 18px }
+summary { padding:14px 0; cursor:pointer; font-weight:bold }
+details .stack { padding-bottom:20px }
+#limitations { padding:0; list-style:none; color:var(--sub); margin:0 }
+#limitations li + li { margin-top:6px }
+footer { margin-top:20px; color:var(--sub) }
+@media(max-width:1023px) {
+  .layout { grid-template-columns:minmax(0,1fr) 310px; gap:12px }
+  #workflow { padding:16px }
+  #inspector { padding:12px }
+}
+@media(max-width:767px) {
+  header .wrap { min-height:60px }
+  .wrap { width:94% }
+  .layout { display:flex; flex-direction:column; align-items:stretch }
+  .title { margin:14px 0 }
+  .brand { font-size:17px }
+  header .badge { display:none }
+  .bar { min-height:48px; padding:4px 12px }
+  .bar .row { gap:0 }
+  .bar h2 { font-size:16px }
+  #workflow { gap:12px }
+  .row { gap:8px }
+  .title .meta { font-size:11px }
+  #controls button { min-width:44px }
+  h3 { font-size:20px }
+  dl { grid-template-columns:auto }
+  #checks { grid-template-columns:1fr 1fr }
+  #inspector > div { min-width:116px }
+  #inspectName { font-size:12px }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap row split">
+    <div class="brand"><strong>MODELLOCK</strong> <span>by Echiche</span></div>
+    <div class="row">
+      <span class="badge">Strict Render</span>
+      <button id="theme" class="quiet">Dark theme</button>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="row split title">
+    <div>
+      <div class="meta">Local prototype · Synthetic only</div>
+      <h1 id="projectName">Atrium 01</h1>
+    </div>
+    <div class="row"><span class="badge" id="version" hidden></span><button id="reset" hidden>New project</button></div>
+  </div>
+  <div id="busy" role="status">Opening local project…</div>
+  <div id="failure" role="alert"></div>
+  <div class="layout">
+    <section class="panel" aria-label="Scene and preview">
+      <div class="bar row split">
+        <h2 id="viewTitle">Model space</h2>
+        <span id="format" class="meta">FBX / 01</span>
+        <div class="row" id="controls" hidden>
+          <button id="zoomOut" aria-label="Zoom out">−</button>
+          <button id="zoomIn" aria-label="Zoom in">+</button>
+          <button id="home">Reset view</button>
+        </div>
+        <button id="switchView" hidden>Inspect model</button>
+      </div>
+      <div id="viewport">
+        <div id="placeholder">
+          <svg viewBox="0 0 800 450" aria-label="Illustration of a cutaway room with one highlighted wall" role="img">
+            <g fill="none" stroke="currentColor" stroke-width="1.25">
+              <path opacity=".4" stroke-dasharray="6 6" d="M136 126L661 367M136 367L661 126M400 17V428M167 105V354M634 105V354"/>
+              <path fill="var(--paper)" d="M166 302L398 199L634 302L398 410Z"/>
+              <path fill="var(--paper)" d="M166 302V141L398 39L634 141V302L398 199Z"/>
+              <path fill="var(--soft)" d="M166 302V141L398 39V199Z"/>
+              <path d="M398 39V199M192 289V152L236 132V270M192 221L236 201M249 264V126L292 107V244M249 196L292 177M303 240V102L347 82V222M303 170L347 151"/>
+              <path fill="var(--blue)" d="M414 76L614 162V292L414 205Z"/>
+              <path fill="var(--paper)" d="M461 122L567 169V230L461 183Z"/>
+              <path fill="var(--paper)" d="M378 229L424 209L597 285V318L551 338L378 262Z"/>
+              <path fill="var(--soft)" d="M551 305V338L378 262V229Z"/>
+              <path d="M551 305L597 285M423 249V282M465 268V300M509 287V319M167 302V312L398 420L634 312V302M398 410V420"/>
+              <path d="M555 149L639 67H720M224 184L157 117H84"/>
+              <circle cx="555" cy="149" r="5" fill="var(--paper)"/><circle cx="224" cy="184" r="5" fill="var(--paper)"/>
+            </g>
+            <g fill="currentColor" font-family="monospace" font-size="12">
+              <text x="638" y="58">ACCENT</text><text x="82" y="108">STRUCTURE</text>
+            </g>
+          </svg>
+        </div>
+        <canvas id="scene" hidden width="960" height="540" tabindex="0" aria-label="3D scene" aria-describedby="help"></canvas>
+        <img id="still" hidden alt="Local rendered preview from the Interior camera">
+      </div>
+      <div class="bar row split" id="hint"><span id="help">Illustration · Import the sample to inspect its 3D geometry.</span></div>
+      <div id="inspector" class="row split" hidden>
+        <div class="stack" style="gap:4px">
+          <label for="objects" class="meta" id="objectCount">Hierarchy</label>
+          <select id="objects"></select>
+        </div>
+        <div id="inspectName"></div>
+      </div>
+    </section>
+    <aside class="panel" id="workflow" aria-label="Project workflow" hidden>
+      <div class="row split"><span class="meta" id="step"></span><span id="phase" class="badge" role="status"></span></div>
+      <div class="steps" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+      <section id="upload" class="stack" hidden>
+        <h3>Open a test room</h3>
+        <p>Inspect an imported model, change one wall finish and check the resulting still.</p>
+        <button class="primary" id="sample">Load sample room</button>
+        <label class="file">Choose local FBX<input type="file" accept=".fbx" id="file"></label>
+        <small>Only the pinned synthetic FBX is accepted. Keep customer files out of this local prototype.</small>
+      </section>
+      <section id="blocked" class="stack" hidden>
+        <h3>Import blocked</h3>
+        <p>The project is ineligible. Review the audit below. Start a new project to use the sample.</p>
+      </section>
+      <section id="cameraChoice" class="stack" hidden>
+        <h3>Select a camera</h3>
+        <p id="lens"></p>
+        <button class="primary" id="select">Use Interior camera</button>
+        <small>Orbiting the model changes only your inspection view. The source camera stays locked.</small>
+      </section>
+      <section class="stack" id="planner" hidden>
+        <h3>Recolour Accent</h3>
+        <p>The local rule-based planner can propose one wall finish. Geometry and camera stay locked.</p>
+        <div class="row swatches" aria-label="Available colours">
+          <button data-color="sage"><span class="color" style="background:#668676"></span>Sage</button>
+          <button data-color="clay"><span class="color" style="background:#ba684c"></span>Clay</button>
+          <button data-color="blue"><span class="color" style="background:#436486"></span>Blue</button>
+        </div>
+        <form class="stack" id="request">
+          <label for="prompt">Appearance request</label>
+          <input id="prompt" value="sage" maxlength="80" required autocomplete="off">
+          <button class="primary" id="propose">Review proposal</button>
+        </form>
+      </section>
+      <section id="decision" class="stack" hidden>
+        <h3>Approve the change?</h3>
+        <p id="summary"></p>
+        <div class="row" id="change"></div>
+        <code id="planId"></code>
+        <button class="primary" id="approve">Approve &amp; apply</button>
+        <button id="reject">Reject proposal</button>
+      </section>
+      <section id="output" class="stack" hidden>
+        <h3 id="outputTitle">Preview still</h3>
+        <p id="renderInfo"></p>
+        <button class="primary" id="render">Render preview</button>
+        <dl id="checks" hidden></dl>
+        <button id="rollback">Revert appearance</button>
+      </section>
+      <p id="camera" class="small" hidden></p>
+      <p id="route" class="small"></p>
+    </aside>
+  </div>
+  <details id="audit" class="panel" hidden>
+    <summary>Import audit &amp; protected baseline</summary>
+    <div class="stack">
+      <dl id="lineage"></dl>
+      <ul id="limitations"></ul>
+    </div>
+  </details>
+  <details id="evidence" class="panel" hidden>
+    <summary>Verification report &amp; output lineage</summary>
+    <pre id="report"></pre>
+  </details>
+  <footer class="row split">
+    <span>Strict Render · Local development only · Provisional design</span>
+    <button id="refresh" class="quiet">Refresh project</button>
+  </footer>
+</main>
+<script>
+"use strict";
+// SCN-001 and SCN-002. View data is never written back to the scene or sent to workers.
+const $ = id => document.getElementById(id);
+const canvas = $("scene"), ctx = canvas.getContext("2d");
+const W = canvas.width, H = canvas.height;
+const zBuffer = new Float32Array(W*H), hits = new Int32Array(W*H);
+const image = ctx.createImageData(W,H);
+const minus = (a,b) => a.map((n,i)=>n-b[i]);
+const dot = (a,b) => a.reduce((sum,n,i)=>sum+n*b[i],0);
+const cross = ([a,b,c],[x,y,z]) => [b*z-c*y,c*x-a*z,a*y-b*x];
+const clamp = (x,lo,hi) => Math.min(hi,Math.max(x,lo));
+const rgb = hex => [1,3,5].map(i=>parseInt(hex.slice(i,i+2),16));
+let state, yaw=0, pitch=0, zoom=1, frame=0, dragging=null;
+function drawSoon(){
+  if (!frame && !canvas.hidden) frame=requestAnimationFrame(draw);
+}
+function home(){
+  yaw=pitch=0;
+  zoom=1;
+  drawSoon();
+}
+function orbit(dx,dy){
+  yaw=clamp(yaw+dx,-.75,.75);
+  pitch=clamp(pitch+dy,-.4,.4);
+  drawSoon();
+}
+function magnify(factor){
+  zoom=clamp(zoom*factor,.75,3);
+  drawSoon();
+}
+// Clip the triangle against the near plane before projecting into the inspection canvas.
+function clip(tri,near){
+  let out=[];
+  for(let i=0;i<3;i++){
+    const a=tri[i], b=tri[(i+1)%3];
+    if(a[2]>=near) out.push(a);
+    if((a[2]>=near)!==(b[2]>=near)){
+      const t=(near-a[2])/(b[2]-a[2]);
+      out.push(a.map((n,j)=>n+t*(b[j]-n)));
+    }
+  }
+  return out;
+}
+function fill([ax,ay,az],[bx,by,bz],[cx,cy,cz],id,[r,g,b]){
+  const area=(bx-ax)*(cy-ay)-(by-ay)*(cx-ax);
+  if(Math.abs(area)<1e-7) return;
+  const left=Math.max(0,Math.ceil(Math.min(ax,bx,cx))), right=Math.min(W-1,Math.max(ax,bx,cx));
+  const top=Math.max(0,Math.ceil(Math.min(ay,by,cy))), bottom=Math.min(H-1,Math.max(ay,by,cy));
+  for(let y=top;y<=bottom;y++){
+    for(let x=left;x<=right;x++){
+      const u=((x-ax)*(cy-ay)-(y-ay)*(cx-ax))/area;
+      const v=((bx-ax)*(y-ay)-(by-ay)*(x-ax))/area;
+      const w=1-u-v;
+      if(Math.min(u,v,w)<-1e-7) continue;
+      const d=az*w+bz*u+cz*v, i=y*W+x;
+      if(d<=zBuffer[i]) continue;
+      zBuffer[i]=d;
+      hits[i]=id;
+      const j=i*4;
+      image.data[j]=r;
+      image.data[j+1]=g;
+      image.data[j+2]=b;
+      image.data[j+3]=255;
+    }
+  }
+}
+function draw(){
+  frame=0;
+  if(canvas.hidden || !state?.scene) return;
+  const {objects,cameras}=state.scene, cam=cameras[0], m=cam.matrix;
+  const right0=m.slice(0,3).map(row=>row[0]), back0=m.slice(0,3).map(row=>row[2]);
+  const right=right0.map((a,i)=>a*Math.cos(yaw)-back0[i]*Math.sin(yaw));
+  const back=back0.map((a,i)=>(a*Math.cos(yaw)+right0[i]*Math.sin(yaw))*Math.cos(pitch));
+  back[2]+=Math.sin(pitch);
+  const up=cross(back,right);
+  // Six metres along the optical axis places the orbit pivot inside this fixture.
+  const eye=back.map((a,i)=>m[i][3]+6*(a-back0[i]));
+  const f=W*.5*zoom/Math.tan(cam.fov*Math.PI/360);
+  const project=([x,y,z])=>[W/2+f*x/z,H/2-f*y/z,1/z];
+  zBuffer.fill(1/cam.far);
+  hits.fill(-1);
+  image.data.fill(0);
+  objects.forEach((obj,id)=>{
+    const coords=obj.vertices.map(p=>{
+      const v=minus(p,eye);
+      return [dot(v,right),dot(v,up),-dot(v,back)];
+    });
+    const color=rgb(obj.color);
+    for(const face of obj.faces){
+      const [a,b,c]=face.map(i=>obj.vertices[i]);
+      const n=cross(minus(b,a),minus(c,a));
+      const light=.78+.30*dot(n,[-.42,-.62,.65])/(Math.hypot(...n)||1);
+      const shaded=color.map(x=>light*x+7);
+      const poly=clip(face.map(i=>coords[i]),cam.near).map(project);
+      for(let t=2;t<poly.length;t++) fill(poly[0],poly[t-1],poly[t],id,shaded);
+    }
+  });
+  const selected=objects.findIndex(o=>o.id===$("objects").value);
+  const border=rgb(getComputedStyle(document.documentElement).getPropertyValue("--blue").trim());
+  for(let i=0;i<hits.length;i++){
+    if(hits[i]<0) continue;
+    if(hits[i]===selected){
+      if(hits[i-1]!==selected || hits[i+1]!==selected || hits[i+W]!==selected || hits[i-W]!==selected)
+        image.data.set(border,i*4);
+    }else if(hits[i-1]!==hits[i] || hits[i-W]!==hits[i]){
+      for(let c=0;c<3;c++) image.data[i*4+c]*=.84;
+    }
+  }
+  ctx.putImageData(image,0,0);
+}
+function inspect(){
+  const obj=state.scene.objects.find(o=>o.id===$("objects").value);
+  const label=$("inspectName");
+  label.replaceChildren();
+  if(obj){
+    const facts=document.createElement("p");
+    facts.textContent=obj.faces.length+" triangles · "+obj.color;
+    label.append((obj.parent || "Scene")+" / "+obj.id,facts);
+  }else{
+    label.textContent="Pick an object to inspect its mesh.";
+  }
+  drawSoon();
+}
+$("objects").onchange=inspect;
+$("home").onclick=home;
+$("zoomOut").onclick=()=>magnify(1/1.2);
+$("zoomIn").onclick=()=>magnify(1.2);
+canvas.onpointerdown=e=>{
+  if (!e.isPrimary) return;
+  canvas.setPointerCapture(e.pointerId);
+  dragging={x:e.clientX,y:e.clientY,moved:false};
+};
+canvas.onpointermove=e=>{
+  if(!dragging || !e.isPrimary) return;
+  const dx=e.clientX-dragging.x, dy=e.clientY-dragging.y;
+  if(!dragging.moved && Math.hypot(dx,dy)<4) return;
+  orbit(-dx*.005,dy*.005);
+  dragging={x:e.clientX,y:e.clientY,moved:true};
+};
+canvas.onpointercancel=()=>dragging=null;
+canvas.onpointerup=e=>{
+  if(!e.isPrimary) return;
+  if(dragging && !dragging.moved){
+    const box=canvas.getBoundingClientRect();
+    const x=Math.floor(W*(e.clientX-box.left)/box.width), y=Math.floor(H*(e.clientY-box.top)/box.height);
+    const obj=state.scene.objects[hits[y*W+x]];
+    $("objects").value=obj?.id || "";
+    inspect();
+  }
+  dragging=null;
+};
+canvas.onkeydown=e=>{
+  const actions={ArrowLeft:()=>orbit(-.05,0),ArrowRight:()=>orbit(.05,0),
+    ArrowUp:()=>orbit(0,.05),ArrowDown:()=>orbit(0,-.05),Home:home,
+    "+":()=>magnify(1.2),"-":()=>magnify(1/1.2)};
+  if(Object.hasOwn(actions,e.key)){ e.preventDefault(); actions[e.key](); }
+};
+// FILE-001 / FILE-002 / CHAT-001 / CHAT-002 / RND-001 / VER-001.
+// All actions are requests. Only the latest server response can change project state.
+const labels={
+  EMPTY:[1,"Import","Awaiting file"], BLOCKED:[1,"Import","Blocked"],
+  READY:[2,"Camera","Imported"], PROPOSED:[3,"Appearance","For approval"],
+  APPLIED:[4,"Output","Applied"], RENDERED:[4,"Output","Local preview"]
+};
+function listing(id,entries) {
+  const list=$(id);
+  list.replaceChildren();
+  for(const [key,value] of entries){
+    const term=document.createElement("dt"), detail=document.createElement("dd");
+    term.textContent=key;
+    detail.textContent=value??"Unavailable";
+    list.append(term,detail);
+  }
+}
+function showView(still){
+  const scene=!!state.scene;
+  $("placeholder").hidden=scene;
+  canvas.hidden=!scene||still;
+  $("still").hidden=!still;
+  $("controls").hidden=canvas.hidden;
+  $("inspector").hidden=canvas.hidden;
+  $("switchView").hidden=!$("still").src;
+  $("switchView").textContent=still?"Inspect model":"View still";
+  $("viewTitle").textContent=still?"Rendered still":scene?"3D inspection":"Model space";
+  $("format").hidden=scene;
+  $("help").textContent=still?"Local preview · "+state.report.lineage.profile+" · Delivery blocked":
+    scene?"Drag or use arrow keys to orbit. Pick an object or select it below.":
+    "Illustration · Import the sample to inspect its 3D geometry.";
+  drawSoon();
+}
+function hierarchy(){
+  const select=$("objects"), prev=select.value;
+  const objects=state.scene.objects;
+  select.replaceChildren(new Option("Scene root",""));
+  function append(parent,prefix){
+    for(const obj of objects.filter(o=>o.parent===parent)){
+      select.add(new Option(prefix+obj.id,obj.id));
+      append(obj.id,prefix+"  └ ");
+    }
+  }
+  append(null,"");
+  select.value=prev;
+  $("objectCount").textContent="Hierarchy · "+objects.length;
+  inspect();
+}
+function proposal(){
+  const plan=state.proposal;
+  const before=state.scene.objects.find(o=>o.id===plan.target).color;
+  $("summary").textContent=plan.operation+" · Only "+plan.target+" changes. Uses "+plan.camera+", version "+plan.version+".";
+  $("change").replaceChildren();
+  for(const color of [before,plan.color]){
+    const dot=document.createElement("span");
+    dot.className="color";
+    dot.style.backgroundColor=color;
+    if(color!==before) $("change").append(" → ");
+    $("change").append(dot,color);
+  }
+  $("planId").textContent="Proposal "+plan.id+" · Baseline "+plan.baseline.slice(0,12);
+}
+function display(next){
+  if(state?.project!==next.project){
+    home();
+    $("objects").replaceChildren();
+    $("prompt").value="sage";
+    $("audit").open=$("evidence").open=false;
+  }
+  state=next;
+  const {scene,camera,phase,report,version}=state;
+  $("projectName").textContent=phase==="BLOCKED"?"R7-FX02-relative-1":"Atrium 01";
+  const planning=phase==="READY" && camera;
+  const [index,title,status]=planning?[3,"Appearance","Camera set"]:labels[phase];
+  $("step").textContent="0"+index+" / 04 · "+title;
+  $("phase").textContent=status;
+  document.querySelectorAll(".steps span").forEach((span,i)=>span.classList.toggle("active",i<index));
+  $("workflow").hidden=false;
+  $("version").textContent="Version "+version;
+  $("version").hidden=$("reset").hidden=phase==="EMPTY";
+  $("upload").hidden=phase!=="EMPTY";
+  $("blocked").hidden=phase!=="BLOCKED";
+  $("cameraChoice").hidden=phase!=="READY"||!!camera;
+  $("planner").hidden=!planning;
+  $("decision").hidden=phase!=="PROPOSED";
+  $("output").hidden=phase!=="APPLIED"&&phase!=="RENDERED";
+  $("render").hidden=phase!=="APPLIED";
+  $("camera").hidden=!camera;
+  $("camera").textContent=camera?"Locked camera · "+camera:"";
+  $("route").textContent=state.route;
+  $("audit").hidden=phase==="EMPTY";
+  if(phase==="BLOCKED") $("audit").open=true;
+  if(scene){
+    hierarchy();
+    const lens=scene.cameras[0];
+    $("lens").textContent=lens.id+" · "+lens.fov.toFixed(1)+"° horizontal field of view · One imported camera";
+    if(camera) $("camera").textContent+=" · "+lens.fov.toFixed(1)+"°";
+  }
+  if(state.proposal) proposal();
+  if(state.override){
+    $("outputTitle").textContent=report?"Verification summary":"Render a still";
+    $("renderInfo").textContent=report?"These checks cover this local still only. Delivery remains blocked.":
+      "Accent "+state.override.color+" · Render a local Cycles preview from the locked camera.";
+  }
+  listing("lineage",[["Project",state.project],["Route",state.route],
+    ["Eligibility",scene?"Local synthetic inspection only":"Blocked"],
+    ["Source SHA-256",state.source],["Baseline",state.baseline],["Manifest",state.manifest]]);
+  $("limitations").replaceChildren(...state.warnings.map(text=>{
+    const li=document.createElement("li");
+    li.textContent=text;
+    return li;
+  }));
+  $("evidence").hidden=$("checks").hidden=!report;
+  $("report").textContent=report?JSON.stringify(report,null,2):"";
+  if(report) listing("checks",["geometry","camera","appearance"].map(key=>[
+    key[0].toUpperCase()+key.slice(1),report[key]===true?"Matched":"Unverified"]));
+  if($("still").src) URL.revokeObjectURL($("still").src);
+  $("still").removeAttribute("src");
+  showView(false);
+  syncSwatches();
+  document.body.dataset.phase=phase;
+}
+async function request(path,options={}){
+  const response=await fetch("/"+path,{signal:AbortSignal.timeout(210000),...options});
+  if(!response.ok){
+    const data=await response.json();
+    throw Error(data.error||"REQUEST_FAILED");
+  }
+  return response;
+}
+async function preview(){
+  const blob=await (await request("still.png")).blob();
+  const sum=await crypto.subtle.digest("SHA-256",await blob.arrayBuffer());
+  const hash=Array.from(new Uint8Array(sum),x=>x.toString(16).padStart(2,"0")).join("");
+  if(hash!==state.report.png) throw Error("PREVIEW_MISMATCH");
+  $("still").src=URL.createObjectURL(blob);
+  await $("still").decode();
+  showView(true);
+}
+let busy=false;
+async function act(action,fields={},file){
+  if(busy) return;
+  busy=true;
+  $("failure").textContent="";
+  $("busy").textContent=action==="render"?"Rendering and checking the still…":
+    action==="upload"?"Checking and importing the sample…":"Opening project state…";
+  const controls=document.querySelectorAll("button, input, select");
+  controls.forEach(el=>el.disabled=true);
+  try{
+    let options={};
+    if(action!=="state"){
+      const {project,version}=state;
+      const headers={"X-ModelLock":"1"};
+      let body;
+      if(action==="upload"){
+        headers["X-Project"]=project;
+        headers["X-Version"]=String(version);
+        body=file || await (await request("room.fbx")).blob();
+        if(!body.size||body.size>250000) throw Error("SIZE_LIMIT");
+      }else{
+        headers["Content-Type"]="application/json";
+        body=JSON.stringify({...fields,version,project});
+      }
+      options={method:"POST",headers,body};
+    }
+    const next=await (await request(action,options)).json();
+    display(next);
+    if(next.report) await preview();
+    if(action==="render"||action==="upload") $("viewport").scrollIntoView({block:"nearest"});
+  }catch(error){
+    const msg={
+      UNSUPPORTED_REQUEST:"Choose sage, clay or blue for Accent.",
+      UNSUPPORTED_FIXTURE:"This FBX is outside the local allowlist. Load the sample room.",
+      SIZE_LIMIT:"The local sample must be between 1 and 250,000 bytes.",
+      FORBIDDEN:"The session is unavailable. Open a new local launch link."
+    }[error.message];
+    $("failure").textContent=msg||error.message+". Refresh the project to confirm its current state.";
+  }finally{
+    $("busy").textContent="";
+    controls.forEach(el=>el.disabled=false);
+    busy=false;
+  }
+}
+$("sample").onclick=()=>act("upload");
+$("file").onchange=e=>{
+  const file=e.target.files[0];
+  if(file) act("upload",{},file);
+  e.target.value="";
+};
+$("select").onclick=()=>act("select",{camera:state.scene.cameras[0].id});
+$("request").onsubmit=e=>{e.preventDefault();act("propose",{prompt:$("prompt").value});};
+for(const id of ["approve","reject"]) $(id).onclick=()=>act(id,{id:state.proposal.id});
+for(const id of ["render","rollback"]) $(id).onclick=()=>act(id);
+$("refresh").onclick=()=>act("state");
+$("reset").onclick=()=>{
+  if(confirm("Start a new local project? The current project will leave this workspace.")) act("reset");
+};
+$("theme").onclick=()=>{
+  $("theme").textContent=document.documentElement.classList.toggle("dark")?"Light theme":"Dark theme";
+  drawSoon();
+};
+$("switchView").onclick=()=>showView($("still").hidden);
+const swatches=document.querySelectorAll("[data-color]");
+function syncSwatches(){
+  swatches.forEach(btn=>btn.setAttribute("aria-pressed",String(btn.dataset.color===$("prompt").value)));
+}
+swatches.forEach(btn=>btn.onclick=()=>{$("prompt").value=btn.dataset.color;syncSwatches();});
+$("prompt").oninput=syncSwatches;
+act("state");
+</script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+[
+  {
+    "action": "create",
+    "project": "78c6d8879f0095222a8232ae852ddab9"
+  },
+  {
+    "action": "upload",
+    "source": "9260afd610040c392079aa444557b338facde14b2715b06f2a08a4ca41af39a4"
+  },
+  {
+    "action": "create",
+    "project": "a6ce0e30272c4d126b7a3f22c07fe950"
+  },
+  {
+    "action": "upload",
+    "baseline": "e60f667a16e1d2abd26dd9062c651e14594bc87453ecd100f47bd5e65b87b477",
+    "source": "f47c9ebac52ed9cbe7e5631c69c463e1e753391967c4d48f65ff9f158d52ea15"
+  },
+  {
+    "action": "select",
+    "camera": "Interior"
+  },
+  {
+    "action": "propose",
+    "proposal": {
+      "baseline": "e60f667a16e1d2abd26dd9062c651e14594bc87453ecd100f47bd5e65b87b477",
+      "camera": "Interior",
+      "color": "#436486",
+      "id": "90e0e2235824fceb249be5d209002544a054c11974e0abdb35e1f8ef4a381606",
+      "operation": "appearance.tint/1",
+      "project": "a6ce0e30272c4d126b7a3f22c07fe950",
+      "target": "Accent",
+      "version": 2
+    }
+  },
+  {
+    "action": "reject",
+    "id": "90e0e2235824fceb249be5d209002544a054c11974e0abdb35e1f8ef4a381606"
+  },
+  {
+    "action": "propose",
+    "proposal": {
+      "baseline": "e60f667a16e1d2abd26dd9062c651e14594bc87453ecd100f47bd5e65b87b477",
+      "camera": "Interior",
+      "color": "#668676",
+      "id": "a58652a35da983361ed8e05a00951fd1288e68cf660c63af3107cc06f2fc92cb",
+      "operation": "appearance.tint/1",
+      "project": "a6ce0e30272c4d126b7a3f22c07fe950",
+      "target": "Accent",
+      "version": 4
+    }
+  },
+  {
+    "action": "approve",
+    "id": "a58652a35da983361ed8e05a00951fd1288e68cf660c63af3107cc06f2fc92cb"
+  },
+  {
+    "action": "render",
+    "report": {
+      "appearance": true,
+      "camera": true,
+      "capture": "28138a18b218aa6015d18b49a259bc00452a3407f4c53089bbde5ac50c12d50e",
+      "geometry": true,
+      "lineage": {
+        "approval": 6,
+        "baseline": "e60f667a16e1d2abd26dd9062c651e14594bc87453ecd100f47bd5e65b87b477",
+        "camera": "Interior",
+        "delivery": "BLOCKED",
+        "manifest": "d4c7f502379db155ebc6ec052a85524c94f49b22d85a1622f765299abed85e26",
+        "operation": {
+          "baseline": "e60f667a16e1d2abd26dd9062c651e14594bc87453ecd100f47bd5e65b87b477",
+          "camera": "Interior",
+          "color": "#668676",
+          "id": "a58652a35da983361ed8e05a00951fd1288e68cf660c63af3107cc06f2fc92cb",
+          "operation": "appearance.tint/1",
+          "project": "a6ce0e30272c4d126b7a3f22c07fe950",
+          "target": "Accent",
+          "version": 4
+        },
+        "profile": "room-cpu-v1",
+        "project": "a6ce0e30272c4d126b7a3f22c07fe950",
+        "route": "Blender 4.3.2 \u00b7 io_scene_fbx 5.12.5 \u00b7 Binary FBX 7400",
+        "scene": "e03358a5b355d8b6ac5a27d9e557c7f35889940e2aec42e43e764740bc690d95",
+        "schema": "local-report/1",
+        "source": "f47c9ebac52ed9cbe7e5631c69c463e1e753391967c4d48f65ff9f158d52ea15",
+        "version": 6,
+        "workers": {
+          "executor": "2c5c6e78b5ff103d0f93866c7422aadbb90562223ce5aad4872f346c30f5edb1",
+          "importer": "39f5223e9ec8fea55ab6d101f88eb90bb1d31e8cb5165ec07252b4e63433ae69",
+          "renderer": "840cf4554644837330c13a5ff61968d38f6d79baa864538959c209954c35f31e",
+          "verifier": "692ded59597af74fadd95ff1659b5e92b57c7b38d6881e877f2a6fe28c7dfa75"
+        }
+      },
+      "png": "1096e21309b885e07b1afeb9a560104b0c91e93b995a68cefd3f66052a5cb3e7"
+    }
+  },
+  {
+    "action": "rollback"
+  }
+]
