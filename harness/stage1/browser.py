@@ -38,7 +38,7 @@ def exercise(out):
 
         def phase(name):
             expect(page.locator("body")).to_have_attribute(
-                "data-phase", name, timeout=210000 if name == "RENDERED" else 20000
+                "data-phase", name, timeout=420000 if name == "RENDERED" else 20000
             )
             assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
 
@@ -138,8 +138,8 @@ def exercise(out):
             page.click("#render")
             phase("RENDERED")
             expect(page.locator("#still")).to_be_visible(timeout=15000)
-            page.wait_for_function(
-                "document.querySelector('#still').naturalWidth === 800"
+            expect(page.locator("#still")).to_have_js_property(
+                "naturalWidth", 800, timeout=20000
             )
             final = state()
             report = final["report"]
@@ -176,12 +176,59 @@ def exercise(out):
                 and restored["scene"] == initial["scene"]
             )
             assert page.request.get(page.url + "still.png").status == 409
+            page.set_viewport_size(dict(width=1440, height=1050))
+            say("Make Accent clay", "propose")
+            page.click("#approve")
+            phase("APPLIED")
+            page.select_option("#profile", "room-detail-v1")
+            page.fill("#viewName", "Interior")
+            page.click("#render")
+            expect(page.locator("#jobStatus")).to_have_text("RENDERING", timeout=30000)
+            shot("running")
+            phase("RENDERED")
+            expect(page.locator("#still")).to_have_js_property(
+                "naturalWidth", 1280, timeout=20000
+            )
+            shot("detail")
+        with launch(tmp) as url:
+            page.goto(url)
+            phase("RENDERED")
+            outputs = state()["outputs"]
+            assert len(outputs) == 2 and outputs[0]["report"] == report
+            assert outputs[1]["report"]["lineage"]["view"]["parent"] == outputs[0]["id"]
+            assert outputs[1]["png"] != outputs[0]["png"]
+            for i, item in enumerate(outputs):
+                assert item["view"] == "Interior"
+                route = page.url + "outputs/" + item["id"]
+                data = page.request.get(route + ".png").body()
+                assert jobs.sha(data) == item["png"]
+                assert page.request.get(route + ".json").json() == item["report"]
+                if i == 1:
+                    (out / "detail-still.png").write_bytes(data)
+                    (out / "detail-report.json").write_text(
+                        json.dumps(item["report"], sort_keys=True, indent=2) + "\n"
+                    )
+                page.locator("#gallery [data-output]").nth(1 - i).click()
+                expect(page.locator("#downloadReport")).to_be_visible(timeout=15000)
+                expect(page.locator("#savedStill")).to_be_visible()
+                assert (
+                    json.loads(page.locator("#savedReport").text_content())
+                    == item["report"]
+                )
+                if not i:
+                    shot("saved")
+                page.click("#closeRevision")
+            page.click("#reset")
+            phase("EMPTY")
+            assert not state()["outputs"]
+            for suffix in (".png", ".json"):
+                assert page.request.get(route + suffix).status == 409
         db = sqlite3.connect(Path(tmp) / "project.sqlite")
         events = [
             json.loads(row[0])
             for row in db.execute("select event from history order by seq")
         ]
-        assert [row["action"] for row in events] == [
+        assert [row["action"] for row in events if row["action"] != "job"] == [
             "create",
             "upload",
             "create",
@@ -197,12 +244,17 @@ def exercise(out):
             "approve",
             "render",
             "rollback",
+            "propose",
+            "approve",
+            "render",
+            "create",
         ]
         (out / "history.json").write_text(
             json.dumps(events, sort_keys=True, indent=2) + "\n"
         )
         for name, identity in [
             ("capture", report["capture"]),
+            ("detail-capture", outputs[1]["report"]["capture"]),
             ("baseline", initial["baseline"]),
             ("manifest", initial["manifest"]),
         ]:

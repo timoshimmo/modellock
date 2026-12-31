@@ -6,6 +6,9 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
+import os
+import signal
+import time
 from typing import Any
 
 ROOT = Path(__file__).resolve().parent
@@ -46,7 +49,7 @@ def pins():
     return json.loads((ROOT / "importer/pins.json").read_bytes())
 
 
-def execute(script: Path, folder: Path):
+def execute(script: Path, folder: Path, cancelled=None):
     limit = LAB / ("lab09/limit.py" if script == RENDER else "lab06/worker.py")
     cmd = [sys.executable, "-IS", str(limit)]
     if script == VERIFY:
@@ -75,18 +78,43 @@ def execute(script: Path, folder: Path):
         OMP_NUM_THREADS="1",
     )
     try:
-        subprocess.run(
-            cmd,
-            cwd=folder,
-            env=env,
-            timeout=180 if script == RENDER else 45,
-            check=True,
-            stdin=subprocess.DEVNULL,
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL,
-        )
-    except (OSError, subprocess.SubprocessError) as exc:
-        raise Denied("WORKER_BLOCKED") from exc
+        supervise(cmd, folder, env, 360 if script == RENDER else 45, cancelled)
+    except OSError as exc:
+        raise Denied(
+            "VERIFIER_UNAVAILABLE" if script == VERIFY else "WORKER_CRASH"
+        ) from exc
+
+
+def supervise(cmd, folder, env, timeout, cancelled):
+    deadline = time.monotonic() + timeout
+    with subprocess.Popen(
+        cmd,
+        cwd=folder,
+        env=env,
+        start_new_session=True,
+        stdin=subprocess.DEVNULL,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+    ) as child:
+        try:
+            while child.poll() is None:
+                need(not cancelled or not cancelled(), "STALE_ATTEMPT")
+                need(time.monotonic() < deadline, "WORKER_TIMEOUT")
+                try:
+                    child.wait(timeout=0.15)
+                except subprocess.TimeoutExpired:
+                    continue
+            need(
+                child.returncode == 0,
+                "WORKER_CRASH" if child.returncode < 0 else "WORKER_BLOCKED",
+            )
+        finally:
+            if child.poll() is None:
+                try:
+                    os.killpg(child.pid, signal.SIGKILL)
+                except ProcessLookupError:
+                    pass
+                child.wait()
 
 
 def import_room(source: bytes) -> dict:
@@ -104,12 +132,27 @@ def import_room(source: bytes) -> dict:
         return scene
 
 
-def still(scene: dict) -> tuple[bytes, bytes, dict]:
+def still(
+    scene: dict, profile=PROFILE, stage=None, cancelled=None
+) -> tuple[bytes, bytes, dict]:
     with tempfile.TemporaryDirectory() as tmp:
         folder = Path(tmp)
         request = encode(scene)
         (folder / "scene.json").write_bytes(request)
-        execute(RENDER, folder)
+        (folder / "profile.txt").write_text(profile)
+        binding = stage("RENDERING") if stage else None
+        if binding:
+            (folder / "job.txt").write_text(binding)
+        execute(RENDER, folder, cancelled)
+        if stage:
+            stage("VERIFYING")
+        need(
+            all(
+                (folder / n).is_file() and not (folder / n).is_symlink()
+                for n in ("still.png", "capture.json")
+            ),
+            "INVALID_OUTPUT",
+        )
         png = (folder / "still.png").read_bytes()
         capture = (folder / "capture.json").read_bytes()
         need(
@@ -124,7 +167,16 @@ def still(scene: dict) -> tuple[bytes, bytes, dict]:
                 ("capture.json", capture),
             ):
                 (clean / name).write_bytes(data)
-            execute(VERIFY, clean)
+            (clean / "profile.txt").write_text(profile)
+            if binding:
+                (clean / "job.txt").write_text(binding)
+            need(VERIFY.is_file(), "VERIFIER_UNAVAILABLE")
+            try:
+                execute(VERIFY, clean, cancelled)
+            except Denied as exc:
+                if str(exc) == "WORKER_BLOCKED":
+                    raise Denied("VERIFICATION_BLOCKED") from exc
+                raise
             checks = json.loads((clean / "checks.json").read_bytes())
             validate_checks(png, checks)
             return png, capture, checks

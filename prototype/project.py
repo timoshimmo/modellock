@@ -10,7 +10,8 @@ import time
 from . import approval, dialogue, guidance
 from .approval import Proposal, OWNER
 
-from . import jobs
+from . import jobs, pipeline
+from .render import verify
 from .jobs import need, Denied, encode, sha, digest
 
 ROUTE = "Blender 4.3.2 · io_scene_fbx 5.12.5 · Binary FBX 7400"
@@ -184,6 +185,8 @@ def version_info():
         for name, path in [
             ("importer", jobs.IMPORT),
             ("renderer", jobs.RENDER),
+            ("launcher", Path(jobs.__file__)),
+            ("pipeline", Path(pipeline.__file__)),
             ("verifier", jobs.VERIFY),
             ("executor", Path(__file__)),
             ("policy", Path(approval.__file__)),
@@ -241,6 +244,9 @@ class Project:
         state = dict(
             project=events[0]["project"],
             phase="EMPTY",
+            job=None,
+            outputs=[],
+            requests={},
             turns=[],
             clarification=None,
             verification=None,
@@ -259,8 +265,13 @@ class Project:
             override=None,
         )
         base = None
-        for i, event in enumerate(events[1:], 1):
+        for event in events[1:]:
+            i = state["version"] + 1
             action = event["action"]
+            if action == "job":
+                self.fold_job(state, event)
+                continue
+            need(action == "render" or not pipeline.active(state["job"]), "JOB_ACTIVE")
             if action == "upload":
                 need(state["phase"] == "EMPTY")
                 source = event["source"]
@@ -343,6 +354,7 @@ class Project:
                     override=active,
                     proposal=None,
                     scene=verified,
+                    job=None,
                     approval=i if active else None,
                     report=None,
                     verification=event.get("verification"),
@@ -351,29 +363,59 @@ class Project:
                 )
             elif action == "render":
                 report = event["report"]
+                job = state["job"]
                 need(
-                    state["phase"] == "APPLIED"
-                    and encode(report["lineage"]) == encode(self.lineage(state))
+                    state["phase"] == "APPLIED" and job and job["status"] == "VERIFYING"
                 )
-                capture = json.loads(self.read(report["capture"]))
-                need(
-                    capture["scene"] == report["lineage"]["scene"]
-                    and capture["png"] == report["png"]
+                finished = pipeline.advance(
+                    job, "COMPLETE", report["job"]["events"][-1]["at"]
                 )
-                jobs.validate_checks(
-                    self.read(report["png"]),
-                    {k: report[k] for k in ("png", "geometry", "appearance", "camera")},
+                pipeline.match(report["job"], finished)
+                lineage = self.lineage(
+                    state, job["profile"], job["view"], report["lineage"]
                 )
-                state.update(phase="RENDERED", report=report)
+                pipeline.match(report["lineage"], lineage)
+                need(digest(lineage) == job["binding"])
+                png = self.read(report["png"])
+                capture = json.loads(
+                    self.read(report["capture"]), object_pairs_hook=verify.unique
+                )
+                checks = verify.check(
+                    encode(state["scene"]),
+                    capture,
+                    png,
+                    job["profile"],
+                    pipeline.token(job),
+                )
+                jobs.validate_checks(png, checks)
+                pipeline.match(
+                    report,
+                    dict(
+                        checks, job=finished, lineage=lineage, capture=report["capture"]
+                    ),
+                )
+                state["outputs"].append(
+                    dict(
+                        id=job["id"],
+                        profile=job["profile"],
+                        view=job["view"],
+                        version=i,
+                        png=report["png"],
+                        report=report,
+                    )
+                )
+                state.update(phase="RENDERED", report=report, job=finished)
             else:
                 raise Denied("INVALID_HISTORY")
             state["version"] = i
         return state
 
     @staticmethod
-    def lineage(state: dict) -> dict:
+    def lineage(
+        state: dict, profile: str, view: str, frozen: dict | None = None
+    ) -> dict:
         return dict(
-            schema="local-report/1",
+            schema="local-report/2",
             project=state["project"],
             source=state["source"],
             baseline=state["baseline"],
@@ -384,8 +426,19 @@ class Project:
             version=state["version"],
             camera=state["camera"],
             route=ROUTE,
-            profile=jobs.PROFILE,
-            workers=version_info(),
+            profile=profile,
+            settings=verify.PROFILES[profile] if frozen is None else frozen["settings"],
+            view=dict(
+                name=view,
+                camera=state["scene"]["cameras"][0],
+                revision=state["version"],
+                parent=state["outputs"][-1]["id"] if state["outputs"] else None,
+            ),
+            materials=digest(
+                [(o["id"], o["color"]) for o in state["scene"]["objects"]]
+            ),
+            validation="exact-import/1",
+            workers=version_info() if frozen is None else frozen["workers"],
             delivery="BLOCKED",
         )
 
@@ -400,7 +453,9 @@ class Project:
                 "propose": {"prompt"},
                 "approve": {"id"},
                 "reject": {"id"},
-                "render": set(),
+                "render": {"profile", "view", "key"},
+                "cancel": {"id", "attempt"},
+                "retry": {"id", "attempt"},
                 "rollback": set(),
             }
             need(
@@ -408,6 +463,17 @@ class Project:
                 and set(request) == fields[action] | {"project", "version"},
                 "INVALID_REQUEST",
             )
+            if action == "render":
+                need(type(request["key"]) is str, "INVALID_REQUEST")
+                previous = state["requests"].get(request["key"])
+                if previous:
+                    pipeline.match(previous, request)
+                    need(
+                        state["job"] and state["job"]["key"] == request["key"],
+                        "STALE_JOB",
+                    )
+                    return state
+                pipeline.admit(request)
             # A lost response may be retried with the same one-use plan key.
             if (
                 action == "approve"
@@ -424,6 +490,15 @@ class Project:
                 and request["project"] == state["project"],
                 "STALE_PROJECT",
             )
+            if action in ("retry", "cancel"):
+                job = state["job"]
+                pipeline.same_attempt(job, request["id"], request["attempt"])
+                if action == "retry":
+                    pipeline.admit(job)
+                return self.transition(
+                    state, "QUEUED" if action == "retry" else "CANCELLED"
+                )
+            need(not pipeline.active(state["job"]), "JOB_ACTIVE")
             allowed = {
                 "upload": ["EMPTY"],
                 "select": ["READY"],
@@ -463,11 +538,124 @@ class Project:
                 )
                 event, _ = decision(state, action, int(time.time()), base)
             elif action == "render":
-                lineage = self.lineage(state)
-                png, capture, checks = jobs.still(state["scene"])
-                need(self.store(png) == checks["png"])
-                event["report"] = dict(
-                    checks, lineage=lineage, capture=self.store(capture)
+                need(jobs.VERIFY.is_file(), "VERIFIER_UNAVAILABLE")
+                accepted = self.lineage(state, request["profile"], request["view"])
+                event = dict(
+                    action="job", request=request, lineage=accepted, at=time.time()
                 )
             self.append(state["revision"], event)
             return self.state()
+
+    def fold_job(self, state: dict, event: dict):
+        need(state["phase"] == "APPLIED", "STALE_SCENE")
+        if "request" in event:
+            req = event["request"]
+            need(
+                not pipeline.active(state["job"])
+                and req["version"] == state["version"]
+                and req["project"] == state["project"]
+                and req["key"] not in state["requests"],
+                "STALE_SCENE",
+            )
+            state["requests"][req["key"]] = req
+            lineage = self.lineage(state, req["profile"], req["view"], event["lineage"])
+            pipeline.match(lineage, event["lineage"])
+            state["job"] = pipeline.create(req, lineage, event["at"])
+        else:
+            job = state["job"]
+            pipeline.same_attempt(job, event["id"], event["attempt"])
+            need(event["status"] != "COMPLETE")
+            state["job"] = pipeline.advance(
+                job, event["status"], event["at"], event["reason"]
+            )
+
+    def transition(self, state: dict, status: str, reason: str = ""):
+        job = state["job"]
+        event = dict(
+            action="job",
+            id=job["id"],
+            attempt=job["attempt"],
+            status=status,
+            reason=reason,
+            at=time.time(),
+        )
+        self.append(state["revision"], event)
+        return self.state()
+
+    def recover(self):
+        with self.db:
+            self.db.execute("BEGIN IMMEDIATE")
+            state = self.state()
+            if pipeline.active(state["job"]):
+                self.transition(state, "FAILED", "INTERRUPTED")
+
+    def run(self, identity: str, attempt: int):
+        """One worker per claim. Never hold the write lock during a subprocess."""
+
+        def current():
+            self.db.execute("BEGIN IMMEDIATE")
+            state = self.state()
+            job = state["job"]
+            pipeline.same_attempt(job, identity, attempt)
+            need(pipeline.active(job), "STALE_ATTEMPT")
+            return state
+
+        with self.db:
+            state = current()
+            need(state["job"]["status"] == "QUEUED", "ALREADY_CLAIMED")
+            first = self.transition(state, "PREPARING")
+        job = first["job"]
+        revision = first["revision"]
+
+        def stage(status):
+            nonlocal revision
+            with self.db:
+                revision = self.transition(current(), status)["revision"]
+            return pipeline.token(job)
+
+        def cancelled():
+            return (
+                self.db.execute(
+                    "SELECT id FROM history ORDER BY seq DESC LIMIT 1"
+                ).fetchone()[0]
+                != revision
+            )
+
+        try:
+            pipeline.admit(job)
+            need(jobs.VERIFY.is_file(), "VERIFIER_UNAVAILABLE")
+            lineage = self.lineage(first, job["profile"], job["view"])
+            need(digest(lineage) == job["binding"], "STALE_SCENE")
+            derived = json.loads(encode(first["scene"]))
+            need(
+                [c["id"] for c in derived["cameras"]] == [first["camera"]],
+                "UNSUPPORTED_CAMERA",
+            )
+            png, capture, checks = jobs.still(derived, job["profile"], stage, cancelled)
+            with self.db:
+                state = current()
+                need(jobs.VERIFY.is_file(), "VERIFIER_UNAVAILABLE")
+                need(
+                    digest(self.lineage(state, job["profile"], job["view"]))
+                    == job["binding"],
+                    "STALE_SCENE",
+                )
+                finished = pipeline.advance(state["job"], "COMPLETE", time.time())
+                jobs.validate_checks(png, checks)
+                need(self.store(png) == checks["png"])
+                report = dict(
+                    checks, job=finished, lineage=lineage, capture=self.store(capture)
+                )
+                self.append(state["revision"], dict(action="render", report=report))
+                self.state()  # full readback inside the same transaction
+        except Exception as exc:
+            reason = str(exc) if isinstance(exc, Denied) else "INVALID_OUTPUT"
+            with self.db:
+                self.db.execute("BEGIN IMMEDIATE")
+                state = self.state()
+                latest = state["job"]
+                if pipeline.active(latest) and (latest["id"], latest["attempt"]) == (
+                    identity,
+                    attempt,
+                ):
+                    self.transition(state, "FAILED", reason)

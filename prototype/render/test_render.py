@@ -106,3 +106,39 @@ class Preview(unittest.TestCase):
         for data in malformed:
             with self.assertRaises(ValueError):
                 check_png(data)
+
+    def test_job_identity(self):
+        key = sha256(self.job + b"local test").hexdigest()
+        bound = dict(self.obs, job=key)
+        self.assertEqual(check(self.job, bound, self.png, job_id=key), self.checks)
+        for capture, other in [
+            (bound, None),
+            (self.obs, key),
+            (bound, "f" * 64),
+            (dict(bound, job="xyz"), "xyz"),
+        ]:
+            with self.assertRaises(ValueError):
+                check(self.job, capture, self.png, job_id=other)
+
+    def test_profile_replacement(self):
+        for wrong in ("room-detail-v1", "unknown", "room-cpu-v1\n", None):
+            with self.assertRaises(ValueError):
+                check(self.job, self.obs, self.png, wrong)
+        with self.assertRaises(ValueError):
+            check_png(self.png, "room-detail-v1")
+
+    def test_readback_controls(self):
+        for field, child, bad in (
+            ("color", "exposure", 0.25),
+            ("color", "display", "unmanaged"),
+            ("build", "binary", "0" * 64),
+            ("studio", "strength", 0.0),
+            ("studio", "lights", []),
+        ):
+            altered = json.loads(self.raw)
+            altered["profile"][field][child] = bad
+            with self.subTest(field=field, child=child), self.assertRaises(ValueError):
+                check(self.job, altered, self.png)
+        self.obs["profile"]["material"] = "unsupported"
+        with self.assertRaises(ValueError):
+            check(self.job, self.obs, self.png)

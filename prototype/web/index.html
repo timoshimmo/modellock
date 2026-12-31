@@ -92,6 +92,8 @@ main { padding-bottom:48px }
 #workflow { grid-template-columns:minmax(0,1fr); overflow-wrap:anywhere }
 #workflow .stack { gap:12px }
 #thread h3 { font-size:20px }
+#priorTurns { margin:0; padding:0 }
+#priorTurns summary { color:var(--blue); padding:10px 0 }
 #thread,#decision,#planner { scroll-margin-top:14px }
 #conversation { margin:0; padding:0 5px 0 0; list-style:none; max-height:260px; overflow-y:auto; scrollbar-width:thin }
 #conversation:empty { display:none }
@@ -126,7 +128,38 @@ main { padding-bottom:48px }
 dl { margin:0; display:grid; gap:10px 12px; grid-template-columns:auto minmax(0,1fr) }
 dt { color:var(--sub) }
 dd { margin:0; overflow-wrap:anywhere }
-#checks dd { font-weight:bold; color:var(--ok) }
+#checks dd,#savedChecks dd { font-weight:bold; color:var(--ok) }
+#checks dd.failed,#savedChecks dd.failed { color:var(--error) }
+#setup { gap:8px }
+#setup label { font-weight:bold }
+#viewName,#profile { width:100%; min-width:0; font-size:16px }
+#setup small { margin:0 0 4px }
+#job { padding:12px; border-radius:6px; background:var(--bg); font-size:13px }
+#jobStatus { color:var(--blue); font-weight:bold }
+#jobStatus.failed { color:var(--error) }
+#job details { margin:0; padding:0 }
+#job summary { padding:12px 0 }
+#timeline { margin:0; list-style:none; padding:0 }
+#timeline li { display:grid; gap:8px; grid-template-columns:auto minmax(0,1fr); border-top:1px solid var(--line); padding:7px 0 }
+#timeline time { font-variant-numeric:tabular-nums; color:var(--sub) }
+#stages { display:flex; gap:4px }
+#stages span { flex:1; height:5px; background:var(--line) }
+#stages .done { background:var(--blue) }
+#gallery { margin-top:20px; padding:18px; overflow-wrap:anywhere }
+#revisions { display:grid; gap:12px; grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr)); margin-top:12px }
+#revisions button { display:grid; gap:4px; grid-template-columns:minmax(0,1fr); text-align:left; padding:0 0 10px; overflow:hidden; overflow-wrap:anywhere }
+#revisions button > span { margin:0 12px }
+#revisions button > span:first-child { margin:0 0 6px; display:grid; place-items:center; aspect-ratio:16/9; background:var(--bg); color:var(--sub) }
+#revisions button > span:last-child { font-weight:normal; font-size:13px }
+#revisions img,#savedStill { display:block; width:100%; height:auto }
+dialog { background:var(--paper); color:var(--ink); padding:18px; width:min(94%,780px); border:1px solid var(--line); border-radius:8px; overflow-wrap:anywhere }
+dialog::backdrop { background:rgb(0 0 0 / .6) }
+dialog details { margin:0; padding:0 }
+dialog a { color:var(--blue); font-weight:bold; padding:12px 0 }
+dialog pre { max-height:45vh; overflow:auto; padding:8px; background:var(--bg) }
+dialog .stack { grid-template-columns:minmax(0,1fr) }
+#savedChecks { grid-template-columns:auto 1fr }
+#revisionError { color:var(--error) }
 #busy, #failure { margin-bottom:16px; padding:12px 18px; background:var(--paper); border-left:4px solid var(--blue) }
 #failure { border-left-color:var(--error); color:var(--error); overflow-wrap:anywhere }
 #busy:empty,#failure:empty { display:none }
@@ -297,14 +330,72 @@ footer { margin-top:20px; color:var(--sub) }
       <section id="output" class="stack" hidden>
         <h3 id="outputTitle">Preview still</h3>
         <p id="renderInfo"></p>
-        <button class="primary" id="render">Render preview</button>
+        <!-- RND-001 · RND-FR-002, RND-FR-007, RND-FR-012–014 and RND-UX-FR-001 -->
+        <div id="job" class="stack" hidden>
+          <div class="row split"><span id="jobStatus" role="status"></span><span id="attempt"></span></div>
+          <div id="stages" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+          <p id="jobDescription"></p>
+          <small id="jobContext"></small>
+          <details>
+            <summary>Job history</summary>
+            <code id="jobId"></code>
+            <ol id="timeline" aria-label="Render events"></ol>
+          </details>
+          <button id="cancel" hidden>Cancel render</button>
+          <button id="retry" hidden>Retry this job</button>
+        </div>
+        <form id="setup" class="stack">
+          <label for="viewName">Saved view name</label>
+          <input id="viewName" required maxlength="40" pattern="[A-Za-z0-9][A-Za-z0-9 _\-]{0,39}" value="Interior" aria-describedby="viewHint">
+          <small id="viewHint">Start with a letter or number. Spaces, hyphens and underscores are also allowed. The camera stays locked.</small>
+          <label for="profile">Local CPU profile</label>
+          <select id="profile">
+            <option value="room-cpu-v1">Preview · 800 × 450</option>
+            <option value="room-detail-v1">Detail · 1280 × 720</option>
+          </select>
+          <small id="profileHint"></small>
+          <button class="primary" id="render">Render preview</button>
+        </form>
         <dl id="checks" hidden></dl>
         <button id="rollback">Revert appearance</button>
       </section>
+      <details id="priorTurns" hidden>
+        <summary>Review scene conversation</summary>
+      </details>
       <p id="camera" class="small" hidden></p>
       <p id="route" class="small"></p>
     </aside>
   </div>
+  <!-- Saved views · VER-FR-002–003, VER-FR-006, VER-FR-008 and VER-FR-011 -->
+  <section id="gallery" class="panel" hidden aria-labelledby="galleryTitle">
+    <div class="row split">
+      <h2 id="galleryTitle">Saved views</h2>
+      <span class="badge" id="outputCount"></span>
+    </div>
+    <p>Open a revision to inspect its still and report. Your current model stays unchanged.</p>
+    <div id="revisions"></div>
+  </section>
+  <dialog id="revision" aria-labelledby="revisionTitle">
+    <div class="stack">
+      <div class="row split">
+        <div>
+          <p class="meta">Historical snapshot · Local only</p>
+          <h2 id="revisionTitle"></h2>
+        </div>
+        <button id="closeRevision" autofocus>Close</button>
+      </div>
+      <p id="revisionInfo"></p>
+      <p id="revisionError" role="alert"></p>
+      <img id="savedStill" hidden alt="Saved still from the locked Interior camera">
+      <dl id="savedChecks" hidden></dl>
+      <details id="savedDetails" hidden>
+        <summary>Complete report &amp; lineage</summary>
+        <pre id="savedReport" tabindex="0"></pre>
+      </details>
+      <a id="downloadReport" hidden>Download report (JSON)</a>
+      <small>Historical checks apply to this saved lab still only. Delivery remains blocked.</small>
+    </div>
+  </dialog>
   <details id="audit" class="panel" hidden>
     <summary>Import audit &amp; protected baseline</summary>
     <div class="stack">
@@ -484,7 +575,7 @@ canvas.onkeydown=e=>{
 const labels={
   EMPTY:[1,"Import","Awaiting file"], BLOCKED:[1,"Import","Blocked"],
   READY:[2,"Camera","Imported"], PROPOSED:[3,"Appearance","For approval"],
-  APPLIED:[4,"Output","Applied"], RENDERED:[4,"Output","Local preview"]
+  APPLIED:[4,"Output","Applied"], RENDERED:[4,"Output","Local still"]
 };
 function listing(id,entries) {
   const list=$(id);
@@ -507,7 +598,7 @@ function showView(still){
   $("switchView").textContent=still?"Inspect model":"View still";
   $("viewTitle").textContent=still?"Rendered still":scene?"3D inspection":"Model space";
   $("format").hidden=scene;
-  $("help").textContent=still?"Local preview · "+state.report.lineage.profile+" · Delivery blocked":
+  $("help").textContent=still?"Local "+profileName(state.report.lineage.profile).toLowerCase() +" · "+state.report.lineage.profile+" · Delivery blocked":
     scene?"Drag or use arrow keys to orbit. Pick an object or select it below.":
     "Illustration · Import the sample to inspect its 3D geometry.";
   drawSoon();
@@ -535,6 +626,13 @@ function node(tag,text){
 }
 function transcript(){
   const turns=state.turns||[];
+  const output=!!state.override;
+  $("priorTurns").hidden=!output;
+  if(output) $("priorTurns").append($("thread"));
+  else{
+    $("priorTurns").open=false;
+    $("planner").before($("thread"));
+  }
   $("thread").hidden=!state.camera;
   $("boundScene").textContent=state.camera?
     "Local rules · "+state.camera+" · Baseline "+state.baseline.slice(0,10):"";
@@ -617,12 +715,174 @@ function verification(){
     (state.override?"Override applied. ":"Baseline restored. ")+"Geometry, camera and appearance matched the expected scene.":
     "Scene checks incomplete. Refresh the project before continuing.";
 }
+// Mirror authoritative job states. A client timer never advances a job.
+const stages=["QUEUED","PREPARING","RENDERING","VERIFYING","COMPLETE"];
+const active=job=>job&&stages.slice(0,-1).includes(job.status);
+const profileName=id=>({"room-cpu-v1":"Preview","room-detail-v1":"Detail"}[id]||id);
+let lastSubmission, pollTimer, pollRequest;
+function profileHint(){
+  const id=$("profile").value;
+  $("profileHint").textContent=(id==="room-cpu-v1"?"12":"32")+" samples per pixel · Local study only";
+  $("render").textContent="Render "+profileName(id).toLowerCase();
+}
+function checks(id,report){
+  listing(id,["geometry","camera","appearance"].map(key=>[
+    key[0].toUpperCase()+key.slice(1),report[key]===true?"Matched":"Unverified"]));
+  $(id).querySelectorAll("dd").forEach(value=>value.classList.toggle("failed",value.textContent!=="Matched"));
+}
+function monitor(){
+  const {phase,job}=state;
+  const running=!!active(job);
+  $("setup").hidden=phase!=="APPLIED"||running;
+  $("rollback").hidden=running;
+  $("reset").hidden=phase==="EMPTY"||running;
+  $("job").hidden=!job;
+  profileHint();
+  if(!job) return;
+  const {id,status,attempt,profile,view,events}=job;
+  // Keep the request key while the response is uncertain, then allow a fresh submission.
+  lastSubmission=null;
+  $("jobId").textContent=id;
+  $("jobContext").textContent=view+" · "+profileName(profile);
+  $("attempt").textContent="Attempt "+attempt;
+  if($("jobStatus").textContent!==status) $("jobStatus").textContent=status;
+  $("jobStatus").classList.toggle("failed",status==="FAILED");
+  const message={
+    QUEUED:"Waiting for a local worker.",
+    PREPARING:"Preparing the locked camera and scene.",
+    RENDERING:"Rendering in Cycles.",
+    VERIFYING:"Checking geometry, camera and appearance.",
+    COMPLETE:"Still and report saved.",
+    FAILED:"No output released. "+(job.error||"The attempt failed."),
+    CANCELLED:"Cancelled. No still was saved for this job."
+  }[status];
+  $("jobDescription").textContent=message+(running?" Time remaining unavailable.":"");
+  $("stages").hidden=!stages.includes(status);
+  $("stages").querySelectorAll("span").forEach((bar,i)=>bar.classList.toggle("done",i<=stages.indexOf(status)));
+  $("cancel").hidden=!running;
+  $("retry").hidden=!(status==="FAILED"&&job.retryable===true);
+  $("timeline").replaceChildren(...events.map(event=>{
+    const row=document.createElement("li");
+    const stamp=new Date(event.at*1000);
+    const when=node("time",stamp.toLocaleTimeString());
+    when.dateTime=stamp.toISOString();
+    when.title=stamp.toLocaleString();
+    row.append(when,node("span",event.attempt+" · "+event.status+(event.reason?" · "+event.reason:"")));
+    return row;
+  }));
+}
+function stopPolling(){
+  clearTimeout(pollTimer);
+  pollRequest?.abort();
+  pollRequest=null;
+}
+function schedulePoll(){
+  if(active(state?.job)) pollTimer=setTimeout(poll,1000);
+}
+async function poll(){
+  if(busy||!active(state?.job)) return;
+  const controller=new AbortController();
+  pollRequest=controller;
+  try{
+    const signal=AbortSignal.any([controller.signal,AbortSignal.timeout(15000)]);
+    const next=await (await request("state",{signal})).json();
+    if(controller.signal.aborted) return;
+    if(next.project===state.project && next.version===state.version && active(next.job)){
+      state=next;
+      monitor();
+      schedulePoll();
+    }else{
+      // Fetch through the full transition path to refresh report, image and revisions.
+      await act("state");
+    }
+  }catch(error){
+    if(!controller.signal.aborted){
+      $("failure").textContent="Job status unavailable. Refresh the project before continuing.";
+      $("cancel").hidden=true;
+    }
+  }
+}
+const savedPath=(item,ext)=>"outputs/"+encodeURIComponent(item.id)+"."+ext;
+let galleryKey, revisionToken;
+function gallery(){
+  const outputs=state.outputs||[];
+  const key=JSON.stringify([state.project,outputs.map(item=>item.id)]);
+  if(galleryKey===key) return;
+  galleryKey=key;
+  $("gallery").hidden=!outputs.length;
+  $("outputCount").textContent=outputs.length+" local "+(outputs.length===1?"still":"stills");
+  for(const img of $("revisions").querySelectorAll("img")) URL.revokeObjectURL(img.src);
+  $("revisions").replaceChildren();
+  for(const item of [...outputs].reverse()){
+    const button=node("button","");
+    button.dataset.output=item.id;
+    const tile=node("span","Loading…");
+    button.append(tile,node("span",item.view),node("span","Version "+item.version+" · "+profileName(item.profile)));
+    button.onclick=()=>openRevision(item);
+    $("revisions").append(button);
+    checkedImage(savedPath(item,"png"),item.png).then(blob=>{
+      if(!tile.isConnected) return;
+      const img=new Image();
+      img.alt="";
+      img.src=URL.createObjectURL(blob);
+      tile.replaceChildren(img);
+    }).catch(()=>tile.textContent="Still unavailable");
+  }
+}
+function clearRevision(){
+  revisionToken=null;
+  if($("savedStill").src) URL.revokeObjectURL($("savedStill").src);
+  if($("downloadReport").href) URL.revokeObjectURL($("downloadReport").href);
+  $("savedStill").removeAttribute("src");
+  $("downloadReport").removeAttribute("href");
+  $("savedStill").hidden=$("savedChecks").hidden=$("downloadReport").hidden=$("savedDetails").hidden=true;
+  $("savedDetails").open=false;
+  $("savedReport").textContent=$("revisionError").textContent="";
+}
+async function openRevision(item){
+  clearRevision();
+  const token=Symbol();
+  revisionToken=token;
+  $("revisionTitle").textContent=item.view+" · Version "+item.version;
+  $("revisionInfo").textContent="Checking the saved image and report…";
+  $("revision").showModal();
+  try{
+    const [blob,raw]=await Promise.all([
+      checkedImage(savedPath(item,"png"),item.png),
+      request(savedPath(item,"json")).then(response=>response.blob())
+    ]);
+    const report=JSON.parse(await raw.text());
+    if(token!==revisionToken) return;
+    if(report.png!==item.png || report.lineage.profile!==item.profile ||
+        report.lineage.project!==state.project || JSON.stringify(item.report)!==JSON.stringify(report)){
+      throw Error("REPORT_MISMATCH");
+    }
+    $("savedStill").src=URL.createObjectURL(blob);
+    await $("savedStill").decode();
+    if(token!==revisionToken) return;
+    $("revisionInfo").textContent=report.lineage.camera+" · "+profileName(item.profile)+" · "+$("savedStill").naturalWidth+" × "+$("savedStill").naturalHeight;
+    $("savedReport").textContent=JSON.stringify(report,null,2);
+    $("downloadReport").download="modellock-v"+item.version+"-report.json";
+    $("downloadReport").href=URL.createObjectURL(raw);
+    checks("savedChecks",report);
+    $("savedStill").hidden=$("savedChecks").hidden=$("downloadReport").hidden=$("savedDetails").hidden=false;
+  }catch(error){
+    if(token!==revisionToken) return;
+    clearRevision();
+    $("revisionInfo").textContent="Saved revision unavailable";
+    $("revisionError").textContent="The still and report could not be checked together. Refresh the project and try again.";
+  }
+}
+
 function display(next){
   if(state?.project!==next.project){
     home();
     $("objects").replaceChildren();
 
     $("audit").open=$("evidence").open=false;
+    $("setup").reset();
+    $("priorTurns").open=false;
+    $("revision").close();
   }
   if(state?.proposal?.id!==next.proposal?.id) serverExpired=false;
   state=next;
@@ -643,7 +903,8 @@ function display(next){
   transcript();
   verification();
   $("output").hidden=phase!=="APPLIED"&&phase!=="RENDERED";
-  $("render").hidden=phase!=="APPLIED";
+  monitor();
+  gallery();
   $("camera").hidden=!camera;
   $("camera").textContent=camera?"Locked camera · "+camera:"";
   $("route").textContent=state.route;
@@ -659,7 +920,7 @@ function display(next){
   if(state.override){
     $("outputTitle").textContent=report?"Verification summary":"Render a still";
     $("renderInfo").textContent=report?"These checks cover this local still only. Delivery remains blocked.":
-      "Accent "+state.override.color+" · Render a local Cycles preview from the locked camera.";
+      "Accent "+state.override.color+" · Local Cycles still from the locked Interior camera. Delivery blocked.";
   }
   listing("lineage",[["Project",state.project],["Route",state.route],
     ["Eligibility",scene?"Local synthetic inspection only":"Blocked"],
@@ -671,8 +932,7 @@ function display(next){
   }));
   $("evidence").hidden=$("checks").hidden=!report;
   $("report").textContent=report?JSON.stringify(report,null,2):"";
-  if(report) listing("checks",["geometry","camera","appearance"].map(key=>[
-    key[0].toUpperCase()+key.slice(1),report[key]===true?"Matched":"Unverified"]));
+  if(report) checks("checks",report);
   if($("still").src) URL.revokeObjectURL($("still").src);
   $("still").removeAttribute("src");
   showView(false);
@@ -687,11 +947,15 @@ async function request(path,options={}){
   }
   return response;
 }
-async function preview(){
-  const blob=await (await request("still.png")).blob();
+async function checkedImage(path,expected){
+  const blob=await (await request(path)).blob();
   const sum=await crypto.subtle.digest("SHA-256",await blob.arrayBuffer());
   const hash=Array.from(new Uint8Array(sum),x=>x.toString(16).padStart(2,"0")).join("");
-  if(hash!==state.report.png) throw Error("PREVIEW_MISMATCH");
+  if(hash!==expected) throw Error("PREVIEW_MISMATCH");
+  return blob;
+}
+async function preview(){
+  const blob=await checkedImage("still.png",state.report.png);
   $("still").src=URL.createObjectURL(blob);
   await $("still").decode();
   showView(true);
@@ -700,8 +964,9 @@ let busy=false;
 async function act(action,fields={},file){
   if(busy) return;
   busy=true;
+  stopPolling();
   $("failure").textContent="";
-  $("busy").textContent=action==="render"?"Rendering and checking the still…":
+  $("busy").textContent=action==="render"?"Submitting the render…":action==="cancel"?"Requesting cancellation…":action==="retry"?"Requesting another attempt…":
     action==="upload"?"Checking and importing the sample…":
     action==="propose"?"Checking your request against the scene…":
     action==="approve"||action==="rollback"?"Checking the scene version…":"Opening project state…";
@@ -731,7 +996,8 @@ async function act(action,fields={},file){
       if(next.proposal) $("reviewHeading").focus();
       else $("conversation").focus();
     }
-    if(action==="render"||action==="upload") $("viewport").scrollIntoView({block:"nearest"});
+    if(action==="upload"||next.report) $("viewport").scrollIntoView({block:"nearest"});
+    if(action==="render"||action==="retry") $("job").scrollIntoView({block:"nearest"});
   }catch(error){
     const msg={
       UNSUPPORTED_REQUEST:"Ask about a scene fact or choose sage, clay or blue for Accent.",
@@ -741,6 +1007,12 @@ async function act(action,fields={},file){
       INVALID_PLAN:"The change could not be validated. Refresh the project before continuing.",
       UNSUPPORTED_FIXTURE:"This FBX is outside the local allowlist. Load the sample room.",
       SIZE_LIMIT:"The local sample must be between 1 and 250,000 bytes.",
+      JOB_ACTIVE:"There is already a job in progress. Refresh to check its status.",
+      STALE_ATTEMPT:"The job has changed. Refresh to inspect the latest attempt.",
+      RETRY_DENIED:"This attempt cannot be retried. Refresh to see the latest status.",
+      CAPACITY_UNAVAILABLE:"The worker cannot accommodate this request. Try Preview.",
+      UNSUPPORTED_PROFILE:"This profile is unavailable in the local prototype.",
+      PREVIEW_MISMATCH:"Image integrity check failed. The still has been withheld.",
       FORBIDDEN:"The session is unavailable. Open a new local launch link."
     }[error.message];
     if(error.message==="PLAN_EXPIRED") serverExpired=true;
@@ -750,6 +1022,7 @@ async function act(action,fields={},file){
     controls.forEach(el=>el.disabled=false);
     busy=false;
     updateExpiry();
+    schedulePoll();
   }
 }
 $("sample").onclick=()=>act("upload");
@@ -761,9 +1034,29 @@ $("file").onchange=e=>{
 $("select").onclick=()=>act("select",{camera:state.scene.cameras[0].id});
 $("request").onsubmit=e=>{e.preventDefault();act("propose",{prompt:$("prompt").value});};
 for(const id of ["approve","reject"]) $(id).onclick=()=>act(id,{id:state.proposal.id});
-$("render").onclick=()=>act("render");
+$("setup").onsubmit=e=>{
+  e.preventDefault();
+  const view=$("viewName").value.trim();
+  if(!view){
+    $("failure").textContent="Enter a saved view name.";
+    $("viewName").focus();
+    return;
+  }
+  const profile=$("profile").value;
+  const submission=JSON.stringify([state.project,state.version,view,profile]);
+  if(submission!==lastSubmission?.submission){
+    lastSubmission={submission,key:crypto.randomUUID()};
+  }
+  act("render",{key:lastSubmission.key,profile,view});
+};
+$("profile").onchange=profileHint;
+for(const action of ["cancel","retry"]){
+  $(action).onclick=()=>act(action,{id:state.job.id,attempt:state.job.attempt});
+}
+$("closeRevision").onclick=()=>$("revision").close();
+$("revision").onclose=clearRevision;
 $("rollback").onclick=()=>{
-  if(confirm("Restore the imported appearance as a new version and withdraw the current preview?")) act("rollback");
+  if(confirm("Restore the imported appearance as a new version? Completed stills will remain in Saved views.")) act("rollback");
 };
 $("revise").onclick=()=>{
   compose(true);

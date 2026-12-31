@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 export OPENBLAS_NUM_THREADS=1
-sha256sum --quiet -c harness/stage1/ai/evidence.sha256
+sha256sum --quiet -c harness/stage1/stills/evidence.sha256
+# Prompt 12 is pinned to 05ba752.
+grep '  harness/stage1/ai/evidence/' harness/stage1/ai/evidence.sha256 | sha256sum --quiet -c -
 # Prompt 11 remains independently reproducible at 0bd8687.
 grep '  harness/stage1/evidence/' harness/stage1/evidence.sha256 | sha256sum --quiet -c -
 python -B -m harness.stage1.ai.eval.run | cmp - harness/stage1/ai/eval/metrics.json
@@ -10,21 +12,26 @@ grep -E '^[a-f0-9]{64} ' docs/product-source/SHA256-MANIFEST.md | sha256sum --qu
 for suite in tests importer render; do
     python -B -m unittest discover -s "prototype/$suite" -v
 done
-python -B -m harness.stage1.replay harness/stage1/ai/evidence
+python -B -m harness.stage1.replay harness/stage1/stills/evidence
 scratch=$(mktemp -d)
 python -B -m harness.stage1.browser "$scratch/run"
 python -B -m harness.stage1.replay "$scratch/run"
-python -B - "$scratch/run/still.png" <<'PY'
+python -B - "$scratch/run" <<'PY'
 from hashlib import sha256
+from pathlib import Path
 import sys
 from PIL import Image
-def pixels(path):
+def pixels(path, size):
     with Image.open(path) as im:
-        if im.mode != 'RGB' or im.size != (800,450):
-            raise ValueError("preview format changed")
+        if im.mode != 'RGB' or im.size != size:
+            raise ValueError("still format changed")
         return sha256(im.tobytes()).hexdigest()
-expected=pixels("harness/stage1/evidence/still.png")
-if pixels("harness/stage1/ai/evidence/still.png") != expected or pixels(sys.argv[1]) != expected:
-    raise ValueError("preview pixels changed")
-print("Decoded RGB matched",expected)
+for name,size in [("still.png",(800,450)),("detail-still.png",(1280,720))]:
+    paths=[Path("harness/stage1/stills/evidence"), Path(sys.argv[1])]
+    if name=="still.png":
+        paths.extend([Path("harness/stage1/evidence"),Path("harness/stage1/ai/evidence")])
+    hashes={pixels(path / name,size) for path in paths}
+    if len(hashes)!=1:
+        raise ValueError(f"{name} pixels changed")
+    print(name,"decoded RGB matched",hashes.pop())
 PY

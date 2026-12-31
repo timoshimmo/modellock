@@ -1,8 +1,9 @@
-"""Fixed synthetic room adapter for Blender 4.3.2, local Cycles Preview only."""
+"""Fixed synthetic room adapter for Blender 4.3.2, local preview and detail only."""
 
 from hashlib import sha256
 import json
 import math
+import re
 from pathlib import Path
 
 import bpy
@@ -74,6 +75,45 @@ def studio():
     light.rotation_euler = Vector((0, 1, -0.35)).to_track_quat("-Z", "Y").to_euler()
 
 
+def studio_readback(graph):
+    lights = []
+    for item in scene.objects:
+        if item.type != "LIGHT":
+            continue
+        ob = item.evaluated_get(graph)
+        light = ob.data
+        if ob.hide_render or light.use_nodes:
+            raise ValueError("unexpected lighting state")
+        record = dict(
+            id=ob.name,
+            type=light.type,
+            energy=light.energy,
+            color=list(light.color),
+            matrix=[list(row) for row in ob.matrix_world],
+        )
+        if light.type == "SUN":
+            record["angle"] = light.angle
+        elif light.type == "AREA":
+            record.update(shape=light.shape, size=light.size)
+        lights.append(record)
+    world = scene.world.evaluated_get(graph)
+    (edge,) = world.node_tree.links
+    if (
+        not world.use_nodes
+        or edge.from_node.type != "BACKGROUND"
+        or edge.to_socket.name != "Surface"
+        or edge.to_node.type != "OUTPUT_WORLD"
+    ):
+        raise ValueError("unexpected background")
+    sky = edge.from_node
+    return dict(
+        version="atrium-studio/1",
+        sky=list(sky.inputs["Color"].default_value),
+        strength=sky.inputs["Strength"].default_value,
+        lights=sorted(lights, key=lambda lamp: lamp["id"]),
+    )
+
+
 def capture():
     bpy.context.view_layer.update()
     graph = bpy.context.evaluated_depsgraph_get()
@@ -133,7 +173,26 @@ def capture():
             blur.sigma_color,
             blur.sigma_space,
         ],
+        id=profile_id,
         blender=bpy.app.version_string,
+        build=dict(
+            binary=binary_sha,
+            commit=bpy.app.build_hash.decode(),
+            platform=bpy.app.build_platform.decode(),
+        ),
+        material="opaque-principled-srgb/1",
+        studio=studio_readback(graph),
+        color=dict(
+            display=scene.display_settings.display_device,
+            look=scene.view_settings.look,
+            exposure=scene.view_settings.exposure,
+            gamma=scene.view_settings.gamma,
+            curve=scene.view_settings.use_curve_mapping,
+            management=r.image_settings.color_management,
+            format=r.image_settings.file_format,
+            mode=r.image_settings.color_mode,
+            depth=r.image_settings.color_depth,
+        ),
         engine=r.engine,
         device=scene.cycles.device,
         samples=scene.cycles.samples,
@@ -152,6 +211,17 @@ def capture():
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene = bpy.context.scene
+request = Path("profile.txt")
+profile_id = request.read_text() if request.exists() else "room-cpu-v1"
+identity = Path("job.txt")
+job_id = identity.read_text() if identity.exists() else None
+if job_id is not None and not re.fullmatch("[a-f0-9]{64}", job_id):
+    raise ValueError("invalid job digest")
+width, height, samples = {
+    "room-cpu-v1": (800, 450, 12),
+    "room-detail-v1": (1280, 720, 32),
+}[profile_id]
+binary_sha = sha256(Path(bpy.app.binary_path).read_bytes()).hexdigest()
 job_bytes = Path("scene.json").read_bytes()
 build(json.loads(job_bytes))
 studio()
@@ -159,12 +229,12 @@ scene.render.engine = "CYCLES"
 scene.cycles.device = "CPU"
 scene.cycles.use_adaptive_sampling = False
 scene.cycles.use_denoising = False
-scene.cycles.samples = 12
+scene.cycles.samples = samples
 scene.cycles.seed = 1101
 scene.cycles.max_bounces = 5
 scene.view_settings.view_transform = "AgX"
-scene.render.resolution_x = 800
-scene.render.resolution_y = 450
+scene.render.resolution_x = width
+scene.render.resolution_y = height
 scene.render.resolution_percentage = 100
 scene.render.image_settings.file_format = "PNG"
 scene.render.image_settings.color_mode = "RGB"
@@ -187,5 +257,7 @@ if bpy.ops.render.render(write_still=True) != {"FINISHED"} or before != capture(
 before.update(
     scene=sha256(job_bytes).hexdigest(), png=sha256(output.read_bytes()).hexdigest()
 )
+if job_id is not None:
+    before["job"] = job_id
 with Path("capture.json").open("x") as stream:
     json.dump(before, stream, allow_nan=False, sort_keys=True, separators=(",", ":"))

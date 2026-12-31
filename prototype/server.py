@@ -1,6 +1,8 @@
 """Single-user loopback server. Launch link is consumed on first use."""
 
 import argparse
+import fcntl
+from concurrent.futures import ThreadPoolExecutor
 from http.cookies import SimpleCookie
 from http.server import HTTPServer, BaseHTTPRequestHandler
 import json
@@ -71,6 +73,14 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send(encode(project.state()))
             if self.path == "/room.fbx":
                 return self.send(SAMPLE.read_bytes(), "application/octet-stream")
+            if self.path.startswith("/outputs/"):
+                for output in project.state()["outputs"]:
+                    prefix = "/outputs/" + output["id"]
+                    if self.path == prefix + ".png":
+                        return self.send(project.read(output["png"]), "image/png")
+                    if self.path == prefix + ".json":
+                        return self.send(encode(output["report"]))
+                raise Denied("UNKNOWN_RESOURCE")
             if self.path == "/still.png":
                 state = project.state()
                 need(state["phase"] == "RENDERED", "NO_PREVIEW")
@@ -103,6 +113,8 @@ class Handler(BaseHTTPRequestHandler):
             request = json.loads(raw, object_pairs_hook=unique)
             need(type(request) is dict, "INVALID_REQUEST")
         result = project.change(self.path[1:], request, raw if upload else b"")
+        if self.path in ("/render", "/retry") and result["job"]["status"] == "QUEUED":
+            server.schedule(result["job"])
         return self.send(encode(result))
 
     def do_GET(self):
@@ -124,12 +136,38 @@ class Handler(BaseHTTPRequestHandler):
 class Local(HTTPServer):
     def __init__(self, path: Path, port: int = 0):
         super().__init__(("127.0.0.1", port), Handler)
+        self.path = path
+        self.lock = path.with_suffix(".lock").open("a")
+        fcntl.flock(self.lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         self.project = Project(path)
+        self.project.recover()
+        self.pool = ThreadPoolExecutor(max_workers=1)
+        self.last = None
         self.host = f"127.0.0.1:{self.server_port}"
         self.session = secrets.token_urlsafe()
         self.ticket = secrets.token_urlsafe()
 
+    def schedule(self, job):
+        ticket = (job["id"], job["attempt"])
+        if self.last != ticket:
+            self.pool.submit(self.process, *ticket)
+            self.last = ticket
+
+    def process(self, identity, attempt):
+        owner = Project(self.path)
+        try:
+            owner.run(identity, attempt)
+        except Denied as exc:
+            if str(exc) not in ("STALE_ATTEMPT", "ALREADY_CLAIMED"):
+                raise
+        finally:
+            owner.db.close()
+
     def server_close(self):
+        if hasattr(self, "pool"):
+            self.pool.shutdown(wait=True)
+        if hasattr(self, "lock"):
+            self.lock.close()
         if hasattr(self, "project"):
             self.project.db.close()
         super().server_close()
@@ -138,7 +176,7 @@ class Local(HTTPServer):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument(
-        "--directory", type=Path, default=Path.home() / ".modellock-dialogue"
+        "--directory", type=Path, default=Path.home() / ".modellock-stills"
     )
     parser.add_argument("--port", type=int, default=0)
     args = parser.parse_args()

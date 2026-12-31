@@ -1,10 +1,21 @@
-# Room CPU preview · room-cpu-v1
+# Room CPU rendering · Prompt 13
 
-This fixed local profile contributes to RND-FR-002, RND-FR-003, RND-FR-008 and GEO-FR-004, GEO-FR-006–008. The reference is the [imported room](../importer/README.md). It cannot establish authoring fidelity, production approval or cloud delivery.
+These fixed local profiles contribute to RND-FR-002, RND-FR-003, RND-FR-008, RND-FR-011 and GEO-FR-004, GEO-FR-006–008. The reference is the [imported room](../importer/README.md). It cannot establish authoring fidelity, production approval or cloud delivery.
 
 [The worker](worker.py) reconstructs every imported triangle in Z-up world metres and restores mesh parent links with identity transforms. An empty identity anchor carries the single imported perspective camera matrix via Blender's parent inverse field. Assigning a camera world transform directly can introduce Euler round-trip drift. The helper adds no renderable geometry. A fixed studio rig supplies ambient sky, low angled sunlight through the left window and a soft frontal fill. It makes no calibrated illumination claim.
 
-Blender 4.3.2 Cycles CPU uses 800 × 450, 12 samples, seed 1101, five bounces, AgX and RGB8 PNG. No adaptive sampling or Cycles denoiser. A diffuse-colour-guided bilateral compositor smooths the preview and can soften small features. The assembly uses opaque flat-shaded Principled colours converted from sRGB with roughness 0.6. No textures, displacement or procedural geometry are accepted.
+| Profile ID | Native raster | Samples per pixel | Use |
+|---|---:|---:|---|
+| room-cpu-v1 | 800 × 450 | 12 | Preview, same settings as Prompt 11 |
+| room-detail-v1 | 1280 × 720 | 32 | Higher-detail lab still |
+
+Both are local diagnostics. Neither authorises Final delivery. Blender 4.3.2 Cycles CPU uses seed 1101, five bounces, AgX, sRGB display, no look, exposure 0, gamma 1 and RGB8 PNG. No adaptive sampling or Cycles denoiser. A diffuse-colour-guided bilateral compositor smooths the preview and can soften small features. The assembly uses opaque flat-shaded Principled colours converted from sRGB with roughness 0.6. No textures, displacement or procedural geometry are accepted.
+
+## Worker contract
+
+Both processes receive the profile ID in profile.txt and the coordinator's 64-character lowercase hexadecimal job digest in job.txt, with no newline. The coordinator passes the expected values independently to the verifier. For legacy standalone tests only, absence of profile.txt selects room-cpu-v1 and absence of job.txt selects an unbound comparison. The verifier rejects an unexpected job ID, unsupported profile, cross-profile readback or raster mismatch.
+
+The verifier's PROFILES records pin colour management, pixel format, renderer and compositor settings, studio readbacks and a versioned material translation. The worker reads the evaluated lights and background on either side of rendering. The pinned light matrices come from a separate Blender factory scene probe with this generated room. The Blender package reports “Unknown” as both build commit and platform. The explicit executable SHA-256 identifies the tested binary and does not attest to its dynamically loaded dependencies. A different environment needs review before changing these pins.
 
 ## Verification boundary
 
