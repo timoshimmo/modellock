@@ -1,0 +1,15 @@
+{
+  "build": "4cea13511feb4989ef059597d5699f6f9cb5fd481364aa9c3f36c7c06645e1a1",
+  "metadata": {
+    "A": "BLOCKED",
+    "B": "BLOCKED",
+    "C": "WAITING",
+    "D": "WAITING",
+    "E": "WAITING",
+    "F": "WAITING"
+  },
+  "digests": {},
+  "execution": "NOT_RUN",
+  "intake": "BLOCKED",
+  "delivery": "BLOCKED"
+}

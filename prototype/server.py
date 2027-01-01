@@ -14,6 +14,29 @@ from .project import Project
 from .provenance import lookup
 
 
+def request_size(headers, upload):
+    lengths = headers.get_all("Content-Length", [])
+    need(
+        len(lengths) == 1
+        and lengths[0].isascii()
+        and lengths[0].isdecimal()
+        and "Transfer-Encoding" not in headers
+        and "Content-Encoding" not in headers,
+        "INVALID_REQUEST",
+    )
+    if upload:
+        need(
+            headers.get_all("Content-Type") == ["application/octet-stream"]
+            and all(
+                len(headers.get_all(key, [])) == 1 for key in ("X-Project", "X-Version")
+            ),
+            "INVALID_UPLOAD",
+        )
+    size = int(lengths[0])
+    need(0 < size <= (250000 if upload else 2048), "SIZE_LIMIT")
+    return size
+
+
 def unique(items):
     result = {}
     for k, v in items:
@@ -96,14 +119,8 @@ class Handler(BaseHTTPRequestHandler):
             and self.headers.get_all("X-ModelLock") == ["1"],
             "FORBIDDEN",
         )
-        lengths = self.headers.get_all("Content-Length", [])
-        need(
-            len(lengths) == 1 and "Transfer-Encoding" not in self.headers,
-            "INVALID_REQUEST",
-        )
-        size = int(lengths[0])
         upload = self.path == "/upload"
-        need(0 < size <= (250000 if upload else 2048), "SIZE_LIMIT")
+        size = request_size(self.headers, upload)
         raw = self.rfile.read(size)
         need(len(raw) == size, "INCOMPLETE")
         if upload:
@@ -180,7 +197,7 @@ class Local(HTTPServer):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--directory", type=Path, default=Path.home() / ".modellock-r1")
+    parser.add_argument("--directory", type=Path, default=Path.home() / ".modellock-r2")
     parser.add_argument("--port", type=int, default=0)
     args = parser.parse_args()
     os.umask(0o077)

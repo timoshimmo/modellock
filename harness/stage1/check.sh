@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 export OPENBLAS_NUM_THREADS=1
-sha256sum --quiet -c harness/stage1/r1/evidence.sha256
+sha256sum --quiet -c harness/stage1/r2/evidence.sha256
+grep '  harness/stage1/r1/run/' harness/stage1/r1/evidence.sha256 | sha256sum --quiet -c -
 # The earlier reports and fault probes refer to their own historical code.
 grep '  harness/stage1/stills/evidence/' harness/stage1/stills/evidence.sha256 | sha256sum --quiet -c -
 sha256sum --quiet -c harness/stage1/exit/evidence.sha256
@@ -15,7 +16,11 @@ grep -E '^[a-f0-9]{64} ' docs/product-source/SHA256-MANIFEST.md | sha256sum --qu
 for suite in tests importer render; do
     python -B -m unittest discover -s "prototype/$suite" -v
 done
-python -B -m harness.stage1.replay harness/stage1/r1/run
+python -B -m harness.stage1.r2.ai.run | cmp - harness/stage1/r2/ai/metrics.json
+python -B -m unittest -v harness.stage1.r2.ai.test_service harness.stage1.r2.assets.test_assets harness.stage1.r2.external.test_readiness
+python -B -m unittest discover -s harness/r6/revit -v
+python -B -m unittest discover -s harness/r5/external -v
+python -B -m harness.stage1.replay harness/stage1/r2/run
 scratch=$(mktemp -d)
 python -B -m harness.stage1.browser "$scratch/run"
 python -B -m harness.stage1.replay "$scratch/run"
@@ -30,7 +35,7 @@ def pixels(path, size):
             raise ValueError("still format changed")
         return sha256(im.tobytes()).hexdigest()
 for name,size in [("still.png",(800,450)),("detail-still.png",(1280,720))]:
-    paths=[Path("harness/stage1/stills/evidence"),Path("harness/stage1/exit/run"),Path("harness/stage1/r1/run"), Path(sys.argv[1])]
+    paths=[Path("harness/stage1/stills/evidence"),Path("harness/stage1/exit/run"),Path("harness/stage1/r1/run"),Path("harness/stage1/r2/run"), Path(sys.argv[1])]
     if name=="still.png":
         paths.extend([Path("harness/stage1/evidence"),Path("harness/stage1/ai/evidence")])
     hashes={pixels(path / name,size) for path in paths}
@@ -41,4 +46,4 @@ PY
 python -B -m harness.stage1.recovery
 python -B -m harness.stage1.r1.geometry "$scratch/run"
 python -B -m harness.stage1.r1.ux "$scratch/run"
-python -B -m harness.stage1.r1.check
+python -B -m harness.stage1.r2.check

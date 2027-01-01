@@ -652,7 +652,7 @@ function importFindings(){
     ["Status",audit.status],["Source appearance",audit.classification],
     ["Local preview",eligibility(permission?.preview)],["Verified output",eligibility(permission?.verified)],
     ["Recovered",describe(audit.recovered)],["Losses",describe(audit.losses)],
-    ["Unavailable",describe(audit.unavailable)],["Incomplete objects",audit.incomplete?.join(", ")??"Unavailable"],
+    ["Unavailable",describe(audit.unavailable)],["Incomplete objects",describe(audit.incomplete)??"Unavailable"],
     ["Textures",describe(audit.textures)],["Lights",describe(audit.lights)]
   ]:[["Audit","Unavailable"]]);
   $("auditHint").hidden=!state.scene;
@@ -1004,7 +1004,7 @@ function display(next){
   if(state.proposal) proposal();
   if(state.override){
     $("outputTitle").textContent=report?"Still verification":"Render a still";
-    $("renderInfo").textContent=report?"Local preview only. Delivery remains blocked.":
+    $("renderInfo").textContent=report?"Matched the local reference pixels for this colour and profile. Delivery remains blocked.":
       "Accent "+state.override.color+" · Local Cycles still from the locked Interior camera. Delivery blocked.";
   }
   importFindings();
@@ -1086,6 +1086,7 @@ async function act(action,fields={},file){
       const headers={"X-ModelLock":"1"};
       let body;
       if(action==="upload"){
+        headers["Content-Type"]="application/octet-stream";
         headers["X-Project"]=project;
         headers["X-Version"]=String(version);
         body=file || await (await request("room.fbx")).blob();

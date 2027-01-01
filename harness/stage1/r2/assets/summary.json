@@ -1,0 +1,462 @@
+{
+  "blender": "4.3.2",
+  "cases": {
+    "bothMissing": {
+      "areas": {
+        "Oak": "missing assets",
+        "Slate": "missing assets"
+      },
+      "classification": "missing assets",
+      "fbxSha256": "454bf46d4608fc87105810b2a2a5099ad6cf705510264eefd6e3a260bb163c89",
+      "incomplete": [
+        "Oak",
+        "Slate"
+      ],
+      "materials": {
+        "Oak finish": {
+          "channels": {
+            "Base Color": "Oak.png"
+          },
+          "textures": [
+            "Oak.png"
+          ]
+        },
+        "Slate finish": {
+          "channels": {
+            "Base Color": "Slate.png"
+          },
+          "textures": [
+            "Slate.png"
+          ]
+        }
+      },
+      "objects": {
+        "Oak": {
+          "corners": {
+            "PanelUV": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0
+              ],
+              [
+                1.0,
+                1.0
+              ],
+              [
+                0.0,
+                1.0
+              ]
+            ]
+          },
+          "material": "Oak finish",
+          "uv": [
+            "PanelUV"
+          ]
+        },
+        "Slate": {
+          "corners": {
+            "PanelUV": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0
+              ],
+              [
+                1.0,
+                1.0
+              ],
+              [
+                0.0,
+                1.0
+              ]
+            ]
+          },
+          "material": "Slate finish",
+          "uv": [
+            "PanelUV"
+          ]
+        }
+      },
+      "textures": {
+        "embedded": [],
+        "external": [],
+        "missing": [
+          "Oak.png",
+          "Slate.png"
+        ]
+      }
+    },
+    "complete": {
+      "areas": {
+        "Oak": "complete",
+        "Slate": "complete"
+      },
+      "classification": "complete",
+      "fbxSha256": "454bf46d4608fc87105810b2a2a5099ad6cf705510264eefd6e3a260bb163c89",
+      "incomplete": [],
+      "materials": {
+        "Oak finish": {
+          "channels": {
+            "Base Color": "Oak.png"
+          },
+          "textures": [
+            "Oak.png"
+          ]
+        },
+        "Slate finish": {
+          "channels": {
+            "Base Color": "Slate.png"
+          },
+          "textures": [
+            "Slate.png"
+          ]
+        }
+      },
+      "objects": {
+        "Oak": {
+          "corners": {
+            "PanelUV": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0
+              ],
+              [
+                1.0,
+                1.0
+              ],
+              [
+                0.0,
+                1.0
+              ]
+            ]
+          },
+          "material": "Oak finish",
+          "uv": [
+            "PanelUV"
+          ]
+        },
+        "Slate": {
+          "corners": {
+            "PanelUV": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0
+              ],
+              [
+                1.0,
+                1.0
+              ],
+              [
+                0.0,
+                1.0
+              ]
+            ]
+          },
+          "material": "Slate finish",
+          "uv": [
+            "PanelUV"
+          ]
+        }
+      },
+      "textures": {
+        "embedded": [],
+        "external": [
+          "Oak.png",
+          "Slate.png"
+        ],
+        "missing": []
+      }
+    },
+    "noSlateUV": {
+      "areas": {
+        "Oak": "complete",
+        "Slate": "partial"
+      },
+      "classification": "partial",
+      "fbxSha256": "650cd91bcc867b43c654cbf17c18feec4b93a1c2ed3f1d5e8f7e5b7345d69885",
+      "incomplete": [
+        "Slate"
+      ],
+      "materials": {
+        "Oak finish": {
+          "channels": {
+            "Base Color": "Oak.png"
+          },
+          "textures": [
+            "Oak.png"
+          ]
+        },
+        "Slate finish": {
+          "channels": {
+            "Base Color": "Slate.png"
+          },
+          "textures": [
+            "Slate.png"
+          ]
+        }
+      },
+      "objects": {
+        "Oak": {
+          "corners": {
+            "PanelUV": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0
+              ],
+              [
+                1.0,
+                1.0
+              ],
+              [
+                0.0,
+                1.0
+              ]
+            ]
+          },
+          "material": "Oak finish",
+          "uv": [
+            "PanelUV"
+          ]
+        },
+        "Slate": {
+          "corners": {},
+          "material": "Slate finish",
+          "uv": []
+        }
+      },
+      "textures": {
+        "embedded": [],
+        "external": [
+          "Oak.png",
+          "Slate.png"
+        ],
+        "missing": []
+      }
+    },
+    "oneMissing": {
+      "areas": {
+        "Oak": "complete",
+        "Slate": "missing assets"
+      },
+      "classification": "partial",
+      "fbxSha256": "454bf46d4608fc87105810b2a2a5099ad6cf705510264eefd6e3a260bb163c89",
+      "incomplete": [
+        "Slate"
+      ],
+      "materials": {
+        "Oak finish": {
+          "channels": {
+            "Base Color": "Oak.png"
+          },
+          "textures": [
+            "Oak.png"
+          ]
+        },
+        "Slate finish": {
+          "channels": {
+            "Base Color": "Slate.png"
+          },
+          "textures": [
+            "Slate.png"
+          ]
+        }
+      },
+      "objects": {
+        "Oak": {
+          "corners": {
+            "PanelUV": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0
+              ],
+              [
+                1.0,
+                1.0
+              ],
+              [
+                0.0,
+                1.0
+              ]
+            ]
+          },
+          "material": "Oak finish",
+          "uv": [
+            "PanelUV"
+          ]
+        },
+        "Slate": {
+          "corners": {
+            "PanelUV": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0
+              ],
+              [
+                1.0,
+                1.0
+              ],
+              [
+                0.0,
+                1.0
+              ]
+            ]
+          },
+          "material": "Slate finish",
+          "uv": [
+            "PanelUV"
+          ]
+        }
+      },
+      "textures": {
+        "embedded": [],
+        "external": [
+          "Oak.png"
+        ],
+        "missing": [
+          "Slate.png"
+        ]
+      }
+    },
+    "packed": {
+      "areas": {
+        "Oak": "complete",
+        "Slate": "complete"
+      },
+      "classification": "complete",
+      "fbxSha256": "44d258e6283b0a3b91b8e98c9ff7c9987a40b10a1ebd3272cf3dcc4f3b940abf",
+      "incomplete": [],
+      "materials": {
+        "Oak finish": {
+          "channels": {
+            "Base Color": "Oak.png"
+          },
+          "textures": [
+            "Oak.png"
+          ]
+        },
+        "Slate finish": {
+          "channels": {
+            "Base Color": "Slate.png"
+          },
+          "textures": [
+            "Slate.png"
+          ]
+        }
+      },
+      "objects": {
+        "Oak": {
+          "corners": {
+            "PanelUV": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0
+              ],
+              [
+                1.0,
+                1.0
+              ],
+              [
+                0.0,
+                1.0
+              ]
+            ]
+          },
+          "material": "Oak finish",
+          "uv": [
+            "PanelUV"
+          ]
+        },
+        "Slate": {
+          "corners": {
+            "PanelUV": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                1.0,
+                0.0
+              ],
+              [
+                1.0,
+                1.0
+              ],
+              [
+                0.0,
+                1.0
+              ]
+            ]
+          },
+          "material": "Slate finish",
+          "uv": [
+            "PanelUV"
+          ]
+        }
+      },
+      "textures": {
+        "embedded": [
+          "Oak.png",
+          "Slate.png"
+        ],
+        "external": [],
+        "missing": []
+      }
+    }
+  },
+  "classifierSha256": "89df3b9a0ee3be00de636b55e25f6910d7b3f79b451d8bb97cbf3bf3f1fc8a7f",
+  "dateUTC": "2027-01-01",
+  "fbx": 7400,
+  "io_scene_fbx": [
+    5,
+    12,
+    5
+  ],
+  "pngSha256": {
+    "Oak.png": "ffcb08bba5200b70ec0ef577bc68e1d0bd7fac8cb8c1b1ef594ab27982918e27",
+    "Slate.png": "9c08f4b2f808cb6652a863c80c848a266cd1305dab648e4b87ef2b2c90d44156"
+  },
+  "recovered": "Two single-slot quads. Only linked Base Color images and UV corners tested.",
+  "registry": "synthetic only",
+  "reviewer": "pending",
+  "roomAdmission": "UNSUPPORTED_FIXTURE",
+  "schema": "panel-audit/1",
+  "status": "partial",
+  "unavailable": [
+    "Authorship of other channels, environment and render settings",
+    "No cameras or lights authored",
+    "Geometry fidelity and rendered appearance not assessed"
+  ],
+  "verified": false,
+  "workerSha256": "fa8fb310c0056b4095514755c9dd6246b90682dce679158c741f416761ff0314"
+}

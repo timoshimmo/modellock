@@ -17,6 +17,7 @@ TRANSIENT = (
     "VERIFIER_UNAVAILABLE",
 )
 ATTEMPTS = 2
+CLAIM_SECONDS = 360 + 45 + 30  # render, verification, local scheduling allowance
 CAPACITY = 1280 * 720 * 32
 
 

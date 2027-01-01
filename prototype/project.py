@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 import json
+import re
 from copy import deepcopy
 import secrets
 import sqlite3
@@ -45,6 +46,58 @@ def context(state: dict) -> dict:
     )
 
 
+def require_current_models():
+    need(
+        dialogue.MODEL == approval.VERSIONS["model"]
+        and guidance.MODEL == approval.VERSIONS["guidance"],
+        "MODEL_DRIFT",
+    )
+
+
+def check_message(view, prompt, reply):
+    """Only display grounded answers or the local grammar's fixed prompts."""
+    text = " ".join(prompt.lower().split())
+    text = re.sub(r"[.?!]$", "", text)
+    text = re.sub(r"^(?:can you |could you )?(?:please )?", "", text).removesuffix(
+        " please"
+    )
+    if reply["kind"] == "refuse":
+        need(
+            reply
+            == dialogue.reply(
+                "refuse",
+                "I can only suggest one tint for Accent. Other edits and commands are unavailable in Strict Render.",
+            ),
+            "INVALID_REPLY",
+        )
+        return
+    if reply == dialogue.inspect(view, text):
+        return
+    if reply["kind"] == "clarify":
+        need(
+            reply["text"]
+            in (
+                "Which object and colour? Specify Accent and one of sage, clay or blue.",
+                "Which single colour for Accent? Choose sage, clay or blue.",
+                "Which object? Name Accent explicitly to tint it. No other target is enabled.",
+                "Which colour for Accent? Choose sage, clay or blue.",
+            ),
+            "INVALID_REPLY",
+        )
+        return
+    color = view["surfaces"]["Accent"]
+    need(
+        reply
+        == dialogue.reply(
+            "answer",
+            f"Accent already has base colour {color}. No change is needed.",
+            "Accent",
+            color,
+        ),
+        "INVALID_REPLY",
+    )
+
+
 def turn(state: dict, prompt: str, at: int, *, recorded: dict | None = None) -> dict:
     need(
         type(prompt) is str
@@ -56,6 +109,7 @@ def turn(state: dict, prompt: str, at: int, *, recorded: dict | None = None) -> 
     view = context(state)
     need(type(at) is int and at >= 0, "INVALID_TIME")
     if recorded is None:
+        require_current_models()
         isolated = deepcopy(view)
         try:
             reply = dialogue.respond(isolated, prompt, isolated["prior"])
@@ -71,21 +125,26 @@ def turn(state: dict, prompt: str, at: int, *, recorded: dict | None = None) -> 
         and type(reply["text"]) is str,
         "INVALID_REPLY",
     )
-    need(
-        dialogue.MODEL == approval.VERSIONS["model"]
-        and guidance.MODEL == approval.VERSIONS["guidance"],
-        "MODEL_DRIFT",
-    )
     approval.validate_slots(prompt, reply)
+    if recorded is None and reply["kind"] != "propose":
+        check_message(view, prompt, reply)
     if recorded is None and reply["kind"] == "refuse":
-        category = guidance.classify(prompt)
-        if category:
+        try:
+            category = guidance.classify(prompt)
+        except (ConnectionError, TimeoutError):
+            category = None
+        if type(category) is str and category in guidance.HELP:
             reply = dict(reply, text="Request declined. " + guidance.HELP[category])
     proposal = None
     if reply["kind"] == "propose":
         proposal = approval.build(view, reply, prompt, at)
         approval.validate(context(state), proposal, prompt, at)
         need(proposal["color"] == reply["color"], "INVALID_PLAN")
+        need(
+            reply["text"]
+            == f"Tint only Accent from {proposal['before']} to {proposal['color']}. Geometry and Interior remain locked. Review before applying.",
+            "INVALID_REPLY",
+        )
     return dict(
         action="propose",
         at=at,
@@ -108,6 +167,10 @@ def verify_result(
     expected = {o["id"]: o["color"] for o in base["objects"]}
     if override:
         expected["Accent"] = override["color"]
+    canonical = deepcopy(base)
+    for item in canonical["objects"]:
+        item["color"] = expected[item["id"]]
+    need(encode(result) == encode(canonical), "VERIFICATION_BLOCKED")
     checks = dict(
         geometry=protected(result)["objects"] == protected(base)["objects"]
         and len(result["objects"]) == len(base["objects"]),
@@ -220,6 +283,17 @@ class Project:
         need(row is not None and sha(row[0]) == key)
         return row[0]
 
+    def reference(self, record, key):
+        identity = record.get(key)
+        message = "INCOMPLETE_LINEAGE:" + key
+        need(type(identity) is str, message)
+        try:
+            data = self.read(identity)
+        except Denied as exc:
+            raise Denied(message) from exc
+        need(sha(data) == identity, message)
+        return data
+
     def state(self) -> dict:
         prev = ""
         events = []
@@ -262,17 +336,20 @@ class Project:
             override=None,
         )
         base = None
+        admitted = None
         for event in events[1:]:
             i = state["version"] + 1
             action = event["action"]
             if action == "job":
                 self.fold_job(state, event)
+                if "request" in event:
+                    admitted = event["lineage"]
                 continue
             need(action == "render" or not pipeline.active(state["job"]), "JOB_ACTIVE")
             if action == "upload":
                 need(state["phase"] == "EMPTY")
+                self.reference(event, "source")
                 source = event["source"]
-                self.read(source)
                 state["source"] = source
                 if source == jobs.BLOCKED:
                     state.update(
@@ -282,8 +359,8 @@ class Project:
                         ],
                     )
                 else:
-                    baseline = json.loads(self.read(event["baseline"]))
-                    base = json.loads(self.read(baseline["scene"]))
+                    baseline = json.loads(self.reference(event, "baseline"))
+                    base = json.loads(self.reference(baseline, "scene"))
                     need(
                         source == jobs.pins()["source"] == baseline["source"]
                         and digest(base) == jobs.pins()["scene"]
@@ -293,16 +370,14 @@ class Project:
                         and baseline["schema"] == "room/1"
                     )
                     manifest = protected(base)
-                    need(self.read(baseline["manifest"]) == encode(manifest))
+                    need(self.reference(baseline, "manifest") == encode(manifest))
                     audit = inventory.audit(base)
                     need(
-                        baseline.get("audit") == digest(audit)
-                        and self.read(baseline["audit"]) == encode(audit),
+                        self.reference(baseline, "audit") == encode(audit),
                         "AUDIT_MISMATCH",
                     )
                     need(
-                        baseline.get("facts") == sha(inventory.fact_bytes())
-                        and self.read(baseline["facts"]) == inventory.fact_bytes(),
+                        self.reference(baseline, "facts") == inventory.fact_bytes(),
                         "IMPORT_FACTS_INVALID",
                     )
                     need(
@@ -386,14 +461,12 @@ class Project:
                     state["phase"] == "APPLIED" and job and job["status"] == "VERIFYING"
                 )
                 provenance.require_links(report)
-                lineage = self.lineage(
-                    state, job["profile"], job["view"], report["lineage"]
-                )
-                pipeline.match(report["lineage"], lineage)
+                lineage = self.lineage(state, job["profile"], job["view"], admitted)
+                provenance.match_links(report["lineage"], lineage)
                 need(digest(lineage) == job["binding"])
-                png = self.read(report["png"])
+                png = self.reference(report, "png")
                 capture = json.loads(
-                    self.read(report["capture"]), object_pairs_hook=verify.unique
+                    self.reference(report, "capture"), object_pairs_hook=verify.unique
                 )
                 checks = verify.check(
                     encode(state["scene"]),
@@ -402,14 +475,16 @@ class Project:
                     job["profile"],
                     pipeline.token(job),
                 )
-                diagnostics = jobs.validate_checks(png, checks, job["profile"])
+                diagnostics = jobs.validate_checks(
+                    png, checks, job["profile"], lineage["expectedRGB"]
+                )
                 finished = pipeline.advance(
                     job,
                     "COMPLETE",
                     report["job"]["events"][-1]["at"],
                     diagnostics=diagnostics,
                 )
-                pipeline.match(
+                provenance.match_links(
                     report,
                     provenance.seal(checks, finished, lineage, report["capture"]),
                 )
@@ -445,7 +520,8 @@ class Project:
         state: dict, profile: str, view: str, frozen: dict | None = None
     ) -> dict:
         return dict(
-            schema="local-report/3",
+            schema="local-report/4",
+            expectedRGB=verify.reference(state["scene"], profile),
             importRun=state["importRun"],
             audit=digest(state["audit"]),
             facts=sha(inventory.fact_bytes()),
@@ -583,6 +659,7 @@ class Project:
                 )
                 now = int(time.time())
                 if action == "approve":
+                    require_current_models()
                     plan = state["proposal"]
                     need(
                         not self.db.execute(
@@ -660,18 +737,26 @@ class Project:
     def run(self, identity: str, attempt: int):
         """One worker per claim. Never hold the write lock during a subprocess."""
 
-        def current():
+        # Local claim lifetime covers both children and handoffs. Attempt
+        # numbers fence old workers after another connection recovers a job.
+        def live():
+            need(time.monotonic() < expires, "WORKER_TIMEOUT")
+
+        def current(*, claiming=False):
             self.db.execute("BEGIN IMMEDIATE")
             state = self.state()
             job = state["job"]
             pipeline.same_attempt(job, identity, attempt)
             need(pipeline.active(job), "STALE_ATTEMPT")
+            if not claiming:
+                live()
             return state
 
         with self.db:
-            state = current()
+            state = current(claiming=True)
             need(state["job"]["status"] == "QUEUED", "ALREADY_CLAIMED")
             first = self.transition(state, "PREPARING")
+        expires = time.monotonic() + pipeline.CLAIM_SECONDS
         job = first["job"]
         revision = first["revision"]
 
@@ -682,6 +767,7 @@ class Project:
             return pipeline.token(job)
 
         def cancelled():
+            live()
             return (
                 self.db.execute(
                     "SELECT id FROM history ORDER BY seq DESC LIMIT 1"
@@ -708,14 +794,18 @@ class Project:
                     == job["binding"],
                     "STALE_SCENE",
                 )
-                diagnostics = jobs.validate_checks(png, checks, job["profile"])
+                diagnostics = jobs.validate_checks(
+                    png, checks, job["profile"], lineage["expectedRGB"]
+                )
                 finished = pipeline.advance(
                     state["job"], "COMPLETE", time.time(), diagnostics=diagnostics
                 )
                 need(self.store(png) == checks["png"])
                 report = provenance.seal(checks, finished, lineage, self.store(capture))
+                live()
                 self.append(state["revision"], dict(action="render", report=report))
                 self.state()  # full readback inside the same transaction
+                live()
         except Exception as exc:
             reason = str(exc) if isinstance(exc, Denied) else "INVALID_OUTPUT"
             with self.db:

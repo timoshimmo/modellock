@@ -26,6 +26,18 @@ class Publication(unittest.TestCase):
             if script != jobs.RENDER:
                 return real(script, folder, cancelled)
             png = (evidence / "still.png").read_bytes()
+            if fault in ("mirror", "substitution"):
+                from io import BytesIO
+                from PIL import Image, ImageOps
+
+                buf = BytesIO()
+                with Image.open(BytesIO(png)) as src:
+                    transformed = ImageOps.mirror(src)
+                if fault == "substitution":
+                    with Image.open(evidence / "detail-still.png") as src:
+                        transformed = src.resize((800, 450))
+                transformed.save(buf, format="PNG")
+                png = buf.getvalue()
             if fault == "gradient":
                 png = frame(bytes(i % 256 for i in range(800) for _ in range(3)))
             if fault == "blank":
@@ -78,6 +90,20 @@ class Publication(unittest.TestCase):
 
     def test_retained_appearance(self):
         self.retained("appearance")
+
+    def test_wrong_tint_with_self_consistent_hash(self):
+        self.reject("substitution", "VERIFICATION_BLOCKED")
+        self.assertEqual(
+            self.connect().state()["job"]["diagnostics"]["image"]["reason"],
+            "RASTER_MISMATCH",
+        )
+
+    def test_mirrored_frame(self):
+        self.reject("mirror", "VERIFICATION_BLOCKED")
+        diagnostics = self.connect().state()["job"]["diagnostics"]
+        self.assertEqual(diagnostics["image"]["reason"], "RASTER_MISMATCH")
+        for key in ("geometry", "appearance", "camera"):
+            self.assertEqual(diagnostics[key], "PASS")
 
     def test_repeated_gradient_withheld(self):
         self.reject("gradient", "VERIFICATION_BLOCKED")

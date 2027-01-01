@@ -1,4 +1,4 @@
-"""R1 local controls for GEO-QA-002, ING-QA-006 and MAT-QA-001/002."""
+"""Local controls for GEO-QA-002, ING-QA-006 and MAT-QA-001/002."""
 
 import json
 from pathlib import Path
@@ -94,6 +94,11 @@ class Evidence(unittest.TestCase):
 
     def test_audit(self):
         report = inventory.audit(self.scene)
+        self.assertEqual(report["schema"], "import-audit/2")
+        self.assertEqual(report["factsSchema"], "fbx-facts/2")
+        entries = [*report["objects"].values(), report["camera"]]
+        self.assertEqual({e["mapping"] for e in entries}, {"unique"})
+        self.assertEqual(len({e["sourceId"] for e in entries}), 80)
         self.assertEqual(report["baseline"], jobs.sha(self.expected))
         self.assertEqual(report["facts"], jobs.sha(inventory.fact_bytes()))
         self.assertEqual(report["classification"], "flat colours")

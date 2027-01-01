@@ -191,17 +191,21 @@ def still(
             image = checks.pop("image", None)
             if image and image.get("reason") == "INVALID_PNG":
                 raise VerificationDenied(dict(unavailable("INVALID_PNG"), image=image))
-            independent = validate_checks(png, checks, profile)
+            from .render.verify import reference
+
+            independent = validate_checks(
+                png, checks, profile, reference(scene, profile)
+            )
             need(encode(independent["image"]) == encode(image), "VERIFICATION_BLOCKED")
             return png, capture, checks
 
 
 @lru_cache(maxsize=2)
-def image_diagnostic(png: bytes, profile: str) -> bytes:
+def image_diagnostic(png: bytes, profile: str, expected: str | None) -> bytes:
     # Immutable keys and values. A different raster requires a new decode.
     from .render.verify import image_check
 
-    return encode(image_check(png, profile))
+    return encode(image_check(png, profile, expected))
 
 
 class VerificationDenied(Denied):
@@ -219,7 +223,9 @@ def unavailable(reason):
     )
 
 
-def validate_checks(png: bytes, checks: dict, profile: str | None = None):
+def validate_checks(
+    png: bytes, checks: dict, profile: str | None = None, expected: str | None = None
+):
     if profile is None:
         # Standalone callers have no job. Require a known diagnostic raster.
         from .render.verify import PROFILES
@@ -237,7 +243,7 @@ def validate_checks(png: bytes, checks: dict, profile: str | None = None):
             None,
         )
         need(profile is not None, "VERIFICATION_BLOCKED")
-    image = json.loads(image_diagnostic(png, profile))
+    image = json.loads(image_diagnostic(png, profile, expected))
     need(
         checks.get("png") == sha(png)
         and set(checks) == {"png", "geometry", "camera", "appearance"},

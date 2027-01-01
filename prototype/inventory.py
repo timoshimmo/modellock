@@ -5,7 +5,7 @@ import json
 from .jobs import IMPORT, Denied, digest, need, pins, sha
 
 FACTS = IMPORT.with_name("facts.json")
-FACT_DIGEST = "a3f9105bc830934b1f1ff6521d5a7431173a59c8d76de491a9d6a75c0fbd12ed"
+FACT_DIGEST = "f769e799218ac81e792ac66fb54e3953963c711affcf97bf8be1a5e8d6060230"
 
 
 def fact_bytes() -> bytes:
@@ -21,7 +21,9 @@ def fact_bytes() -> bytes:
 def _facts():
     facts = json.loads(fact_bytes())
     need(
-        pins() == dict(source=facts["source"], scene=facts["baseline"]),
+        isinstance(facts, dict)
+        and facts.get("schema") == "fbx-facts/2"
+        and pins() == dict(source=facts.get("source"), scene=facts.get("baseline")),
         "IMPORT_FACTS_INVALID",
     )
     return facts
@@ -30,6 +32,14 @@ def _facts():
 def protected(scene: dict) -> dict:
     """Preserve baseline placement and assignments. Compare baked geometry at full precision."""
     facts = _facts()
+    cameras = scene.get("cameras")
+    need(
+        isinstance(cameras, list)
+        and len(cameras) == 1
+        and isinstance(cameras[0], dict)
+        and cameras[0].get("id") == facts["camera"]["id"],
+        "VERIFICATION_BLOCKED",
+    )
     records = facts["objects"]
     objects = {}
     for obj in scene["objects"]:
@@ -123,25 +133,33 @@ def audit(scene: dict) -> dict:
     facts = _facts()
     need(digest(scene) == facts["baseline"], "SCENE_DRIFT")
     objects = scene["objects"]
+    camera = facts["camera"]
     areas = classify(facts["objects"], facts["materials"], facts["textures"])
     return dict(
         **{k: v for k, v in facts.items() if k != "schema"},
-        schema="import-audit/1",
+        schema="import-audit/2",
+        factsSchema=facts["schema"],
         facts=FACT_DIGEST,
         status="partial",
         **areas,
         recovered=dict(
             geometry=f"{len(objects)} meshes, {sum(len(o['faces']) for o in objects)} triangles",
             hierarchy=f"{sum(o['parent'] is not None for o in objects)} parent links, unique source-local FBX IDs",
-            units="FBX metres, Y up to world metres, Z up",
+            units="FBX metres, Y up to right-handed world metres, Z up. FBX world zero retained.",
             materials=f"{len(facts['materials'])} materials, one slot per mesh. Only opaque base colour enters the preview.",
             channels="Imported Principled inputs include Blender defaults. Authorship is unknown.",
             uv=f"{sum(len(o['uv']) for o in facts['objects'].values())} UV layers",
             textures="No embedded or external references. No missing images.",
             lights=f"{len(facts['lights'])} light objects",
-            cameras=f"{facts['camera']['id']} perspective, transform, horizontal field of view and clipping",
+            cameras=(
+                f"{camera['id']} perspective, {camera['lensMm']:g} mm lens, "
+                f"{camera['sensorWidthMm']:g} × {camera['sensorHeightMm']:g} mm film, "
+                f"{camera['exchange']['AspectWidth']:g} × {camera['exchange']['AspectHeight']:g} frame, "
+                "transform, horizontal field of view and clipping"
+            ),
         ),
         unavailable=dict(
+            georeferencing="World zero is local. No surveyed origin or geographic datum established.",
             environment="The FBX adapter cannot recover the authored world.",
             settings="Source render settings are not carried by this route.",
             scenes="Only a single imported scene is exposed. No authored views or variants inventory.",

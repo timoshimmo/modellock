@@ -4,9 +4,6 @@ from hashlib import sha256
 from math import degrees
 from pathlib import Path
 import json
-import bpy
-import io_scene_fbx
-from io_scene_fbx import parse_fbx
 
 ROOT = Path(__file__).resolve().parent
 
@@ -41,19 +38,129 @@ def read(obj):
     )
 
 
+def model_ids(models, objects):
+    """Require a bijection including camera and mesh kinds before indexing by name."""
+    ids = {}
+    kinds = {}
+    for uid, raw, kind in models:
+        name = raw.split(b"\x00\x01")[0].decode()
+        require(type(uid) is int and uid > 0 and name and name not in ids)
+        ids[name] = uid
+        kinds[name] = kind.decode().upper()
+    require(
+        len(set(ids.values())) == len(ids) == len(objects)
+        and kinds == {obj.name: obj.type for obj in objects}
+    )
+    return ids
+
+
+def properties(element, keys):
+    props = next(e for e in element.elems if e.id == b"Properties70").elems
+    values = {}
+    for prop in props:
+        key = prop.props[0].decode()
+        if key in keys:
+            require(key not in values)
+            values[key] = prop.props[-1]
+    require(values.keys() == set(keys))
+    return values
+
+
+def coordinates(settings, scene):
+    from bpy_extras.io_utils import axis_conversion
+    from io_scene_fbx.fbx_utils import RIGHT_HAND_AXES, units_blender_to_fbx_factor
+    from mathutils import Matrix
+
+    axes = ("UpAxis", "FrontAxis", "CoordAxis")
+    exchange = properties(
+        settings,
+        [
+            *axes,
+            *(axis + "Sign" for axis in axes),
+            "UnitScaleFactor",
+            "OriginalUnitScaleFactor",
+            "OriginalUpAxis",
+            "OriginalUpAxisSign",
+        ],
+    )
+    # Reconstruct the plug-in's coordinate conversion without its fallback for unknown axes.
+    mapping = tuple((exchange[key], exchange[key + "Sign"]) for key in axes)
+    require(mapping == RIGHT_HAND_AXES[("Y", "-Z")])
+    scale = exchange["UnitScaleFactor"] / units_blender_to_fbx_factor(scene)
+    require(scale == scene.unit_settings.scale_length == 1.0)
+    transform = (
+        Matrix.Scale(scale, 4)
+        @ axis_conversion(from_forward="-Z", from_up="Y").to_4x4()
+    )
+    return exchange, dict(
+        lengthUnit="m",
+        up="+Z",
+        handedness="right",
+        origin=list(transform.translation),
+        originReference="FBX world zero, no recentering",
+        exchangeToWorld=[list(row) for row in transform],
+        transforms="Row-major matrices acting on column vectors. Local relative to parent, world baked into mesh vertices.",
+    )
+
+
+def camera_facts(records, camera, uid):
+    attributes = [
+        e for e in records if e.id == b"NodeAttribute" and e.props[2] == b"Camera"
+    ]
+    require(
+        len(attributes) == 1
+        and attributes[0].props[1].split(b"\x00\x01")[0].decode() == camera.name
+    )
+    source = properties(
+        attributes[0],
+        (
+            "FocalLength",
+            "FilmWidth",
+            "FilmHeight",
+            "FilmAspectRatio",
+            "AspectWidth",
+            "AspectHeight",
+            "FieldOfViewX",
+            "NearPlane",
+            "FarPlane",
+        ),
+    )
+    data = camera.data
+    return dict(
+        id=camera.name,
+        sourceId=uid,
+        mapping="unique",
+        active=False,
+        projection="perspective",
+        lensMm=data.lens,
+        sensorWidthMm=data.sensor_width,
+        sensorHeightMm=data.sensor_height,
+        sensorFit=data.sensor_fit,
+        filmAspect=source["FilmAspectRatio"],
+        frameAspect=source["AspectWidth"] / source["AspectHeight"],
+        exchange=source,
+        exchangeUnits=dict(
+            film="in", focalLength="mm", clipping="m", fieldOfView="deg"
+        ),
+        world=[list(row) for row in camera.matrix_world],
+        horizontalFovDeg=degrees(data.angle_x),
+        nearM=data.clip_start,
+        farM=data.clip_end,
+    )
+
+
 def inventory(scene, pins, camera):
+    import bpy
+    import io_scene_fbx
+    from io_scene_fbx import parse_fbx
+
     # Only parse the checked source in this limited worker. FBX IDs are file-local.
     root, version = parse_fbx.parse("source.fbx")
     records = next(e for e in root.elems if e.id == b"Objects").elems
     settings = next(e for e in root.elems if e.id == b"GlobalSettings")
-    props = next(e for e in settings.elems if e.id == b"Properties70").elems
-    models = [e.props for e in records if e.id == b"Model"]
-    ids = {name.split(b"\x00\x01")[0].decode(): uid for uid, name, _ in models}
-    require(
-        version == 7400
-        and len(set(ids.values())) == len(ids) == len(models)
-        and ids.keys() == {o.name for o in scene.objects}
-    )
+    require(version == 7400)
+    exchange, space = coordinates(settings, scene)
+    ids = model_ids([e.props for e in records if e.id == b"Model"], scene.objects)
     # This control has no media. Do not silently accept a missing dependency
     # just because Blender failed to create an image.
     require(not any(e.id in (b"Texture", b"Video", b"LayeredTexture") for e in records))
@@ -88,6 +195,7 @@ def inventory(scene, pins, camera):
         materials[material.name] = dict(channels=channels, textures=[])
         objects[obj.name] = dict(
             sourceId=ids[obj.name],
+            mapping="unique",
             world=[list(row) for row in obj.matrix_world],
             local=[list(row) for row in obj.matrix_local],
             polygons=len(mesh.polygons),
@@ -96,7 +204,7 @@ def inventory(scene, pins, camera):
             uv=[layer.name for layer in mesh.uv_layers],
         )
     return dict(
-        schema="fbx-facts/1",
+        schema="fbx-facts/2",
         source=pins["source"],
         baseline=pins["scene"],
         blender=bpy.app.version_string,
@@ -105,14 +213,9 @@ def inventory(scene, pins, camera):
         units=dict(
             system=scene.unit_settings.system, scale=scene.unit_settings.scale_length
         ),
-        exchange={
-            p.props[0].decode(): p.props[-1]
-            for p in props
-            if p.props[0] in (b"UpAxis", b"UpAxisSign", b"UnitScaleFactor")
-        },
-        camera=dict(
-            id=camera.name, sourceId=ids[camera.name], active=scene.camera is not None
-        ),
+        exchange=exchange,
+        coordinates=space,
+        camera=camera_facts(records, camera, ids[camera.name]),
         objects=objects,
         materials=materials,
         textures=dict(embedded=[], external=[], missing=[]),
@@ -121,6 +224,9 @@ def inventory(scene, pins, camera):
 
 
 def main():
+    import bpy
+    import io_scene_fbx
+
     require(
         bpy.app.version == (4, 3, 2) and io_scene_fbx.bl_info["version"] == (5, 12, 5)
     )
@@ -144,7 +250,9 @@ def main():
     )
     bpy.context.view_layer.update()
     require(scene.camera is None)  # Export loses active selection on this route.
-    (camera,) = [o for o in scene.objects if o.type == "CAMERA"]
+    cameras = [o for o in scene.objects if o.type == "CAMERA"]
+    require(len(cameras) == 1)
+    camera = cameras[0]
     lens = camera.data
     require(
         camera.name == "Interior"

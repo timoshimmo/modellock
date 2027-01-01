@@ -117,3 +117,42 @@ class ImageDiagnostic(unittest.TestCase):
             checks,
             dict(geometry=True, camera=True, appearance=True, png=capture["png"]),
         )
+
+
+class RasterBinding(unittest.TestCase):
+    def test_pixel_substitutions(self):
+        from io import BytesIO
+        from PIL import Image, ImageOps
+        from prototype.render.verify import raster_map
+
+        def encode(frame):
+            stream = BytesIO()
+            frame.save(stream, format="PNG")
+            return stream.getvalue()
+
+        for name, profile, color, other in (
+            ("still.png", PROFILE, "#668676", "detail-still.png"),
+            ("detail-still.png", "room-detail-v1", "#ba684c", "still.png"),
+        ):
+            expected = raster_map()[profile][color]
+            with Image.open(ARCHIVE / name) as src, Image.open(ARCHIVE / other) as swap:
+                self.assertEqual(sha256(src.tobytes()).hexdigest(), expected)
+                band = src.copy()
+                band.paste(
+                    "black", (0, 3 * src.height // 8, src.width, src.height // 2)
+                )
+                for fault, image in (
+                    ("band", band),
+                    ("grayscale", ImageOps.grayscale(src).convert("RGB")),
+                    ("wrong", swap.resize(src.size)),
+                ):
+                    with self.subTest(profile=profile, fault=fault):
+                        result = image_check(encode(image), profile, expected)
+                        self.assertEqual(
+                            (result["status"], result["reason"]),
+                            ("FAIL", "RASTER_MISMATCH"),
+                        )
+                self.assertEqual(
+                    image_check(encode(src), profile, "0" * 64)["reason"],
+                    "RASTER_MISMATCH",
+                )

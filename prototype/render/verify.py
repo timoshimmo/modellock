@@ -217,8 +217,22 @@ def _rgb_rows(rows, stride):
         previous = row
 
 
-def image_check(png: bytes, profile: str) -> dict:
-    """Room-only blank/degenerate frame diagnostic, independent of scene checks.
+def raster_map():
+    return json.loads(
+        Path(__file__).with_name("raster.json").read_bytes(), object_pairs_hook=unique
+    )
+
+
+def reference(scene, profile):
+    # One immutable camera, fixed lighting and exactly one tintable object.
+    (tint,) = [o["color"] for o in scene["objects"] if o["id"] == "Accent"]
+    result = raster_map()[profile].get(tint)
+    require(isinstance(result, str) and re.fullmatch("[a-f0-9]{64}", result))
+    return result
+
+
+def image_check(png: bytes, profile: str, expected: str | None = None) -> dict:
+    """Room-only decoded RGB control, independent of scene checks.
 
     Neither pixel variation nor file integrity proves fidelity or visual quality.
     """
@@ -233,7 +247,9 @@ def image_check(png: bytes, profile: str) -> dict:
     # A repeated scanline can span the full histogram but has no vertical detail.
     distinct_rows = set()
     horizontal = False
+    raster = sha256()
     for row in _rgb_rows(rows, stride):
+        raster.update(row)
         distinct_rows.add(zlib.crc32(row))
         horizontal |= row != row[:3] * (len(row) // 3)
         for r, g, b in zip(row[::3], row[1::3], row[2::3]):
@@ -257,6 +273,12 @@ def image_check(png: bytes, profile: str) -> dict:
         reason = "TOO_FEW_LEVELS"
     if reason == "PIXEL_VARIATION" and (len(distinct_rows) < 16 or not horizontal):
         reason = "REPEATED_SCANLINES"
+    if reason == "PIXEL_VARIATION":
+        references = raster_map()[profile]
+        if raster.hexdigest() not in (
+            references.values() if expected is None else [expected]
+        ):
+            reason = "RASTER_MISMATCH"
     return dict(
         status="PASS" if reason == "PIXEL_VARIATION" else "FAIL",
         reason=reason,
@@ -324,7 +346,8 @@ if __name__ == "__main__":
         if Path("profile.txt").exists()
         else "room-cpu-v1"
     )
-    image = image_check(png, profile)
+    scene = json.loads(Path("scene.json").read_bytes(), object_pairs_hook=unique)
+    image = image_check(png, profile, reference(scene, profile))
     if image["reason"] == "INVALID_PNG":
         result = dict(image=image)
     else:
