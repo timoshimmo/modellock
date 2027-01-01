@@ -762,8 +762,11 @@ function compose(edit){
   $("planner").hidden=!edit&&!(state.phase==="READY"&&state.camera);
   $("decision").hidden=edit||state.phase!=="PROPOSED";
   $("cancelEdit").hidden=!edit;
-  $("questions").hidden=edit||!!state.turns?.length;
+  const recover=!edit&&["refuse","clarify"].includes(state.turns?.at(-1)?.response.kind);
+  $("questions").hidden=edit||(!recover&&!!state.turns?.length);
+  $("guide").setAttribute("role","status");
   $("guide").textContent=edit?"Sending a message withdraws this proposal. Review any replacement before applying it.":
+    recover?"No change was made. Choose a question or colour below to draft a supported message. Check the wording, then send. Colour changes still need approval.":
     "Ask about the room or propose a colour for Accent. Geometry and camera stay locked.";
   $("propose").textContent=edit?"Send revision":"Send message";
   $("prompt").value=edit?state.turns.at(-1).prompt:"";
@@ -832,7 +835,12 @@ function monitor(){
     RENDERING:"Rendering in Cycles.",
     VERIFYING:"Checking render inputs and image content.",
     COMPLETE:"Still and report saved.",
-    FAILED:"No output released. "+(job.error||"The attempt failed."),
+    FAILED:"No output released. "+({
+      WORKER_CRASH:"The local worker stopped.",
+      CAPACITY_UNAVAILABLE:"The local worker could not accept this job.",
+      INTERRUPTED:"The previous session ended during the job.",
+      WORKER_TIMEOUT:"The local worker exceeded its time limit."
+    }[job.error]??job.error??"The attempt failed.")+(job.retryable?" You can retry this job once.":""),
     CANCELLED:"Cancelled. No still was saved for this job."
   }[status];
   $("jobDescription").textContent=message+(running?" Time remaining unavailable.":"");
@@ -902,7 +910,7 @@ function gallery(){
     button.append(tile,node("span",item.view),node("span","Version "+item.version+" · "+profileName(item.profile)));
     button.onclick=()=>openRevision(item);
     $("revisions").append(button);
-    checkedImage(savedPath(item,"png"),item.png).then(blob=>{
+    checkedFile(savedPath(item,"png"),item.png).then(blob=>{
       if(!tile.isConnected) return;
       const img=new Image();
       img.alt="";
@@ -931,8 +939,8 @@ async function openRevision(item){
   $("revision").showModal();
   try{
     const [blob,raw]=await Promise.all([
-      checkedImage(savedPath(item,"png"),item.png),
-      request(savedPath(item,"json")).then(response=>response.blob())
+      checkedFile(savedPath(item,"png"),item.png),
+      checkedFile(savedPath(item,"json"),item.reportDigest)
     ]);
     const report=JSON.parse(await raw.text());
     if(token!==revisionToken) return;
@@ -1004,7 +1012,7 @@ function display(next){
   if(state.proposal) proposal();
   if(state.override){
     $("outputTitle").textContent=report?"Still verification":"Render a still";
-    $("renderInfo").textContent=report?"Matched the local reference pixels for this colour and profile. Delivery remains blocked.":
+    $("renderInfo").textContent=report?"Checking the local preview. Delivery remains blocked.":
       "Accent "+state.override.color+" · Local Cycles still from the locked Interior camera. Delivery blocked.";
   }
   importFindings();
@@ -1039,7 +1047,7 @@ async function request(path,options={}){
   }
   return response;
 }
-async function checkedImage(path,expected){
+async function checkedFile(path,expected){
   const blob=await (await request(path)).blob();
   const sum=await crypto.subtle.digest("SHA-256",await blob.arrayBuffer());
   const hash=Array.from(new Uint8Array(sum),x=>x.toString(16).padStart(2,"0")).join("");
@@ -1049,13 +1057,14 @@ async function checkedImage(path,expected){
 async function preview(){
   const {report,job}=state;
   try{
-    const blob=await checkedImage("still.png",report.png);
+    const blob=await checkedFile("still.png",report.png);
     $("still").src=URL.createObjectURL(blob);
     await $("still").decode();
     showView(true);
     reportLinks("reportLinks",report);
     $("report").textContent=JSON.stringify(report,null,2);
     checks("checks","imageCheck",job?.diagnostics);
+    $("renderInfo").textContent="Matched the local reference pixels for this colour and profile. Delivery remains blocked.";
     $("previewStatus").textContent="File integrity · SHA-256 matched. Preview decoded.";
     $("evidence").hidden=$("renderChecks").hidden=$("checks").hidden=false;
   }catch(error){
@@ -1063,6 +1072,7 @@ async function preview(){
     $("still").removeAttribute("src");
     showView(false);
     $("previewStatus").classList.add("failed");
+    $("renderInfo").textContent="Preview integrity check failed. Delivery remains blocked.";
     $("previewStatus").textContent="Preview unavailable. Stored still checks and report withheld. Refresh to retry.";
     throw error;
   }

@@ -9,6 +9,7 @@ import json
 import os
 from pathlib import Path
 import secrets
+import sqlite3
 from .jobs import ROOT, SAMPLE, Denied, need, encode
 from .project import Project
 from .provenance import lookup
@@ -137,7 +138,8 @@ class Handler(BaseHTTPRequestHandler):
             need(type(request) is dict, "INVALID_REQUEST")
         result = project.change(self.path[1:], request, raw if upload else b"")
         if self.path in ("/render", "/retry") and result["job"]["status"] == "QUEUED":
-            server.schedule(result["job"])
+            if not server.schedule(result["job"]):
+                result = project.state()
         return self.send(encode(result))
 
     def do_GET(self):
@@ -165,16 +167,38 @@ class Local(HTTPServer):
         self.project = Project(path)
         self.project.recover()
         self.pool = ThreadPoolExecutor(max_workers=1)
-        self.last = None
+        self.pending = {}
         self.host = f"127.0.0.1:{self.server_port}"
         self.session = secrets.token_urlsafe()
         self.ticket = secrets.token_urlsafe()
 
     def schedule(self, job):
         ticket = (job["id"], job["attempt"])
-        if self.last != ticket:
-            self.pool.submit(self.process, *ticket)
-            self.last = ticket
+        if ticket not in self.pending:
+            try:
+                self.pending[ticket] = self.pool.submit(self.process, *ticket)
+            except (RuntimeError, OSError):
+                # Keep a rejected submission until its failure commits, even
+                # when another writer temporarily owns the database.
+                self.pending[ticket] = None
+                self.service_actions()
+                return False
+        return True
+
+    def service_actions(self):
+        # HTTPServer owns this connection. Never use it from a Future callback.
+        for ticket, future in list(self.pending.items()):
+            if future is not None and not future.done():
+                continue
+            if future is None or future.cancelled() or future.exception() is not None:
+                try:
+                    self.project.worker_lost(*ticket, before_claim=future is None)
+                except sqlite3.OperationalError:
+                    continue  # retry on the next server tick after transient contention
+                except Denied:
+                    # Corrupt state already blocks all disclosure. Do not replace it.
+                    pass
+            del self.pending[ticket]
 
     def process(self, identity, attempt):
         owner = Project(self.path)
@@ -189,6 +213,7 @@ class Local(HTTPServer):
     def server_close(self):
         if hasattr(self, "pool"):
             self.pool.shutdown(wait=True)
+            self.service_actions()
         if hasattr(self, "lock"):
             self.lock.close()
         if hasattr(self, "project"):
@@ -198,7 +223,7 @@ class Local(HTTPServer):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--directory", type=Path, default=Path.home() / ".modellock-r3")
+    parser.add_argument("--directory", type=Path, default=Path.home() / ".modellock-r4")
     parser.add_argument("--port", type=int, default=0)
     args = parser.parse_args()
     os.umask(0o077)

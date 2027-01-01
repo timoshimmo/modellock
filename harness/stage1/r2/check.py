@@ -90,9 +90,10 @@ def matrix(revision="r2"):
     for i, row in enumerate(rows, 1):
         assert len(row) == 7 and all(cell.strip() for cell in row)
         assert row[0].split()[0] == f"{i:02}" and "](" in row[4]
-        assert row[1].strip() == (
-            "PASS" if i in {4, 5, 8, 9, 10} else "PASS_WITH_WARNINGS"
-        )
+        expected = "PASS" if i in {4, 5, 8, 9, 10} else "PASS_WITH_WARNINGS"
+        if revision == "r4" and i == 7:
+            expected = "FAIL"
+        assert row[1].strip() == expected
         pairs = set(re.findall(pattern, row[3]))
         assert pairs and pairs <= index
         actual.update(pairs)
@@ -106,8 +107,9 @@ def matrix(revision="r2"):
     ]:
         for link in re.findall(r"\]\(([^)]+)\)", page.read_text()):
             assert (page.parent / link).is_file(), link
+    result = "seven warnings, one failure" if revision == "r4" else "eight warnings"
     print(
-        f"{revision.upper()} reconciled 13 rows and 26 source pairs. Five local passes, eight warnings. Stage 2 FAIL."
+        f"{revision.upper()} reconciled 13 rows and 26 source pairs. Five local passes, {result}. Stage 2 FAIL."
     )
 
 

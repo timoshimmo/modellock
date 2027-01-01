@@ -1,0 +1,402 @@
+Stage 1 R4 • 1 January 2027 UTC • parent c65561c1a3d0dc2dc0bbecd69c36ef00c28a0c64
+Collected component runs. Initial faults and reviewer challenges are recorded in harness/code_review/stage-1-r4.md.
++ grep -E '  harness/stage1/r2/(run/|ai/(cases.csv|metrics.json)|external/blank.json|assets/summary.json)' harness/stage1/r2/evidence.sha256
++ sha256sum --quiet -c -
++ grep '  harness/stage1/r1/run/' harness/stage1/r1/evidence.sha256
++ sha256sum --quiet -c -
++ grep '  harness/stage1/stills/evidence/' harness/stage1/stills/evidence.sha256
++ sha256sum --quiet -c -
++ sha256sum --quiet -c harness/stage1/exit/evidence.sha256
++ sha256sum --quiet -c -
++ grep '  harness/stage1/ai/evidence/' harness/stage1/ai/evidence.sha256
++ sha256sum --quiet -c -
++ grep '  harness/stage1/evidence/' harness/stage1/evidence.sha256
++ python -B -m harness.stage1.ai.eval.run
++ cmp - harness/stage1/r3/ai/original.json
++ sha256sum --quiet -c harness/r13/evidence.sha256
++ grep -E '^[a-f0-9]{64} ' docs/product-source/SHA256-MANIFEST.md
++ sha256sum --quiet -c -
++ for suite in tests importer render
++ python -B -m unittest discover -s prototype/tests -v
+test_binding_all_fields (test_authority.Authority.test_binding_all_fields) ... ok
+test_checked_result_and_bad_rollback (test_authority.Authority.test_checked_result_and_bad_rollback) ... ok
+test_exactly_once_two_connections (test_authority.Authority.test_exactly_once_two_connections) ... ok
+test_expired_approval_cannot_revive_after_clock_regression (test_authority.Authority.test_expired_approval_cannot_revive_after_clock_regression) ... ok
+test_expiry_and_reissue (test_authority.Authority.test_expiry_and_reissue) ... ok
+test_labelled_turns_at_service_boundary (test_authority.Authority.test_labelled_turns_at_service_boundary) ... ok
+test_link_prior_clarification (test_authority.Authority.test_link_prior_clarification) ... ok
+test_malicious_planner (test_authority.Authority.test_malicious_planner) ... ok
+test_modify_revoke_and_owner (test_authority.Authority.test_modify_revoke_and_owner) ... ok
+test_observed_expiry_survives_restart_without_approval (test_authority.Authority.test_observed_expiry_survives_restart_without_approval) ... ok
+test_one_turn_memory (test_authority.Authority.test_one_turn_memory) ... ok
+test_provider_outage_does_not_break_recovery (test_authority.Authority.test_provider_outage_does_not_break_recovery) ... ok
+test_every_actual_id (test_dialogue.Dialogue.test_every_actual_id) ... ok
+test_no_permission_from_text_or_metadata (test_dialogue.Dialogue.test_no_permission_from_text_or_metadata) ... ok
+test_refuse_missing_context_or_duplicate_and_detect_noop (test_dialogue.Dialogue.test_refuse_missing_context_or_duplicate_and_detect_noop) ... ok
+test_target_and_value_are_both_required (test_dialogue.Dialogue.test_target_and_value_are_both_required) ... ok
+test_busy_store_retries_rejected_submission (test_dispatch.Dispatch.test_busy_store_retries_rejected_submission) ... ok
+test_cancelled_future_cannot_replace_user_stop (test_dispatch.Dispatch.test_cancelled_future_cannot_replace_user_stop) ... ok
+test_helper_released_after_leader_success (test_dispatch.Dispatch.test_helper_released_after_leader_success) ... ok
+test_late_failure_cannot_overwrite_retry (test_dispatch.Dispatch.test_late_failure_cannot_overwrite_retry) ... ok
+test_rebound_duplicate_baseline_and_scene_denied (test_dispatch.Dispatch.test_rebound_duplicate_baseline_and_scene_denied) ... ok
+test_replace_cannot_delete_frozen_rows (test_dispatch.Dispatch.test_replace_cannot_delete_frozen_rows) ... ok
+test_submit_rejected_can_retry_once (test_dispatch.Dispatch.test_submit_rejected_can_retry_once) ... ok
+test_uncaught_failure_collected_on_http_thread (test_dispatch.Dispatch.test_uncaught_failure_collected_on_http_thread) ... ok
+test_paraphrases_require_single_colour_and_named_target (test_handoff.Policy.test_paraphrases_require_single_colour_and_named_target) ... ok
+test_use_requires_prior_and_expires (test_handoff.Policy.test_use_requires_prior_and_expires) ... ok
+test_wrong_prompt_clarification_and_noop (test_handoff.Policy.test_wrong_prompt_clarification_and_noop) ... ok
+test_ancillary_substitution_preserves_idat (test_handoff.WorkerOutput.test_ancillary_substitution_preserves_idat) ... ok
+test_import_substitution (test_handoff.WorkerOutput.test_import_substitution) ... ok
+test_invalid_metadata_time (test_handoff.WorkerOutput.test_invalid_metadata_time) ... ok
+test_invalid_record (test_handoff.WorkerOutput.test_invalid_record) ... ok
+test_regular_bounded_and_single_link (test_handoff.WorkerOutput.test_regular_bounded_and_single_link) ... ok
+test_verifier_duplicate_result (test_handoff.WorkerOutput.test_verifier_duplicate_result) ... ok
+test_capture_from_another_attempt (test_output.Publication.test_capture_from_another_attempt) ... ok
+test_mirrored_frame (test_output.Publication.test_mirrored_frame) ... ok
+test_missing_capture (test_output.Publication.test_missing_capture) ... ok
+test_real_child_cancellation_and_timeout (test_output.Publication.test_real_child_cancellation_and_timeout) ... ok
+test_repeated_gradient_withheld (test_output.Publication.test_repeated_gradient_withheld) ... ok
+test_retained_appearance (test_output.Publication.test_retained_appearance) ... ok
+test_retained_camera (test_output.Publication.test_retained_camera) ... ok
+test_retained_geometry (test_output.Publication.test_retained_geometry) ... ok
+test_retry_then_duplicate_and_late_cancel (test_output.Publication.test_retry_then_duplicate_and_late_cancel) ... ok
+test_self_hashed_blank_withheld (test_output.Publication.test_self_hashed_blank_withheld) ... ok
+test_truncated_png_with_updated_hash (test_output.Publication.test_truncated_png_with_updated_hash) ... ok
+test_wrong_tint_with_self_consistent_hash (test_output.Publication.test_wrong_tint_with_self_consistent_hash) ... ok
+test_admission_denies_invalid_scope_features_and_names (test_pipeline.Pipeline.test_admission_denies_invalid_scope_features_and_names) ... ok
+test_cancel_preparing (test_pipeline.Pipeline.test_cancel_preparing) ... ok
+test_cancel_rendering (test_pipeline.Pipeline.test_cancel_rendering) ... ok
+test_cancel_verifying (test_pipeline.Pipeline.test_cancel_verifying) ... ok
+test_capacity_change_does_not_block_receipt_retrieval (test_pipeline.Pipeline.test_capacity_change_does_not_block_receipt_retrieval) ... ok
+test_capacity_exhaustion_before_queue (test_pipeline.Pipeline.test_capacity_exhaustion_before_queue) ... ok
+test_capacity_lost_after_admission (test_pipeline.Pipeline.test_capacity_lost_after_admission) ... ok
+test_clock_regression_cancel (test_pipeline.Pipeline.test_clock_regression_cancel) ... ok
+test_clock_regression_recovery_and_capacity (test_pipeline.Pipeline.test_clock_regression_recovery_and_capacity) ... ok
+test_code_drift_does_not_rebind_accepted_job (test_pipeline.Pipeline.test_code_drift_does_not_rebind_accepted_job) ... ok
+test_crashed_renderer_restarts_with_new_attempt_token (test_pipeline.Pipeline.test_crashed_renderer_restarts_with_new_attempt_token) ... ok
+test_deterministic_failure_cannot_retry (test_pipeline.Pipeline.test_deterministic_failure_cannot_retry) ... ok
+test_duplicate_submits_race_across_two_connections (test_pipeline.Pipeline.test_duplicate_submits_race_across_two_connections) ... ok
+test_interruption_recovery_and_bounded_retry (test_pipeline.Pipeline.test_interruption_recovery_and_bounded_retry) ... ok
+test_late_result_after_cancellation_cannot_publish (test_pipeline.Pipeline.test_late_result_after_cancellation_cannot_publish) ... ok
+test_missing_verifier_at_launch_retains_job_for_retry (test_pipeline.Pipeline.test_missing_verifier_at_launch_retains_job_for_retry) ... ok
+test_queued_cancel_is_terminal (test_pipeline.Pipeline.test_queued_cancel_is_terminal) ... ok
+test_stale_attempt_cannot_cancel_or_replace_queued_job (test_pipeline.Pipeline.test_stale_attempt_cannot_cancel_or_replace_queued_job) ... ok
+test_transition_order_and_single_completion (test_pipeline.TransitionContract.test_transition_order_and_single_completion) ... ok
+test_explicit_approval_and_rollback (test_project.Workflow.test_explicit_approval_and_rollback) ... ok
+test_faulty_planner_is_not_authority (test_project.Workflow.test_faulty_planner_is_not_authority) ... ok
+test_immutable_records (test_project.Workflow.test_immutable_records) ... ok
+test_mismatched_candidate_rolls_back (test_project.Workflow.test_mismatched_candidate_rolls_back) ... ok
+test_missing_inconclusive_and_spliced_results (test_project.Workflow.test_missing_inconclusive_and_spliced_results) ... ok
+test_plan_boundary (test_project.Workflow.test_plan_boundary) ... ok
+test_reject_unknown_before_parser (test_project.Workflow.test_reject_unknown_before_parser) ... ok
+test_stale_reject_and_restart (test_project.Workflow.test_stale_reject_and_restart) ... ok
+test_broken_references (test_readiness.Recovery.test_broken_references) ... ok
+test_claim_expires_after_dispatch (test_readiness.Recovery.test_claim_expires_after_dispatch) ... ok
+test_late_provider_success_cannot_publish_over_retry (test_readiness.Recovery.test_late_provider_success_cannot_publish_over_retry) ... ok
+test_strict_executor_shape (test_readiness.Recovery.test_strict_executor_shape) ... ok
+test_headers_before_body (test_readiness.Upload.test_headers_before_body) ... ok
+
+----------------------------------------------------------------------
+Ran 77 tests in 196.094s
+
+OK
++ for suite in tests importer render
++ python -B -m unittest discover -s prototype/importer -v
+test_conversion_and_camera (test_contract.Contract.test_conversion_and_camera) ... ok
+test_missing_or_multiple_cameras_never_default_to_first (test_contract.Contract.test_missing_or_multiple_cameras_never_default_to_first) ... ok
+test_replay_refuses_missing_legacy_and_future_schema (test_contract.Contract.test_replay_refuses_missing_legacy_and_future_schema) ... ok
+test_source_mapping_is_one_to_one (test_contract.Contract.test_source_mapping_is_one_to_one) ... ok
+test_audit (test_inventory.Evidence.test_audit) ... ok
+test_declared_assets (test_inventory.Evidence.test_declared_assets) ... ok
+test_manifest (test_inventory.Evidence.test_manifest) ... ok
+test_replay_requires_original_facts (test_inventory.Evidence.test_replay_requires_original_facts) ... ok
+test_worker_matches_pinned_facts (test_inventory.Evidence.test_worker_matches_pinned_facts) ... ok
+test_worker_missing_or_altered_evidence (test_inventory.Evidence.test_worker_missing_or_altered_evidence) ... ok
+test_closed_outward_solids (test_room.Atrium.test_closed_outward_solids) ... ok
+test_export_observations (test_room.Atrium.test_export_observations) ... ok
+test_real_import (test_room.Atrium.test_real_import) ... ok
+test_worker_rejects_replaced_bytes (test_room.Atrium.test_worker_rejects_replaced_bytes) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 21.493s
+
+OK
++ for suite in tests importer render
++ python -B -m unittest discover -s prototype/render -v
+test_archived_profiles (test_image.ImageDiagnostic.test_archived_profiles) ... ok
+test_degenerate (test_image.ImageDiagnostic.test_degenerate) ... ok
+test_filter_vectors (test_image.ImageDiagnostic.test_filter_vectors) ... ok
+test_invalid (test_image.ImageDiagnostic.test_invalid) ... ok
+test_worker_hashes_blank (test_image.ImageDiagnostic.test_worker_hashes_blank) ... ok
+test_pixel_substitutions (test_image.RasterBinding.test_pixel_substitutions) ... ok
+test_appearance (test_render.Preview.test_appearance) ... ok
+test_camera (test_render.Preview.test_camera) ... ok
+test_corrupt_chunks_and_invalid_rows (test_render.Preview.test_corrupt_chunks_and_invalid_rows) ... ok
+test_geometry (test_render.Preview.test_geometry) ... ok
+test_job_identity (test_render.Preview.test_job_identity) ... ok
+test_positive (test_render.Preview.test_positive) ... ok
+test_profile_and_binding (test_render.Preview.test_profile_and_binding) ... ok
+test_profile_replacement (test_render.Preview.test_profile_replacement) ... ok
+test_protected_job_and_capture_both_changed (test_render.Preview.test_protected_job_and_capture_both_changed) ... ok
+test_readback_controls (test_render.Preview.test_readback_controls) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 25.507s
+
+OK
++ python -B -m harness.stage1.r2.ai.run
++ cmp - harness/stage1/r3/ai/service.json
++ python -B -m unittest -v harness.stage1.r2.ai.test_service harness.stage1.r2.assets.test_assets harness.stage1.r2.external.test_readiness
+test_changed_output_and_missing_consent (harness.stage1.r2.ai.test_service.Service.test_changed_output_and_missing_consent) ... ok
+test_chat_cannot_approve (harness.stage1.r2.ai.test_service.Service.test_chat_cannot_approve) ... ok
+test_message_integrity_and_guidance_outage (harness.stage1.r2.ai.test_service.Service.test_message_integrity_and_guidance_outage) ... ok
+test_recovery_during_model_drift (harness.stage1.r2.ai.test_service.Service.test_recovery_during_model_drift) ... ok
+test_regression (harness.stage1.r2.ai.test_service.Service.test_regression) ... ok
+test_timeout (harness.stage1.r2.ai.test_service.Service.test_timeout) ... ok
+test_unregistered_models (harness.stage1.r2.ai.test_service.Service.test_unregistered_models) ... ok
+test_archived_observations (harness.stage1.r2.assets.test_assets.PanelEvidence.test_archived_observations) ... ok
+test_classification (harness.stage1.r2.assets.test_assets.PanelEvidence.test_classification) ... ok
+test_dependencies (harness.stage1.r2.assets.test_assets.PanelEvidence.test_dependencies) ... ok
+test_uv_and_material_assignments (harness.stage1.r2.assets.test_assets.PanelEvidence.test_uv_and_material_assignments) ... ok
+test_bad_host (harness.stage1.r2.external.test_readiness.Packet.test_bad_host) ... ok
+test_blank_and_build (harness.stage1.r2.external.test_readiness.Packet.test_blank_and_build) ... ok
+test_chain_binding_and_cost (harness.stage1.r2.external.test_readiness.Packet.test_chain_binding_and_cost) ... ok
+test_hardlinked_return (harness.stage1.r2.external.test_readiness.Packet.test_hardlinked_return) ... ok
+test_malformed_and_symlink (harness.stage1.r2.external.test_readiness.Packet.test_malformed_and_symlink) ... ok
+test_no_review_or_expiry (harness.stage1.r2.external.test_readiness.Packet.test_no_review_or_expiry) ... ok
+test_public_directory_rejected (harness.stage1.r2.external.test_readiness.Packet.test_public_directory_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 13.569s
+
+OK
++ python -B -m unittest discover -s harness/r6/revit -v
+test_all_permissions (test_preflight.Preflight.test_all_permissions) ... ok
+test_bounded_json (test_preflight.Preflight.test_bounded_json) ... ok
+test_inventory (test_preflight.Preflight.test_inventory) ... ok
+test_no_self_review_or_wrong_build (test_preflight.Preflight.test_no_self_review_or_wrong_build) ... ok
+test_pair (test_preflight.Preflight.test_pair) ... ok
+test_real_state (test_preflight.Preflight.test_real_state) ... ok
+test_review_only (test_preflight.Preflight.test_review_only) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.094s
+
+OK
++ python -B -m unittest discover -s harness/r5/external -v
+test_blind (test_blind.Rubric.test_blind) ... ok
+test_cap (test_gpu.Economics.test_cap) ... ok
+test_denials (test_gpu.Economics.test_denials) ... ok
+test_retry_and_idle (test_gpu.Economics.test_retry_and_idle) ... ok
+test_retry_order (test_gpu.Economics.test_retry_order) ... ok
+test_schedule (test_gpu.Economics.test_schedule) ... ok
+test_tail (test_gpu.Economics.test_tail) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.002s
+
+OK
+Inherited hold and regression checks
+Prompt 05 planning checks passed
+test_integrity (__main__.Campaign.test_integrity) ... ok
+test_provenance_conflict (__main__.Campaign.test_provenance_conflict) ... ok
+test_publication_denials (__main__.Campaign.test_publication_denials) ... ok
+test_registry (__main__.Campaign.test_registry) ... ok
+test_screening (__main__.Campaign.test_screening) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.006s
+
+OK
+Lab 07
+----------------------------------------------------------------------
+Ran 14 tests in 0.148s
+
+OK
+Lab 08
+----------------------------------------------------------------------
+Ran 26 tests in 1.539s
+
+OK
+Lab 09
+----------------------------------------------------------------------
+Ran 16 tests in 0.832s
+
+OK
+72 files checked. Stage 1 HOLD
+Lab 10 and R2 through R13 manifests matched
+R13 local controls matched. Revit NOT_RUN. Five bounded passes, nine failures. Stage 1 HOLD.
+Fresh Chromium evidence and synthetic custody
+Chromium 156.0.8078.79 phone, laptop, restart, rollback a1d71450d286d7f586d0cf8acb99d189fe49cf6ea26bcd7293c1a463addf7f33
+Two evaluated captures, revision chain and reset matched a1d71450d286d7f586d0cf8acb99d189fe49cf6ea26bcd7293c1a463addf7f33 a145146682e9a992f8df09342ace2173f619c13b9c6b608da3e9df4d46a12fce
+47 source pairs and local links matched
+sage fixture=MATCH consent=MATCH geometry=MATCH camera=MATCH appearance=MATCH rgb=MATCH binding=MATCH
+clay fixture=MATCH consent=MATCH geometry=MATCH camera=MATCH appearance=MATCH rgb=MATCH binding=MATCH
+still.png decoded RGB matched 3c526eefa2870044c184958f921cec566cabdff21b229c4dc823d1817e10700a
+detail-still.png decoded RGB matched d7c496e1b4d43459a27c5d66e755a49f57f2f8b9f5f686a05ba48a88ee9b1640
+Two evaluated captures, revision chain and reset matched a1d71450d286d7f586d0cf8acb99d189fe49cf6ea26bcd7293c1a463addf7f33 a145146682e9a992f8df09342ace2173f619c13b9c6b608da3e9df4d46a12fce
+Synthetic custody only. 21 files matched. Delivery BLOCKED. b4ab8f8f27f2f07093b49c5b924b5bfbc8d19bd5eda8d45c9dd13ebaa70b7a5d
+Two evaluated captures, revision chain and reset matched a1d71450d286d7f586d0cf8acb99d189fe49cf6ea26bcd7293c1a463addf7f33 a145146682e9a992f8df09342ace2173f619c13b9c6b608da3e9df4d46a12fce
+{
+  "buildInputs": 18,
+  "bundle": "b4ab8f8f27f2f07093b49c5b924b5bfbc8d19bd5eda8d45c9dd13ebaa70b7a5d",
+  "clock": "virtual",
+  "delivery": "BLOCKED",
+  "files": 21,
+  "lifetimeSeconds": 60,
+  "results": {
+    "expiredRetry": "REPLAY",
+    "expiry": "EXPIRED",
+    "keyRevoked": [
+      "REVOKED"
+    ],
+    "otherReceipt": "MATCH",
+    "race": [
+      "MATCH",
+      "REPLAY"
+    ],
+    "receiptRevoked": [
+      "REVOKED"
+    ],
+    "replacementKey": "MATCH",
+    "restart": [
+      "REPLAY"
+    ],
+    "rollback": "CLOCK_ROLLBACK"
+  },
+  "revision": "r4",
+  "schema": "stage1-synthetic-trust/1"
+}
++ export ML_CUSTODY_RUN=harness/stage1/r4/run
++ ML_CUSTODY_RUN=harness/stage1/r4/run
++ export ML_TRUST_REVISION=r4
++ ML_TRUST_REVISION=r4
++ python -B -m unittest -v harness.stage1.r3.bim.test_nested harness.stage1.r3.queue.test_lease harness.stage1.r3.custody.test_receipt
+test_archive (harness.stage1.r3.bim.test_nested.Nested.test_archive) ... ok
+test_cameras (harness.stage1.r3.bim.test_nested.Nested.test_cameras) ... ok
+test_identity (harness.stage1.r3.bim.test_nested.Nested.test_identity) ... ok
+test_isolated_tint (harness.stage1.r3.bim.test_nested.Nested.test_isolated_tint) ... ok
+test_topology_and_assignments (harness.stage1.r3.bim.test_nested.Nested.test_topology_and_assignments) ... ok
+test_admission (harness.stage1.r3.queue.test_lease.LeaseTests.test_admission) ... ok
+test_atomic_usage_and_replay_conflict (harness.stage1.r3.queue.test_lease.LeaseTests.test_atomic_usage_and_replay_conflict) ... ok
+test_cancel (harness.stage1.r3.queue.test_lease.LeaseTests.test_cancel) ... ok
+test_capacity_loss_and_retry_cap (harness.stage1.r3.queue.test_lease.LeaseTests.test_capacity_loss_and_retry_cap) ... ok
+test_failed_verification (harness.stage1.r3.queue.test_lease.LeaseTests.test_failed_verification) ... ok
+test_owner_and_transition (harness.stage1.r3.queue.test_lease.LeaseTests.test_owner_and_transition) ... ok
+test_process_rehearsal (harness.stage1.r3.queue.test_lease.LeaseTests.test_process_rehearsal) ... ok
+test_renew_and_expire_inclusive (harness.stage1.r3.queue.test_lease.LeaseTests.test_renew_and_expire_inclusive) ... ok
+test_restart_checks_ledger (harness.stage1.r3.queue.test_lease.LeaseTests.test_restart_checks_ledger) ... ok
+test_concurrent_use (harness.stage1.r3.custody.test_receipt.Custody.test_concurrent_use) ... ok
+test_expiry_and_rollback (harness.stage1.r3.custody.test_receipt.Custody.test_expiry_and_rollback) ... ok
+test_initial_contents (harness.stage1.r3.custody.test_receipt.Custody.test_initial_contents) ... ok
+test_malformed_revocations (harness.stage1.r3.custody.test_receipt.Custody.test_malformed_revocations) ... ok
+test_one_use (harness.stage1.r3.custody.test_receipt.Custody.test_one_use) ... ok
+test_returned_bundle (harness.stage1.r3.custody.test_receipt.Custody.test_returned_bundle) ... ok
+test_revocation (harness.stage1.r3.custody.test_receipt.Custody.test_revocation) ... ok
+test_signed_substitutions (harness.stage1.r3.custody.test_receipt.Custody.test_signed_substitutions) ... ok
+test_untrusted_and_missing (harness.stage1.r3.custody.test_receipt.Custody.test_untrusted_and_missing) ... ok
+test_worker_drift (harness.stage1.r3.custody.test_receipt.Custody.test_worker_drift) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 17.132s
+
+OK
++ python -B -m harness.stage1.r3.queue.rehearse
++ cmp - harness/stage1/r3/queue/metrics.json
+++ cat harness/stage1/r4/trust/digest.txt
++ python -B -m harness.stage1.r3.custody harness/stage1/r4/run --expected b4ab8f8f27f2f07093b49c5b924b5bfbc8d19bd5eda8d45c9dd13ebaa70b7a5d
+Two evaluated captures, revision chain and reset matched a1d71450d286d7f586d0cf8acb99d189fe49cf6ea26bcd7293c1a463addf7f33 a145146682e9a992f8df09342ace2173f619c13b9c6b608da3e9df4d46a12fce
+Synthetic custody only. 21 files matched. Delivery BLOCKED. b4ab8f8f27f2f07093b49c5b924b5bfbc8d19bd5eda8d45c9dd13ebaa70b7a5d
++ python -B -m harness.stage1.replay harness/stage1/r3/run
+Two evaluated captures, revision chain and reset matched fbd4816beb6820c1d5cecbd859833f9484b8aeb2a359cb712948a020547f50e2 7ec43a12c7e1591fc9e7e71868b1e94b553b1cf48512f7975debad49a526be23
+47 source pairs and local links matched
++ python -B -m harness.stage1.replay harness/stage1/r4/run
+Two evaluated captures, revision chain and reset matched a1d71450d286d7f586d0cf8acb99d189fe49cf6ea26bcd7293c1a463addf7f33 a145146682e9a992f8df09342ace2173f619c13b9c6b608da3e9df4d46a12fce
+47 source pairs and local links matched
++ python -B -m unittest -v harness.stage1.r4.language.test_language harness.stage1.r4.oracle.test_oracle harness.stage1.r4.trust.test_ledger
+test_followups_with_pending_plan (harness.stage1.r4.language.test_language.Language.test_followups_with_pending_plan) ... ok
+test_frozen_digest (harness.stage1.r4.language.test_language.Language.test_frozen_digest) ... ok
+test_overlap (harness.stage1.r4.language.test_language.Language.test_overlap) ... ok
+test_reproduce_including_misses (harness.stage1.r4.language.test_language.Language.test_reproduce_including_misses) ... ok
+test_supported_controls (harness.stage1.r4.language.test_language.Language.test_supported_controls) ... ok
+test_wrong_outcome_detection (harness.stage1.r4.language.test_language.Language.test_wrong_outcome_detection) ... ok
+test_anchors_and_unchanged_controls (harness.stage1.r4.oracle.test_oracle.Readback.test_anchors_and_unchanged_controls) ... ok
+test_dimension_isolation (harness.stage1.r4.oracle.test_oracle.Readback.test_dimension_isolation) ... ok
+test_expired_missing_or_conflicting_consent (harness.stage1.r4.oracle.test_oracle.Readback.test_expired_missing_or_conflicting_consent) ... ok
+test_failed_consent_verification (harness.stage1.r4.oracle.test_oracle.Readback.test_failed_consent_verification) ... ok
+test_lens (harness.stage1.r4.oracle.test_oracle.Readback.test_lens) ... ok
+test_missing_and_ambiguous_capture (harness.stage1.r4.oracle.test_oracle.Readback.test_missing_and_ambiguous_capture) ... ok
+test_rehashed_pixel (harness.stage1.r4.oracle.test_oracle.Readback.test_rehashed_pixel) ... ok
+test_report_and_attempt (harness.stage1.r4.oracle.test_oracle.Readback.test_report_and_attempt) ... ok
+test_resealed_contradictory_verdict (harness.stage1.r4.oracle.test_oracle.Readback.test_resealed_contradictory_verdict) ... ok
+test_resealed_wrong_material_with_positive_report (harness.stage1.r4.oracle.test_oracle.Readback.test_resealed_wrong_material_with_positive_report) ... ok
+test_concurrent_processes_and_restart (harness.stage1.r4.trust.test_ledger.LedgerTests.test_concurrent_processes_and_restart) ... ok
+test_expiry_and_rollback (harness.stage1.r4.trust.test_ledger.LedgerTests.test_expiry_and_rollback) ... ok
+test_forged_and_missing (harness.stage1.r4.trust.test_ledger.LedgerTests.test_forged_and_missing) ... ok
+test_malformed_clock (harness.stage1.r4.trust.test_ledger.LedgerTests.test_malformed_clock) ... ok
+test_no_silent_reinitialization (harness.stage1.r4.trust.test_ledger.LedgerTests.test_no_silent_reinitialization) ... ok
+test_pin_and_reread (harness.stage1.r4.trust.test_ledger.LedgerTests.test_pin_and_reread) ... ok
+test_re_signed_substitution (harness.stage1.r4.trust.test_ledger.LedgerTests.test_re_signed_substitution) ... ok
+test_revocation_persistence (harness.stage1.r4.trust.test_ledger.LedgerTests.test_revocation_persistence) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 15.861s
+
+OK
++ python -B -m harness.stage1.r4.language.run
++ cmp - harness/stage1/r4/language/metrics.json
++ python -B -m harness.stage1.r4.trust
++ cmp - harness/stage1/r4/trust/evidence.json
+Two evaluated captures, revision chain and reset matched a1d71450d286d7f586d0cf8acb99d189fe49cf6ea26bcd7293c1a463addf7f33 a145146682e9a992f8df09342ace2173f619c13b9c6b608da3e9df4d46a12fce
++ python -B -m harness.stage1.r4.oracle harness/stage1/r4/run
+sage fixture=MATCH consent=MATCH geometry=MATCH camera=MATCH appearance=MATCH rgb=MATCH binding=MATCH
+clay fixture=MATCH consent=MATCH geometry=MATCH camera=MATCH appearance=MATCH rgb=MATCH binding=MATCH
+Cancellation and recovery
+Phone cancelled active render, no published output
+Recovered queued job, completed attempt 2 once, zero charges d8f726950b3786c836cfac66c591befbdbe46996d96fdd0f99df6c553890243e
+Private handoff blank check exited 2 with 15 files
+{
+  "build": "9b6d1e8f29b7ba3d83cc0b241cc31a6ea990db0f6be590c644fd5ff1851a34b1",
+  "metadata": {
+    "A": "BLOCKED",
+    "B": "BLOCKED",
+    "C": "WAITING",
+    "D": "WAITING",
+    "E": "WAITING",
+    "F": "WAITING"
+  },
+  "digests": {},
+  "execution": "NOT_RUN",
+  "intake": "BLOCKED",
+  "delivery": "BLOCKED"
+}
+Geometry and UX
++ python -B -m harness.stage1.r1.geometry <temporary build>/run
+test_captures (__main__.Geometry.test_captures)
+GEO-QA-008/011 subsets. Rebuild inputs and test failed dimensions. ... ok
+test_manifest (__main__.Geometry.test_manifest)
+GEO-QA-002. Cross-check mappings and placement against the FBX itself. ... ok
+test_snapshot (__main__.Geometry.test_snapshot)
+GEO-QA-001. Check immutable inputs through both tints and rollback. ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 2.359s
+
+OK
++ python -B -m harness.stage1.r1.ux <temporary build>/run
+Chromium 156.0.8078.79
+390 selection, orbit, immutable state, audit, reports and dialog focus OK
+390 corrupt live and saved previews withheld, refresh restored receipt
+1440 selection, orbit, immutable state, audit, reports and dialog focus OK
+1440 corrupt live and saved previews withheld, refresh restored receipt
++ python -B -m harness.stage1.r4.ux <temporary build>/run
+Duplicate field withheld, valid receipt restored. Draft required Send, rejection preserved scene.
++ python -B -m harness.stage1.r4.oracle <temporary build>/run
+sage fixture=MATCH consent=MATCH geometry=MATCH camera=MATCH appearance=MATCH rgb=MATCH binding=MATCH
+clay fixture=MATCH consent=MATCH geometry=MATCH camera=MATCH appearance=MATCH rgb=MATCH binding=MATCH
+13 criteria, 26 source pairs, 6 Critical items, 18 route records and review evidence reconciled. Stage 2 recommendation FAIL.
+Imported room stable. R1 import and R2 turn rejected.
+Original 80 decisions retained. Six previously seen misses corrected.
+Blind requests refused 60/60. No proposal precision estimate. G3 BLOCKED.
+Both report chains, 11 scripts, RGB references and four tint entries per profile matched
+R4 reconciled 13 rows and 26 source pairs. Five local passes, seven warnings, one failure. Stage 2 FAIL.

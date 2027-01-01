@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 export OPENBLAS_NUM_THREADS=1
-sha256sum --quiet -c harness/stage1/r3/evidence.sha256
+sha256sum --quiet -c harness/stage1/r4/evidence.sha256
+grep -E '  harness/stage1/r3/(run/|ai/|blank.json|custody/digest.txt|queue/metrics.json)' harness/stage1/r3/evidence.sha256 | sha256sum --quiet -c -
 grep -E '  harness/stage1/r2/(run/|ai/(cases.csv|metrics.json)|external/blank.json|assets/summary.json)' harness/stage1/r2/evidence.sha256 | sha256sum --quiet -c -
 grep '  harness/stage1/r1/run/' harness/stage1/r1/evidence.sha256 | sha256sum --quiet -c -
 # The earlier reports and fault probes refer to their own historical code.
@@ -21,10 +22,17 @@ python -B -m harness.stage1.r2.ai.run | cmp - harness/stage1/r3/ai/service.json
 python -B -m unittest -v harness.stage1.r2.ai.test_service harness.stage1.r2.assets.test_assets harness.stage1.r2.external.test_readiness
 python -B -m unittest discover -s harness/r6/revit -v
 python -B -m unittest discover -s harness/r5/external -v
+export ML_CUSTODY_RUN=harness/stage1/r4/run
+export ML_TRUST_REVISION=r4
 python -B -m unittest -v harness.stage1.r3.bim.test_nested harness.stage1.r3.queue.test_lease harness.stage1.r3.custody.test_receipt
 python -B -m harness.stage1.r3.queue.rehearse | cmp - harness/stage1/r3/queue/metrics.json
-python -B -m harness.stage1.r3.custody harness/stage1/r3/run --expected "$(cat harness/stage1/r3/custody/digest.txt)"
+python -B -m harness.stage1.r3.custody harness/stage1/r4/run --expected "$(cat harness/stage1/r4/trust/digest.txt)"
 python -B -m harness.stage1.replay harness/stage1/r3/run
+python -B -m harness.stage1.replay harness/stage1/r4/run
+python -B -m unittest -v harness.stage1.r4.language.test_language harness.stage1.r4.oracle.test_oracle harness.stage1.r4.trust.test_ledger
+python -B -m harness.stage1.r4.language.run | cmp - harness/stage1/r4/language/metrics.json
+python -B -m harness.stage1.r4.trust | cmp - harness/stage1/r4/trust/evidence.json
+python -B -m harness.stage1.r4.oracle harness/stage1/r4/run
 scratch=$(mktemp -d)
 python -B -m harness.stage1.browser "$scratch/run"
 python -B -m harness.stage1.replay "$scratch/run"
@@ -39,7 +47,7 @@ def pixels(path, size):
             raise ValueError("still format changed")
         return sha256(im.tobytes()).hexdigest()
 for name,size in [("still.png",(800,450)),("detail-still.png",(1280,720))]:
-    paths=[Path("harness/stage1/stills/evidence"),Path("harness/stage1/exit/run"),Path("harness/stage1/r1/run"),Path("harness/stage1/r2/run"),Path("harness/stage1/r3/run"), Path(sys.argv[1])]
+    paths=[Path("harness/stage1/stills/evidence"),Path("harness/stage1/exit/run"),Path("harness/stage1/r1/run"),Path("harness/stage1/r2/run"),Path("harness/stage1/r3/run"),Path("harness/stage1/r4/run"), Path(sys.argv[1])]
     if name=="still.png":
         paths.extend([Path("harness/stage1/evidence"),Path("harness/stage1/ai/evidence")])
     hashes={pixels(path / name,size) for path in paths}
@@ -50,4 +58,6 @@ PY
 python -B -m harness.stage1.recovery
 python -B -m harness.stage1.r1.geometry "$scratch/run"
 python -B -m harness.stage1.r1.ux "$scratch/run"
-python -B -m harness.stage1.r3.check
+python -B -m harness.stage1.r4.ux "$scratch/run"
+python -B -m harness.stage1.r4.oracle "$scratch/run"
+python -B -m harness.stage1.r4.check

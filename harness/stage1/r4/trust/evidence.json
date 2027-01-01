@@ -1,0 +1,30 @@
+{
+  "buildInputs": 18,
+  "bundle": "b4ab8f8f27f2f07093b49c5b924b5bfbc8d19bd5eda8d45c9dd13ebaa70b7a5d",
+  "clock": "virtual",
+  "delivery": "BLOCKED",
+  "files": 21,
+  "lifetimeSeconds": 60,
+  "results": {
+    "expiredRetry": "REPLAY",
+    "expiry": "EXPIRED",
+    "keyRevoked": [
+      "REVOKED"
+    ],
+    "otherReceipt": "MATCH",
+    "race": [
+      "MATCH",
+      "REPLAY"
+    ],
+    "receiptRevoked": [
+      "REVOKED"
+    ],
+    "replacementKey": "MATCH",
+    "restart": [
+      "REPLAY"
+    ],
+    "rollback": "CLOCK_ROLLBACK"
+  },
+  "revision": "r4",
+  "schema": "stage1-synthetic-trust/1"
+}

@@ -218,6 +218,7 @@ class Project:
     def __init__(self, path: Path):
         self.db = sqlite3.connect(path)
         self.db.executescript("""
+        PRAGMA recursive_triggers=ON;
         CREATE TABLE IF NOT EXISTS expired(id TEXT PRIMARY KEY,observed INTEGER NOT NULL);
         CREATE TABLE IF NOT EXISTS blobs(id TEXT PRIMARY KEY,data BLOB NOT NULL);
         CREATE TABLE IF NOT EXISTS history(seq INTEGER PRIMARY KEY,prev TEXT NOT NULL,event BLOB NOT NULL,id TEXT UNIQUE);
@@ -258,13 +259,26 @@ class Project:
         need(sha(data) == identity, message)
         return data
 
+    def document(self, record, key):
+        data = self.reference(record, key)
+        try:
+            value = json.loads(data, object_pairs_hook=verify.unique)
+            need(type(value) is dict and encode(value) == data, "INVALID_HISTORY")
+        except (ValueError, TypeError, RecursionError) as exc:
+            raise Denied("INVALID_HISTORY") from exc
+        return value
+
     def state(self) -> dict:
         prev = ""
         events = []
         for parent, data, h in self.db.execute(
             "select prev,event,id from history order by seq"
         ):
-            event = json.loads(data)
+            try:
+                event = json.loads(data, object_pairs_hook=verify.unique)
+                need(type(event) is dict and encode(event) == data, "INVALID_HISTORY")
+            except (ValueError, TypeError, RecursionError) as exc:
+                raise Denied("INVALID_HISTORY") from exc
             need(prev == parent and h == digest([prev, event]))
             prev = h
             if event["action"] == "create":
@@ -323,11 +337,24 @@ class Project:
                         ],
                     )
                 else:
-                    baseline = json.loads(self.reference(event, "baseline"))
-                    base = json.loads(self.reference(baseline, "scene"))
+                    baseline = self.document(event, "baseline")
+                    need(
+                        set(baseline)
+                        == {
+                            "source",
+                            "schema",
+                            "scene",
+                            "audit",
+                            "manifest",
+                            "facts",
+                            "importer",
+                        },
+                        "INVALID_HISTORY",
+                    )
+                    base = self.document(baseline, "scene")
                     need(
                         source == jobs.pins()["source"] == baseline["source"]
-                        and digest(base) == jobs.pins()["scene"]
+                        and baseline["scene"] == jobs.pins()["scene"]
                     )
                     need(
                         baseline["importer"] == sha(jobs.IMPORT.read_bytes())
@@ -460,6 +487,7 @@ class Project:
                         view=job["view"],
                         version=i,
                         png=report["png"],
+                        reportDigest=digest(report),
                         report=report,
                     )
                 )
@@ -618,9 +646,7 @@ class Project:
             elif action in ("approve", "reject", "rollback"):
                 if action != "rollback":
                     need(request["id"] == state["proposal"]["id"], "STALE_PLAN")
-                base = json.loads(
-                    self.read(json.loads(self.read(state["baseline"]))["scene"])
-                )
+                base = self.document(self.document(state, "baseline"), "scene")
                 now = int(time.time())
                 if action == "approve":
                     require_current_models()
@@ -690,6 +716,26 @@ class Project:
             event["diagnostics"] = diagnostics or jobs.unavailable(reason or status)
         self.append(state["revision"], event)
         return self.state()
+
+    def worker_lost(self, identity, attempt, *, before_claim=False):
+        """Only the exact live attempt can be failed by the local dispatcher."""
+        with self.db:
+            self.db.execute("BEGIN IMMEDIATE")
+            state = self.state()
+            job = state["job"]
+            if (
+                not pipeline.active(job)
+                or type(attempt) is not int
+                or (job["id"], job["attempt"]) != (identity, attempt)
+            ):
+                return state
+            if before_claim and job["status"] != "QUEUED":
+                return state
+            return self.transition(
+                state,
+                "FAILED",
+                "CAPACITY_UNAVAILABLE" if before_claim else "WORKER_CRASH",
+            )
 
     def recover(self):
         with self.db:

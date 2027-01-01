@@ -99,24 +99,26 @@ def supervise(cmd, folder, env, timeout, cancelled):
         stderr=subprocess.DEVNULL,
     ) as child:
         try:
-            while child.poll() is None:
+            # Keep the group leader unreaped until cleanup so its PID cannot
+            # be recycled between observing exit and signalling the group.
+            while not os.waitid(
+                os.P_PID, child.pid, os.WEXITED | os.WNOHANG | os.WNOWAIT
+            ):
                 need(not cancelled or not cancelled(), "STALE_ATTEMPT")
-                need(time.monotonic() < deadline, "WORKER_TIMEOUT")
-                try:
-                    child.wait(timeout=0.15)
-                except subprocess.TimeoutExpired:
-                    continue
-            need(
-                child.returncode == 0,
-                "WORKER_CRASH" if child.returncode < 0 else "WORKER_BLOCKED",
-            )
+                left = deadline - time.monotonic()
+                need(left > 0, "WORKER_TIMEOUT")
+                time.sleep(min(0.1, left))
         finally:
-            if child.poll() is None:
-                try:
-                    os.killpg(child.pid, signal.SIGKILL)
-                except ProcessLookupError:
-                    pass
-                child.wait()
+            # A worker may exit successfully while a same-group helper is live.
+            try:
+                os.killpg(child.pid, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+            child.wait()
+        need(
+            child.returncode == 0,
+            "WORKER_CRASH" if child.returncode < 0 else "WORKER_BLOCKED",
+        )
 
 
 def output(path: Path, limit: int, code="INVALID_OUTPUT") -> bytes:

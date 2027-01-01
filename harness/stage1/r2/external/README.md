@@ -1,6 +1,6 @@
 # Private validation handoff • Stage 1 R2
 
-**No dispatch.** The current [R3 blank response](../../r3/blank.json) binds the updated implementation. Recreate blank forms after a build change. The checker requires regular, single-link files and the two judges for E must differ from the owner, witness and each other. [R2 blank return](blank.json) records the prior build. A and B need independent records. C through F are waiting. No licences, scans, security boundary, dispatch rights, budget, provider or signature can be established by this tool.
+**No dispatch.** The current [R4 blank response](../../r4/blank.json) binds the updated implementation. Recreate blank forms after a build change. The checker requires regular, single-link files and the two judges for E must differ from the owner, witness and each other. [R2 blank return](blank.json) records the prior build. A and B need independent records. C through F are waiting. No licences, scans, security boundary, dispatch rights, budget, provider or signature can be established by this tool.
 
 ## First handoff
 

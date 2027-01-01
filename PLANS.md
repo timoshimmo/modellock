@@ -1,6 +1,6 @@
 # MODELLOCK staged engineering plan
 
-**Current decision** — [Stage 1 R3 · Prompt 14 retest](docs/stage-1/remediation-r3.md) recommends holding Stage 2 pending remediation, independent retest and human approval. The Stage 0 engineering hold remains recorded.
+**Current decision** — [Stage 1 R4 · Prompt 14 retest](docs/stage-1/remediation-r4.md) recommends holding Stage 2 pending remediation, independent retest and human approval. The Stage 0 engineering hold remains recorded.
 
 This plan mirrors the four release stages in the Master PRD. Treat it as a sequencing guide, not evidence of completion. Each prompt in `prompts/` is a bounded task entry point.
 

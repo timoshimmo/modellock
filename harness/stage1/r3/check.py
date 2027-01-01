@@ -15,11 +15,11 @@ def read(path):
     return json.loads(path.read_bytes())
 
 
-def history_boundary():
+def history_boundary(run=RUN):
     # R1 and R2 never become current simply because they use the same room.
     r1, r2 = (HERE.parent / v / "run" for v in ("r1", "r2"))
     versions = []
-    for folder in (r1, r2, RUN):
+    for folder in (r1, r2, run):
         baseline = read(folder / "baseline.json")
         assert baseline["source"] == jobs.pins()["source"]
         assert baseline["scene"] == jobs.pins()["scene"]
@@ -40,7 +40,7 @@ def history_boundary():
     ]
     for name in ("baseline", "facts", "manifest", "audit"):
         assert (r2 / (name + ".json")).read_bytes() == (
-            RUN / (name + ".json")
+            run / (name + ".json")
         ).read_bytes()
     # Restore the exact archived prefix into an isolated, disposable database.
     # It must stop at the first incompatible import or historical turn.
@@ -70,7 +70,7 @@ def history_boundary():
                     raise AssertionError("old history admitted")
             else:
                 raise AssertionError("missing historical control")
-    print("Imported room stable across R1–R3. R1 import and R2 turn rejected in R3.")
+    print("Imported room stable. R1 import and R2 turn rejected.")
 
 
 def regression():
@@ -93,9 +93,7 @@ def regression():
         else:
             recovered.add(after["id"])
     assert recovered == {"G4", "P5", "P6", "F3", "A6", "A7"}
-    print(
-        "Original 80 decisions retained. Six previously seen misses corrected. Blind evaluation pending."
-    )
+    print("Original 80 decisions retained. Six previously seen misses corrected.")
 
 
 if __name__ == "__main__":
