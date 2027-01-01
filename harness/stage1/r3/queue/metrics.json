@@ -1,0 +1,71 @@
+{
+  "binding": "6b00b566f8efaea8a7e8abb41471c220141967e52f5fd9a2c69c9b6bff3d8cd9",
+  "events": [
+    [
+      1,
+      "QUEUED",
+      "ACCEPTED"
+    ],
+    [
+      1,
+      "PREPARING",
+      ""
+    ],
+    [
+      1,
+      "RENDERING",
+      ""
+    ],
+    [
+      1,
+      "VERIFYING",
+      ""
+    ],
+    [
+      1,
+      "FAILED",
+      "WORKER_TIMEOUT"
+    ],
+    [
+      2,
+      "QUEUED",
+      "RETRY"
+    ],
+    [
+      2,
+      "PREPARING",
+      ""
+    ],
+    [
+      2,
+      "RENDERING",
+      ""
+    ],
+    [
+      2,
+      "VERIFYING",
+      ""
+    ],
+    [
+      2,
+      "COMPLETE",
+      ""
+    ]
+  ],
+  "initialClaims": 1,
+  "job": "2f52192d3398e004139902704cf73fb0e27f323c4e0461b329d5b6720a9ddb8b",
+  "killExit": -9,
+  "ledgerRows": 1,
+  "lostAckExit": 42,
+  "queuedCapacityDenials": 1,
+  "replay": "DUPLICATE",
+  "schema": "queue-rehearsal/1",
+  "staleDenials": 3,
+  "usage": {
+    "charges": 0,
+    "completed": 1,
+    "gpuSeconds": 0,
+    "pixelSamples": 4320000
+  },
+  "workers": 2
+}

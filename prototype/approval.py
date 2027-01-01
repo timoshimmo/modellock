@@ -8,11 +8,11 @@ from .jobs import need, digest, encode
 VERSIONS = dict(
     provider="local",
     guidance="refusal-nb/1",
-    model="room-grammar/1",
+    model="room-grammar/2",
     prompt="scene-dialogue/1",
     schema="visual-plan/2",
     catalogue="strict/1",
-    policy="approval/1",
+    policy="approval/2",
 )
 OWNER = "local-owner"
 TTL = 300
@@ -137,7 +137,7 @@ def consent_scope(view: dict, prompt: str, color: str):
     label = PALETTE[color]
     if prior.get("kind") == "clarify":
         if (
-            words == [label]
+            words in ([label], ["use", label])
             and prior.get("target") == "Accent"
             and prior.get("color") is None
         ):
@@ -147,6 +147,13 @@ def consent_scope(view: dict, prompt: str, color: str):
             in ("accent", "the accent", "accent wall", "the accent wall")
             and prior.get("target") is None
             and prior.get("color") == color
+        ):
+            return
+    for name in ("accent", "the accent", "accent wall", "the accent wall"):
+        if " ".join(words) in (
+            f"give {name} a {label} finish",
+            f"i'd like {label} on {name}",
+            f"i would like {label} on {name}",
         ):
             return
     if words and words[0] in {

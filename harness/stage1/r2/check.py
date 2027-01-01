@@ -18,11 +18,11 @@ RUN = HERE / "run"
 REVIEW = ROOT / "docs/stage-1/remediation-r2.md"
 
 
-def receipts():
-    history = json.loads((RUN / "history.json").read_bytes())
+def receipts(run=RUN):
+    history = json.loads((run / "history.json").read_bytes())
     workers = {**WORKERS, "inventory": "inventory.py", "provenance": "provenance.py"}
     scripts = {k: file_hash(ROOT / "prototype" / v) for k, v in workers.items()}
-    baseline = file_hash(RUN / "baseline.json")
+    baseline = file_hash(run / "baseline.json")
     turns = []
     reports = []
     for event in history:
@@ -40,16 +40,16 @@ def receipts():
             assert path["baseline"] == baseline
             assert path["importRun"] == digest(["import/1", path["project"], baseline])
             for field in ("audit", "facts", "manifest"):
-                assert path[field] == file_hash(RUN / (field + ".json"))
+                assert path[field] == file_hash(run / (field + ".json"))
             assert path["missing"] == [] and path["delivery"] == "BLOCKED"
             assert digest(path) == report["job"]["binding"]
             assert report["id"] == digest(
                 {k: v for k, v in report.items() if k != "id"}
             )
             prefix = "detail-" if reports else ""
-            assert json.loads((RUN / (prefix + "report.json")).read_bytes()) == report
-            assert report["capture"] == file_hash(RUN / (prefix + "capture.json"))
-            still = RUN / (prefix + "still.png")
+            assert json.loads((run / (prefix + "report.json")).read_bytes()) == report
+            assert report["capture"] == file_hash(run / (prefix + "capture.json"))
+            still = run / (prefix + "still.png")
             assert report["png"] == file_hash(still)
             with Image.open(still) as image:
                 expected = raster_map()[path["profile"]][path["operation"]["color"]]
@@ -73,8 +73,9 @@ def receipts():
     )
 
 
-def matrix():
-    text = REVIEW.read_text()
+def matrix(revision="r2"):
+    review = ROOT / f"docs/stage-1/remediation-{revision}.md"
+    text = review.read_text()
     assert "Stage 2 entry — FAIL" in text
     rows = [
         line.strip("|").split("|")
@@ -99,14 +100,14 @@ def matrix():
         re.findall(pattern, original.REVIEW.read_text())
     )
     for page in [
-        REVIEW,
-        ROOT / "harness/code_review/stage-1-r2.md",
-        *HERE.rglob("*.md"),
+        review,
+        ROOT / f"harness/code_review/stage-1-{revision}.md",
+        *(HERE.parent / revision).rglob("*.md"),
     ]:
         for link in re.findall(r"\]\(([^)]+)\)", page.read_text()):
             assert (page.parent / link).is_file(), link
     print(
-        "R2 reconciled 13 rows and 26 source pairs. Five local passes, eight warnings. Stage 2 FAIL."
+        f"{revision.upper()} reconciled 13 rows and 26 source pairs. Five local passes, eight warnings. Stage 2 FAIL."
     )
 
 

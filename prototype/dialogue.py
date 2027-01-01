@@ -8,7 +8,7 @@ The service validates the response independently before constructing any plan.
 import re
 from typing import Literal, TypedDict
 
-MODEL = "room-grammar/1"
+MODEL = "room-grammar/2"
 PALETTE = {"sage": "#668676", "clay": "#ba684c", "blue": "#436486"}
 Kind = Literal["answer", "clarify", "refuse", "propose"]
 
@@ -137,7 +137,11 @@ def inspect(view: dict, query: str) -> Reply | None:
 
 
 def respond(view: dict, prompt: str, prior: dict | None = None) -> Reply:
-    """Return data only. Only full, single-intent utterances may propose."""
+    return interpret(view, prompt, prior)
+
+
+def interpret(view: dict, prompt: str, prior: dict | None = None) -> Reply:
+    """Pure grammar. Only full, single-intent utterances may propose."""
     refused = reply(
         "refuse",
         "I can only suggest one tint for Accent. Other edits and commands are unavailable in Strict Render.",
@@ -168,6 +172,33 @@ def respond(view: dict, prompt: str, prior: dict | None = None) -> Reply:
     text = re.sub(r"^(?:can you |could you )?(?:please )?", "", text).removesuffix(
         " please"
     )
+    query = re.fullmatch(r"which colou?r does (?:the )?([a-z0-9 ]{1,40}) have", text)
+    if query:
+        text = "what colour is " + query[1]
+    if re.fullmatch(r"which (?:leaf|batten|door|panel) is [a-z]+", text):
+        return reply(
+            "clarify", "Which object? Ask about a single ID from the hierarchy."
+        )
+    if re.fullmatch(rf"(?:{TINT})one of (?:those|the) walls {NAMES}", text):
+        return reply(
+            "clarify",
+            "Which wall? Only Accent can be tinted. Specify its name and one colour.",
+        )
+    finish = re.fullmatch(rf"give (?:the )?accent(?: wall)? a {NAMES} finish", text)
+    preference = re.fullmatch(
+        rf"i(?:'d| would) like {NAMES} on (?:the )?accent(?: wall)?", text
+    )
+    if finish or preference:
+        text = "accent " + (finish or preference)[1]
+    if (
+        prior
+        and prior.get("kind") == "clarify"
+        and prior.get("target") == "Accent"
+        and prior.get("color") is None
+        and text.startswith("use ")
+        and text[4:] in PALETTE
+    ):
+        text = text[4:]
     info = inspect(view, text)
     if info:
         return info

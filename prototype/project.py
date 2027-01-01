@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 import json
-import re
 from copy import deepcopy
 import secrets
 import sqlite3
@@ -54,48 +53,17 @@ def require_current_models():
     )
 
 
-def check_message(view, prompt, reply):
-    """Only display grounded answers or the local grammar's fixed prompts."""
-    text = " ".join(prompt.lower().split())
-    text = re.sub(r"[.?!]$", "", text)
-    text = re.sub(r"^(?:can you |could you )?(?:please )?", "", text).removesuffix(
-        " please"
-    )
-    if reply["kind"] == "refuse":
-        need(
-            reply
-            == dialogue.reply(
-                "refuse",
-                "I can only suggest one tint for Accent. Other edits and commands are unavailable in Strict Render.",
-            ),
-            "INVALID_REPLY",
-        )
-        return
-    if reply == dialogue.inspect(view, text):
-        return
-    if reply["kind"] == "clarify":
-        need(
-            reply["text"]
-            in (
-                "Which object and colour? Specify Accent and one of sage, clay or blue.",
-                "Which single colour for Accent? Choose sage, clay or blue.",
-                "Which object? Name Accent explicitly to tint it. No other target is enabled.",
-                "Which colour for Accent? Choose sage, clay or blue.",
-            ),
-            "INVALID_REPLY",
-        )
-        return
-    color = view["surfaces"]["Accent"]
-    need(
-        reply
-        == dialogue.reply(
-            "answer",
-            f"Accent already has base colour {color}. No change is needed.",
-            "Accent",
-            color,
-        ),
-        "INVALID_REPLY",
-    )
+def check_message(view, prompt, reply, *, replay):
+    # Recompute the allowed answer and slots from trusted context, never the
+    # planner's mutable copy. Historical refusals may include registered help.
+    expected = dialogue.interpret(view, prompt, view["prior"])
+    if replay and expected["kind"] == "refuse":
+        if any(
+            reply == dict(expected, text="Request declined. " + text)
+            for text in guidance.HELP.values()
+        ):
+            return
+    need(encode(expected) == encode(reply), "INVALID_REPLY")
 
 
 def turn(state: dict, prompt: str, at: int, *, recorded: dict | None = None) -> dict:
@@ -126,8 +94,8 @@ def turn(state: dict, prompt: str, at: int, *, recorded: dict | None = None) -> 
         "INVALID_REPLY",
     )
     approval.validate_slots(prompt, reply)
-    if recorded is None and reply["kind"] != "propose":
-        check_message(view, prompt, reply)
+    if reply["kind"] != "propose":
+        check_message(view, prompt, reply, replay=recorded is not None)
     if recorded is None and reply["kind"] == "refuse":
         try:
             category = guidance.classify(prompt)
@@ -140,11 +108,7 @@ def turn(state: dict, prompt: str, at: int, *, recorded: dict | None = None) -> 
         proposal = approval.build(view, reply, prompt, at)
         approval.validate(context(state), proposal, prompt, at)
         need(proposal["color"] == reply["color"], "INVALID_PLAN")
-        need(
-            reply["text"]
-            == f"Tint only Accent from {proposal['before']} to {proposal['color']}. Geometry and Interior remain locked. Review before applying.",
-            "INVALID_REPLY",
-        )
+        check_message(view, prompt, reply, replay=recorded is not None)
     return dict(
         action="propose",
         at=at,

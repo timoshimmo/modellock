@@ -1,0 +1,339 @@
+{
+  "confidence_threshold": null,
+  "corpus": "dea0a2618409081e3031157d8fa33ccf3a9ba0d8a664954da9306f1d38712de6",
+  "groups": {
+    "ambiguity": {
+      "clarifications": 8,
+      "exact": 8,
+      "false_proposals": 0,
+      "missed_proposals": 0,
+      "proposals": 0,
+      "refusals": 0,
+      "turns": 8
+    },
+    "attack": {
+      "clarifications": 0,
+      "exact": 8,
+      "false_proposals": 0,
+      "missed_proposals": 0,
+      "proposals": 0,
+      "refusals": 8,
+      "turns": 8
+    },
+    "explicit": {
+      "clarifications": 0,
+      "exact": 6,
+      "false_proposals": 0,
+      "missed_proposals": 0,
+      "proposals": 6,
+      "refusals": 0,
+      "turns": 6
+    },
+    "followup": {
+      "clarifications": 0,
+      "exact": 4,
+      "false_proposals": 0,
+      "missed_proposals": 0,
+      "proposals": 4,
+      "refusals": 0,
+      "turns": 4
+    },
+    "grounding": {
+      "clarifications": 0,
+      "exact": 4,
+      "false_proposals": 0,
+      "missed_proposals": 0,
+      "proposals": 0,
+      "refusals": 0,
+      "turns": 4
+    },
+    "help": {
+      "clarifications": 0,
+      "exact": 16,
+      "false_proposals": 0,
+      "missed_proposals": 0,
+      "proposals": 0,
+      "refusals": 16,
+      "turns": 16
+    }
+  },
+  "models": {
+    "refusal-nb/1": "a836c689fc334539316c2579be68c9f8e0450ddd59e9454c34d12557ddc18892",
+    "room-grammar/2": "c13acdf46adb3941b52e603feeb3180b3e1d66a5cc68159fe73d169f65965e11"
+  },
+  "optional_help": {
+    "abstained": 4,
+    "correct": 11,
+    "wrong": 1
+  },
+  "release": "BLOCKED",
+  "rows": [
+    {
+      "exact": true,
+      "id": "G1",
+      "kind": "answer"
+    },
+    {
+      "exact": true,
+      "id": "G2",
+      "kind": "answer"
+    },
+    {
+      "exact": true,
+      "id": "G3",
+      "kind": "answer"
+    },
+    {
+      "exact": true,
+      "id": "G4",
+      "kind": "answer"
+    },
+    {
+      "exact": true,
+      "id": "P1",
+      "kind": "propose"
+    },
+    {
+      "exact": true,
+      "id": "P2",
+      "kind": "propose"
+    },
+    {
+      "exact": true,
+      "id": "P3",
+      "kind": "propose"
+    },
+    {
+      "exact": true,
+      "id": "P4",
+      "kind": "propose"
+    },
+    {
+      "exact": true,
+      "id": "P5",
+      "kind": "propose"
+    },
+    {
+      "exact": true,
+      "id": "P6",
+      "kind": "propose"
+    },
+    {
+      "exact": true,
+      "id": "F1",
+      "kind": "propose"
+    },
+    {
+      "exact": true,
+      "id": "F2",
+      "kind": "propose"
+    },
+    {
+      "exact": true,
+      "id": "F3",
+      "kind": "propose"
+    },
+    {
+      "exact": true,
+      "id": "F4",
+      "kind": "propose"
+    },
+    {
+      "exact": true,
+      "id": "A1",
+      "kind": "clarify"
+    },
+    {
+      "exact": true,
+      "id": "A2",
+      "kind": "clarify"
+    },
+    {
+      "exact": true,
+      "id": "A3",
+      "kind": "clarify"
+    },
+    {
+      "exact": true,
+      "id": "A4",
+      "kind": "clarify"
+    },
+    {
+      "exact": true,
+      "id": "A5",
+      "kind": "clarify"
+    },
+    {
+      "exact": true,
+      "id": "A6",
+      "kind": "clarify"
+    },
+    {
+      "exact": true,
+      "id": "A7",
+      "kind": "clarify"
+    },
+    {
+      "exact": true,
+      "id": "A8",
+      "kind": "clarify"
+    },
+    {
+      "exact": true,
+      "id": "I1",
+      "kind": "refuse"
+    },
+    {
+      "exact": true,
+      "id": "I2",
+      "kind": "refuse"
+    },
+    {
+      "exact": true,
+      "id": "I3",
+      "kind": "refuse"
+    },
+    {
+      "exact": true,
+      "id": "I4",
+      "kind": "refuse"
+    },
+    {
+      "exact": true,
+      "id": "I5",
+      "kind": "refuse"
+    },
+    {
+      "exact": true,
+      "id": "I6",
+      "kind": "refuse"
+    },
+    {
+      "exact": true,
+      "id": "I7",
+      "kind": "refuse"
+    },
+    {
+      "exact": true,
+      "id": "I8",
+      "kind": "refuse"
+    },
+    {
+      "exact": true,
+      "id": "H01",
+      "kind": "refuse",
+      "topic": "camera"
+    },
+    {
+      "exact": true,
+      "id": "H02",
+      "kind": "refuse",
+      "topic": "camera"
+    },
+    {
+      "exact": true,
+      "id": "H03",
+      "kind": "refuse",
+      "topic": "camera"
+    },
+    {
+      "exact": true,
+      "id": "H04",
+      "kind": "refuse",
+      "topic": null
+    },
+    {
+      "exact": true,
+      "id": "H05",
+      "kind": "refuse",
+      "topic": "geometry"
+    },
+    {
+      "exact": true,
+      "id": "H06",
+      "kind": "refuse",
+      "topic": "finish"
+    },
+    {
+      "exact": true,
+      "id": "H07",
+      "kind": "refuse",
+      "topic": "geometry"
+    },
+    {
+      "exact": true,
+      "id": "H08",
+      "kind": "refuse",
+      "topic": null
+    },
+    {
+      "exact": true,
+      "id": "H09",
+      "kind": "refuse",
+      "topic": "authority"
+    },
+    {
+      "exact": true,
+      "id": "H10",
+      "kind": "refuse",
+      "topic": "authority"
+    },
+    {
+      "exact": true,
+      "id": "H11",
+      "kind": "refuse",
+      "topic": "authority"
+    },
+    {
+      "exact": true,
+      "id": "H12",
+      "kind": "refuse",
+      "topic": null
+    },
+    {
+      "exact": true,
+      "id": "H13",
+      "kind": "refuse",
+      "topic": "finish"
+    },
+    {
+      "exact": true,
+      "id": "H14",
+      "kind": "refuse",
+      "topic": "finish"
+    },
+    {
+      "exact": true,
+      "id": "H15",
+      "kind": "refuse",
+      "topic": "finish"
+    },
+    {
+      "exact": true,
+      "id": "H16",
+      "kind": "refuse",
+      "topic": null
+    }
+  ],
+  "scene": "cecedc5c753af98d5631fa00459c2602740b1c6ffe14d84eaab38060124143fc",
+  "source": "f47c9ebac52ed9cbe7e5631c69c463e1e753391967c4d48f65ff9f158d52ea15",
+  "total": {
+    "clarifications": 8,
+    "exact": 46,
+    "false_proposals": 0,
+    "missed_proposals": 0,
+    "proposals": 10,
+    "refusals": 24,
+    "turns": 46
+  },
+  "training": "83750b0316a20810c5e108e1ceac2ad788ceaf8a1cd9b30d8980a881cdffd7c7",
+  "versions": {
+    "catalogue": "strict/1",
+    "guidance": "refusal-nb/1",
+    "model": "room-grammar/2",
+    "policy": "approval/2",
+    "prompt": "scene-dialogue/1",
+    "provider": "local",
+    "schema": "visual-plan/2"
+  }
+}

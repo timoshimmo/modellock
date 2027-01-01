@@ -2,7 +2,7 @@
 
 **G3 remains blocked.** These observations provide partial evidence for AI-FR-004 / AI-QA-004 and AI-FR-011 / AI-QA-011. They also exercise clarification, explicit consent, fallback and injection controls in AI-FR-006, AI-FR-007 and AI-FR-012. No release threshold or approval is implied.
 
-Run from the repository root with the pinned sample present.
+Use checkout bd9549c to reproduce the R2 scores below. For the current grammar use the [R3 comparison](../../r3/ai/README.md). Run from the repository root with the pinned sample present.
 
 ```sh
 set -o pipefail

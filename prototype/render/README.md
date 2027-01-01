@@ -42,3 +42,7 @@ For this fixed camera, lighting, platform and renderer, [raster.json](raster.jso
 At admission, local-report/4 binds expectedRGB to the effective Accent colour and profile. The verifier and coordinator independently decode against that key. The coordinator checks again at publication and replay. Standalone calls without a scene can test membership in the known rasters for a profile only. Pixel evidence stays separate from evaluated geometry, locked camera and material checks.
 
 These controls deliberately fail on even a one-byte difference. CPU, Blender, sample, seed or lighting changes may require requalification. A matching raster cannot identify who rendered it, distinguish replay of identical pixels or establish artistic quality. Never update the reference merely to clear a mismatch. Inspect inputs, worker build, capture, image and approval first. Use the [matrix audit](../../harness/stage1/r2/rasters.py) to reproduce all eight CPU cells. It is read-only and has no reference update mode.
+
+## R3 display metadata
+
+Pixel hashes do not constrain colour management or orientation. [PNG validation](verify.py) accepts the pinned room's layout and bounded Blender text fields. It rejects unknown ancillary data, changed offsets or density, other EXIF blocks, repeated stamps and malformed date or duration strings. Text stamps have no billing, performance or custody authority. [Handoff controls](../tests/test_handoff.py) inject unchanged image data with substituted metadata.

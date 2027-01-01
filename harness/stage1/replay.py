@@ -12,7 +12,9 @@ from prototype.render.verify import check, unique
 
 
 def replay(folder: Path):
-    history = json.loads((folder / "history.json").read_bytes())
+    history = json.loads(
+        (folder / "history.json").read_bytes(), object_pairs_hook=unique
+    )
     assert history[1] == dict(action="upload", source=jobs.BLOCKED)
     assert history[-1]["action"] == "create"
     reports = []

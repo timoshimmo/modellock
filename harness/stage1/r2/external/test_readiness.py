@@ -67,7 +67,10 @@ class Packet(TestCase):
     def test_blank_and_build(self):
         result = self.status()
         self.assertEqual(
-            result, json.loads(Path(__file__).with_name("blank.json").read_bytes())
+            result,
+            json.loads(
+                (Path(__file__).resolve().parents[2] / "r3/blank.json").read_bytes()
+            ),
         )
         with self.assertRaises(FileExistsError):
             kit.prepare(self.folder)
@@ -96,6 +99,7 @@ class Packet(TestCase):
         valid = self.supply("B")
         for change in [
             dict(witness="author"),
+            dict(issued=DAY.strftime("%Y%m%d")),
             dict(witness="tbd"),
             dict(signed_record="pending"),
             dict(extra="sensitive"),
@@ -125,6 +129,7 @@ class Packet(TestCase):
         form = kit.rev.load(self.folder / "E.json")
         for change in [
             dict(reviewers=["same", "same"]),
+            dict(reviewers=["peer", "judge1"]),
             dict(micro_units=dict(form["micro_units"], cap=4)),
         ]:
             self.save("E.json", dict(form, **change))
@@ -135,6 +140,12 @@ class Packet(TestCase):
         self.save("B.json", dict(host, witness="other-reviewer"))
         self.assertEqual(self.status()["metadata"]["C"], "BLOCKED")
         self.assertEqual(self.status()["metadata"]["F"], "WAITING")
+
+    def test_hardlinked_return(self):
+        self.supply("B")
+        self.assertEqual(self.status()["metadata"]["B"], "REVIEW_ONLY")
+        (self.folder / "alias").hardlink_to(self.folder / "B.json")
+        self.assertEqual(self.status()["metadata"]["B"], "BLOCKED")
 
     def test_malformed_and_symlink(self):
         path = self.folder / "B.json"

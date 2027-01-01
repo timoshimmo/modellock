@@ -12,7 +12,10 @@ REQUEST = "Repaint Accent to sage"
 
 class Service(unittest.TestCase):
     def test_regression(self):
-        self.assertEqual(evaluate(), json.loads((HERE / "metrics.json").read_bytes()))
+        self.assertEqual(
+            evaluate(),
+            json.loads((HERE.parents[1] / "r3/ai/service.json").read_bytes()),
+        )
 
     def denied_turn(self, db, state, prompt, reason):
         with self.assertRaisesRegex(jobs.Denied, f"^{reason}$"):

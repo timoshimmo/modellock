@@ -8,6 +8,7 @@ from pathlib import Path
 import re
 from shutil import copyfile
 
+from prototype import jobs
 from harness.r5.external.gpu import headroom, positive
 from harness.r6.revit import preflight as rev
 
@@ -26,6 +27,7 @@ DENIALS = "sibling network oversized malformed input_write".split()
 LIMITS = "cpu memory_bytes storage_bytes wall_seconds".split()
 COST = "incurred committed worst reserve cap".split()
 ERRORS = (
+    jobs.Denied,
     ValueError,
     TypeError,
     KeyError,
@@ -118,17 +120,27 @@ def reference(x):
     return rev.field(x) and re.fullmatch("[a-z0-9][a-z0-9_-]{2,79}", x)
 
 
+def day(value):
+    parsed = date.fromisoformat(value)
+    check(parsed.isoformat() == value)
+    return parsed
+
+
+def load(path):
+    result = json.loads(
+        jobs.output(path, rev.LIMIT).decode("utf-8"), object_pairs_hook=rev.pairs
+    )
+    check(type(result) is dict)
+    return result
+
+
 def validate(form, stage, build, parents, today):
     template = blank(stage, build)
     check(type(form) is dict and form.keys() == template.keys())
     for key in ("stage", "build", "schema"):
         check(form[key] == template[key])
     check(form["parents"] == parents)
-    check(
-        date.fromisoformat(form["issued"])
-        <= today
-        < date.fromisoformat(form["expires"])
-    )
+    check(day(form["issued"]) <= today < day(form["expires"]))
     check(all(reference(form[k]) for k in ("owner", "witness", "signed_record")))
     check(form["owner"] != form["witness"])
     evidence = form["evidence"]
@@ -139,7 +151,7 @@ def validate(form, stage, build, parents, today):
     )
     if stage == "B":
         check(form["independent"] is True and form["cleanup_confirmed"] is True)
-        check(today < date.fromisoformat(form["scanner_valid_until"]))
+        check(today < day(form["scanner_valid_until"]))
         for field, valid in (("limits", positive), ("denied", lambda v: v is True)):
             group = form[field]
             check(
@@ -153,7 +165,7 @@ def validate(form, stage, build, parents, today):
             type(reviewers) is list
             and len(reviewers) == 2
             and all(map(reference, reviewers))
-            and len(set([form["owner"], *reviewers])) == 3
+            and len({form["owner"], form["witness"], *reviewers}) == 4
         )
         check(re.fullmatch("[A-Z]{3}", form["currency"]))
         budget = form["micro_units"]
@@ -176,13 +188,19 @@ def assess(folder, today):
     results = summary["metadata"]
     digests = summary["digests"]
     try:
-        check(rev.load(folder / "manifest.json") == files)
+        check(load(folder / "manifest.json") == files)
     except ERRORS:
         results.update(dict.fromkeys("ABCDEF", "BUILD_MISMATCH"))
         return summary
     try:
-        forms = [rev.load(folder / name) for name in REVIT]
+        forms = [load(folder / name) for name in REVIT]
         check(rev.pairing(*forms[:2], today, *forms[2:]))
+        for proposal, review in zip(forms[:2], forms[2:], strict=True):
+            for key in ("valid_from", "expires", "retention_until"):
+                day(proposal["workstation"][key])
+            for grant in review["grants"].values():
+                day(grant["valid_from"])
+                day(grant["expires"])
         digests["A"] = rev.digest([build, *forms])
         results["A"] = "REVIEW_ONLY"
     except ERRORS:
@@ -192,7 +210,7 @@ def assess(folder, today):
             results[stage] = "WAITING"
             continue
         try:
-            form = rev.load(folder / f"{stage}.json")
+            form = load(folder / f"{stage}.json")
             validate(form, stage, build, {d: digests[d] for d in deps}, today)
             digests[stage] = rev.digest(form)
             results[stage] = "REVIEW_ONLY"

@@ -9,6 +9,7 @@ import sys
 import tempfile
 import os
 import signal
+import stat
 import time
 from typing import Any
 
@@ -118,6 +119,46 @@ def supervise(cmd, folder, env, timeout, cancelled):
                 child.wait()
 
 
+def output(path: Path, limit: int, code="INVALID_OUTPUT") -> bytes:
+    """Open once, never follow a final link or block on a pipe. Bound the read
+    independently of the worker's write limit. The private parent is trusted.
+    """
+    try:
+        with os.fdopen(
+            os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK), "rb"
+        ) as stream:
+            info = os.fstat(stream.fileno())
+            need(
+                stat.S_ISREG(info.st_mode)
+                and info.st_nlink == 1
+                and 0 < info.st_size <= limit,
+                code,
+            )
+            data = stream.read(limit + 1)
+            after = os.fstat(stream.fileno())
+            need(
+                len(data) == info.st_size == after.st_size
+                and after.st_nlink == 1
+                and info.st_ctime_ns == after.st_ctime_ns,
+                code,
+            )
+            return data
+    except OSError as exc:
+        raise Denied(code) from exc
+
+
+def output_json(path, limit, code):
+    from .render.verify import unique
+
+    try:
+        record = json.loads(output(path, limit, code), object_pairs_hook=unique)
+        need(type(record) is dict, code)
+        encode(record)  # reject NaN and Infinity
+        return record
+    except (ValueError, RecursionError) as exc:
+        raise Denied(code) from exc
+
+
 def import_room(source: bytes) -> dict:
     need(
         sha(source) == pins()["source"]
@@ -128,15 +169,14 @@ def import_room(source: bytes) -> dict:
         folder = Path(tmp)
         (folder / "source.fbx").write_bytes(source)
         execute(IMPORT, folder)
-        scene = json.loads((folder / "scene.json").read_bytes())
+        need(output(folder / "source.fbx", len(source)) == source, "SOURCE_CHANGED")
+        scene = output_json(folder / "scene.json", 256 * 1024, "SCENE_DRIFT")
         need(digest(scene) == pins()["scene"], "SCENE_DRIFT")
         from .inventory import fact_bytes
 
         facts = folder / "facts.json"
         need(
-            facts.is_file()
-            and not facts.is_symlink()
-            and facts.read_bytes() == fact_bytes(),
+            output(facts, 64 * 1024, "IMPORT_FACTS_INVALID") == fact_bytes(),
             "IMPORT_FACTS_INVALID",
         )
         return scene
@@ -156,18 +196,14 @@ def still(
         execute(RENDER, folder, cancelled)
         if stage:
             stage("VERIFYING")
+        png = output(folder / "still.png", 4 * 1024 * 1024)
+        capture = output(folder / "capture.json", 256 * 1024)
         need(
-            all(
-                (folder / n).is_file() and not (folder / n).is_symlink()
-                for n in ("still.png", "capture.json")
-            ),
+            output(folder / "scene.json", len(request)) == request
+            and output(folder / "profile.txt", 64) == profile.encode()
+            and (not binding or output(folder / "job.txt", 64) == binding.encode())
+            and not os.path.lexists(folder / "checks.json"),
             "INVALID_OUTPUT",
-        )
-        png = (folder / "still.png").read_bytes()
-        capture = (folder / "capture.json").read_bytes()
-        need(
-            (folder / "scene.json").read_bytes() == request
-            and not (folder / "checks.json").exists()
         )
         with tempfile.TemporaryDirectory() as verification:
             clean = Path(verification)
@@ -187,9 +223,10 @@ def still(
                 if str(exc) == "WORKER_BLOCKED":
                     raise Denied("VERIFICATION_BLOCKED") from exc
                 raise
-            checks = json.loads((clean / "checks.json").read_bytes())
+            checks = output_json(clean / "checks.json", 4096, "VERIFICATION_BLOCKED")
             image = checks.pop("image", None)
-            if image and image.get("reason") == "INVALID_PNG":
+            need(type(image) is dict, "VERIFICATION_BLOCKED")
+            if image.get("reason") == "INVALID_PNG":
                 raise VerificationDenied(dict(unavailable("INVALID_PNG"), image=image))
             from .render.verify import reference
 

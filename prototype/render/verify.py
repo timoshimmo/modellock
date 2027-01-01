@@ -1,5 +1,6 @@
 """Independent arithmetic for the pinned local room and its authorised tint."""
 
+from datetime import datetime
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -153,7 +154,7 @@ def check_png(png, profile="room-cpu-v1"):
     require(png.startswith(b"\x89PNG\r\n\x1a\n"))
     at = 8
     payload = bytearray()
-    data_ended = False
+    seen_metadata = set()
     while True:
         require(at + 12 <= len(png))
         size, kind = unpack(">I4s", png[at : at + 8])
@@ -169,13 +170,61 @@ def check_png(png, profile="room-cpu-v1"):
             require(end + 4 == len(png) and size == 0)
             break
         elif kind == b"IDAT":
-            require(not data_ended)
+            require(size > 0)
             payload.extend(block)
         else:
-            require(kind[0] & 32)  # Only ancillary metadata allowed.
-            require(kind not in (b"tRNS", b"acTL", b"fcTL", b"fdAT"))
-            if payload:
-                data_ended = True
+            # Metadata cannot alter display geometry, colour or orientation.
+            # Accept only the fixed Blender layout and bounded text stamps.
+            require(not payload)
+            if kind == b"tEXt":
+                name, separator, value = block.partition(b"\0")
+                require(
+                    separator
+                    and re.fullmatch(rb"[A-Za-z_.]{1,64}", name)
+                    and re.fullmatch(rb"[ -~]{1,128}", value)
+                )
+                fixed = {
+                    b"File": b"<untitled>",
+                    b"Time": b"00:00:00:01",
+                    b"Frame": b"001",
+                    b"Camera": b"Interior",
+                    b"Scene": b"Scene",
+                    b"cycles.ViewLayer.samples": str(
+                        PROFILES[profile]["samples"]
+                    ).encode(),
+                }
+                if name in fixed:
+                    require(value == fixed[name])
+                elif name == b"Date":
+                    require(
+                        re.fullmatch(rb"\d{4}/\d{2}/\d{2} \d{2}:\d{2}:\d{2}", value)
+                    )
+                    datetime.strptime(value.decode("ascii"), "%Y/%m/%d %H:%M:%S")
+                else:
+                    require(
+                        name
+                        in (
+                            b"RenderTime",
+                            b"cycles.ViewLayer.total_time",
+                            b"cycles.ViewLayer.render_time",
+                            b"cycles.ViewLayer.synchronization_time",
+                        )
+                        and re.fullmatch(rb"\d{2}:[0-5]\d\.\d{2}", value)
+                    )
+                key = (kind, name)
+            else:
+                require(
+                    (kind == b"oFFs" and block == bytes(9))
+                    or (kind == b"pHYs" and block == pack(">IIB", 2834, 2834, 1))
+                    or (
+                        kind == b"eXIf"
+                        and sha256(block).hexdigest()
+                        == "bac3a1a58a16fd3148097ebe3f45648d02a89abcae7be4c8d625e0a926782b62"
+                    )
+                )
+                key = kind
+            require(key not in seen_metadata)
+            seen_metadata.add(key)
         at = end + 4
     stride = 1 + width * 3
     stream = zlib.decompressobj()

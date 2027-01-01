@@ -31,3 +31,9 @@ The import-audit/1 result uses the original base colours, including after a tint
 The [contract tests](test_contract.py) cover fbx-facts/2 and import-audit/2. The worker ties each Model ID to one mesh or camera, reads the FBX axes, units, world zero and camera attributes and compares them with the evaluated scene. Interior has a 38 mm lens, 36 × 24 mm film and a 960 × 540 frame. Film and frame aspect differ. The local origin has no surveyed datum. Active selection remains unavailable. Multiple cameras, ambiguous source IDs and unrecognised facts versions stop the import.
 
 The room/1 and protected/2 formats remain in use. The changed facts digest gives this build a separate baseline. Keep R1 stores with bc7a515 and import the pinned source into a new R2 store. There is no in-place conversion. [Texture and UV controls](../../harness/stage1/r2/assets/README.md) run in an isolated test directory on generated panels. Their bytes cannot enter the application.
+
+## R3 input and output limits
+
+The coordinator rechecks the pinned source bytes after import. It opens each returned file once without following final symlinks, requires a single-link regular file and checks size and change time around a bounded read. Scene and capture JSON are each limited to 256 KiB, facts to 64 KiB, the still to 4 MiB and verifier output to 4 KiB. Duplicate object keys, non-finite numbers and malformed responses stop the affected path. The parent scratch directory is trusted. This reduces the risk of unintended reads without claiming independent isolation.
+
+The [multi-camera rehearsal](../../harness/stage1/r3/bim/README.md) exercises a separate generated scene. No route or input has been added to the room allowlist.
