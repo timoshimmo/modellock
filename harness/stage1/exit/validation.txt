@@ -1,0 +1,151 @@
+P14-20270101 / reviewed 5c93cb257945e5aa14f9e8059d28c412da805997
+Linux x86_64, Python 3.12.14, local synthetic data. Historical HOLD is preserved.
+$ bash harness/stage1/check.sh && python -B -m harness.stage1.recovery
+test_binding_all_fields (test_authority.Authority.test_binding_all_fields) ... ok
+test_checked_result_and_bad_rollback (test_authority.Authority.test_checked_result_and_bad_rollback) ... ok
+test_exactly_once_two_connections (test_authority.Authority.test_exactly_once_two_connections) ... ok
+test_expiry_and_reissue (test_authority.Authority.test_expiry_and_reissue) ... ok
+test_labelled_turns_at_service_boundary (test_authority.Authority.test_labelled_turns_at_service_boundary) ... ok
+test_malicious_planner (test_authority.Authority.test_malicious_planner) ... ok
+test_modify_revoke_and_owner (test_authority.Authority.test_modify_revoke_and_owner) ... ok
+test_one_turn_memory (test_authority.Authority.test_one_turn_memory) ... ok
+test_provider_outage_does_not_break_recovery (test_authority.Authority.test_provider_outage_does_not_break_recovery) ... ok
+test_every_actual_id (test_dialogue.Dialogue.test_every_actual_id) ... ok
+test_no_permission_from_text_or_metadata (test_dialogue.Dialogue.test_no_permission_from_text_or_metadata) ... ok
+test_refuse_missing_context_or_duplicate_and_detect_noop (test_dialogue.Dialogue.test_refuse_missing_context_or_duplicate_and_detect_noop) ... ok
+test_target_and_value_are_both_required (test_dialogue.Dialogue.test_target_and_value_are_both_required) ... ok
+test_capture_from_another_attempt (test_output.Publication.test_capture_from_another_attempt) ... ok
+test_missing_capture (test_output.Publication.test_missing_capture) ... ok
+test_real_child_cancellation_and_timeout (test_output.Publication.test_real_child_cancellation_and_timeout) ... ok
+test_retry_then_duplicate_and_late_cancel (test_output.Publication.test_retry_then_duplicate_and_late_cancel) ... ok
+test_truncated_png_with_updated_hash (test_output.Publication.test_truncated_png_with_updated_hash) ... ok
+test_admission_denies_invalid_scope_features_and_names (test_pipeline.Pipeline.test_admission_denies_invalid_scope_features_and_names) ... ok
+test_cancel_preparing (test_pipeline.Pipeline.test_cancel_preparing) ... ok
+test_cancel_rendering (test_pipeline.Pipeline.test_cancel_rendering) ... ok
+test_cancel_verifying (test_pipeline.Pipeline.test_cancel_verifying) ... ok
+test_capacity_change_does_not_block_receipt_retrieval (test_pipeline.Pipeline.test_capacity_change_does_not_block_receipt_retrieval) ... ok
+test_capacity_exhaustion_before_queue (test_pipeline.Pipeline.test_capacity_exhaustion_before_queue) ... ok
+test_code_drift_does_not_rebind_accepted_job (test_pipeline.Pipeline.test_code_drift_does_not_rebind_accepted_job) ... ok
+test_crashed_renderer_restarts_with_new_attempt_token (test_pipeline.Pipeline.test_crashed_renderer_restarts_with_new_attempt_token) ... ok
+test_deterministic_failure_cannot_retry (test_pipeline.Pipeline.test_deterministic_failure_cannot_retry) ... ok
+test_duplicate_submits_race_across_two_connections (test_pipeline.Pipeline.test_duplicate_submits_race_across_two_connections) ... ok
+test_interruption_recovery_and_bounded_retry (test_pipeline.Pipeline.test_interruption_recovery_and_bounded_retry) ... ok
+test_late_result_after_cancellation_cannot_publish (test_pipeline.Pipeline.test_late_result_after_cancellation_cannot_publish) ... ok
+test_missing_verifier_at_launch_retains_job_for_retry (test_pipeline.Pipeline.test_missing_verifier_at_launch_retains_job_for_retry) ... ok
+test_queued_cancel_is_terminal (test_pipeline.Pipeline.test_queued_cancel_is_terminal) ... ok
+test_stale_attempt_cannot_cancel_or_replace_queued_job (test_pipeline.Pipeline.test_stale_attempt_cannot_cancel_or_replace_queued_job) ... ok
+test_transition_order_and_single_completion (test_pipeline.TransitionContract.test_transition_order_and_single_completion) ... ok
+test_explicit_approval_and_rollback (test_project.Workflow.test_explicit_approval_and_rollback) ... ok
+test_faulty_planner_is_not_authority (test_project.Workflow.test_faulty_planner_is_not_authority) ... ok
+test_immutable_records (test_project.Workflow.test_immutable_records) ... ok
+test_mismatched_candidate_rolls_back (test_project.Workflow.test_mismatched_candidate_rolls_back) ... ok
+test_missing_inconclusive_and_spliced_results (test_project.Workflow.test_missing_inconclusive_and_spliced_results) ... ok
+test_plan_boundary (test_project.Workflow.test_plan_boundary) ... ok
+test_reject_unknown_before_parser (test_project.Workflow.test_reject_unknown_before_parser) ... ok
+test_stale_reject_and_restart (test_project.Workflow.test_stale_reject_and_restart) ... ok
+
+----------------------------------------------------------------------
+Ran 42 tests in 36.867s
+
+OK
+test_closed_outward_solids (test_room.Atrium.test_closed_outward_solids) ... ok
+test_export_observations (test_room.Atrium.test_export_observations) ... ok
+test_real_import (test_room.Atrium.test_real_import) ... ok
+test_worker_rejects_replaced_bytes (test_room.Atrium.test_worker_rejects_replaced_bytes) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 10.198s
+
+OK
+test_appearance (test_render.Preview.test_appearance) ... ok
+test_camera (test_render.Preview.test_camera) ... ok
+test_corrupt_chunks_and_invalid_rows (test_render.Preview.test_corrupt_chunks_and_invalid_rows) ... ok
+test_geometry (test_render.Preview.test_geometry) ... ok
+test_job_identity (test_render.Preview.test_job_identity) ... ok
+test_positive (test_render.Preview.test_positive) ... ok
+test_profile_and_binding (test_render.Preview.test_profile_and_binding) ... ok
+test_profile_replacement (test_render.Preview.test_profile_replacement) ... ok
+test_protected_job_and_capture_both_changed (test_render.Preview.test_protected_job_and_capture_both_changed) ... ok
+test_readback_controls (test_render.Preview.test_readback_controls) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 30.355s
+
+OK
+Two evaluated captures, revision chain and reset matched 05995be12f03594af25303030ec91d6ea24ef84042cba29d9393fafb38e5b0ed 000f9d91043396c2fd936d39331cdbbea193c4d92e28c47aaea870a42ac37f89
+47 source pairs and local links matched
+Chromium 156.0.8078.79 phone, laptop, restart, rollback ef0b5b1eef80b281690808cba5503d633ce51bfa7babc08e95d16df8789f9fda
+Two evaluated captures, revision chain and reset matched ef0b5b1eef80b281690808cba5503d633ce51bfa7babc08e95d16df8789f9fda 6aef8ff5fe1325be354f9dce3e4c0c5fad019822b0497d08b52f3a861a58ed8e
+47 source pairs and local links matched
+still.png decoded RGB matched 3c526eefa2870044c184958f921cec566cabdff21b229c4dc823d1817e10700a
+detail-still.png decoded RGB matched d7c496e1b4d43459a27c5d66e755a49f57f2f8b9f5f686a05ba48a88ee9b1640
+Phone cancelled active render, no published output
+Recovered queued job, completed attempt 2 once, zero charges f464395293b8480321a701262821f38a4a9c8cbfba70b0324fe7e78e3e14a339
+
+$ ML06_DEPS=/tmp/ml07deps bash harness/stage1/exit/regression.sh
+Prompt 05 planning checks passed
+test_integrity (__main__.Campaign.test_integrity) ... ok
+test_provenance_conflict (__main__.Campaign.test_provenance_conflict) ... ok
+test_publication_denials (__main__.Campaign.test_publication_denials) ... ok
+test_registry (__main__.Campaign.test_registry) ... ok
+test_screening (__main__.Campaign.test_screening) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.015s
+
+OK
+Lab 07
+----------------------------------------------------------------------
+Ran 14 tests in 0.287s
+
+OK
+Lab 08
+----------------------------------------------------------------------
+Ran 26 tests in 2.658s
+
+OK
+Lab 09
+----------------------------------------------------------------------
+Ran 16 tests in 2.074s
+
+OK
+72 files checked. Stage 1 HOLD
+Lab 10 and R2 through R13 manifests matched
+R13 local controls matched. Revit NOT_RUN. Five bounded passes, nine failures. Stage 1 HOLD.
+
+$ bash harness/stage1/exit/probes.sh
+Review probe geometry
+test_inventory (__main__.Atrium.test_inventory)
+SCN-QA-001/002/005 and GEO-QA-002 subsets. Check digest coverage only. ... ok
+test_render_differences (__main__.Atrium.test_render_differences)
+GEO-T-002 subset. Challenge the actual verifier with isolated edits. ... ok
+test_snapshot (__main__.Atrium.test_snapshot)
+GEO-QA-001 subset. Match archived inputs and the rollback result. ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.836s
+
+OK
+Review probe lineage
+test_plan_to_artifact (__main__.Receipts.test_plan_to_artifact) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.056s
+
+OK
+Review probe appearance
+room-cpu-v1 original varies, wrong digest rejected, blank with worker digest accepted by input checks. Appearance QA gap reproduced.
+room-cpu-v1 all three isolated failures withheld with the same VERIFICATION_BLOCKED code
+room-detail-v1 original varies, wrong digest rejected, blank with worker digest accepted by input checks. Appearance QA gap reproduced.
+room-detail-v1 all three isolated failures withheld with the same VERIFICATION_BLOCKED code
+Review probe recovery
+claim rejected CLOCK_DRIFT, still queued with no output
+cancel rejected CLOCK_DRIFT, still queued with no output
+recover rejected CLOCK_DRIFT, still queued with no output
+After clock recovery and capacity loss CAPACITY_UNAVAILABLE no retry on same job
+Review probe ux
+Chromium 156.0.8078.79
+390 selection, orbit, immutable state, audit, reports and dialog focus OK
+390 withheld preview; current checks: ['Geometry', 'Matched', 'Camera', 'Matched', 'Appearance', 'Matched']
+1440 selection, orbit, immutable state, audit, reports and dialog focus OK
+1440 withheld preview; current checks: ['Geometry', 'Matched', 'Camera', 'Matched', 'Appearance', 'Matched']

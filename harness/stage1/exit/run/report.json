@@ -1,0 +1,323 @@
+{
+  "appearance": true,
+  "camera": true,
+  "capture": "d00e12252853914f65131db26b255b42417be66c33300674318ff7f0519f155e",
+  "geometry": true,
+  "job": {
+    "attempt": 1,
+    "binding": "a5e91e40c1df08b7f62fbe6a46f9e375a884d5b5e2ab1c27703a225c6bb44e45",
+    "error": null,
+    "events": [
+      {
+        "at": 1798765644.6814184,
+        "attempt": 1,
+        "reason": "ACCEPTED",
+        "status": "QUEUED"
+      },
+      {
+        "at": 1798765644.9310317,
+        "attempt": 1,
+        "reason": "",
+        "status": "PREPARING"
+      },
+      {
+        "at": 1798765645.1599627,
+        "attempt": 1,
+        "reason": "",
+        "status": "RENDERING"
+      },
+      {
+        "at": 1798765673.6777108,
+        "attempt": 1,
+        "reason": "",
+        "status": "VERIFYING"
+      },
+      {
+        "at": 1798765674.1078672,
+        "attempt": 1,
+        "reason": "",
+        "status": "COMPLETE"
+      }
+    ],
+    "id": "8639eb8e7fd68cef172373762b4119e5ba0cbc92d7b43511e6c61445126fd00d",
+    "key": "698e153c-fb0f-446d-9a2a-c9e97fda77fe",
+    "profile": "room-cpu-v1",
+    "project": "192ecfd85cb7f944d6e7dafea2b155ef",
+    "retryable": false,
+    "schema": "render-job/1",
+    "status": "COMPLETE",
+    "usage": {
+      "charges": 0,
+      "completed": 1,
+      "gpuSeconds": 0,
+      "pixelSamples": 4320000
+    },
+    "version": 10,
+    "view": "Interior"
+  },
+  "lineage": {
+    "approval": {
+      "action": "approve",
+      "actor": "local-owner",
+      "at": 1798765643,
+      "baseline": "e60f667a16e1d2abd26dd9062c651e14594bc87453ecd100f47bd5e65b87b477",
+      "id": "bc00be2b2890785217aab2bb5b2747b648cc15862c57554ea84817ea0adcc5c5",
+      "project": "192ecfd85cb7f944d6e7dafea2b155ef",
+      "result": "e03358a5b355d8b6ac5a27d9e557c7f35889940e2aec42e43e764740bc690d95",
+      "resultVersion": 10,
+      "scope": "owner.explicit-once",
+      "verification": {
+        "appearance": true,
+        "camera": true,
+        "geometry": true
+      },
+      "version": 9
+    },
+    "baseline": "e60f667a16e1d2abd26dd9062c651e14594bc87453ecd100f47bd5e65b87b477",
+    "camera": "Interior",
+    "delivery": "BLOCKED",
+    "manifest": "d4c7f502379db155ebc6ec052a85524c94f49b22d85a1622f765299abed85e26",
+    "materials": "4e5d2e07e9cbb49e829b83ba48271039a9ba13427bf9f7ccb06109f8af5cc0c0",
+    "operation": {
+      "actor": "local-owner",
+      "assumptions": [
+        "Imported world-space scene is the reference."
+      ],
+      "baseline": "e60f667a16e1d2abd26dd9062c651e14594bc87453ecd100f47bd5e65b87b477",
+      "before": "#d7bc94",
+      "camera": "Interior",
+      "color": "#668676",
+      "confidence": "Exact ID and palette match. No probability assigned.",
+      "dependencies": {
+        "camera": "Interior",
+        "mode": "Strict Render",
+        "palette": "atrium/1",
+        "scene": "room/1"
+      },
+      "evidence": {
+        "field": "objects[Accent].color",
+        "object": "Accent",
+        "source": "f47c9ebac52ed9cbe7e5631c69c463e1e753391967c4d48f65ff9f158d52ea15",
+        "value": "#d7bc94"
+      },
+      "expires": 1798765943,
+      "id": "bc00be2b2890785217aab2bb5b2747b648cc15862c57554ea84817ea0adcc5c5",
+      "impact": "Recolour Accent from #d7bc94 to sage (#668676). Geometry, other surfaces and camera stay locked.",
+      "instruction": "ca1ab2091b23131114b51730c1f3d208e5b45b14b382355ae8528772102afd18",
+      "issued": 1798765643,
+      "manifest": "d4c7f502379db155ebc6ec052a85524c94f49b22d85a1622f765299abed85e26",
+      "operation": "appearance.tint/1",
+      "permission": "owner.explicit-once",
+      "project": "192ecfd85cb7f944d6e7dafea2b155ef",
+      "property": "color",
+      "rollback": "e60f667a16e1d2abd26dd9062c651e14594bc87453ecd100f47bd5e65b87b477",
+      "source": "f47c9ebac52ed9cbe7e5631c69c463e1e753391967c4d48f65ff9f158d52ea15",
+      "status": "pending",
+      "target": "Accent",
+      "version": 8,
+      "versions": {
+        "catalogue": "strict/1",
+        "guidance": "refusal-nb/1",
+        "model": "room-grammar/1",
+        "policy": "approval/1",
+        "prompt": "scene-dialogue/1",
+        "provider": "local",
+        "schema": "visual-plan/2"
+      },
+      "warnings": [
+        "Synthetic preview only. FBX import drift remains."
+      ]
+    },
+    "profile": "room-cpu-v1",
+    "project": "192ecfd85cb7f944d6e7dafea2b155ef",
+    "route": "Blender 4.3.2 \u00b7 io_scene_fbx 5.12.5 \u00b7 Binary FBX 7400",
+    "scene": "e03358a5b355d8b6ac5a27d9e557c7f35889940e2aec42e43e764740bc690d95",
+    "schema": "local-report/2",
+    "settings": {
+      "adaptive": false,
+      "aspect": [
+        1.0,
+        1.0
+      ],
+      "blender": "4.3.2",
+      "border": false,
+      "bounces": 5,
+      "build": {
+        "binary": "0dfe9af0f3e67643ecf15327fa5e14e7315f61d1a81afdcafe76a71b1918e2b4",
+        "commit": "Unknown",
+        "platform": "Unknown"
+      },
+      "color": {
+        "curve": false,
+        "depth": "8",
+        "display": "sRGB",
+        "exposure": 0.0,
+        "format": "PNG",
+        "gamma": 1.0,
+        "look": "None",
+        "management": "FOLLOW_SCENE",
+        "mode": "RGB"
+      },
+      "compositor": [
+        true,
+        true,
+        "BILATERALBLUR",
+        1,
+        0.05000000074505806,
+        2.0
+      ],
+      "denoise": false,
+      "device": "CPU",
+      "engine": "CYCLES",
+      "id": "room-cpu-v1",
+      "material": "opaque-principled-srgb/1",
+      "resolution": [
+        800,
+        450,
+        100
+      ],
+      "samples": 12,
+      "seed": 1101,
+      "studio": {
+        "lights": [
+          {
+            "color": [
+              1.0,
+              0.8999999761581421,
+              0.7799999713897705
+            ],
+            "energy": 230.0,
+            "id": "Softbox",
+            "matrix": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                -0.5
+              ],
+              [
+                0.0,
+                0.3303503692150116,
+                -0.9438583850860596,
+                -1.7999999523162842
+              ],
+              [
+                0.0,
+                0.9438583850860596,
+                0.3303503692150116,
+                2.9000000953674316
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "shape": "DISK",
+            "size": 4.0,
+            "type": "AREA"
+          },
+          {
+            "angle": 0.06108652427792549,
+            "color": [
+              1.0,
+              0.8399999737739563,
+              0.6499999761581421
+            ],
+            "energy": 4.5,
+            "id": "Sun.001",
+            "matrix": [
+              [
+                0.48191866278648376,
+                0.3396998643875122,
+                -0.8076871037483215,
+                0.0
+              ],
+              [
+                -0.876215934753418,
+                0.18683494627475739,
+                -0.44422775506973267,
+                0.0
+              ],
+              [
+                6.192514945269068e-08,
+                0.9217899441719055,
+                0.3876896798610687,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "type": "SUN"
+          }
+        ],
+        "sky": [
+          0.7799999713897705,
+          0.8799999952316284,
+          1.0,
+          1.0
+        ],
+        "strength": 0.6499999761581421,
+        "version": "atrium-studio/1"
+      },
+      "view": "AgX"
+    },
+    "source": "f47c9ebac52ed9cbe7e5631c69c463e1e753391967c4d48f65ff9f158d52ea15",
+    "validation": "exact-import/1",
+    "version": 10,
+    "view": {
+      "camera": {
+        "far": 99.99999237060547,
+        "fov": 50.692352623514,
+        "id": "Interior",
+        "matrix": [
+          [
+            0.9883716106414795,
+            -1.0089942215074643e-08,
+            0.1520572453737259,
+            1.0
+          ],
+          [
+            0.1520572453737259,
+            -4.5777959201132035e-08,
+            -0.9883716106414795,
+            -4.0
+          ],
+          [
+            1.6933482172021286e-08,
+            1.0,
+            -4.371138473402425e-08,
+            1.5499999523162842
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "near": 0.09999999403953552
+      },
+      "name": "Interior",
+      "parent": null,
+      "revision": 10
+    },
+    "workers": {
+      "executor": "a987de75a3908271c2899c8c0ef77a82e407b91678a49ef15f4ab1e85ca55020",
+      "guidance": "a836c689fc334539316c2579be68c9f8e0450ddd59e9454c34d12557ddc18892",
+      "importer": "39f5223e9ec8fea55ab6d101f88eb90bb1d31e8cb5165ec07252b4e63433ae69",
+      "launcher": "a6418390436848b252bbe99cdd9e9a8f3efec27738ded69e50a8095f3cb3a790",
+      "pipeline": "ad64f84c3fdfdae3b96aa25dead6f7c7ae4e21261b28a0700bb31b3d72f6316d",
+      "planner": "bd1a190eb5f4da5086bfb138d0ffbf2d842cfe8cb1bd433212362e2ac9cac67f",
+      "policy": "53cdaecbd87fd40504a61049d57d69c3d9de7d92d0313f429e938414b4d98093",
+      "renderer": "c5a0403c4a312968f03518ae6a6ff69776bd09fa7792ed51526c9ccd42ca7ed5",
+      "verifier": "96072301cf8025947ea79c41e041b688ded32f74b3cbfd187f1262d2c1871340"
+    }
+  },
+  "png": "ef0b5b1eef80b281690808cba5503d633ce51bfa7babc08e95d16df8789f9fda"
+}
