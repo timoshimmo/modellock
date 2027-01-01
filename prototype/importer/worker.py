@@ -6,6 +6,7 @@ from pathlib import Path
 import json
 import bpy
 import io_scene_fbx
+from io_scene_fbx import parse_fbx
 
 ROOT = Path(__file__).resolve().parent
 
@@ -37,6 +38,85 @@ def read(obj):
         color="#" + "".join(srgb(c) for c in color.default_value[:3]),
         vertices=[list(obj.matrix_world @ v.co) for v in mesh.vertices],
         faces=[list(t.vertices) for t in mesh.loop_triangles],
+    )
+
+
+def inventory(scene, pins, camera):
+    # Only parse the checked source in this limited worker. FBX IDs are file-local.
+    root, version = parse_fbx.parse("source.fbx")
+    records = next(e for e in root.elems if e.id == b"Objects").elems
+    settings = next(e for e in root.elems if e.id == b"GlobalSettings")
+    props = next(e for e in settings.elems if e.id == b"Properties70").elems
+    models = [e.props for e in records if e.id == b"Model"]
+    ids = {name.split(b"\x00\x01")[0].decode(): uid for uid, name, _ in models}
+    require(
+        version == 7400
+        and len(set(ids.values())) == len(ids) == len(models)
+        and ids.keys() == {o.name for o in scene.objects}
+    )
+    # This control has no media. Do not silently accept a missing dependency
+    # just because Blender failed to create an image.
+    require(not any(e.id in (b"Texture", b"Video", b"LayeredTexture") for e in records))
+    require(
+        not any(
+            image.source == "FILE" or image.packed_file for image in bpy.data.images
+        )
+    )
+    objects = {}
+    materials = {}
+    for obj in scene.objects:
+        if obj.type != "MESH":
+            continue
+        mesh = obj.data
+        material = obj.active_material
+        require(all(p.material_index == 0 for p in mesh.polygons))
+        shader = material.node_tree.nodes["Principled BSDF"]
+        channels = {}
+        for name in (
+            "Base Color",
+            "Metallic",
+            "Roughness",
+            "Alpha",
+            "IOR",
+            "Emission Color",
+            "Emission Strength",
+        ):
+            socket = shader.inputs[name]
+            require(not socket.is_linked)
+            value = socket.default_value
+            channels[name] = list(value) if socket.type == "RGBA" else value
+        materials[material.name] = dict(channels=channels, textures=[])
+        objects[obj.name] = dict(
+            sourceId=ids[obj.name],
+            world=[list(row) for row in obj.matrix_world],
+            local=[list(row) for row in obj.matrix_local],
+            polygons=len(mesh.polygons),
+            material=material.name,
+            slot=0,
+            uv=[layer.name for layer in mesh.uv_layers],
+        )
+    return dict(
+        schema="fbx-facts/1",
+        source=pins["source"],
+        baseline=pins["scene"],
+        blender=bpy.app.version_string,
+        plugin=io_scene_fbx.bl_info["version"],
+        fbx=version,
+        units=dict(
+            system=scene.unit_settings.system, scale=scene.unit_settings.scale_length
+        ),
+        exchange={
+            p.props[0].decode(): p.props[-1]
+            for p in props
+            if p.props[0] in (b"UpAxis", b"UpAxisSign", b"UnitScaleFactor")
+        },
+        camera=dict(
+            id=camera.name, sourceId=ids[camera.name], active=scene.camera is not None
+        ),
+        objects=objects,
+        materials=materials,
+        textures=dict(embedded=[], external=[], missing=[]),
+        lights=sorted(o.name for o in scene.objects if o.type == "LIGHT"),
     )
 
 
@@ -92,6 +172,9 @@ def main():
         allow_nan=False,
     )
     require(sha256(payload.encode()).hexdigest() == pins["scene"])
+    facts = inventory(scene, pins, camera)
+    with Path("facts.json").open("x") as out:
+        json.dump(facts, out, sort_keys=True, separators=(",", ":"), allow_nan=False)
     with Path("scene.json").open("x") as out:
         out.write(payload)
 

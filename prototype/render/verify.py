@@ -153,7 +153,9 @@ def check_png(png, profile="room-cpu-v1"):
     require(png.startswith(b"\x89PNG\r\n\x1a\n"))
     at = 8
     payload = bytearray()
+    data_ended = False
     while True:
+        require(at + 12 <= len(png))
         size, kind = unpack(">I4s", png[at : at + 8])
         end = at + 8 + size
         block = png[at + 8 : end]
@@ -167,15 +169,101 @@ def check_png(png, profile="room-cpu-v1"):
             require(end + 4 == len(png) and size == 0)
             break
         elif kind == b"IDAT":
+            require(not data_ended)
             payload.extend(block)
         else:
             require(kind[0] & 32)  # Only ancillary metadata allowed.
+            require(kind not in (b"tRNS", b"acTL", b"fcTL", b"fdAT"))
+            if payload:
+                data_ended = True
         at = end + 4
     stride = 1 + width * 3
     stream = zlib.decompressobj()
     rows = stream.decompress(payload, stride * height + 1)
     require(stream.eof and not stream.unused_data and len(rows) == stride * height)
     require(all(tag <= 4 for tag in rows[::stride]))
+    return rows, stride
+
+
+def _rgb_rows(rows, stride):
+    # PNG filters use reconstructed bytes from the same colour channel.
+    # Pad the left edge with one black pixel and the top with a black row.
+    previous = bytearray(stride + 2)
+    for at in range(0, len(rows), stride):
+        tag = rows[at]
+        row = bytearray(3)
+        row.extend(rows[at + 1 : at + stride])
+        if tag:
+            for i in range(3, len(row)):
+                left, up = row[i - 3], previous[i]
+                if tag == 1:
+                    predictor = left
+                elif tag == 2:
+                    predictor = up
+                elif tag == 3:
+                    predictor = (left + up) // 2
+                else:  # Paeth, including the specified tie order.
+                    corner = previous[i - 3]
+                    p = left + up - corner
+                    a, b, c = abs(p - left), abs(p - up), abs(p - corner)
+                    if a <= b and a <= c:
+                        predictor = left
+                    elif b <= c:
+                        predictor = up
+                    else:
+                        predictor = corner
+                row[i] = (row[i] + predictor) & 255
+        yield row[3:]
+        previous = row
+
+
+def image_check(png: bytes, profile: str) -> dict:
+    """Room-only blank/degenerate frame diagnostic, independent of scene checks.
+
+    Neither pixel variation nor file integrity proves fidelity or visual quality.
+    """
+    try:
+        rows, stride = check_png(png, profile)
+    except (ValueError, zlib.error):
+        return dict(
+            status="FAIL", reason="INVALID_PNG", p05=None, p95=None, levels=None
+        )
+
+    histogram = [0] * 256
+    # A repeated scanline can span the full histogram but has no vertical detail.
+    distinct_rows = set()
+    horizontal = False
+    for row in _rgb_rows(rows, stride):
+        distinct_rows.add(zlib.crc32(row))
+        horizontal |= row != row[:3] * (len(row) // 3)
+        for r, g, b in zip(row[::3], row[1::3], row[2::3]):
+            histogram[(77 * r + 150 * g + 29 * b + 128) >> 8] += 1
+    total = sum(histogram)
+
+    def percentile(percent):
+        count = 0
+        for value, frequency in enumerate(histogram):
+            count += frequency
+            if count * 100 >= total * percent:
+                return value
+
+    # Ignore isolated outliers and require more than a few flat colour bands.
+    p05, p95 = percentile(5), percentile(95)
+    levels = sum(frequency * 1000 >= total for frequency in histogram)
+    reason = "PIXEL_VARIATION"
+    if p95 - p05 < 32:
+        reason = "LOW_CONTRAST"
+    elif levels < 16:
+        reason = "TOO_FEW_LEVELS"
+    if reason == "PIXEL_VARIATION" and (len(distinct_rows) < 16 or not horizontal):
+        reason = "REPEATED_SCANLINES"
+    return dict(
+        status="PASS" if reason == "PIXEL_VARIATION" else "FAIL",
+        reason=reason,
+        p05=p05,
+        p95=p95,
+        levels=levels,
+    )
 
 
 def check(
@@ -230,14 +318,23 @@ def check(
 
 
 if __name__ == "__main__":
-    result = check(
-        Path("scene.json").read_bytes(),
-        json.loads(Path("capture.json").read_bytes(), object_pairs_hook=unique),
-        Path("still.png").read_bytes(),
+    png = Path("still.png").read_bytes()
+    profile = (
         Path("profile.txt").read_text()
         if Path("profile.txt").exists()
-        else "room-cpu-v1",
-        Path("job.txt").read_text() if Path("job.txt").exists() else None,
+        else "room-cpu-v1"
     )
+    image = image_check(png, profile)
+    if image["reason"] == "INVALID_PNG":
+        result = dict(image=image)
+    else:
+        result = check(
+            Path("scene.json").read_bytes(),
+            json.loads(Path("capture.json").read_bytes(), object_pairs_hook=unique),
+            png,
+            profile,
+            Path("job.txt").read_text() if Path("job.txt").exists() else None,
+        )
+        result["image"] = image
     with Path("checks.json").open("x") as out:
         json.dump(result, out, sort_keys=True, allow_nan=False)

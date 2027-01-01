@@ -1,6 +1,7 @@
 """Fixed local adapters, no caller-provided paths or executable settings."""
 
 import hashlib
+from functools import lru_cache
 import json
 from pathlib import Path
 import subprocess
@@ -129,6 +130,15 @@ def import_room(source: bytes) -> dict:
         execute(IMPORT, folder)
         scene = json.loads((folder / "scene.json").read_bytes())
         need(digest(scene) == pins()["scene"], "SCENE_DRIFT")
+        from .inventory import fact_bytes
+
+        facts = folder / "facts.json"
+        need(
+            facts.is_file()
+            and not facts.is_symlink()
+            and facts.read_bytes() == fact_bytes(),
+            "IMPORT_FACTS_INVALID",
+        )
         return scene
 
 
@@ -178,14 +188,75 @@ def still(
                     raise Denied("VERIFICATION_BLOCKED") from exc
                 raise
             checks = json.loads((clean / "checks.json").read_bytes())
-            validate_checks(png, checks)
+            image = checks.pop("image", None)
+            if image and image.get("reason") == "INVALID_PNG":
+                raise VerificationDenied(dict(unavailable("INVALID_PNG"), image=image))
+            independent = validate_checks(png, checks, profile)
+            need(encode(independent["image"]) == encode(image), "VERIFICATION_BLOCKED")
             return png, capture, checks
 
 
-def validate_checks(png: bytes, checks: dict):
+@lru_cache(maxsize=2)
+def image_diagnostic(png: bytes, profile: str) -> bytes:
+    # Immutable keys and values. A different raster requires a new decode.
+    from .render.verify import image_check
+
+    return encode(image_check(png, profile))
+
+
+class VerificationDenied(Denied):
+    def __init__(self, diagnostics):
+        super().__init__("VERIFICATION_BLOCKED")
+        self.diagnostics = diagnostics
+
+
+def unavailable(reason):
+    return dict(
+        geometry="NOT_RUN",
+        camera="NOT_RUN",
+        appearance="NOT_RUN",
+        image=dict(status="NOT_RUN", reason=reason),
+    )
+
+
+def validate_checks(png: bytes, checks: dict, profile: str | None = None):
+    if profile is None:
+        # Standalone callers have no job. Require a known diagnostic raster.
+        from .render.verify import PROFILES
+
+        dimensions = (
+            int.from_bytes(png[16:20], "big"),
+            int.from_bytes(png[20:24], "big"),
+        )
+        profile = next(
+            (
+                key
+                for key, value in PROFILES.items()
+                if tuple(value["resolution"][:2]) == dimensions
+            ),
+            None,
+        )
+        need(profile is not None, "VERIFICATION_BLOCKED")
+    image = json.loads(image_diagnostic(png, profile))
     need(
-        png.startswith(b"\x89PNG\r\n\x1a\n")
-        and encode(checks)
-        == encode(dict(geometry=True, camera=True, appearance=True, png=sha(png))),
+        checks.get("png") == sha(png)
+        and set(checks) == {"png", "geometry", "camera", "appearance"},
         "VERIFICATION_BLOCKED",
     )
+    need(
+        isinstance(image, dict) and image.get("status") in ("PASS", "FAIL"),
+        "VERIFICATION_BLOCKED",
+    )
+    diagnostics = {
+        axis: (
+            "PASS"
+            if checks[axis] is True
+            else "FAIL"
+            if checks[axis] is False
+            else "NOT_RUN"
+        )
+        for axis in ("geometry", "camera", "appearance")
+    }
+    if set(diagnostics.values()) != {"PASS"} or image["status"] != "PASS":
+        raise VerificationDenied(dict(diagnostics, image=image))
+    return dict(diagnostics, image=image)

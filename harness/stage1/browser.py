@@ -81,6 +81,9 @@ def exercise(out):
             phase("READY")
             initial = state()
             assert jobs.digest(initial["scene"]) == jobs.pins()["scene"]
+            assert initial["audit"]["classification"] == "flat colours"
+            assert initial["protected"]["schema"] == "protected/2"
+            assert initial["audit"]["eligibility"]["verified"] is False
             page.locator("#objects").select_option("Accent")
             canvas = page.locator("#scene")
             before = canvas.screenshot()
@@ -153,6 +156,9 @@ def exercise(out):
             shot("laptop")
             page.locator("#audit summary").click()
             page.locator("#evidence summary").click()
+            expect(page.locator("#auditFacts")).to_contain_text("flat colours")
+            expect(page.locator("#lineage")).to_contain_text(initial["importRun"])
+            expect(page.locator("#imageCheck")).to_contain_text("PASS")
             shot("audit")
             page.locator("#audit summary").click()
             page.locator("#evidence summary").click()
@@ -193,7 +199,8 @@ def exercise(out):
         with launch(tmp) as url:
             page.goto(url)
             phase("RENDERED")
-            outputs = state()["outputs"]
+            current = state()
+            outputs = current["outputs"]
             assert len(outputs) == 2 and outputs[0]["report"] == report
             assert outputs[1]["report"]["lineage"]["view"]["parent"] == outputs[0]["id"]
             assert outputs[1]["png"] != outputs[0]["png"]
@@ -203,6 +210,18 @@ def exercise(out):
                 data = page.request.get(route + ".png").body()
                 assert jobs.sha(data) == item["png"]
                 assert page.request.get(route + ".json").json() == item["report"]
+                record = item["report"]
+                assert record["lineage"]["missing"] == []
+                assert record["lineage"]["importRun"] == current["importRun"]
+                assert record["job"]["diagnostics"]["image"]["status"] == "PASS"
+                edges = current["records"][record["id"]]
+                assert len(edges["links"]) == 15 and not edges["missing"]
+                for identity in [record["id"], item["png"], current["importRun"]]:
+                    linked = page.request.get(
+                        page.url + "lineage/" + identity + ".json"
+                    ).json()
+                    assert linked[record["id"]] == edges
+                    assert len(linked) == (2 if identity == current["importRun"] else 1)
                 if i == 1:
                     (out / "detail-still.png").write_bytes(data)
                     (out / "detail-report.json").write_text(
@@ -221,6 +240,12 @@ def exercise(out):
             page.click("#reset")
             phase("EMPTY")
             assert not state()["outputs"]
+            assert (
+                page.request.get(
+                    page.url + "lineage/" + current["importRun"] + ".json"
+                ).status
+                == 409
+            )
             for suffix in (".png", ".json"):
                 assert page.request.get(route + suffix).status == 409
         db = sqlite3.connect(Path(tmp) / "project.sqlite")
@@ -255,6 +280,8 @@ def exercise(out):
         for name, identity in [
             ("capture", report["capture"]),
             ("detail-capture", outputs[1]["report"]["capture"]),
+            ("facts", report["lineage"]["facts"]),
+            ("audit", report["lineage"]["audit"]),
             ("baseline", initial["baseline"]),
             ("manifest", initial["manifest"]),
         ]:

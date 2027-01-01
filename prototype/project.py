@@ -10,7 +10,8 @@ import time
 from . import approval, dialogue, guidance
 from .approval import Proposal, OWNER
 
-from . import jobs, pipeline
+from . import jobs, pipeline, inventory, provenance
+from .inventory import protected
 from .render import verify
 from .jobs import need, Denied, encode, sha, digest
 
@@ -19,18 +20,6 @@ WARNINGS = [
     "Synthetic preview only. No compatibility or delivery approval.",
     "FBX lost active camera selection. Choose Interior explicitly. Vertex, pose and clip drift occurred. Checks use the imported baseline.",
 ]
-
-
-def protected(scene: dict) -> dict:
-    return dict(
-        schema="protected/1",
-        space="world metres Z-up",
-        cameras=scene["cameras"],
-        objects={
-            obj["id"]: digest({k: v for k, v in obj.items() if k != "color"})
-            for obj in scene["objects"]
-        },
-    )
 
 
 def context(state: dict) -> dict:
@@ -184,6 +173,8 @@ def version_info():
         name: sha(path.read_bytes())
         for name, path in [
             ("importer", jobs.IMPORT),
+            ("inventory", Path(inventory.__file__)),
+            ("provenance", Path(provenance.__file__)),
             ("renderer", jobs.RENDER),
             ("launcher", Path(jobs.__file__)),
             ("pipeline", Path(pipeline.__file__)),
@@ -200,10 +191,11 @@ class Project:
     def __init__(self, path: Path):
         self.db = sqlite3.connect(path)
         self.db.executescript("""
+        CREATE TABLE IF NOT EXISTS expired(id TEXT PRIMARY KEY,observed INTEGER NOT NULL);
         CREATE TABLE IF NOT EXISTS blobs(id TEXT PRIMARY KEY,data BLOB NOT NULL);
         CREATE TABLE IF NOT EXISTS history(seq INTEGER PRIMARY KEY,prev TEXT NOT NULL,event BLOB NOT NULL,id TEXT UNIQUE);
         """)
-        for table in ("blobs", "history"):
+        for table in ("blobs", "history", "expired"):
             for action in ("UPDATE", "DELETE"):
                 self.db.execute(f"""CREATE TRIGGER IF NOT EXISTS freeze_{table}_{action}
                 BEFORE {action} ON {table} BEGIN SELECT RAISE(ABORT,'immutable'); END""")
@@ -246,6 +238,11 @@ class Project:
             phase="EMPTY",
             job=None,
             outputs=[],
+            protected=None,
+            audit=None,
+            importRun=None,
+            records={},
+            references={},
             requests={},
             turns=[],
             clarification=None,
@@ -295,12 +292,32 @@ class Project:
                         baseline["importer"] == sha(jobs.IMPORT.read_bytes())
                         and baseline["schema"] == "room/1"
                     )
-                    need(self.read(baseline["manifest"]) == encode(protected(base)))
+                    manifest = protected(base)
+                    need(self.read(baseline["manifest"]) == encode(manifest))
+                    audit = inventory.audit(base)
+                    need(
+                        baseline.get("audit") == digest(audit)
+                        and self.read(baseline["audit"]) == encode(audit),
+                        "AUDIT_MISMATCH",
+                    )
+                    need(
+                        baseline.get("facts") == sha(inventory.fact_bytes())
+                        and self.read(baseline["facts"]) == inventory.fact_bytes(),
+                        "IMPORT_FACTS_INVALID",
+                    )
+                    need(
+                        event.get("importRun")
+                        == provenance.import_id(state["project"], event["baseline"]),
+                        "INCOMPLETE_LINEAGE",
+                    )
                     state.update(
                         phase="READY",
                         scene=base,
                         baseline=event["baseline"],
                         manifest=baseline["manifest"],
+                        protected=manifest,
+                        audit=audit,
+                        importRun=event["importRun"],
                     )
             elif action == "select":
                 need(
@@ -324,6 +341,7 @@ class Project:
                 reply = event["response"]
                 state["turns"].append(
                     dict(
+                        id=digest(event),
                         prompt=event["prompt"],
                         response=reply,
                         at=event["at"],
@@ -362,15 +380,12 @@ class Project:
                     clarification=None,
                 )
             elif action == "render":
-                report = event["report"]
+                report = event.get("report")
                 job = state["job"]
                 need(
                     state["phase"] == "APPLIED" and job and job["status"] == "VERIFYING"
                 )
-                finished = pipeline.advance(
-                    job, "COMPLETE", report["job"]["events"][-1]["at"]
-                )
-                pipeline.match(report["job"], finished)
+                provenance.require_links(report)
                 lineage = self.lineage(
                     state, job["profile"], job["view"], report["lineage"]
                 )
@@ -387,13 +402,18 @@ class Project:
                     job["profile"],
                     pipeline.token(job),
                 )
-                jobs.validate_checks(png, checks)
+                diagnostics = jobs.validate_checks(png, checks, job["profile"])
+                finished = pipeline.advance(
+                    job,
+                    "COMPLETE",
+                    report["job"]["events"][-1]["at"],
+                    diagnostics=diagnostics,
+                )
                 pipeline.match(
                     report,
-                    dict(
-                        checks, job=finished, lineage=lineage, capture=report["capture"]
-                    ),
+                    provenance.seal(checks, finished, lineage, report["capture"]),
                 )
+                provenance.index(state, report)
                 state["outputs"].append(
                     dict(
                         id=job["id"],
@@ -408,6 +428,16 @@ class Project:
             else:
                 raise Denied("INVALID_HISTORY")
             state["version"] = i
+        # A read can be the only observation of expiry (the UI disables approve).
+        # Remember it without changing the scene or committing a caller's transaction.
+        if state["phase"] == "PROPOSED" and not self.db.in_transaction:
+            plan = state["proposal"]
+            now = int(time.time())
+            if now >= plan["expires"]:
+                with self.db:
+                    self.db.execute(
+                        "insert or ignore into expired values(?,?)", (plan["id"], now)
+                    )
         return state
 
     @staticmethod
@@ -415,7 +445,14 @@ class Project:
         state: dict, profile: str, view: str, frozen: dict | None = None
     ) -> dict:
         return dict(
-            schema="local-report/2",
+            schema="local-report/3",
+            importRun=state["importRun"],
+            audit=digest(state["audit"]),
+            facts=sha(inventory.fact_bytes()),
+            turn=state["turns"][-1]["id"],
+            conversation=[turn["id"] for turn in state["turns"]],
+            approvalId=digest(state["receipt"]),
+            missing=[],
             project=state["project"],
             source=state["source"],
             baseline=state["baseline"],
@@ -516,7 +553,12 @@ class Project:
                 source = sha(raw)
                 if source != jobs.BLOCKED:
                     scene = jobs.import_room(raw)
+                    need(digest(scene) == jobs.pins()["scene"], "SCENE_DRIFT")
+                    audit = inventory.audit(scene)
+                    need(audit["eligibility"]["preview"] is True, "IMPORT_INELIGIBLE")
                     snapshot = dict(
+                        audit=self.store(encode(audit)),
+                        facts=self.store(inventory.fact_bytes()),
                         schema="room/1",
                         source=source,
                         scene=self.store(encode(scene)),
@@ -524,6 +566,9 @@ class Project:
                         importer=sha(jobs.IMPORT.read_bytes()),
                     )
                     event["baseline"] = self.store(encode(snapshot))
+                    event["importRun"] = provenance.import_id(
+                        state["project"], event["baseline"]
+                    )
                 event["source"] = self.store(raw)
             elif action == "select":
                 need(request["camera"] == "Interior", "UNKNOWN_CAMERA")
@@ -536,7 +581,24 @@ class Project:
                 base = json.loads(
                     self.read(json.loads(self.read(state["baseline"]))["scene"])
                 )
-                event, _ = decision(state, action, int(time.time()), base)
+                now = int(time.time())
+                if action == "approve":
+                    plan = state["proposal"]
+                    need(
+                        not self.db.execute(
+                            "select 1 from expired where id=?", (plan["id"],)
+                        ).fetchone(),
+                        "PLAN_EXPIRED",
+                    )
+                    if now >= plan["expires"]:
+                        # No project edits precede this guard. Persist the denial
+                        # across restarts even if the host clock later regresses.
+                        self.db.execute(
+                            "insert into expired values(?,?)", (plan["id"], now)
+                        )
+                        self.db.commit()
+                        raise Denied("PLAN_EXPIRED")
+                event, _ = decision(state, action, now, base)
             elif action == "render":
                 need(jobs.VERIFY.is_file(), "VERIFIER_UNAVAILABLE")
                 accepted = self.lineage(state, request["profile"], request["view"])
@@ -566,10 +628,14 @@ class Project:
             pipeline.same_attempt(job, event["id"], event["attempt"])
             need(event["status"] != "COMPLETE")
             state["job"] = pipeline.advance(
-                job, event["status"], event["at"], event["reason"]
+                job,
+                event["status"],
+                event["at"],
+                event["reason"],
+                event.get("diagnostics"),
             )
 
-    def transition(self, state: dict, status: str, reason: str = ""):
+    def transition(self, state: dict, status: str, reason: str = "", diagnostics=None):
         job = state["job"]
         event = dict(
             action="job",
@@ -579,6 +645,8 @@ class Project:
             reason=reason,
             at=time.time(),
         )
+        if status in ("FAILED", "CANCELLED"):
+            event["diagnostics"] = diagnostics or jobs.unavailable(reason or status)
         self.append(state["revision"], event)
         return self.state()
 
@@ -640,12 +708,12 @@ class Project:
                     == job["binding"],
                     "STALE_SCENE",
                 )
-                finished = pipeline.advance(state["job"], "COMPLETE", time.time())
-                jobs.validate_checks(png, checks)
-                need(self.store(png) == checks["png"])
-                report = dict(
-                    checks, job=finished, lineage=lineage, capture=self.store(capture)
+                diagnostics = jobs.validate_checks(png, checks, job["profile"])
+                finished = pipeline.advance(
+                    state["job"], "COMPLETE", time.time(), diagnostics=diagnostics
                 )
+                need(self.store(png) == checks["png"])
+                report = provenance.seal(checks, finished, lineage, self.store(capture))
                 self.append(state["revision"], dict(action="render", report=report))
                 self.state()  # full readback inside the same transaction
         except Exception as exc:
@@ -658,4 +726,6 @@ class Project:
                     identity,
                     attempt,
                 ):
-                    self.transition(state, "FAILED", reason)
+                    self.transition(
+                        state, "FAILED", reason, getattr(exc, "diagnostics", None)
+                    )

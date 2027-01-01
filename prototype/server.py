@@ -11,6 +11,7 @@ from pathlib import Path
 import secrets
 from .jobs import ROOT, SAMPLE, Denied, need, encode
 from .project import Project
+from .provenance import lookup
 
 
 def unique(items):
@@ -73,6 +74,10 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send(encode(project.state()))
             if self.path == "/room.fbx":
                 return self.send(SAMPLE.read_bytes(), "application/octet-stream")
+            if self.path.startswith("/lineage/") and self.path.endswith(".json"):
+                return self.send(
+                    encode(lookup(project.state(), self.path[len("/lineage/") : -5]))
+                )
             if self.path.startswith("/outputs/"):
                 for output in project.state()["outputs"]:
                     prefix = "/outputs/" + output["id"]
@@ -175,9 +180,7 @@ class Local(HTTPServer):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument(
-        "--directory", type=Path, default=Path.home() / ".modellock-stills"
-    )
+    parser.add_argument("--directory", type=Path, default=Path.home() / ".modellock-r1")
     parser.add_argument("--port", type=int, default=0)
     args = parser.parse_args()
     os.umask(0o077)

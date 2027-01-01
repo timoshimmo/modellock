@@ -169,6 +169,48 @@ class Pipeline(unittest.TestCase):
                 self.owner.change(action, self.scope)
         self.assert_withheld("QUEUED")
 
+    def test_clock_regression_cancel(self):
+        token = self.queue()
+        start = self.owner.state()["job"]["events"][0]["at"]
+        with patch("prototype.project.time.time", return_value=start - 30):
+            self.owner.change("cancel", token)
+        cancelled = self.assert_withheld("CANCELLED")
+        self.assertEqual(cancelled["events"][-1]["at"], start - 30)
+        self.assertEqual(cancelled["events"][-1]["seq"], 2)
+
+    def test_clock_regression_recovery_and_capacity(self):
+        token = self.queue()
+        start = self.owner.state()["job"]["events"][0]["at"]
+        with patch("prototype.project.time.time", return_value=start - 30):
+            self.connect().recover()
+            interrupted = self.assert_withheld("FAILED")
+            self.assertEqual(interrupted["error"], "INTERRUPTED")
+            self.owner.change("retry", token)
+            with patch.object(
+                jobs, "still", side_effect=jobs.Denied("WORKER_CRASH")
+            ) as worker:
+                self.owner.run(token["id"], 2)
+                worker.assert_called_once()
+        failed = self.assert_withheld("FAILED")
+        self.assertEqual([e["seq"] for e in failed["events"]], list(range(1, 6)))
+        self.assertEqual(failed["events"][-1]["at"], start - 30)
+        self.assertFalse(failed["retryable"])
+
+    def test_capacity_lost_after_admission(self):
+        token = self.queue()
+        with (
+            patch.object(pipeline, "CAPACITY", 0),
+            patch.object(jobs, "still") as worker,
+        ):
+            self.owner.run(token["id"], 1)
+            worker.assert_not_called()
+            failed = self.assert_withheld("FAILED")
+            self.assertEqual(failed["error"], "CAPACITY_UNAVAILABLE")
+            self.assertTrue(failed["retryable"])
+            with self.assertRaisesRegex(jobs.Denied, "CAPACITY_UNAVAILABLE"):
+                self.owner.change("retry", token)
+        self.assertEqual(self.owner.change("retry", token)["job"]["attempt"], 2)
+
     def test_queued_cancel_is_terminal(self):
         token = self.queue()
         self.owner.change("cancel", token)
@@ -302,13 +344,19 @@ class TransitionContract(unittest.TestCase):
         request = dict(
             project="local", version=4, key=KEY, profile="room-cpu-v1", view="Interior"
         )
+        for invalid in (-1, True, float("inf")):
+            with self.assertRaisesRegex(jobs.Denied, "INVALID_TIME"):
+                pipeline.create(request, {}, invalid)
         job = pipeline.create(request, {}, 1)
         for at, status in enumerate(
             ("PREPARING", "RENDERING", "VERIFYING", "COMPLETE"), 2
         ):
             self.assertEqual(job["usage"]["completed"], 0)
-            with self.assertRaisesRegex(jobs.Denied, "CLOCK_DRIFT"):
-                pipeline.advance(job, status, at - 2)
+            earlier = pipeline.advance(job, status, at - 2)
+            self.assertEqual(earlier["events"][-1]["seq"], at)
+            self.assertEqual(earlier["events"][-1]["at"], at - 2)
+            with self.assertRaisesRegex(jobs.Denied, "INVALID_TIME"):
+                pipeline.advance(job, status, float("nan"))
             if status != "COMPLETE":
                 with self.assertRaisesRegex(jobs.Denied, "INVALID_TRANSITION"):
                     pipeline.advance(job, "COMPLETE", at)

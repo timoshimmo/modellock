@@ -82,6 +82,11 @@ main { padding-bottom:48px }
 #controls button { min-width:44px; padding:4px; border:0; font-size:20px }
 #controls #home { font-size:14px; padding:6px }
 #inspectName { overflow-wrap:anywhere }
+#objectEvidence { flex-basis:100%; margin:0; padding:0; border-top:1px solid var(--line) }
+#objectEvidence summary { padding-bottom:8px; overflow-wrap:anywhere }
+#objectEvidence dl,#auditFacts,#reportLinks,#savedLinks { grid-template-columns:minmax(0,1fr) minmax(0,3fr); overflow-wrap:anywhere }
+#audit .stack { grid-template-columns:minmax(0,1fr) }
+#auditFacts dd,#protectedFacts dd { white-space:pre-wrap }
 #workflow { padding:24px; display:grid; gap:18px }
 .steps { display:flex; gap:4px }
 .steps span { height:4px; flex:1; background:var(--line) }
@@ -129,7 +134,7 @@ dl { margin:0; display:grid; gap:10px 12px; grid-template-columns:auto minmax(0,
 dt { color:var(--sub) }
 dd { margin:0; overflow-wrap:anywhere }
 #checks dd,#savedChecks dd { font-weight:bold; color:var(--ok) }
-#checks dd.failed,#savedChecks dd.failed { color:var(--error) }
+#checks dd.failed,#savedChecks dd.failed,#imageCheck.failed,#savedImageCheck.failed,#previewStatus.failed { color:var(--error) }
 #setup { gap:8px }
 #setup label { font-weight:bold }
 #viewName,#profile { width:100%; min-width:0; font-size:16px }
@@ -141,6 +146,7 @@ dd { margin:0; overflow-wrap:anywhere }
 #job summary { padding:12px 0 }
 #timeline { margin:0; list-style:none; padding:0 }
 #timeline li { display:grid; gap:8px; grid-template-columns:auto minmax(0,1fr); border-top:1px solid var(--line); padding:7px 0 }
+#timeline small { grid-column:1/-1 }
 #timeline time { font-variant-numeric:tabular-nums; color:var(--sub) }
 #stages { display:flex; gap:4px }
 #stages span { flex:1; height:5px; background:var(--line) }
@@ -191,6 +197,8 @@ footer { margin-top:20px; color:var(--sub) }
   #controls button { min-width:44px }
   h3 { font-size:20px }
   dl { grid-template-columns:auto }
+  #objectEvidence dl,#auditFacts,#reportLinks,#savedLinks { grid-template-columns:minmax(0,1fr); gap:2px }
+  #objectEvidence dd,#auditFacts dd,#reportLinks dd,#savedLinks dd { margin-bottom:8px }
   #checks { grid-template-columns:1fr 1fr }
   #inspector > div { min-width:116px }
   #inspectName { font-size:12px }
@@ -258,9 +266,15 @@ footer { margin-top:20px; color:var(--sub) }
       <div id="inspector" class="row split" hidden>
         <div class="stack" style="gap:4px">
           <label for="objects" class="meta" id="objectCount">Hierarchy</label>
-          <select id="objects"></select>
+          <select id="objects" aria-describedby="selectionNote"></select>
         </div>
-        <div id="inspectName"></div>
+        <div id="inspectName" aria-live="polite"></div>
+        <p id="selectionNote">Inspection only. Picking an object does not change the proposal target or locked camera.</p>
+        <!-- SCN-002 · SCN-FR-003, GEO-FR-002, MAT-FR-001–002 -->
+        <details id="objectEvidence" hidden>
+          <summary id="objectHeading"></summary>
+          <dl id="protectedFacts"></dl>
+        </details>
       </div>
     </section>
     <aside class="panel" id="workflow" aria-label="Project workflow" hidden>
@@ -356,7 +370,14 @@ footer { margin-top:20px; color:var(--sub) }
           <small id="profileHint"></small>
           <button class="primary" id="render">Render preview</button>
         </form>
-        <dl id="checks" hidden></dl>
+        <p id="previewStatus" role="status" hidden></p>
+        <!-- VER-001 · GEO-FR-008, GEO-FR-011 -->
+        <div class="stack" id="renderChecks" hidden>
+          <strong>Evaluated render inputs</strong>
+          <dl id="checks" hidden></dl>
+          <p id="imageCheck"></p>
+          <small>Image diagnostics cannot establish visual quality or design accuracy.</small>
+        </div>
         <button id="rollback">Revert appearance</button>
       </section>
       <details id="priorTurns" hidden>
@@ -387,7 +408,10 @@ footer { margin-top:20px; color:var(--sub) }
       <p id="revisionInfo"></p>
       <p id="revisionError" role="alert"></p>
       <img id="savedStill" hidden alt="Saved still from the locked Interior camera">
+      <strong id="savedHeading" hidden>Evaluated render inputs</strong>
       <dl id="savedChecks" hidden></dl>
+      <p id="savedImageCheck" hidden></p>
+      <dl id="savedLinks" hidden></dl>
       <details id="savedDetails" hidden>
         <summary>Complete report &amp; lineage</summary>
         <pre id="savedReport" tabindex="0"></pre>
@@ -400,11 +424,16 @@ footer { margin-top:20px; color:var(--sub) }
     <summary>Import audit &amp; protected baseline</summary>
     <div class="stack">
       <dl id="lineage"></dl>
+      <!-- FILE-002 · ING-FR-006, MAT-FR-001–002 -->
+      <h2>Import findings</h2>
+      <dl id="auditFacts"></dl>
+      <p id="auditHint">Choose an object in 3D inspection for its source mapping, geometry and material data.</p>
       <ul id="limitations"></ul>
     </div>
   </details>
   <details id="evidence" class="panel" hidden>
     <summary>Verification report &amp; output lineage</summary>
+    <dl id="reportLinks"></dl>
     <pre id="report"></pre>
   </details>
   <footer class="row split">
@@ -527,10 +556,29 @@ function inspect(){
   const obj=state.scene.objects.find(o=>o.id===$("objects").value);
   const label=$("inspectName");
   label.replaceChildren();
+  $("objectEvidence").hidden=!obj;
+  $("protectedFacts").replaceChildren();
   if(obj){
     const facts=document.createElement("p");
     facts.textContent=obj.faces.length+" triangles · "+obj.color;
     label.append((obj.parent || "Scene")+" / "+obj.id,facts);
+    const record=state.protected?.objects?.[obj.id];
+    const source=state.audit?.objects?.[obj.id];
+    $("objectHeading").textContent="Protected baseline · "+obj.id;
+    listing("protectedFacts",[
+      ["Source mapping",record?.sourceId!=null?"FBX · "+record.sourceId:"Unavailable"],
+      ["Identity scope",state.protected?.mapping],["Space",state.protected?.space],
+      ["Transforms",state.protected?.transforms],
+      ["Parent",record?.parent===null?"Scene root":record?.parent],
+      ["Vertices",record?.vertices],["Polygons",record?.polygons],["Triangles",record?.faces],["Bounds (m)",describe(record?.bounds)],
+      ["World transform",describe(record?.world)],["Local transform",describe(record?.local)],
+      ["Material boundary",describe(record?.material)],["UV layers",describe(source?.uv)],
+      ["Appearance",state.audit?.areas?.[obj.id]],
+      ["Material channels",describe(state.audit?.materials?.[source?.material]?.channels)],
+      ["Texture references",describe(state.audit?.materials?.[source?.material]?.textures)],
+      ["Topology",describe(record?.topology)],["Signature",record?.signature],
+      ["Unavailable",describe(record?.unavailable)]
+    ]);
   }else{
     label.textContent="Pick an object to inspect its mesh.";
   }
@@ -586,6 +634,28 @@ function listing(id,entries) {
     detail.textContent=value??"Unavailable";
     list.append(term,detail);
   }
+}
+function describe(value){
+  if(Array.isArray(value)) return value.length?value.map(v=>typeof v==="object"?JSON.stringify(v):v).join("\n"):"None recorded";
+  if(value&&typeof value==="object") return Object.entries(value).map(([name,v])=>
+    name+" · "+(typeof v==="string"?v:JSON.stringify(v))).join("\n")||"None recorded";
+  return value;
+}
+function importFindings(){
+  const {audit,project,route,importRun,source,baseline,manifest}=state;
+  const permission=audit?.eligibility;
+  listing("lineage",[["Project",project],["Route",route],["Import run",importRun],
+    ["Eligibility",permission?.reason??(state.phase==="BLOCKED"?"Blocked":"Unavailable")],
+    ["Source SHA-256",source],["Baseline",baseline],["Manifest",manifest]]);
+  const eligibility=value=>value===true?"Eligible":value===false?"Blocked":"Unavailable";
+  listing("auditFacts",audit?[
+    ["Status",audit.status],["Source appearance",audit.classification],
+    ["Local preview",eligibility(permission?.preview)],["Verified output",eligibility(permission?.verified)],
+    ["Recovered",describe(audit.recovered)],["Losses",describe(audit.losses)],
+    ["Unavailable",describe(audit.unavailable)],["Incomplete objects",audit.incomplete?.join(", ")??"Unavailable"],
+    ["Textures",describe(audit.textures)],["Lights",describe(audit.lights)]
+  ]:[["Audit","Unavailable"]]);
+  $("auditHint").hidden=!state.scene;
 }
 function showView(still){
   const scene=!!state.scene;
@@ -712,7 +782,7 @@ function verification(){
   const matched=["geometry","camera","appearance"].every(key=>checks[key]===true);
   $("verification").classList.toggle("failed",!matched);
   $("verification").textContent=matched?
-    (state.override?"Override applied. ":"Baseline restored. ")+"Geometry, camera and appearance matched the expected scene.":
+    (state.override?"Approval check · Override applied. ":"Revert check · Baseline restored. ")+"Geometry, camera and appearance matched the expected scene. This check covers the scene only.":
     "Scene checks incomplete. Refresh the project before continuing.";
 }
 // Mirror authoritative job states. A client timer never advances a job.
@@ -725,10 +795,19 @@ function profileHint(){
   $("profileHint").textContent=(id==="room-cpu-v1"?"12":"32")+" samples per pixel · Local study only";
   $("render").textContent="Render "+profileName(id).toLowerCase();
 }
-function checks(id,report){
+function reportLinks(id,report){
+  const {importRun,turn,approvalId,audit,missing}=report.lineage;
+  listing(id,[["Report ID",report.id],["Import run",importRun],["Audit",audit],["Turn",turn],
+    ["Approval",approvalId],["Job",report.job?.id],["Missing links",describe(missing)]]);
+}
+function checks(id,imageId,diagnostics){
+  const status=value=>value==="PASS"?"Matched":value==="FAIL"?"Failed":value==="NOT_RUN"?"Not run":"Unverified";
   listing(id,["geometry","camera","appearance"].map(key=>[
-    key[0].toUpperCase()+key.slice(1),report[key]===true?"Matched":"Unverified"]));
+    key[0].toUpperCase()+key.slice(1),status(diagnostics?.[key])]));
   $(id).querySelectorAll("dd").forEach(value=>value.classList.toggle("failed",value.textContent!=="Matched"));
+  const image=diagnostics?.image;
+  $(imageId).textContent="Pixel variation · "+(image?.status??"Unverified")+(image?.reason?" · "+image.reason:"");
+  $(imageId).classList.toggle("failed",image?.status!=="PASS");
 }
 function monitor(){
   const {phase,job}=state;
@@ -751,7 +830,7 @@ function monitor(){
     QUEUED:"Waiting for a local worker.",
     PREPARING:"Preparing the locked camera and scene.",
     RENDERING:"Rendering in Cycles.",
-    VERIFYING:"Checking geometry, camera and appearance.",
+    VERIFYING:"Checking render inputs and image content.",
     COMPLETE:"Still and report saved.",
     FAILED:"No output released. "+(job.error||"The attempt failed."),
     CANCELLED:"Cancelled. No still was saved for this job."
@@ -767,7 +846,10 @@ function monitor(){
     const when=node("time",stamp.toLocaleTimeString());
     when.dateTime=stamp.toISOString();
     when.title=stamp.toLocaleString();
-    row.append(when,node("span",event.attempt+" · "+event.status+(event.reason?" · "+event.reason:"")));
+    row.append(node("strong","#"+event.seq),node("span","Attempt "+event.attempt+" · "+event.status+(event.reason?" · "+event.reason:"")));
+    const clock=node("small","Wall time · ");
+    clock.append(when," · "+event.at);
+    row.append(clock);
     return row;
   }));
 }
@@ -836,6 +918,7 @@ function clearRevision(){
   $("savedStill").removeAttribute("src");
   $("downloadReport").removeAttribute("href");
   $("savedStill").hidden=$("savedChecks").hidden=$("downloadReport").hidden=$("savedDetails").hidden=true;
+  $("savedHeading").hidden=$("savedImageCheck").hidden=$("savedLinks").hidden=true;
   $("savedDetails").open=false;
   $("savedReport").textContent=$("revisionError").textContent="";
 }
@@ -864,7 +947,9 @@ async function openRevision(item){
     $("savedReport").textContent=JSON.stringify(report,null,2);
     $("downloadReport").download="modellock-v"+item.version+"-report.json";
     $("downloadReport").href=URL.createObjectURL(raw);
-    checks("savedChecks",report);
+    checks("savedChecks","savedImageCheck",report.job?.diagnostics);
+    reportLinks("savedLinks",report);
+    $("savedHeading").hidden=$("savedImageCheck").hidden=$("savedLinks").hidden=false;
     $("savedStill").hidden=$("savedChecks").hidden=$("downloadReport").hidden=$("savedDetails").hidden=false;
   }catch(error){
     if(token!==revisionToken) return;
@@ -879,7 +964,7 @@ function display(next){
     home();
     $("objects").replaceChildren();
 
-    $("audit").open=$("evidence").open=false;
+    $("audit").open=$("evidence").open=$("objectEvidence").open=false;
     $("setup").reset();
     $("priorTurns").open=false;
     $("revision").close();
@@ -918,21 +1003,28 @@ function display(next){
   }
   if(state.proposal) proposal();
   if(state.override){
-    $("outputTitle").textContent=report?"Verification summary":"Render a still";
-    $("renderInfo").textContent=report?"These checks cover this local still only. Delivery remains blocked.":
+    $("outputTitle").textContent=report?"Still verification":"Render a still";
+    $("renderInfo").textContent=report?"Local preview only. Delivery remains blocked.":
       "Accent "+state.override.color+" · Local Cycles still from the locked Interior camera. Delivery blocked.";
   }
-  listing("lineage",[["Project",state.project],["Route",state.route],
-    ["Eligibility",scene?"Local synthetic inspection only":"Blocked"],
-    ["Source SHA-256",state.source],["Baseline",state.baseline],["Manifest",state.manifest]]);
+  importFindings();
   $("limitations").replaceChildren(...state.warnings.map(text=>{
     const li=document.createElement("li");
     li.textContent=text;
     return li;
   }));
-  $("evidence").hidden=$("checks").hidden=!report;
-  $("report").textContent=report?JSON.stringify(report,null,2):"";
-  if(report) checks("checks",report);
+  // Wait for both a matching file hash and a decoded image before showing stored results.
+  $("evidence").hidden=true;
+  $("report").textContent="";
+  $("reportLinks").replaceChildren();
+  $("previewStatus").hidden=!report;
+  $("previewStatus").classList.remove("failed");
+  $("previewStatus").textContent=report?"Checking preview integrity…":"";
+  const failed=state.job?.status==="FAILED";
+  $("renderChecks").hidden=$("checks").hidden=!failed;
+  $("checks").replaceChildren();
+  $("imageCheck").textContent="";
+  if(failed) checks("checks","imageCheck",state.job.diagnostics);
   if($("still").src) URL.revokeObjectURL($("still").src);
   $("still").removeAttribute("src");
   showView(false);
@@ -955,10 +1047,25 @@ async function checkedImage(path,expected){
   return blob;
 }
 async function preview(){
-  const blob=await checkedImage("still.png",state.report.png);
-  $("still").src=URL.createObjectURL(blob);
-  await $("still").decode();
-  showView(true);
+  const {report,job}=state;
+  try{
+    const blob=await checkedImage("still.png",report.png);
+    $("still").src=URL.createObjectURL(blob);
+    await $("still").decode();
+    showView(true);
+    reportLinks("reportLinks",report);
+    $("report").textContent=JSON.stringify(report,null,2);
+    checks("checks","imageCheck",job?.diagnostics);
+    $("previewStatus").textContent="File integrity · SHA-256 matched. Preview decoded.";
+    $("evidence").hidden=$("renderChecks").hidden=$("checks").hidden=false;
+  }catch(error){
+    if($("still").src) URL.revokeObjectURL($("still").src);
+    $("still").removeAttribute("src");
+    showView(false);
+    $("previewStatus").classList.add("failed");
+    $("previewStatus").textContent="Preview unavailable. Stored still checks and report withheld. Refresh to retry.";
+    throw error;
+  }
 }
 let busy=false;
 async function act(action,fields={},file){

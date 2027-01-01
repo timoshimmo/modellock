@@ -19,3 +19,9 @@ The candidate uses right-handed world metres, Z up, mesh names as IDs scoped to 
 Run `python -B -m unittest prototype.importer.test_room -v` from the repository root. The tests exercise separate limited Blender processes, compare the pinned source import byte for byte, reject an altered source, check triangle winding and recompute the design observations. Re-exporting into private scratch generates the design reference. Export metadata can vary between runs. Keep the original fixture and both pins together.
 
 Trace to [Stage 0 coverage](../../docs/stage-0/coverage.csv) for ING-FR-001, SCN-FR-001 and GEO-FR-004. The local tests do not close those requirements.
+
+## Stage 1 R1 readback
+
+For this single allowlisted FBX the worker writes [facts.json](facts.json) alongside the candidate. It obtains Model IDs from the pinned FBX and measurements from Blender. The coordinator matches every byte to the checked reference and stores a content-addressed copy before admitting the room. [Inventory](../inventory.py) verifies the reference hash on replay. Each protected/2 object carries placement matrices, world bounds, topology and mesh hashes, triangle and original polygon counts, parent, source-local ID and the one assignment covering all triangles. IFC identifiers are unavailable on this route.
+
+The import-audit/1 result uses the original base colours, including after a tint. Blender shader defaults cannot establish author intent. This input has no external or embedded textures, lights or UV layers. Media are outside this worker's allowlist. Declared-asset test doubles exercise classification only. A verified delivery remains ineligible. See [R1 results](../../docs/stage-1/remediation-r1.md).

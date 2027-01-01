@@ -1,6 +1,7 @@
 """Pure render job transitions. No scene writes, clocks or worker dispatch."""
 
 from __future__ import annotations
+import math
 import re
 from typing import TypedDict
 from .jobs import digest, need, encode
@@ -8,7 +9,13 @@ from .render.verify import PROFILES
 
 ACTIVE = ("QUEUED", "PREPARING", "RENDERING", "VERIFYING")
 NEXT = dict(zip(ACTIVE, (*ACTIVE[1:], "COMPLETE"), strict=True))
-TRANSIENT = ("WORKER_CRASH", "WORKER_TIMEOUT", "INTERRUPTED", "VERIFIER_UNAVAILABLE")
+TRANSIENT = (
+    "CAPACITY_UNAVAILABLE",
+    "WORKER_CRASH",
+    "WORKER_TIMEOUT",
+    "INTERRUPTED",
+    "VERIFIER_UNAVAILABLE",
+)
 ATTEMPTS = 2
 CAPACITY = 1280 * 720 * 32
 
@@ -47,13 +54,14 @@ def admit(request: Request):
 
 
 def create(request: Request, lineage: dict, at: float) -> dict:
+    need(type(at) in (int, float) and math.isfinite(at) and at >= 0, "INVALID_TIME")
     profile = request["profile"]
     need(type(profile) is str and profile in PROFILES, "UNSUPPORTED_PROFILE")
     spec = lineage["settings"] if lineage else PROFILES[profile]
     w, h, _ = spec["resolution"]
     binding = digest(lineage)
     return dict(
-        schema="render-job/1",
+        schema="render-job/2",
         id=digest([request, binding]),
         binding=binding,
         **request,
@@ -61,17 +69,21 @@ def create(request: Request, lineage: dict, at: float) -> dict:
         attempt=1,
         error=None,
         retryable=False,
-        events=[dict(status="QUEUED", attempt=1, at=at, reason="ACCEPTED")],
+        events=[dict(seq=1, status="QUEUED", attempt=1, at=at, reason="ACCEPTED")],
+        diagnostics=None,
         usage=dict(
             pixelSamples=w * h * spec["samples"], gpuSeconds=0, charges=0, completed=0
         ),
     )
 
 
-def advance(job: dict, status: str, at: float, reason: str = "") -> dict:
+def advance(
+    job: dict, status: str, at: float, reason: str = "", diagnostics=None
+) -> dict:
     prev = job["status"]
     attempt = job["attempt"]
-    need(at >= job["events"][-1]["at"], "CLOCK_DRIFT")
+    # Order comes from the committed sequence. Wall time can step backwards.
+    need(type(at) in (int, float) and math.isfinite(at) and at >= 0, "INVALID_TIME")
     if status == "QUEUED":
         need(
             prev == "FAILED" and job["retryable"] and attempt < ATTEMPTS, "RETRY_DENIED"
@@ -89,13 +101,19 @@ def advance(job: dict, status: str, at: float, reason: str = "") -> dict:
             need(bool(reason), "MISSING_FAILURE")
         else:
             reason = ""
-    event = dict(status=status, attempt=attempt, at=at, reason=reason)
+    event = dict(
+        seq=len(job["events"]) + 1, status=status, attempt=attempt, at=at, reason=reason
+    )
+    if diagnostics is not None:
+        need(status in ("FAILED", "COMPLETE", "CANCELLED"), "INVALID_DIAGNOSTICS")
+        event["diagnostics"] = diagnostics
     return dict(
         job,
         status=status,
         attempt=attempt,
         error=reason if status == "FAILED" else None,
         events=[*job["events"], event],
+        diagnostics=diagnostics,
         retryable=status == "FAILED" and reason in TRANSIENT and attempt < ATTEMPTS,
         usage=dict(job["usage"], completed=int(status == "COMPLETE")),
     )

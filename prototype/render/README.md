@@ -28,3 +28,9 @@ The worker reads the Blender dependency graph before and after rendering and rej
 Comparisons use exact JSON values with no drift allowance for this pinned import path. Missing or malformed evidence stops publication. Local matches rely on trusted scripts and filesystem. They do not independently observe Cycles internals during ray tracing, prove pixel provenance against a malicious worker, verify every shader and lighting parameter or measure artistic quality.
 
 Run `python -B -m unittest discover -s prototype/render -q` from repository root. The [tests](test_render.py) render the original material state in a fresh worker and mutate copies of its capture. The coordinator tests cover approved tint execution.
+
+## R1 image and evidence checks
+
+The verifier decodes the PNG with all five scanline filters. A separate room-only diagnostic computes integer luma as `(77R + 150G + 29B + 128) >> 8`. Proposed guards require a 5th-to-95th percentile span of at least 32, at least 16 levels each covering 0.1% of pixels, at least 16 distinct scanline checksums and some horizontal variation. These local controls reject self-hashed blank images, sparse outliers and repeated gradients. An unrelated varied raster could pass. Scene correspondence, aesthetics and calibrated appearance need independent evidence.
+
+The coordinator checks the diagnostic again before publication and during replay. A bounded cache keys immutable results by the complete raster and profile. A malformed PNG records INVALID_PNG and leaves the scene comparison unrun. A valid negative comparison records separate geometry, camera, appearance and pixel statuses in the failed attempt. The output stays private. The UI withholds the current still and its labels if download integrity fails, keeping the approval check separately scoped to the scene.

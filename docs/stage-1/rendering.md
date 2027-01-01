@@ -2,6 +2,8 @@
 
 [Local setup and walkthrough](README.md) · [Task](../../prompts/13-stage-1-render-verify-end-to-end.md) · [Review](../../harness/code_review/prompt-13.md) · [Test log](../../harness/stage1/stills/validation.txt)
 
+This is the historical Prompt 13 protocol at 5c93cb2. See [R1](remediation-r1.md) for the current version and measurements.
+
 The [recorded run](../../harness/stage1/stills/evidence/history.json) uses the generated [room](../../prototype/importer/room.fbx), SHA-256 `f47c9ebac52ed9cbe7e5631c69c463e1e753391967c4d48f65ff9f158d52ea15`. Both renders use the same [baseline](../../harness/stage1/stills/evidence/baseline.json) and [protected manifest](../../harness/stage1/stills/evidence/manifest.json). The reference is the validated import. Known FBX conversion losses remain in the [audit](../../harness/stage1/stills/evidence/audit.png).
 
 | Interior input revision | Cycles CPU | Accepted to complete | Evaluated data | Evidence |
@@ -19,7 +21,7 @@ Run `bash harness/stage1/check.sh` with the [local dependencies](README.md). The
 
 Run `python -B -m harness.stage1.recovery` for the [phone cancellation and retry scenario](../../harness/stage1/recovery.py). It cancels a running Blender job and checks that the current image is withheld. It then deliberately leaves a new request queued on disk, restarts the service and retries through the browser. The second attempt must publish exactly once.
 
-For an offline check run `python -B -m harness.stage1.replay harness/stage1/stills/evidence`. [Replay](../../harness/stage1/replay.py) rebuilds the project and reruns the verifier against both captures. Each file has its own SHA-256. Job IDs, timestamps and PNG metadata can vary. The suite compares decoded RGB exactly on this build. Cross-platform equality is untested.
+For an offline check at 5c93cb2 run `python -B -m harness.stage1.replay harness/stage1/stills/evidence`. [Replay](../../harness/stage1/replay.py) rebuilds the project and reruns the verifier against both captures. Each file has its own SHA-256. Job IDs, timestamps and PNG metadata can vary. The suite compares decoded RGB exactly on this build. Cross-platform equality is untested.
 
 ## Contract and partial traceability
 

@@ -54,6 +54,47 @@ class Authority(unittest.TestCase):
         with self.assertRaises(jobs.Denied):
             self.send("approve", id=old["id"])
 
+    def test_expired_approval_cannot_revive_after_clock_regression(self):
+        with patch("prototype.project.time.time", return_value=1000):
+            self.ask("Paint Accent")
+            self.ask("sage")
+        payload = self.payload(id=self.s["proposal"]["id"])
+        with (
+            patch("prototype.project.time.time", return_value=1300),
+            self.assertRaisesRegex(jobs.Denied, "PLAN_EXPIRED"),
+        ):
+            self.db.change("approve", payload)
+        other = project.Project(self.path)
+        self.addCleanup(other.db.close)
+        with (
+            patch("prototype.project.time.time", return_value=1299),
+            self.assertRaisesRegex(jobs.Denied, "PLAN_EXPIRED"),
+        ):
+            other.change("approve", payload)
+        self.assertEqual(other.state(), self.s)
+
+    def test_observed_expiry_survives_restart_without_approval(self):
+        with patch("prototype.project.time.time", return_value=1000):
+            self.ask("Accent sage")
+        with patch("prototype.project.time.time", return_value=1301):
+            self.assertEqual(self.db.state(), self.s)
+        other = project.Project(self.path)
+        self.addCleanup(other.db.close)
+        with (
+            patch("prototype.project.time.time", return_value=1299),
+            self.assertRaisesRegex(jobs.Denied, "PLAN_EXPIRED"),
+        ):
+            other.change("approve", self.payload(id=self.s["proposal"]["id"]))
+
+    def test_link_prior_clarification(self):
+        self.ask("Paint Accent")
+        self.ask("sage")
+        self.send("approve", id=self.s["proposal"]["id"])
+        path = self.db.lineage(self.s, "room-cpu-v1", "Interior")
+        self.assertEqual(path["conversation"], [turn["id"] for turn in self.s["turns"]])
+        self.assertEqual(len(set(path["conversation"])), 2)
+        self.assertEqual(path["turn"], path["conversation"][-1])
+
     def test_exactly_once_two_connections(self):
         self.ask("Make Accent blue")
         payload = self.payload(id=self.s["proposal"]["id"])

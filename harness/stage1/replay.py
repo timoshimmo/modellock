@@ -23,6 +23,8 @@ def replay(folder: Path):
                 jobs.LAB / "stage1/blocked.fbx",
                 jobs.SAMPLE,
                 jobs.ROOT / "importer/expected.json",
+                folder / "audit.json",
+                folder / "facts.json",
                 folder / "baseline.json",
                 folder / "manifest.json",
             ]:
@@ -66,9 +68,23 @@ def replay(folder: Path):
                     jobs.validate_checks(png, checks)
                     assert all(report[k] == v for k, v in checks.items())
                     assert report["lineage"]["delivery"] == "BLOCKED"
+                    assert report["lineage"]["missing"] == []
+                    assert job["diagnostics"]["image"]["status"] == "PASS"
+                    assert report["id"] == jobs.digest(
+                        {k: v for k, v in report.items() if k != "id"}
+                    )
                     reports.append(report)
                 if event is history[-1]:
                     assert [item["report"] for item in state["outputs"]] == reports
+                    assert state["references"][state["importRun"]] == [
+                        r["id"] for r in reports
+                    ]
+                    for report in reports:
+                        record = state["records"][report["id"]]
+                        assert not record["missing"] and len(record["links"]) == 15
+                        assert record["turns"] == report["lineage"]["conversation"]
+                        for node in [*record["links"].values(), *record["turns"]]:
+                            assert report["id"] in state["references"][node]
                     a, b = [r["lineage"] for r in reports]
                     assert a["view"]["parent"] is None
                     assert b["view"]["parent"] == reports[0]["job"]["id"]

@@ -1,7 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
 export OPENBLAS_NUM_THREADS=1
-sha256sum --quiet -c harness/stage1/stills/evidence.sha256
+sha256sum --quiet -c harness/stage1/r1/evidence.sha256
+# The earlier reports and fault probes refer to their own historical code.
+grep '  harness/stage1/stills/evidence/' harness/stage1/stills/evidence.sha256 | sha256sum --quiet -c -
+sha256sum --quiet -c harness/stage1/exit/evidence.sha256
 # Prompt 12 is pinned to 05ba752.
 grep '  harness/stage1/ai/evidence/' harness/stage1/ai/evidence.sha256 | sha256sum --quiet -c -
 # Prompt 11 remains independently reproducible at 0bd8687.
@@ -12,7 +15,7 @@ grep -E '^[a-f0-9]{64} ' docs/product-source/SHA256-MANIFEST.md | sha256sum --qu
 for suite in tests importer render; do
     python -B -m unittest discover -s "prototype/$suite" -v
 done
-python -B -m harness.stage1.replay harness/stage1/stills/evidence
+python -B -m harness.stage1.replay harness/stage1/r1/run
 scratch=$(mktemp -d)
 python -B -m harness.stage1.browser "$scratch/run"
 python -B -m harness.stage1.replay "$scratch/run"
@@ -27,7 +30,7 @@ def pixels(path, size):
             raise ValueError("still format changed")
         return sha256(im.tobytes()).hexdigest()
 for name,size in [("still.png",(800,450)),("detail-still.png",(1280,720))]:
-    paths=[Path("harness/stage1/stills/evidence"), Path(sys.argv[1])]
+    paths=[Path("harness/stage1/stills/evidence"),Path("harness/stage1/exit/run"),Path("harness/stage1/r1/run"), Path(sys.argv[1])]
     if name=="still.png":
         paths.extend([Path("harness/stage1/evidence"),Path("harness/stage1/ai/evidence")])
     hashes={pixels(path / name,size) for path in paths}
@@ -35,3 +38,7 @@ for name,size in [("still.png",(800,450)),("detail-still.png",(1280,720))]:
         raise ValueError(f"{name} pixels changed")
     print(name,"decoded RGB matched",hashes.pop())
 PY
+python -B -m harness.stage1.recovery
+python -B -m harness.stage1.r1.geometry "$scratch/run"
+python -B -m harness.stage1.r1.ux "$scratch/run"
+python -B -m harness.stage1.r1.check
