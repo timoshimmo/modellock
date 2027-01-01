@@ -1,6 +1,7 @@
 """Controls against copies of real captures. No Blender invocation."""
 
 import json
+import os
 from pathlib import Path
 from shutil import copyfile
 from tempfile import TemporaryDirectory
@@ -10,13 +11,16 @@ from PIL import Image
 
 from harness.stage1.r4.oracle.audit import (
     CASES,
-    DEFAULT,
+    DEFAULT as CONTROL,
     STAGE,
     audit,
     digest,
     image,
     read,
 )
+
+
+DEFAULT = Path(os.getenv("ML_CUSTODY_RUN", CONTROL))
 
 
 class Readback(TestCase):
@@ -155,6 +159,10 @@ class Readback(TestCase):
         for change in (
             mismatch,
             lambda r: r["job"]["usage"].update(completed=0),
+            lambda r: r["job"]["events"][-1].update(seq=1),
+            lambda r: r["job"]["events"][-1].update(at=False),
+            lambda r: r["job"]["events"][1].update(diagnostics={"geometry": "FAIL"}),
+            lambda r: r["job"]["events"][0].update(seq=True),
             lambda r: r.pop("geometry"),
             lambda r: r.update(camera=False),
             lambda r: r["job"]["diagnostics"].update(geometry="FAIL"),
@@ -177,3 +185,17 @@ class Readback(TestCase):
             history[index]["verification"]["appearance"] = 1
             self.put("history.json", history)
             self.assertEqual(self.result()["binding"], "BLOCKED")
+
+    def test_archived_transitions_bound_to_report(self):
+        for key, value in (
+            ("status", "CANCELLED"),
+            ("attempt", True),
+            ("at", 0),
+            ("id", "other"),
+        ):
+            with self.subTest(key=key):
+                history = read(DEFAULT / "history.json")
+                history[14][key] = value
+                self.put("history.json", history)
+                self.assertEqual(self.result()["binding"], "FAIL")
+                self.assertEqual(self.result(1)["binding"], "MATCH")

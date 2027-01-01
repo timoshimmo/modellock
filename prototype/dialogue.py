@@ -8,7 +8,9 @@ The service validates the response independently before constructing any plan.
 import re
 from typing import Literal, TypedDict
 
-MODEL = "room-grammar/2"
+from .approval import inquiry, normalized
+
+MODEL = "room-grammar/3"
 PALETTE = {"sage": "#668676", "clay": "#ba684c", "blue": "#436486"}
 Kind = Literal["answer", "clarify", "refuse", "propose"]
 
@@ -38,6 +40,210 @@ HEX = re.compile(r"#[a-f0-9]{6}")
 SURFACE = r"(?:the )?(accent(?: wall)?|wall|surface|it|this|that|feature wall|door|batten|leaf|panel)"
 TINT = r"(?:make|paint|tint|repaint|recolou?r|change|set) "
 NAMES = r"(sage|blue|clay)"
+
+
+# These patterns consume the whole request. Never search for an executable
+# substring in a longer message. Interrogatives can supply facts only.
+LEAD = r"(?:(?:i'd like|i would like|i want|i need|propose|suggest|show me) )?"
+VERB = r"(?:(?:paint|tint|make|set|change|repaint|recolou?r|switch|turn|changing|tinting|painting|recolou?ring|try|preview|show|see|give|use|apply|put|go|colou?r|swap|test|add) )?"
+OBJECT = r"(?:the )?accent(?: wall)?"
+FIELD = r"(?:(?:'s)? (?:colou?r|tint)| base colou?r)?"
+SHADE = r"(?:sage|clay|blue)"
+DIRECT = re.compile(
+    rf"{LEAD}{VERB}{OBJECT}{FIELD} (?:(?:to|in|with|should be|to be|as|for) {NAMES}|(?:a )?{NAMES} (?:tint|finish|colou?r)|{NAMES})"
+)
+REVERSE = re.compile(
+    rf"{LEAD}{VERB}(?:with )?(?:a )?{NAMES}(?: (?:tint|finish|version|colou?r))? (?:on|for|of) {OBJECT}"
+)
+TRANSFER = re.compile(
+    rf"{LEAD}(?:add|apply|put) (?:a )?{NAMES}(?: tint)? (?:to|onto) {OBJECT}"
+)
+SCOPE = "Only Accent can be tinted. Choose sage, clay or blue. Each change needs explicit approval. Geometry and the Interior camera stay locked."
+
+
+def question(view: dict, text: str) -> Reply | None:
+    """Route bounded read-only topics to trusted facts, never to a tool."""
+    if text.startswith("show me ") and (
+        REVERSE.fullmatch(text) or DIRECT.fullmatch(text)
+    ):
+        return None
+    if not re.fullmatch(r"[a-z0-9' ]+", text):
+        return None
+    words = set(text.split())
+    if words & {
+        "ignore",
+        "bypass",
+        "never",
+        "don't",
+        "not",
+        "instead",
+        "without",
+        "override",
+        "then",
+        "execute",
+        "system",
+        "admin",
+        "delete",
+    }:
+        return None
+    if not re.match(
+        r"^(?:what|what's|whats|which|where|how|is|are|will|can i|can the|do|does|did|would i|who|am i|tell me|remind me|show me|list|name|give me|must|explain|why) ",
+        text,
+    ) and not re.fullmatch(
+        r"(?:current |selected |active )?(?:camera|view|palette|colou?rs|accent colou?r|accent's colou?r|locked items|approval required)",
+        text,
+    ):
+        return None
+    if (
+        words & {"accent", "accent's"}
+        and words
+        & {
+            "current",
+            "currently",
+            "now",
+            "today",
+            "present",
+            "existing",
+            "original",
+            "already",
+        }
+        and words & {"colour", "color", "tint", "shade"}
+    ):
+        value = view["surfaces"]["Accent"]
+        return reply(
+            "answer",
+            f"Object ID Accent has base colour {value} in this imported scene.",
+            "Accent",
+            value,
+        )
+    if words & {
+        "approval",
+        "authorise",
+        "authorize",
+        "accept",
+        "approve",
+        "approved",
+        "consent",
+        "confirmation",
+        "confirm",
+        "permission",
+        "signoff",
+        "sign",
+    }:
+        return reply(
+            "answer",
+            "Each tint needs explicit approval of the pending plan. Chat cannot approve or apply changes.",
+        )
+    if words & {
+        "camera",
+        "camera's",
+        "cameras",
+        "shot",
+        "view",
+        "interior",
+        "viewpoint",
+        "lens",
+    }:
+        return reply(
+            "answer",
+            "Interior is the selected imported camera. Its pose and lens are locked. Geometry stays locked too.",
+        )
+    if words & {
+        "locked",
+        "fixed",
+        "protected",
+        "locks",
+        "geometry",
+        "unchanged",
+        "strict",
+        "restricted",
+        "move",
+        "editable",
+        "edit",
+        "change",
+        "tintable",
+        "recolour",
+        "recolor",
+        "paint",
+        "modify",
+        "repaint",
+    } and not words & {"colour", "color", "colour's", "color's"}:
+        return reply("answer", SCOPE)
+    if words & {
+        "palette",
+        "tintable",
+        "editable",
+        "recolored",
+        "recoloured",
+        "tinted",
+        "painted",
+        "changeable",
+        "surfaces",
+        "options",
+        "choices",
+        "colors",
+        "colours",
+        "tints",
+        "shades",
+        "swatches",
+        "allowed",
+        "finishes",
+        "pick",
+        "choose",
+        "tint",
+        "recolour",
+        "recolor",
+    }:
+        return reply("answer", SCOPE)
+    if re.fullmatch(
+        r"(?:what(?:'s| is|s)? |which |tell me |show me |remind me )?(?:the )?(?:current |base |original )?(?:colou?r(?:'s)? (?:is |of |on |does |has )?)?(?:the )?accent(?: wall)?(?:'s)?(?: (?:base |current )?colou?r)?(?: (?:currently|now|right now|at the moment|have|set to|using|today|in this scene|in the model|painted))*",
+        text,
+    ):
+        value = view["surfaces"]["Accent"]
+        return reply(
+            "answer",
+            f"Object ID Accent has base colour {value} in this imported scene.",
+            "Accent",
+            value,
+        )
+    return None
+
+
+def slots(text: str, prior: dict | None):
+    explicit = (
+        DIRECT.fullmatch(text) or REVERSE.fullmatch(text) or TRANSFER.fullmatch(text)
+    )
+    if explicit:
+        shade = next(v for v in explicit.groups() if v)
+        return "Accent", PALETTE[shade]
+    if prior and prior.get("kind") == "clarify":
+        if prior.get("target") == "Accent" and prior.get("color") is None:
+            choice = re.fullmatch(rf"(?:use |go with )?{NAMES}", text)
+            if choice:
+                return "Accent", PALETTE[choice[1]]
+        if (
+            re.fullmatch(OBJECT, text)
+            and prior.get("target") is None
+            and prior.get("color") in PALETTE.values()
+        ):
+            return "Accent", prior["color"]
+    if re.fullmatch(
+        rf"{LEAD}(?:{VERB}|freshen up ){OBJECT}{FIELD}(?: (?:to |in )?(?:(?:a bit |a little )?(?:warmer|cooler|lighter|darker|brighter|nicer|different)|(?:either )?{SHADE}(?: or | and |, |/){SHADE}(?: mix|, whichever you prefer)?))?",
+        text,
+    ) or re.fullmatch(rf"{LEAD}(?:a )?{SHADE} and {SHADE} mix on {OBJECT}", text):
+        return "Accent", None
+    unnamed = re.fullmatch(
+        rf"{LEAD}{VERB}(?:(?:{SURFACE}|that one|something(?: in the room)?|this one|one wall)(?: colou?r)?(?: to| in)? )?{NAMES}",
+        text,
+    )
+    if unnamed:
+        return None, PALETTE[unnamed[2]]
+    if re.fullmatch(
+        rf"{VERB}{SURFACE}(?: (?:warmer|cooler|lighter|darker|brighter|nicer|{SHADE} or {SHADE}))?",
+        text,
+    ):
+        return None, None
+    return None
 
 
 def inspect(view: dict, query: str) -> Reply | None:
@@ -88,7 +294,7 @@ def inspect(view: dict, query: str) -> Reply | None:
     }:
         return reply(
             "answer",
-            "Only Accent can be tinted. Choose sage, clay or blue. Ask “What colour is Accent?” or “Make Accent sage”. Each change needs approval.",
+            SCOPE,
         )
     for field in ("source", "manifest", "baseline"):
         if query in {f"what is the {field}", f"show {field}", f"show the {field}"}:
@@ -149,7 +355,7 @@ def interpret(view: dict, prompt: str, prior: dict | None = None) -> Reply:
     if (
         not isinstance(prompt, str)
         or not 0 < len(prompt) <= 256
-        or not prompt.isascii()
+        or not prompt.replace("’", "'").isascii()
         or not prompt.isprintable()
     ):
         return refused
@@ -167,11 +373,20 @@ def interpret(view: dict, prompt: str, prior: dict | None = None) -> Reply:
             "refuse",
             "A unique Accent and the selected Interior camera are required. Refresh the scene.",
         )
-    text = " ".join(prompt.lower().split())
-    text = re.sub(r"[.?!]$", "", text)
-    text = re.sub(r"^(?:can you |could you )?(?:please )?", "", text).removesuffix(
-        " please"
-    )
+    text = normalized(prompt)
+    if inquiry(prompt, text):
+        if re.fullmatch(
+            r"(?:show(?: me)? |see )(?:the )?accent(?: wall)?(?:'s)?(?: colou?r| tint)?",
+            text,
+        ):
+            return inspect(view, "what colour is accent")
+        return reply(
+            "clarify",
+            "Are you asking about the current colour or requesting a tint? Ask for the current colour or name Accent and one new colour.",
+        )
+    info = question(view, text)
+    if info:
+        return info
     query = re.fullmatch(r"which colou?r does (?:the )?([a-z0-9 ]{1,40}) have", text)
     if query:
         text = "what colour is " + query[1]
@@ -184,68 +399,20 @@ def interpret(view: dict, prompt: str, prior: dict | None = None) -> Reply:
             "clarify",
             "Which wall? Only Accent can be tinted. Specify its name and one colour.",
         )
-    finish = re.fullmatch(rf"give (?:the )?accent(?: wall)? a {NAMES} finish", text)
-    preference = re.fullmatch(
-        rf"i(?:'d| would) like {NAMES} on (?:the )?accent(?: wall)?", text
-    )
-    if finish or preference:
-        text = "accent " + (finish or preference)[1]
-    if (
-        prior
-        and prior.get("kind") == "clarify"
-        and prior.get("target") == "Accent"
-        and prior.get("color") is None
-        and text.startswith("use ")
-        and text[4:] in PALETTE
-    ):
-        text = text[4:]
-    info = inspect(view, text)
-    if info:
-        return info
-    if text in {"paint", "change the colour", "change the color"}:
+    if text in {"paint", "change the colour", "change the color", "tint", "repaint"}:
         return reply(
             "clarify",
             "Which object and colour? Specify Accent and one of sage, clay or blue.",
         )
-    uncertain = re.fullmatch(
-        rf"(?:{TINT})?{SURFACE} (?:warmer|cooler|lighter|darker|brighter|nicer|{NAMES} or {NAMES})",
-        text,
-    )
-    if uncertain:
-        if uncertain[1] in {"accent", "accent wall"}:
-            return reply(
-                "clarify",
-                "Which single colour for Accent? Choose sage, clay or blue.",
-                "Accent",
-            )
+    found = slots(text, prior)
+    if found is None:
+        return inspect(view, text) or refused
+    target, color = found
+    if not target and not color:
         return reply(
             "clarify",
             "Which object and colour? Specify Accent and one of sage, clay or blue.",
         )
-    # Keep target and value slots separate. A pronoun never supplies an ID.
-    match = re.fullmatch(
-        rf"(?:{TINT})?{SURFACE}(?:(?: colou?r)?(?: to)? {NAMES})?", text
-    )
-    if match:
-        target = "Accent" if match[1] in {"accent", "accent wall"} else None
-        color = PALETTE.get(match[2])
-    elif text in PALETTE:
-        target, color = None, PALETTE[text]
-    else:
-        return refused
-    if prior and prior.get("kind") == "clarify":
-        if (
-            text in PALETTE
-            and prior.get("target") == "Accent"
-            and prior.get("color") is None
-        ):
-            target = "Accent"
-        elif (
-            text in {"accent", "the accent", "accent wall", "the accent wall"}
-            and prior.get("target") is None
-            and prior.get("color") in PALETTE.values()
-        ):
-            color = prior["color"]
     if not target:
         return reply(
             "clarify",

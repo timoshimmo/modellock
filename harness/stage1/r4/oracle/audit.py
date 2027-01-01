@@ -182,7 +182,14 @@ def consent(run, reference, case):
     require(accent["color"] == plan["before"])
     accent["color"] = plan["color"]
     require(digest(approved) == approval["result"])
-    return approved, turn, approval, queued, history[i + 5]["report"]
+    return (
+        approved,
+        turn,
+        approval,
+        queued,
+        history[i + 5]["report"],
+        history[i + 2 : i + 5],
+    )
 
 
 def geometry(reference, capture):
@@ -248,7 +255,7 @@ def image(png, case):
 
 
 def binding(run, case, consented, capture, png):
-    approved, turn, approval, queued, archived = consented
+    approved, turn, approval, queued, archived, transitions = consented
     report = read(run / (case.prefix + "report.json"))
     require(digest(report) == digest(archived))
     require(report["id"] == digest({k: v for k, v in report.items() if k != "id"}))
@@ -268,6 +275,27 @@ def binding(run, case, consented, capture, png):
         == ["QUEUED", "PREPARING", "RENDERING", "VERIFYING", "COMPLETE"]
     )
     require(all(type(e["attempt"]) is int and e["attempt"] == 1 for e in events))
+    require(digest([e["seq"] for e in events]) == digest([1, 2, 3, 4, 5]))
+    # Sequence, not wall time, determines order. Diagnostics belong to completion.
+    fields_expected = {"at", "seq", "attempt", "reason", "status"}
+    for idx, event in enumerate(events):
+        require(
+            set(event)
+            == (fields_expected | {"diagnostics"} if idx == 4 else fields_expected)
+        )
+        require(type(event["at"]) in (int, float) and event["at"] >= 0)
+    require([e["reason"] for e in events] == ["ACCEPTED", "", "", "", ""])
+    require(digest(events[0]["at"]) == digest(queued["at"]))
+    for recorded, event in zip(transitions, events[1:-1], strict=True):
+        expected = dict(
+            action="job",
+            id=job["id"],
+            at=event["at"],
+            attempt=1,
+            status=event["status"],
+            reason="",
+        )
+        require(digest(recorded) == digest(expected))
     require(digest(events[-1]["diagnostics"]) == digest(job["diagnostics"]))
     for dimension in ("geometry", "camera", "appearance"):
         require(

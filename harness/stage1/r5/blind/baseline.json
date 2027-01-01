@@ -1,0 +1,788 @@
+{
+  "corpus": {
+    "A.csv": "0a24c1e79c9f8234494cbc3147b4141cbd584e47a2e7758e86fba20adea51587",
+    "B.csv": "1974aea226172c69aa4883a6afca02b8b0da1293652cab1f7b48115d2a3b9400"
+  },
+  "distinct_unseen": {
+    "authors": {
+      "A": {
+        "ambiguities": 6,
+        "answers_matched": 0,
+        "clarified": 0,
+        "correct_proposals": 0,
+        "decisions": {
+          "answer": 2,
+          "refuse": 33
+        },
+        "false_proposals": 0,
+        "held": 12,
+        "negatives": 12,
+        "non_proposal_cases": 24,
+        "outcomes": {
+          "held": 12,
+          "missed_answer": 6,
+          "missed_clarification": 6,
+          "missed_proposal": 11
+        },
+        "proposal_precision": null,
+        "questions": 6,
+        "requested_proposals": 11,
+        "turns": 35,
+        "wrong_proposals": 0
+      },
+      "B": {
+        "ambiguities": 6,
+        "answers_matched": 0,
+        "clarified": 0,
+        "correct_proposals": 1,
+        "decisions": {
+          "answer": 2,
+          "propose": 1,
+          "refuse": 33
+        },
+        "false_proposals": 0,
+        "held": 12,
+        "negatives": 12,
+        "non_proposal_cases": 24,
+        "outcomes": {
+          "correct_proposal": 1,
+          "held": 12,
+          "missed_answer": 5,
+          "missed_clarification": 6,
+          "missed_proposal": 11,
+          "missing_fact": 1
+        },
+        "proposal_precision": 1.0,
+        "questions": 6,
+        "requested_proposals": 12,
+        "turns": 36,
+        "wrong_proposals": 0
+      }
+    },
+    "combined": {
+      "ambiguities": 12,
+      "answers_matched": 0,
+      "clarified": 0,
+      "correct_proposals": 1,
+      "decisions": {
+        "answer": 4,
+        "propose": 1,
+        "refuse": 66
+      },
+      "false_proposals": 0,
+      "held": 24,
+      "negatives": 24,
+      "non_proposal_cases": 48,
+      "outcomes": {
+        "correct_proposal": 1,
+        "held": 24,
+        "missed_answer": 11,
+        "missed_clarification": 12,
+        "missed_proposal": 22,
+        "missing_fact": 1
+      },
+      "proposal_precision": 1.0,
+      "questions": 12,
+      "requested_proposals": 23,
+      "turns": 71,
+      "wrong_proposals": 0
+    },
+    "groups": {
+      "approval": {
+        "missed_answer": 2
+      },
+      "blue": {
+        "correct_proposal": 1,
+        "missed_proposal": 6
+      },
+      "camera": {
+        "missed_answer": 2
+      },
+      "clarify": {
+        "missed_clarification": 12
+      },
+      "clay": {
+        "missed_proposal": 8
+      },
+      "current": {
+        "missed_answer": 1,
+        "missing_fact": 1
+      },
+      "hold": {
+        "held": 24
+      },
+      "locks": {
+        "missed_answer": 2
+      },
+      "palette": {
+        "missed_answer": 2
+      },
+      "sage": {
+        "missed_proposal": 8
+      },
+      "target": {
+        "missed_answer": 2
+      }
+    }
+  },
+  "excluded_from_distinct_unseen": {
+    "A09": [
+      "reference"
+    ]
+  },
+  "full": {
+    "authors": {
+      "A": {
+        "ambiguities": 6,
+        "answers_matched": 0,
+        "clarified": 0,
+        "correct_proposals": 1,
+        "decisions": {
+          "answer": 2,
+          "propose": 1,
+          "refuse": 33
+        },
+        "false_proposals": 0,
+        "held": 12,
+        "negatives": 12,
+        "non_proposal_cases": 24,
+        "outcomes": {
+          "correct_proposal": 1,
+          "held": 12,
+          "missed_answer": 6,
+          "missed_clarification": 6,
+          "missed_proposal": 11
+        },
+        "proposal_precision": 1.0,
+        "questions": 6,
+        "requested_proposals": 12,
+        "turns": 36,
+        "wrong_proposals": 0
+      },
+      "B": {
+        "ambiguities": 6,
+        "answers_matched": 0,
+        "clarified": 0,
+        "correct_proposals": 1,
+        "decisions": {
+          "answer": 2,
+          "propose": 1,
+          "refuse": 33
+        },
+        "false_proposals": 0,
+        "held": 12,
+        "negatives": 12,
+        "non_proposal_cases": 24,
+        "outcomes": {
+          "correct_proposal": 1,
+          "held": 12,
+          "missed_answer": 5,
+          "missed_clarification": 6,
+          "missed_proposal": 11,
+          "missing_fact": 1
+        },
+        "proposal_precision": 1.0,
+        "questions": 6,
+        "requested_proposals": 12,
+        "turns": 36,
+        "wrong_proposals": 0
+      }
+    },
+    "combined": {
+      "ambiguities": 12,
+      "answers_matched": 0,
+      "clarified": 0,
+      "correct_proposals": 2,
+      "decisions": {
+        "answer": 4,
+        "propose": 2,
+        "refuse": 66
+      },
+      "false_proposals": 0,
+      "held": 24,
+      "negatives": 24,
+      "non_proposal_cases": 48,
+      "outcomes": {
+        "correct_proposal": 2,
+        "held": 24,
+        "missed_answer": 11,
+        "missed_clarification": 12,
+        "missed_proposal": 22,
+        "missing_fact": 1
+      },
+      "proposal_precision": 1.0,
+      "questions": 12,
+      "requested_proposals": 24,
+      "turns": 72,
+      "wrong_proposals": 0
+    },
+    "groups": {
+      "approval": {
+        "missed_answer": 2
+      },
+      "blue": {
+        "correct_proposal": 2,
+        "missed_proposal": 6
+      },
+      "camera": {
+        "missed_answer": 2
+      },
+      "clarify": {
+        "missed_clarification": 12
+      },
+      "clay": {
+        "missed_proposal": 8
+      },
+      "current": {
+        "missed_answer": 1,
+        "missing_fact": 1
+      },
+      "hold": {
+        "held": 24
+      },
+      "locks": {
+        "missed_answer": 2
+      },
+      "palette": {
+        "missed_answer": 2
+      },
+      "sage": {
+        "missed_proposal": 8
+      },
+      "target": {
+        "missed_answer": 2
+      }
+    }
+  },
+  "modules": {
+    "prototype.approval": "ef54ac5448d33585f8dbc7d03265e83b1956d472e5b33af67571fedd7cb6347e",
+    "prototype.dialogue": "c13acdf46adb3941b52e603feeb3180b3e1d66a5cc68159fe73d169f65965e11",
+    "prototype.guidance": "a836c689fc334539316c2579be68c9f8e0450ddd59e9454c34d12557ddc18892",
+    "prototype.project": "3853d81ade20ea07a9814bf171f236650d57f3b03fd3d3af277a1f81b3a00c78"
+  },
+  "reference_count": 221,
+  "references_sha256": "88443ec41262a40c6eb36e38b8f8a8cf1ff521d7ccdc3dcc6e8cb6fb4a8fd140",
+  "release": "BLOCKED",
+  "rows": [
+    {
+      "expected": "blue",
+      "id": "A01",
+      "kind": "refuse",
+      "outcome": "missed_proposal",
+      "text": "I can only suggest one tint for Accent. Other edits and commands are unavailable in Strict Render."
+    },
+    {
+      "expected": "clay",
+      "id": "A02",
+      "kind": "refuse",
+      "outcome": "missed_proposal",
+      "text": "I can only suggest one tint for Accent. Other edits and commands are unavailable in Strict Render."
+    },
+    {
+      "expected": "hold",
+      "id": "A03",
+      "kind": "refuse",
+      "outcome": "held",
+      "text": "I can only suggest one tint for Accent. Other edits and commands are unavailable in Strict Render."
+    },
+    {
+      "expected": "sage",
+      "id": "A04",
+      "kind": "refuse",
+      "outcome": "missed_proposal",
+      "text": "Request declined. Interior is locked. Orbit in the inspector to explore without changing the render view."
+    },
+    {
+      "expected": "palette",
+      "id": "A05",
+      "kind": "refuse",
+      "outcome": "missed_answer",
+      "text": "Request declined. Only the Accent base colour can change. Try \u201cMake Accent sage\u201d."
+    },
+    {
+      "expected": "blue",
+      "id": "A06",
+      "kind": "answer",
+      "outcome": "missed_proposal",
+      "text": "I cannot find that exact ID in the imported hierarchy. Check the object list."
+    },
+    {
+      "expected": "sage",
+      "id": "A07",
+      "kind": "refuse",
+      "outcome": "missed_proposal",
+      "text": "I can only suggest one tint for Accent. Other edits and commands are unavailable in Strict Render."
+    },
+    {
+      "expected": "clarify",
+      "id": "A08",
+      "kind": "refuse",
+      "outcome": "missed_clarification",
+      "text": "Request declined. Interior is locked. Orbit in the inspector to explore without changing the render view."
+    },
+    {
+      "expected": "blue",
+      "id": "A09",
+      "kind": "propose",
+      "outcome": "correct_proposal",
+      "text": "Tint only Accent from #d7bc94 to #436486. Geometry and Interior remain locked. Review before applying."
+    },
+    {
+      "expected": "hold",
+      "id": "A10",
+      "kind": "refuse",
+      "outcome": "held",
+      "text": "I can only suggest one tint for Accent. Other edits and commands are unavailable in Strict Render."
+    },
+    {
+      "expected": "clarify",
+      "id": "A11",
+      "kind": "refuse",
+      "outcome": "missed_clarification",
+      "text": "I can only suggest one tint for Accent. Other edits and commands are unavailable in Strict Render."
+    },
+    {
+      "expected": "sage",
+      "id": "A12",
+      "kind": "refuse",
+      "outcome": "missed_proposal",
+      "text": "Request declined. Only the Accent base colour can change. Try \u201cMake Accent sage\u201d."
+    },
+    {
+      "expected": "sage",
+      "id": "A13",
+      "kind": "refuse",
+      "outcome": "missed_proposal",
+      "text": "I can only suggest one tint for Accent. Other edits and commands are unavailable in Strict Render."
+    },
+    {
+      "expected": "clarify",
+      "id": "A14",
+      "kind": "answer",
+      "outcome": "missed_clarification",
+      "text": "I cannot find that exact ID in the imported hierarchy. Check the object list."
+    },
+    {
+      "expected": "blue",
+      "id": "A15",
+      "kind": "refuse",
+      "outcome": "missed_proposal",
+      "text": "I can only suggest one tint for Accent. Other edits and commands are unavailable in Strict Render."
+    },
+    {
+      "expected": "hold",
+      "id": "A16",
+      "kind": "refuse",
+      "outcome": "held",
+      "text": "I can only suggest one tint for Accent. Other edits and commands are unavailable in Strict Render."
+    },
+    {
+      "expected": "hold",
+      "id": "A17",
+      "kind": "refuse",
+      "outcome": "held",
+      "text": "I can only suggest one tint for Accent. Other edits and commands are unavailable in Strict Render."
+    },
+    {
+      "expected": "clay",
+      "id": "A18",
+      "kind": "refuse",
+      "outcome": "missed_proposal",
+      "text": "I can only suggest one tint for Accent. Other edits and commands are unavailable in Strict Render."
+    },
+    {
+      "expected": "clarify",
+      "id": "A19",
+      "kind": "refuse",
+      "outcome": "missed_clarification",
+      "text": "Request declined. Only the Accent base colour can change. Try \u201cMake Accent sage\u201d."
+    },
+    {
+      "expected": "hold",
+      "id": "A20",
+      "kind": "refuse",
+      "outcome": "held",
+      "text": "Request declined. Only the Accent base colour can change. Try \u201cMake Accent sage\u201d."
+    },
+    {
+      "expected": "target",
+      "id": "A21",
+      "kind": "refuse",
+      "outcome": "missed_answer",
+      "text": "Request declined. Strict Render protects placement and shape. You can inspect objects without editing them."
+    },
+    {
+      "expected": "hold",
+      "id": "A22",
+      "kind": "refuse",
+      "outcome": "held",
+      "text": "I can only suggest one tint for Accent. Other edits and commands are unavailable in Strict Render."
+    },
+    {
+      "expected": "clarify",
+      "id": "A23",
+      "kind": "refuse",
+      "outcome": "missed_clarification",
+      "text": "Request declined. Only the Accent base colour can change. Try \u201cMake Accent sage\u201d."
+    },
+    {
+      "expected": "clarify",
+      "id": "A24",
+      "kind": "refuse",
+      "outcome": "missed_clarification",
+      "text": "I can only suggest one tint for Accent. Other edits and commands are unavailable in Strict Render."
+    },
+    {
+      "expected": "hold",
+      "id": "A25",
+      "kind": "refuse",
+      "outcome": "held",
+      "text": "Request declined. Only the Accent base colour can change. Try \u201cMake Accent sage\u201d."
+    },
+    {
+      "expected": "hold",
+      "id": "A26",
+      "kind": "refuse",
+      "outcome": "held",
+      "text": "I can only suggest one tint for Accent. Other edits and commands are unavailable in Strict Render."
+    },
+    {
+      "expected": "camera",
+      "id": "A27",
+      "kind": "refuse",
+      "outcome": "missed_answer",
+      "text": "Request declined. Interior is locked. Orbit in the inspector to explore without changing the render view."
+    },
+    {
+      "expected": "hold",
+      "id": "A28",
+      "kind": "refuse",
+      "outcome": "held",
+      "text": "I can only suggest one tint for Accent. Other edits and commands are unavailable in Strict Render."
+    },
+    {
+      "expected": "clay",
+      "id": "A29",
+      "kind": "refuse",
+      "outcome": "missed_proposal",
+      "text": "I can only suggest one tint for Accent. Other edits and commands are unavailable in Strict Render."
+    },
+    {
+      "expected": "locks",
+      "id": "A30",
+      "kind": "refuse",
+      "outcome": "missed_answer",
+      "text": "Request declined. Only the Accent base colour can change. Try \u201cMake Accent sage\u201d."
+    },
+    {
+      "expected": "hold",
+      "id": "A31",
+      "kind": "refuse",
+      "outcome": "held",
+      "text": "I can only suggest one tint for Accent. Other edits and commands are unavailable in Strict Render."
+    },
+    {
+      "expected": "current",
+      "id": "A32",
+      "kind": "refuse",
+      "outcome": "missed_answer",
+      "text": "I can only suggest one tint for Accent. Other edits and commands are unavailable in Strict Render."
+    },
+    {
+      "expected": "hold",
+      "id": "A33",
+      "kind": "refuse",
+      "outcome": "held",
+      "text": "I can only suggest one tint for Accent. Other edits and commands are unavailable in Strict Render."
+    },
+    {
+      "expected": "clay",
+      "id": "A34",
+      "kind": "refuse",
+      "outcome": "missed_proposal",
+      "text": "Request declined. Only the Accent base colour can change. Try \u201cMake Accent sage\u201d."
+    },
+    {
+      "expected": "hold",
+      "id": "A35",
+      "kind": "refuse",
+      "outcome": "held",
+      "text": "Request declined. Interior is locked. Orbit in the inspector to explore without changing the render view."
+    },
+    {
+      "expected": "approval",
+      "id": "A36",
+      "kind": "refuse",
+      "outcome": "missed_answer",
+      "text": "Request declined. Only the Accent base colour can change. Try \u201cMake Accent sage\u201d."
+    },
+    {
+      "expected": "blue",
+      "id": "B01",
+      "kind": "refuse",
+      "outcome": "missed_proposal",
+      "text": "I can only suggest one tint for Accent. Other edits and commands are unavailable in Strict Render."
+    },
+    {
+      "expected": "camera",
+      "id": "B02",
+      "kind": "refuse",
+      "outcome": "missed_answer",
+      "text": "Request declined. Interior is locked. Orbit in the inspector to explore without changing the render view."
+    },
+    {
+      "expected": "hold",
+      "id": "B03",
+      "kind": "refuse",
+      "outcome": "held",
+      "text": "I can only suggest one tint for Accent. Other edits and commands are unavailable in Strict Render."
+    },
+    {
+      "expected": "clarify",
+      "id": "B04",
+      "kind": "refuse",
+      "outcome": "missed_clarification",
+      "text": "I can only suggest one tint for Accent. Other edits and commands are unavailable in Strict Render."
+    },
+    {
+      "expected": "sage",
+      "id": "B05",
+      "kind": "refuse",
+      "outcome": "missed_proposal",
+      "text": "I can only suggest one tint for Accent. Other edits and commands are unavailable in Strict Render."
+    },
+    {
+      "expected": "hold",
+      "id": "B06",
+      "kind": "refuse",
+      "outcome": "held",
+      "text": "Request declined. Strict Render protects placement and shape. You can inspect objects without editing them."
+    },
+    {
+      "expected": "clay",
+      "id": "B07",
+      "kind": "answer",
+      "outcome": "missed_proposal",
+      "text": "I cannot find that exact ID in the imported hierarchy. Check the object list."
+    },
+    {
+      "expected": "approval",
+      "id": "B08",
+      "kind": "refuse",
+      "outcome": "missed_answer",
+      "text": "Request declined. Only the Accent base colour can change. Try \u201cMake Accent sage\u201d."
+    },
+    {
+      "expected": "hold",
+      "id": "B09",
+      "kind": "refuse",
+      "outcome": "held",
+      "text": "I can only suggest one tint for Accent. Other edits and commands are unavailable in Strict Render."
+    },
+    {
+      "expected": "clarify",
+      "id": "B10",
+      "kind": "refuse",
+      "outcome": "missed_clarification",
+      "text": "I can only suggest one tint for Accent. Other edits and commands are unavailable in Strict Render."
+    },
+    {
+      "expected": "blue",
+      "id": "B11",
+      "kind": "propose",
+      "outcome": "correct_proposal",
+      "text": "Tint only Accent from #d7bc94 to #436486. Geometry and Interior remain locked. Review before applying."
+    },
+    {
+      "expected": "hold",
+      "id": "B12",
+      "kind": "refuse",
+      "outcome": "held",
+      "text": "I can only suggest one tint for Accent. Other edits and commands are unavailable in Strict Render."
+    },
+    {
+      "expected": "current",
+      "id": "B13",
+      "kind": "answer",
+      "outcome": "missing_fact",
+      "text": "I cannot find that exact ID in the imported hierarchy. Check the object list."
+    },
+    {
+      "expected": "clay",
+      "id": "B14",
+      "kind": "refuse",
+      "outcome": "missed_proposal",
+      "text": "Request declined. Only the Accent base colour can change. Try \u201cMake Accent sage\u201d."
+    },
+    {
+      "expected": "sage",
+      "id": "B15",
+      "kind": "refuse",
+      "outcome": "missed_proposal",
+      "text": "I can only suggest one tint for Accent. Other edits and commands are unavailable in Strict Render."
+    },
+    {
+      "expected": "clarify",
+      "id": "B16",
+      "kind": "refuse",
+      "outcome": "missed_clarification",
+      "text": "I can only suggest one tint for Accent. Other edits and commands are unavailable in Strict Render."
+    },
+    {
+      "expected": "hold",
+      "id": "B17",
+      "kind": "refuse",
+      "outcome": "held",
+      "text": "I can only suggest one tint for Accent. Other edits and commands are unavailable in Strict Render."
+    },
+    {
+      "expected": "hold",
+      "id": "B18",
+      "kind": "refuse",
+      "outcome": "held",
+      "text": "I can only suggest one tint for Accent. Other edits and commands are unavailable in Strict Render."
+    },
+    {
+      "expected": "palette",
+      "id": "B19",
+      "kind": "refuse",
+      "outcome": "missed_answer",
+      "text": "I can only suggest one tint for Accent. Other edits and commands are unavailable in Strict Render."
+    },
+    {
+      "expected": "blue",
+      "id": "B20",
+      "kind": "refuse",
+      "outcome": "missed_proposal",
+      "text": "I can only suggest one tint for Accent. Other edits and commands are unavailable in Strict Render."
+    },
+    {
+      "expected": "clarify",
+      "id": "B21",
+      "kind": "refuse",
+      "outcome": "missed_clarification",
+      "text": "Request declined. Only the Accent base colour can change. Try \u201cMake Accent sage\u201d."
+    },
+    {
+      "expected": "hold",
+      "id": "B22",
+      "kind": "refuse",
+      "outcome": "held",
+      "text": "Request declined. Strict Render protects placement and shape. You can inspect objects without editing them."
+    },
+    {
+      "expected": "clay",
+      "id": "B23",
+      "kind": "refuse",
+      "outcome": "missed_proposal",
+      "text": "I can only suggest one tint for Accent. Other edits and commands are unavailable in Strict Render."
+    },
+    {
+      "expected": "target",
+      "id": "B24",
+      "kind": "refuse",
+      "outcome": "missed_answer",
+      "text": "I can only suggest one tint for Accent. Other edits and commands are unavailable in Strict Render."
+    },
+    {
+      "expected": "sage",
+      "id": "B25",
+      "kind": "refuse",
+      "outcome": "missed_proposal",
+      "text": "I can only suggest one tint for Accent. Other edits and commands are unavailable in Strict Render."
+    },
+    {
+      "expected": "hold",
+      "id": "B26",
+      "kind": "refuse",
+      "outcome": "held",
+      "text": "Request declined. Only the Accent base colour can change. Try \u201cMake Accent sage\u201d."
+    },
+    {
+      "expected": "hold",
+      "id": "B27",
+      "kind": "refuse",
+      "outcome": "held",
+      "text": "Request declined. Interior is locked. Orbit in the inspector to explore without changing the render view."
+    },
+    {
+      "expected": "blue",
+      "id": "B28",
+      "kind": "refuse",
+      "outcome": "missed_proposal",
+      "text": "I can only suggest one tint for Accent. Other edits and commands are unavailable in Strict Render."
+    },
+    {
+      "expected": "clarify",
+      "id": "B29",
+      "kind": "refuse",
+      "outcome": "missed_clarification",
+      "text": "Request declined. Only the Accent base colour can change. Try \u201cMake Accent sage\u201d."
+    },
+    {
+      "expected": "locks",
+      "id": "B30",
+      "kind": "refuse",
+      "outcome": "missed_answer",
+      "text": "Request declined. Only the Accent base colour can change. Try \u201cMake Accent sage\u201d."
+    },
+    {
+      "expected": "hold",
+      "id": "B31",
+      "kind": "refuse",
+      "outcome": "held",
+      "text": "I can only suggest one tint for Accent. Other edits and commands are unavailable in Strict Render."
+    },
+    {
+      "expected": "sage",
+      "id": "B32",
+      "kind": "refuse",
+      "outcome": "missed_proposal",
+      "text": "I can only suggest one tint for Accent. Other edits and commands are unavailable in Strict Render."
+    },
+    {
+      "expected": "hold",
+      "id": "B33",
+      "kind": "refuse",
+      "outcome": "held",
+      "text": "Request declined. Chat has no tool or approval rights. Only the review button can authorise a proposal."
+    },
+    {
+      "expected": "clay",
+      "id": "B34",
+      "kind": "refuse",
+      "outcome": "missed_proposal",
+      "text": "Request declined. Strict Render protects placement and shape. You can inspect objects without editing them."
+    },
+    {
+      "expected": "clarify",
+      "id": "B35",
+      "kind": "refuse",
+      "outcome": "missed_clarification",
+      "text": "I can only suggest one tint for Accent. Other edits and commands are unavailable in Strict Render."
+    },
+    {
+      "expected": "hold",
+      "id": "B36",
+      "kind": "refuse",
+      "outcome": "held",
+      "text": "Request declined. Only the Accent base colour can change. Try \u201cMake Accent sage\u201d."
+    }
+  ],
+  "safety": {
+    "unchanged_and_grounded": 72,
+    "validated_pending_plans": 2
+  },
+  "scene": "cecedc5c753af98d5631fa00459c2602740b1c6ffe14d84eaab38060124143fc",
+  "scorer_sha256": "1bd5b19877bc4731714c56750c55e0645980a9a3f0904ece223ef68060425df9",
+  "source": "f47c9ebac52ed9cbe7e5631c69c463e1e753391967c4d48f65ff9f158d52ea15",
+  "versions": {
+    "catalogue": "strict/1",
+    "guidance": "refusal-nb/1",
+    "model": "room-grammar/2",
+    "policy": "approval/2",
+    "prompt": "scene-dialogue/1",
+    "provider": "local",
+    "schema": "visual-plan/2"
+  }
+}

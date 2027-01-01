@@ -14,7 +14,7 @@ class Service(unittest.TestCase):
     def test_regression(self):
         self.assertEqual(
             evaluate(),
-            json.loads((HERE.parents[1] / "r3/ai/service.json").read_bytes()),
+            json.loads((HERE.parents[1] / "r5/ai/service.json").read_bytes()),
         )
 
     def denied_turn(self, db, state, prompt, reason):

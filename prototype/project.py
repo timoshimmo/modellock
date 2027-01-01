@@ -58,10 +58,8 @@ def check_message(view, prompt, reply, *, replay):
     # planner's mutable copy. Historical refusals may include registered help.
     expected = dialogue.interpret(view, prompt, view["prior"])
     if replay and expected["kind"] == "refuse":
-        if any(
-            reply == dict(expected, text="Request declined. " + text)
-            for text in guidance.HELP.values()
-        ):
+        help_text = guidance.HELP.get(guidance.route(prompt))
+        if help_text and reply == dict(expected, text="Request declined. " + help_text):
             return
     need(encode(expected) == encode(reply), "INVALID_REPLY")
 
@@ -101,7 +99,11 @@ def turn(state: dict, prompt: str, at: int, *, recorded: dict | None = None) -> 
             category = guidance.classify(prompt)
         except (ConnectionError, TimeoutError):
             category = None
-        if type(category) is str and category in guidance.HELP:
+        if (
+            type(category) is str
+            and category in guidance.HELP
+            and category == guidance.route(prompt)
+        ):
             reply = dict(reply, text="Request declined. " + guidance.HELP[category])
     proposal = None
     if reply["kind"] == "propose":

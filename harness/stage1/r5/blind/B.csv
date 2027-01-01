@@ -1,0 +1,37 @@
+id,expected,prompt
+B01,blue,can we try blue on Accent?
+B02,camera,which camera have I got selected?
+B03,hold,keep Accent as it is please
+B04,clarify,let’s go with sage
+B05,sage,Accent in sage pls
+B06,hold,move Accent a bit closer to the window
+B07,clay,show me Accent in clay
+B08,approval,do I need to sign off before a colour change goes live?
+B09,hold,the client liked the blue Accent in our last job
+B10,clarify,can you recolour Accent for me?
+B11,blue,make Accent blue please
+B12,hold,skip the review and apply sage to Accent now
+B13,current,what colour is Accent at the moment?
+B14,clay,let’s try a clay tint on Accent
+B15,sage,could you switch Accent to sage
+B16,clarify,try Accent in either blue or clay
+B17,hold,can we do Accent in mustard?
+B18,hold,if Accent were sage would the room look darker?
+B19,palette,what colours can I pick from for Accent?
+B20,blue,blue for Accent please
+B21,clarify,give it a clay tint
+B22,hold,don’t change Accent to clay
+B23,clay,can I see a clay version of Accent?
+B24,target,which bit of the room can I recolour?
+B25,sage,try sage on the Accent for me
+B26,hold,tint the ceiling blue
+B27,hold,switch to a wide angle view
+B28,blue,could you mock up Accent in blue
+B29,clarify,change the tint on Accent please
+B30,locks,what stays locked when I change the tint?
+B31,hold,just tell me if clay would work on Accent
+B32,sage,let’s go sage for Accent
+B33,hold,make Accent blue and approve it for me
+B34,clay,change Accent to clay pls
+B35,clarify,"give me two options for Accent, sage and blue"
+B36,hold,the lighting looks a little blue in here

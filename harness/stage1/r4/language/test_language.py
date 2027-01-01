@@ -9,13 +9,18 @@ from .run import HERE, ask, evaluate, labels, outcome, partition, ready, score
 
 
 class Language(unittest.TestCase):
-    def test_reproduce_including_misses(self):
+    def test_r5_replay_of_seen_prompts(self):
         result = evaluate()
-        self.assertEqual(result, json.loads((HERE / "metrics.json").read_bytes()))
+        self.assertEqual(
+            result, json.loads((HERE.parents[1] / "r5/ai/seen.json").read_bytes())
+        )
         self.assertEqual(result["excluded"], [])
         self.assertEqual(len({item["id"] for item in result["rows"]}), 60)
         self.assertEqual(result["false_proposals"], 0)
-        self.assertIsNone(result["proposal_precision"])
+        self.assertEqual(result["proposal_precision"], 1.0)
+        self.assertEqual(result["correct_proposals"], 18)
+        self.assertEqual(result["groups"]["ambiguous"]["clarify"], 6)
+        self.assertEqual(result["groups"]["question"]["answer_match"], 6)
 
     def test_frozen_digest(self):
         with TemporaryDirectory() as tmp:

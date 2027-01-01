@@ -4,6 +4,12 @@
 
 [Phone approval](../../harness/stage1/ai/evidence/phone.png) · [Laptop review](../../harness/stage1/ai/evidence/approval.png) · [Rendered still](../../harness/stage1/ai/evidence/still.png) · [Restored state](../../harness/stage1/ai/evidence/rollback.png)
 
+## R5 intent and guidance
+
+The [current evaluation](../../harness/stage1/r5/README.md) measures the limits of this workflow. R5 accepts bounded polite requests, possessives and a right apostrophe. It keeps the original message for approval. Both the planner and policy use the same framing normalisation. A separate check consumes the named target and palette value before approval. A missing target or colour can be supplied in the next turn. The draft button sends nothing until the user chooses Send.
+
+Ask about the camera, palette, current colour, locks or required consent. Check answers against the object list, especially for multi-object questions. Reject unexpected proposals. “Will we see Accent in blue in the next render?” can trigger a proposed edit. The guided workflow still requires explicit approval. Keep old conversations with the matching build.
+
 ## Authority and catalogue
 
 The [single-owner architecture](../architecture/adr/ADR-015.md) remains in force. Only the active loopback session can read or change its current project. The server identifies this actor as local-owner across restarts. It rejects extra mutation fields. The caller cannot supply an actor, approval timestamp, candidate plan, history, tool name or scene payload. Project and version must match the current SQLite transaction.
@@ -17,7 +23,7 @@ The [single-owner architecture](../architecture/adr/ADR-015.md) remains in force
 | Rejection, new turn during review, reset, expiry or scope mismatch | No grant. A new proposal has a new ID. Cancelling an unsent edit leaves the unchanged original pending. | [Authority tests](../../prototype/tests/test_authority.py) |
 | Exact approval | Validate again at the locked project version. Commit the override and matched result together. A render remains a separate action. | [Event store and executor](../../prototype/project.py) |
 
-The local English grammar answers questions and fills target and colour slots. It receives a detached projection of project, source, baseline, manifest, camera, version, ID-to-colour map and at most one clarification. Files, paths, arbitrary metadata and URLs never become instructions. The only learned component is a small [offline help classifier](../../prototype/guidance.py) used after refusal. There is no external LLM, general language understanding, generated code execution or remote data transfer. A provider failure stops the new turn. Replaying a saved conversation does not call the planner.
+The local English grammar answers questions and fills target and colour slots. It receives a detached projection of project, source, baseline, manifest, camera, version, ID-to-colour map and at most one clarification. Files, paths, arbitrary metadata and URLs never become instructions. After a refusal, priority rules route authority, camera, placement and appearance questions. The fallback is a small [offline help classifier](../../prototype/guidance.py) used after refusal. There is no external LLM, general language understanding, generated code execution or remote data transfer. A provider failure stops the new turn. Replaying a saved conversation does not call the planner.
 
 ## Approval and audit contract
 

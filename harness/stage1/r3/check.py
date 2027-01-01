@@ -15,7 +15,7 @@ def read(path):
     return json.loads(path.read_bytes())
 
 
-def history_boundary(run=RUN):
+def history_boundary(run=RUN, prior_turns=()):
     # R1 and R2 never become current simply because they use the same room.
     r1, r2 = (HERE.parent / v / "run" for v in ("r1", "r2"))
     versions = []
@@ -44,7 +44,11 @@ def history_boundary(run=RUN):
         ).read_bytes()
     # Restore the exact archived prefix into an isolated, disposable database.
     # It must stop at the first incompatible import or historical turn.
-    for folder, stop in ((r1, "upload"), (r2, "propose")):
+    for folder, stop in (
+        (r1, "upload"),
+        (r2, "propose"),
+        *((p, "propose") for p in prior_turns),
+    ):
         store = project.Project(Path(":memory:"))
         with closing(store.db):
             for path in (
@@ -70,7 +74,11 @@ def history_boundary(run=RUN):
                     raise AssertionError("old history admitted")
             else:
                 raise AssertionError("missing historical control")
-    print("Imported room stable. R1 import and R2 turn rejected.")
+    print(
+        "Imported room stable. Rejected R1 import and old turns from",
+        "R2",
+        *[p.parent.name.upper() for p in prior_turns],
+    )
 
 
 def regression():

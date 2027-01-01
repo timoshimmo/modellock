@@ -31,6 +31,7 @@ REVISION = os.environ.get("ML_TRUST_REVISION", "r4")
 RUN, PIN = {
     "r3": (HERE.parents[1] / "r3/run", HERE.parents[1] / "r3/custody/digest.txt"),
     "r4": (HERE.parent / "run", HERE / "digest.txt"),
+    "r5": (HERE.parents[1] / "r5/run", HERE.parents[1] / "r5/trust/digest.txt"),
 }[REVISION]
 NOW = 1000
 

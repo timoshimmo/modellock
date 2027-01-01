@@ -315,6 +315,7 @@ footer { margin-top:20px; color:var(--sub) }
           <button data-color="clay"><span class="color" style="background:#ba684c"></span>Clay</button>
           <button data-color="blue"><span class="color" style="background:#436486"></span>Blue</button>
         </div>
+        <button id="completeTarget" hidden>Use Accent</button>
         <form class="stack" id="request">
           <label for="prompt">Message</label>
           <input id="prompt" placeholder="Make Accent sage" maxlength="256" required autocomplete="off" aria-describedby="privacy">
@@ -764,8 +765,16 @@ function compose(edit){
   $("cancelEdit").hidden=!edit;
   const recover=!edit&&["refuse","clarify"].includes(state.turns?.at(-1)?.response.kind);
   $("questions").hidden=edit||(!recover&&!!state.turns?.length);
+  const missingTarget=!edit&&state.clarification?.color&&!state.clarification.target;
+  $("completeTarget").hidden=!missingTarget;
+  if(missingTarget){
+    const label={"#668676":"sage","#ba684c":"clay","#436486":"blue"}[state.clarification.color];
+    $("completeTarget").textContent="Use Accent for "+label;
+  }
   $("guide").setAttribute("role","status");
   $("guide").textContent=edit?"Sending a message withdraws this proposal. Review any replacement before applying it.":
+    missingTarget?"Choose Use Accent to draft the missing object. Check and send your reply, then review the proposal.":
+    !edit&&state.clarification?.target?"Accent is selected. Choose one colour below to draft a reply, then send it for review.":
     recover?"No change was made. Choose a question or colour below to draft a supported message. Check the wording, then send. Colour changes still need approval.":
     "Ask about the room or propose a colour for Accent. Geometry and camera stay locked.";
   $("propose").textContent=edit?"Send revision":"Send message";
@@ -1200,6 +1209,7 @@ $("theme").onclick=()=>{
 };
 $("switchView").onclick=()=>showView($("still").hidden);
 const swatches=document.querySelectorAll("[data-color]");
+$("completeTarget").onclick=()=>draft("Accent");
 function syncSwatches(){
   swatches.forEach(btn=>btn.setAttribute("aria-pressed",String("Make Accent "+btn.dataset.color===$("prompt").value)));
 }
