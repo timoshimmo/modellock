@@ -236,3 +236,11 @@ The [validation log](stage1/r4/validation.txt) records 251 passing automated cas
 [Paired evaluation](stage1/r5/README.md) compared two independent synthetic authors against the frozen R4 and R5 builds. Correct proposals rose from 1 to 10 out of 23 distinct requests. Eleven of 12 answers matched minimum facts, but only one of 12 ambiguities received clarification. All 48 non-proposal cases avoided proposals. A [separate challenge](stage1/r5/check.py) found a false proposal on a prediction question. It remained pending.
 
 [Six reviews](code_review/stage-1-r5.md) and [validation](stage1/r5/validation.txt) cover 265 passing automated cases across 85 workflow, 14 importer, 16 renderer, 18 service, panel and handoff, 14 prior handoff, 24 BIM, lease and custody, 30 language, capture, ledger and scoring, 61 earlier stage and three geometry tests. Passing tests reproduce known misses. Both CPU stills matched decoded RGB references. [Prompt 14](../docs/stage-1/remediation-r5.md) retains five bounded passes, seven warnings and one High failure. Stage 2 entry FAIL. Human approval, Revit and independent external validation remain pending.
+
+## Stage 1 R6 · 2 January 2027 UTC
+
+[Plan](build/stage-1-remediation-r6.md) · [Independent review](code_review/stage-1-r6.md) · [Exit decision](../docs/stage-1/remediation-r6.md)
+
+Room grammar and approval policy v4 preserve question framing and restrict clarification carryover. The editor distinguishes inspection from a proposed target and reconstructs split requests on revision. Keep bb6e7e4 and its R5 store separate. The [paired trial](stage1/r6/README.md) measured distinct edit recognition at 12/22 versus 6/22 and clarification at 10/12 versus 3/12. Answer checks fell from 9/9 to 8/9. Independent advice and object-reference failures keep AI-FR-004/011 open.
+
+[Component validation](stage1/r6/validation.txt) covered 274 passing tests including 90 workflow, 14 importer, 16 renderer, 18 service, asset and handoff, 14 earlier handoff, 24 BIM, lease and custody, 34 language, capture, ledger and scoring, 61 prior stage and three geometry cases. Both CPU stills reproduced. Prompt 14 retained five local passes, seven warnings and one High failure. Stage 2 entry FAIL. Human decision, Revit access and independent validation remain pending.

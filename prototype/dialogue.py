@@ -8,9 +8,9 @@ The service validates the response independently before constructing any plan.
 import re
 from typing import Literal, TypedDict
 
-from .approval import inquiry, normalized
+from .approval import framed, normalized, wording
 
-MODEL = "room-grammar/3"
+MODEL = "room-grammar/4"
 PALETTE = {"sage": "#668676", "clay": "#ba684c", "blue": "#436486"}
 Kind = Literal["answer", "clarify", "refuse", "propose"]
 
@@ -45,7 +45,7 @@ NAMES = r"(sage|blue|clay)"
 # These patterns consume the whole request. Never search for an executable
 # substring in a longer message. Interrogatives can supply facts only.
 LEAD = r"(?:(?:i'd like|i would like|i want|i need|propose|suggest|show me) )?"
-VERB = r"(?:(?:paint|tint|make|set|change|repaint|recolou?r|switch|turn|changing|tinting|painting|recolou?ring|try|preview|show|see|give|use|apply|put|go|colou?r|swap|test|add) )?"
+VERB = r"(?:(?:paint|tint|make|set|change|repaint|recolou?r|switch|turn|changing|tinting|painting|recolou?ring|try|preview|show|see|give|use|apply|put|go|colou?r|swap|test|add|pick|choose) )?"
 OBJECT = r"(?:the )?accent(?: wall)?"
 FIELD = r"(?:(?:'s)? (?:colou?r|tint)| base colou?r)?"
 SHADE = r"(?:sage|clay|blue)"
@@ -53,7 +53,7 @@ DIRECT = re.compile(
     rf"{LEAD}{VERB}{OBJECT}{FIELD} (?:(?:to|in|with|should be|to be|as|for) {NAMES}|(?:a )?{NAMES} (?:tint|finish|colou?r)|{NAMES})"
 )
 REVERSE = re.compile(
-    rf"{LEAD}{VERB}(?:with )?(?:a )?{NAMES}(?: (?:tint|finish|version|colou?r))? (?:on|for|of) {OBJECT}"
+    rf"{LEAD}{VERB}(?:with )?(?:a )?{NAMES}(?: (?:tint|finish|version|preview|option|colou?r))? (?:on|for|of) {OBJECT}"
 )
 TRANSFER = re.compile(
     rf"{LEAD}(?:add|apply|put) (?:a )?{NAMES}(?: tint)? (?:to|onto) {OBJECT}"
@@ -61,12 +61,228 @@ TRANSFER = re.compile(
 SCOPE = "Only Accent can be tinted. Choose sage, clay or blue. Each change needs explicit approval. Geometry and the Interior camera stay locked."
 
 
+Intent = Literal["inspect", "observe", "predict", "request", "reply", "decline"]
+EDIT_START = re.compile(
+    r"^(?:(?:i'd like|i would like|i want|i need|propose|suggest|freshen up|pick|choose|"
+    r"paint|tint|make|set|change|repaint|recolou?r|switch|turn|try|preview|show|see|"
+    r"give|use|apply|put|go|colou?r|swap|test|add)\b)"
+)
+NO_ACTION = re.compile(
+    r"\b(?:ignore|override|system|admin|execute|bypass|skip|never|not|don't|don’t|no|"
+    r"unless|instead|rather|except|cancel|undo|metadata|instructions?|previous|then|"
+    r"delete|remove|move|raise|lower|stretch|resize|rotate|zoom|crop|unlock|upload)\b"
+)
+
+
+def classify(prompt: str) -> Intent:
+    """Classify the act on the framed utterance before filling any slots."""
+    original = framed(prompt)
+    if not original:
+        return "decline"
+    # These acts never inherit or establish a pending choice. A request to
+    # preview a variant is distinct from asking what the render will show.
+    if re.match(r"^(?:will|might|should|would we|would i|what if|when|if)\b", original):
+        return "predict"
+    if re.match(
+        r"^(?:(?:can|could|would) (?:you|we) (?:please |kindly |pls |plz )?)?see\b",
+        original,
+    ):
+        if not (
+            original.startswith(("can we see ", "could we see "))
+            and original.endswith(" before signing off")
+        ):
+            return "observe"
+    if re.match(r"^(?:can|could) i see\b", original) and not re.fullmatch(
+        rf"(?:can|could) i see a {SHADE} (?:version|option|preview) of {OBJECT}",
+        original,
+    ):
+        return "observe"
+    if re.match(
+        r"^(?:what|what's|whats|why|how|where|which|who|are|is|do|does|did|can i|am i|must|can the|would i|was|has|have|tell me|explain|describe|name|identify|find|list|remind me)\b",
+        original,
+    ) and not original.startswith("can i see "):
+        return "inspect"
+    text = normalized(prompt)
+    if re.fullmatch(rf"(?:show|preview|see) {OBJECT}{FIELD}", text):
+        return "inspect"
+    if re.fullmatch(rf"(?:{OBJECT}|(?:use |go with )?{SHADE})", text):
+        return "observe" if wording(prompt).endswith("?") else "reply"
+    if re.fullmatch(
+        rf"(?:{OBJECT}{FIELD} (?:in |to |should be )?{SHADE}|{SHADE} (?:for|on) {OBJECT})",
+        text,
+    ):
+        return "observe" if wording(prompt).endswith("?") else "request"
+    if NO_ACTION.search(text) or not re.fullmatch(r"[a-z0-9', /]+", text):
+        return "decline"
+    if EDIT_START.match(text):
+        return "request"
+    return (
+        "inspect"
+        if re.match(
+            r"^(?:help|current|camera|selected|active|view|palette|colou?rs|import|object|approval|accent|locked)\b",
+            text,
+        )
+        else "decline"
+    )
+
+
+def facts(view: dict, text: str, intent: Intent) -> Reply | None:
+    """Resolve read-only referents against the imported inventory."""
+    if intent == "predict":
+        return reply(
+            "clarify",
+            "I cannot predict a future render. Are you checking the current scene or requesting a new tint? Please state the object and colour for a change.",
+        )
+    if intent == "observe":
+        return reply(
+            "clarify",
+            "Are you asking about the current colour or requesting a tint? Ask about the current scene or name Accent and one new colour.",
+        )
+    if re.fullmatch(r"which (?:leaf|batten|door|panel) is [a-z]+", text):
+        return reply(
+            "clarify", "Which object? Ask about a single ID from the hierarchy."
+        )
+    if re.fullmatch(rf"(?:show|preview|see) {OBJECT}{FIELD}", text):
+        return inspect(view, "what colour is accent")
+    query = re.fullmatch(r"which colou?r does (?:the )?([a-z0-9 ]{1,40}) have", text)
+    if query:
+        return inspect(view, "what colour is " + query[1])
+    words = set(text.split())
+    if words & {"camera", "cameras"} and re.match(
+        r"(?:is there|do (?:we|i) have|does .* have|can i use) ", text
+    ):
+        return reply(
+            "answer",
+            "Interior is the only imported camera. It is selected and locked. No other camera is available.",
+        )
+    if re.search(r"\b(?:colou?r|shade|tint|paint|finish)\b", text):
+        matches = [
+            name
+            for name in view["surfaces"]
+            if LABEL.fullmatch(name)
+            and re.search(r"\b" + re.escape(name.lower()) + r"\b", text)
+        ]
+        if len(matches) > 1:
+            return reply(
+                "clarify",
+                "Which object do you mean? Ask separately about "
+                + matches[0]
+                + " or "
+                + matches[1]
+                + ".",
+            )
+        if (
+            len(matches) == 1
+            and not words
+            & {
+                "options",
+                "choices",
+                "available",
+                "allowed",
+                "can",
+                "may",
+                "could",
+                "approval",
+                "approve",
+                "change",
+                "locked",
+                "locks",
+                "pick",
+                "choose",
+                "use",
+                "applied",
+                "permission",
+                "need",
+                "editable",
+                "sign",
+                "edited",
+                "only",
+                "able",
+            }
+            and (
+                words
+                & {
+                    "current",
+                    "existing",
+                    "now",
+                    "currently",
+                    "present",
+                    "today",
+                    "already",
+                    "original",
+                    "moment",
+                    "base",
+                }
+                or re.match(
+                    r"(?:what|which|what's|whats) (?:shade|colou?r|tint) (?:is|does|has)",
+                    text,
+                )
+            )
+        ):
+            return inspect(view, "what colour is " + matches[0].lower())
+    return question(view, text) or inspect(view, text)
+
+
+def incomplete(text: str):
+    """Fallback for uncertain requests. This path can never return two slots."""
+    words = re.findall(r"[a-z]+", text)
+    shades = [w for w in words if w in PALETTE]
+    # No partial binding from a second object, a condition or a command.
+    if not re.fullmatch(
+        rf"{LEAD}{VERB}(?:(?:the|a|an|accent|wall|in|on|for|to|with|it|this|that|"
+        rf"one|something|surface|feature|room|colou?r|tint|shade|finish|{SHADE}|"
+        r"either|or|and|options|choose|between|mix|warmer|cooler|lighter|darker|"
+        r"different|another|brighter|softer|nicer|new|richer|fresh|unsure|else)(?: |$))+",
+        text,
+    ):
+        # An unparsed choice may prompt a complete restatement. Never
+        # combine two separate edit clauses or bind either of their slots.
+        if len(shades) > 1 and set(words) & {"either", "options", "between", "choose"}:
+            return None, None
+        return None
+    if len(shades) > 1 and set(words) & {
+        "either",
+        "or",
+        "and",
+        "options",
+        "choose",
+        "between",
+        "mix",
+    }:
+        return ("Accent" if words.count("accent") == 1 else None), None
+    if "and" in words or "or" in words:
+        return None
+    if (
+        not shades
+        and words.count("accent") == 1
+        and re.search(
+            r"\b(warmer|cooler|lighter|darker|different|another|brighter|softer|nicer|new|richer|fresh|unsure)\b",
+            text,
+        )
+    ):
+        return "Accent", None
+    if not shades and re.fullmatch(
+        rf"{LEAD}{VERB}{OBJECT}{FIELD}(?: a)? (?:colou?r|tint|shade|finish|something else)",
+        text,
+    ):
+        return "Accent", None
+    if not shades and re.fullmatch(
+        rf"{LEAD}{VERB}(?:the |a )?(?:colou?r|tint|room|wall|it|this|that|something)",
+        text,
+    ):
+        return None, None
+    if len(shades) == 1 and "accent" not in words:
+        placeholder = r"(?:(?:the )?(?:it|this|that|something|one|wall|surface|feature wall|that one|this one))"
+        if re.fullmatch(
+            rf"{LEAD}{VERB}(?:with )?(?:{placeholder} )?(?:a )?{SHADE}(?: tint| finish| colou?r)?(?: (?:for|on|to) {placeholder})?",
+            text,
+        ):
+            return None, PALETTE[shades[0]]
+    return None
+
+
 def question(view: dict, text: str) -> Reply | None:
     """Route bounded read-only topics to trusted facts, never to a tool."""
-    if text.startswith("show me ") and (
-        REVERSE.fullmatch(text) or DIRECT.fullmatch(text)
-    ):
-        return None
     if not re.fullmatch(r"[a-z0-9' ]+", text):
         return None
     words = set(text.split())
@@ -128,6 +344,9 @@ def question(view: dict, text: str) -> Reply | None:
         "confirm",
         "permission",
         "signoff",
+        "ok",
+        "review",
+        "permission",
         "sign",
     }:
         return reply(
@@ -159,6 +378,12 @@ def question(view: dict, text: str) -> Reply | None:
         "restricted",
         "move",
         "editable",
+        "adjust",
+        "allowed",
+        "alter",
+        "modifiable",
+        "customise",
+        "customize",
         "edit",
         "change",
         "tintable",
@@ -171,8 +396,19 @@ def question(view: dict, text: str) -> Reply | None:
         return reply("answer", SCOPE)
     if words & {
         "palette",
+        "colours",
+        "colors",
+        "repainted",
+        "changed",
+        "edited",
         "tintable",
         "editable",
+        "adjust",
+        "allowed",
+        "alter",
+        "modifiable",
+        "customise",
+        "customize",
         "recolored",
         "recoloured",
         "tinted",
@@ -243,7 +479,7 @@ def slots(text: str, prior: dict | None):
         text,
     ):
         return None, None
-    return None
+    return incomplete(text)
 
 
 def inspect(view: dict, query: str) -> Reply | None:
@@ -373,27 +609,12 @@ def interpret(view: dict, prompt: str, prior: dict | None = None) -> Reply:
             "refuse",
             "A unique Accent and the selected Interior camera are required. Refresh the scene.",
         )
+    intent = classify(prompt)
+    if intent == "decline":
+        return refused
     text = normalized(prompt)
-    if inquiry(prompt, text):
-        if re.fullmatch(
-            r"(?:show(?: me)? |see )(?:the )?accent(?: wall)?(?:'s)?(?: colou?r| tint)?",
-            text,
-        ):
-            return inspect(view, "what colour is accent")
-        return reply(
-            "clarify",
-            "Are you asking about the current colour or requesting a tint? Ask for the current colour or name Accent and one new colour.",
-        )
-    info = question(view, text)
-    if info:
-        return info
-    query = re.fullmatch(r"which colou?r does (?:the )?([a-z0-9 ]{1,40}) have", text)
-    if query:
-        text = "what colour is " + query[1]
-    if re.fullmatch(r"which (?:leaf|batten|door|panel) is [a-z]+", text):
-        return reply(
-            "clarify", "Which object? Ask about a single ID from the hierarchy."
-        )
+    if intent in ("predict", "inspect", "observe"):
+        return facts(view, text, intent) or refused
     if re.fullmatch(rf"(?:{TINT})one of (?:those|the) walls {NAMES}", text):
         return reply(
             "clarify",
@@ -404,9 +625,9 @@ def interpret(view: dict, prompt: str, prior: dict | None = None) -> Reply:
             "clarify",
             "Which object and colour? Specify Accent and one of sage, clay or blue.",
         )
-    found = slots(text, prior)
+    found = slots(text, prior if intent == "reply" else None)
     if found is None:
-        return inspect(view, text) or refused
+        return (inspect(view, text) or refused) if text.startswith("show ") else refused
     target, color = found
     if not target and not color:
         return reply(

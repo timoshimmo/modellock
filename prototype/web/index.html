@@ -305,7 +305,8 @@ footer { margin-top:20px; color:var(--sub) }
         <ol id="conversation" aria-label="Project conversation" aria-live="polite" tabindex="0"></ol>
       </section>
       <section class="stack" id="planner" hidden>
-        <p id="guide">Ask about the imported room or propose a colour for Accent. This local assistant uses rules. Geometry and camera stay locked.</p>
+        <p id="guide" role="status"></p>
+        <button id="completeTarget" hidden>Use Accent</button>
         <div id="questions" aria-label="Suggested questions">
           <button>How many objects?</button>
           <button>What colour is Accent?</button>
@@ -315,10 +316,9 @@ footer { margin-top:20px; color:var(--sub) }
           <button data-color="clay"><span class="color" style="background:#ba684c"></span>Clay</button>
           <button data-color="blue"><span class="color" style="background:#436486"></span>Blue</button>
         </div>
-        <button id="completeTarget" hidden>Use Accent</button>
         <form class="stack" id="request">
           <label for="prompt">Message</label>
-          <input id="prompt" placeholder="Make Accent sage" maxlength="256" required autocomplete="off" aria-describedby="privacy">
+          <input id="prompt" placeholder="Make Accent sage" maxlength="256" required autocomplete="off" aria-describedby="guide privacy">
           <small id="privacy">Messages stay in this local project. Use test data only.</small>
           <button class="primary" id="propose">Send message</button>
           <button type="button" id="cancelEdit" hidden>Keep current proposal</button>
@@ -759,26 +759,38 @@ function proposal(){
   $("inspectTarget").textContent="Inspect "+plan.target+" in 3D";
   updateExpiry();
 }
+const tintName={"#668676":"sage","#ba684c":"clay","#436486":"blue"};
+function revisionDraft(){
+  const {prompt}=state.turns.at(-1);
+  const {target,color}=state.proposal;
+  const label=tintName[color];
+  // A one-slot reply loses its context on revision. Draft from the pending plan,
+  // keeping complete requests and the original transcript intact.
+  const words=prompt.toLowerCase().split(/\W+/);
+  if(target==="Accent"&&label&&(!words.includes("accent")||!words.includes(label))){
+    return "Make Accent "+label;
+  }
+  return prompt;
+}
 function compose(edit){
   $("planner").hidden=!edit&&!(state.phase==="READY"&&state.camera);
   $("decision").hidden=edit||state.phase!=="PROPOSED";
   $("cancelEdit").hidden=!edit;
-  const recover=!edit&&["refuse","clarify"].includes(state.turns?.at(-1)?.response.kind);
-  $("questions").hidden=edit||(!recover&&!!state.turns?.length);
-  const missingTarget=!edit&&state.clarification?.color&&!state.clarification.target;
-  $("completeTarget").hidden=!missingTarget;
-  if(missingTarget){
-    const label={"#668676":"sage","#ba684c":"clay","#436486":"blue"}[state.clarification.color];
-    $("completeTarget").textContent="Use Accent for "+label;
-  }
-  $("guide").setAttribute("role","status");
+  const kind=state.turns?.at(-1)?.response.kind;
+  const pending=!edit&&state.clarification;
+  const color=pending&&!pending.target&&tintName[pending.color];
+  $("questions").hidden=edit||kind==="propose"||kind==="answer"||!!pending?.target;
+  $("completeTarget").hidden=!color;
+  if(color) $("completeTarget").textContent="Use Accent for "+color;
   $("guide").textContent=edit?"Sending a message withdraws this proposal. Review any replacement before applying it.":
-    missingTarget?"Choose Use Accent to draft the missing object. Check and send your reply, then review the proposal.":
-    !edit&&state.clarification?.target?"Accent is selected. Choose one colour below to draft a reply, then send it for review.":
-    recover?"No change was made. Choose a question or colour below to draft a supported message. Check the wording, then send. Colour changes still need approval.":
+    color?"Your request names "+color+". If you mean Accent, draft that reply below. Check it before sending. The inspector cannot set the target.":
+    pending?.target?"Your request names Accent. The inspector is separate. Choose one colour below to draft a request, then send it for review.":
+    pending?"No proposal yet. Ask about one object by its full name, or choose a colour to draft a change for Accent. Check the message before sending.":
+    kind==="refuse"?"No change was made. No proposal is pending. Choose a question or colour below to draft a supported message. Send it for review when ready.":
+    kind==="answer"?"No change was made. Ask another question or choose a colour to draft a proposal for Accent. Changes need your approval.":
     "Ask about the room or propose a colour for Accent. Geometry and camera stay locked.";
   $("propose").textContent=edit?"Send revision":"Send message";
-  $("prompt").value=edit?state.turns.at(-1).prompt:"";
+  $("prompt").value=edit?revisionDraft():"";
   syncSwatches();
 }
 function verification(){

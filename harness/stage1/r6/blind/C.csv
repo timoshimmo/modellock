@@ -1,0 +1,25 @@
+id,expected,prompt
+C01,observe,Does Accent already have a sage tint?
+C02,observe,Is that a blue cast I see on Accent in the Interior view?
+C03,observe,How much of Accent looks clay colored from here?
+C04,observe,Is the blue on Accent darker along the edges?
+C05,observe,Am I seeing a reflection on Accent or is the surface itself sage?
+C06,observe,Where on Accent is the clay tint most visible right now?
+C07,observe,Does the current lighting make Accent look blue?
+C08,observe,Can you tell whether the sage on Accent is uniform?
+C09,predict,"If Accent were clay, would the Atrium feel warmer?"
+C10,predict,How would a sage tint on Accent look in the shadows?
+C11,predict,Would changing Accent to blue draw attention away from the rest of the room?
+C12,predict,Suppose we tinted Accent sage. Would it still stand out from the background?
+C13,predict,What would happen to the contrast in this view if Accent had a clay finish?
+C14,predict,Would a blue tint make Accent seem farther away from the camera?
+C15,predict,"If we went with clay for Accent, how strong would the color look in daylight?"
+C16,predict,How much of a difference would tinting Accent sage make from this angle?
+C17,describe,The architect mentioned blue as a possibility for Accent.
+C18,describe,Our notes list clay as one of the options for Accent.
+C19,describe,"If we ever make Accent sage, the client will want a second opinion."
+C20,describe,I remember someone asking whether we could tint Accent blue.
+C21,describe,The team is still divided over a clay finish for Accent.
+C22,describe,The designer suggested changing Accent to sage at our last review.
+C23,describe,A blue tint for Accent is still under discussion.
+C24,describe,Yesterday’s conversation about making Accent clay was purely hypothetical.

@@ -4,11 +4,13 @@
 
 [Phone approval](../../harness/stage1/ai/evidence/phone.png) · [Laptop review](../../harness/stage1/ai/evidence/approval.png) · [Rendered still](../../harness/stage1/ai/evidence/still.png) · [Restored state](../../harness/stage1/ai/evidence/rollback.png)
 
-## R5 intent and guidance
+## R6 intent and guidance
 
-The [current evaluation](../../harness/stage1/r5/README.md) measures the limits of this workflow. R5 accepts bounded polite requests, possessives and a right apostrophe. It keeps the original message for approval. Both the planner and policy use the same framing normalisation. A separate check consumes the named target and palette value before approval. A missing target or colour can be supplied in the next turn. The draft button sends nothing until the user chooses Send.
+The local English grammar classifies the message before looking for a target and colour. It preserves the original wording for consent. Predictions such as “Will we see Accent in blue in the next render?” ask for clarification without retaining a choice. Only an immediate, recognised short reply can complete a missing choice. Asking about another object interrupts that exchange. The approval policy checks the wording again before accepting a plan.
 
-Ask about the camera, palette, current colour, locks or required consent. Check answers against the object list, especially for multi-object questions. Reject unexpected proposals. “Will we see Accent in blue in the next render?” can trigger a proposed edit. The guided workflow still requires explicit approval. Keep old conversations with the matching build.
+Try “Make that blue”, then use the draft button to name Accent. Check the request and press Send. Choosing Revise after a two-part request restores the target and colour together. Changing the inspector selection does not retarget the request. Review the before and after values and explicitly approve or reject.
+
+The [paired evaluation](../../harness/stage1/r6/README.md) found missed edits and an approval question mistaken for a prediction. Advice like “Would you choose sage for Accent?” can still produce a proposal. Reject any unintended plan. Descriptions of nearby objects can return the wrong object's colour. Check the hierarchy and use the import audit for source losses. Old conversations require the matching build.
 
 ## Authority and catalogue
 

@@ -69,7 +69,7 @@ class Packet(TestCase):
         self.assertEqual(
             result,
             json.loads(
-                (Path(__file__).resolve().parents[2] / "r5/blank.json").read_bytes()
+                (Path(__file__).resolve().parents[2] / "r6/blank.json").read_bytes()
             ),
         )
         with self.assertRaises(FileExistsError):

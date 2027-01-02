@@ -9,10 +9,10 @@ from .run import HERE, ask, evaluate, labels, outcome, partition, ready, score
 
 
 class Language(unittest.TestCase):
-    def test_r5_replay_of_seen_prompts(self):
+    def test_r6_replay_of_seen_prompts(self):
         result = evaluate()
         self.assertEqual(
-            result, json.loads((HERE.parents[1] / "r5/ai/seen.json").read_bytes())
+            result, json.loads((HERE.parents[1] / "r6/ai/seen.json").read_bytes())
         )
         self.assertEqual(result["excluded"], [])
         self.assertEqual(len({item["id"] for item in result["rows"]}), 60)

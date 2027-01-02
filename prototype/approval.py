@@ -8,11 +8,11 @@ from .jobs import need, digest, encode
 VERSIONS = dict(
     provider="local",
     guidance="refusal-routing/2",
-    model="room-grammar/3",
+    model="room-grammar/4",
     prompt="scene-dialogue/1",
     schema="visual-plan/2",
     catalogue="strict/1",
-    policy="approval/3",
+    policy="approval/4",
 )
 OWNER = "local-owner"
 TTL = 300
@@ -122,8 +122,8 @@ def build(view: dict, response: dict, prompt: str, now: int) -> Proposal:
     return _canonical(view, response["color"], prompt, now)
 
 
-def normalized(prompt: str) -> str:
-    """Strip only known request framing. Keep the original text in the receipt."""
+def wording(prompt: str) -> str:
+    """Preserve tense, polarity, question marks and all semantic framing."""
     if (
         type(prompt) is not str
         or not 0 < len(prompt) <= 256
@@ -131,43 +131,95 @@ def normalized(prompt: str) -> str:
     ):
         return ""
     plain = prompt.replace("’", "'")
-    if not plain.isascii():
-        return ""
-    text = re.sub(r"[.?!]$", "", " ".join(plain.lower().split()))
-    text = re.sub(r"(?:,? (?:please|thanks|thank you|pls))$", "", text)
-    text = re.sub(r"^(?:please|pls),? ", "", text)
-    text = re.sub(
-        r"^(?:for (?:the interior view|review only|review|(?:our |my |the )?next (?:draft|option|version|render))|in (?:the )?interior(?: view)?),? ",
-        "",
-        text,
-    )
-    text = re.sub(
-        r"^(?:(?:can|could|would|will) (?:you|we)|let's|let us|i(?:'d| would) like(?: you)? to|i want(?: you)? to) ",
-        "",
-        text,
-    )
-    text = re.sub(r"^(?:please|pls|kindly),? ", "", text)
+    return " ".join(plain.lower().split()) if plain.isascii() else ""
+
+
+def framed(prompt: str) -> str:
+    """Remove politeness and room context only. Never discard a modal verb."""
+    text = re.sub(r"[.?!]$", "", wording(prompt))
+    text = re.sub(r",? (?:please|thanks|thank you|pls|plz)$", "", text)
+    text = re.sub(r"^(?:please|pls|plz|kindly),? ", "", text)
     return re.sub(
-        r" (?:for (?:my |our )?review|before signing off|in (?:my|our|the) next (?:option|draft|version|render))$",
+        r"^(?:for (?:atrium 01|the interior view|review only|review|(?:our |my |the )?next (?:draft|option|version|render))|in (?:the )?interior(?: view)?),? ",
         "",
         text,
     )
+
+
+def normalized(prompt: str) -> str:
+    """Parse a request body. This is not evidence that an edit was requested."""
+    text = framed(prompt)
+    text = re.sub(
+        r"^(?:(?:can|could|would) (?:you|we)|let's|let us|i(?:'d| would) like(?: you)? to|i want(?: you)? to) ",
+        "",
+        text,
+    )
+    text = re.sub(r"^(?:please|pls|plz|kindly),? ", "", text)
+    # A first-person preview of a new version is distinguishable from asking
+    # whether an object is visible in the existing scene.
+    text = re.sub(
+        r"^(?:can|could) i see (?=a (?:sage|blue|clay) (?:version|option|preview) of )",
+        "preview ",
+        text,
+    )
+    text = re.sub(
+        r"^(?:put together|mock up|prepare|create|give me|show me|show us|let me see|draft) ",
+        "preview ",
+        text,
+    )
+    text = re.sub(
+        r"^preview how (sage|clay|blue) would look on ", "preview \\1 on ", text
+    )
+    text = re.sub(
+        r"^(?:preview )?(?:an? )?(?:option|version|preview) (?:with|of|showing) ",
+        "preview ",
+        text,
+    )
+    text = re.sub(
+        r"^(change|switch|set|alter|update) (?:the )?(?:colou?r|tint|shade|base colou?r) (?:on|of|for) ",
+        r"\1 ",
+        text,
+    )
+    text = re.sub(r"^(?:alter|update) ", "change ", text)
+    text = re.sub(
+        r" (?:for me|for (?:my |our |the |the client |the next )?(?:review|approval)|before (?:signing off|the design meeting)|in (?:my|our|the) next (?:option|draft|version|render)|in this view|from (?:the )?interior view|and leave the rest as it is)$",
+        "",
+        text,
+    )
+    return text
 
 
 def inquiry(prompt: str, text: str) -> bool:
-    """Question fragments and observations never count as a missing slot."""
+    """Independent policy veto, including when a planner fabricates edit slots."""
+    original = framed(prompt)
+    if re.match(
+        r"^(?:will|would i|would we|should|might|is|was|if|when|could i|can i|how|what|which|do|does|did)\b",
+        original,
+    ):
+        if not re.fullmatch(
+            r"(?:can|could) i see a (?:sage|clay|blue) (?:version|option|preview) of (?:the )?accent(?: wall)?",
+            original,
+        ):
+            return True
+    if re.match(
+        r"^(?:(?:can|could|would) you (?:please |kindly |pls |plz )?|(?:can|could) we (?:please |kindly |pls |plz )?)?see\b",
+        original,
+    ):
+        if not (
+            original.startswith(("can we see ", "could we see "))
+            and original.endswith(" before signing off")
+        ):
+            return True
     if re.fullmatch(
-        r"(?:show(?: me)? |see )(?:the )?accent(?: wall)?(?:'s)?(?: colou?r| tint)?",
+        r"(?:show|preview|see) (?:the )?accent(?: wall)?(?:'s)?(?: colou?r| tint)?",
         text,
     ):
         return True
-    if text.startswith("see ") and not re.fullmatch(
-        r"see (?:the )?accent(?: wall)? in (?:blue|clay|sage)", text
-    ):
+    if re.match(r"^(?:changing|tinting|painting|recolou?ring) ", original):
         return True
-    if prompt.rstrip().endswith("?"):
-        return bool(re.match(r"^(?:the )?(?:accent|blue|clay|sage)\b", text))
-    return False
+    return wording(prompt).endswith("?") and bool(
+        re.match(r"^(?:the )?(?:accent|blue|clay|sage)\b", text)
+    )
 
 
 def consent_scope(view: dict, prompt: str, color: str):
@@ -236,6 +288,8 @@ def consent_scope(view: dict, prompt: str, color: str):
         "color",
         "swap",
         "test",
+        "pick",
+        "choose",
         "add",
     }:
         text = rest
@@ -286,6 +340,8 @@ def consent_scope(view: dict, prompt: str, color: str):
                     label + " tint",
                     label + " finish",
                     label + " version",
+                    label + " option",
+                    label + " preview",
                     label + " colour",
                     label + " color",
                 ):

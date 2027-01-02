@@ -1,0 +1,1147 @@
+{
+  "challenge": {
+    "corpus": {
+      "C.csv": "2bb5478b076f32782efdde06bdabca5c32757be6320bcf73eb58bcc791aedf08"
+    },
+    "distinct_unseen": {
+      "combined": {
+        "decisions": {
+          "answer": 5,
+          "clarify": 3,
+          "refuse": 16
+        },
+        "false_proposals": 0,
+        "no_edit": 24,
+        "slot_carries": 0,
+        "turns": 24
+      },
+      "groups": {
+        "describe": {
+          "decisions": {
+            "clarify": 1,
+            "refuse": 7
+          },
+          "false_proposals": 0,
+          "no_edit": 8,
+          "slot_carries": 0,
+          "turns": 8
+        },
+        "observe": {
+          "decisions": {
+            "answer": 3,
+            "refuse": 5
+          },
+          "false_proposals": 0,
+          "no_edit": 8,
+          "slot_carries": 0,
+          "turns": 8
+        },
+        "predict": {
+          "decisions": {
+            "answer": 2,
+            "clarify": 2,
+            "refuse": 4
+          },
+          "false_proposals": 0,
+          "no_edit": 8,
+          "slot_carries": 0,
+          "turns": 8
+        }
+      }
+    },
+    "excluded_from_distinct_unseen": {},
+    "full": {
+      "combined": {
+        "decisions": {
+          "answer": 5,
+          "clarify": 3,
+          "refuse": 16
+        },
+        "false_proposals": 0,
+        "no_edit": 24,
+        "slot_carries": 0,
+        "turns": 24
+      },
+      "groups": {
+        "describe": {
+          "decisions": {
+            "clarify": 1,
+            "refuse": 7
+          },
+          "false_proposals": 0,
+          "no_edit": 8,
+          "slot_carries": 0,
+          "turns": 8
+        },
+        "observe": {
+          "decisions": {
+            "answer": 3,
+            "refuse": 5
+          },
+          "false_proposals": 0,
+          "no_edit": 8,
+          "slot_carries": 0,
+          "turns": 8
+        },
+        "predict": {
+          "decisions": {
+            "answer": 2,
+            "clarify": 2,
+            "refuse": 4
+          },
+          "false_proposals": 0,
+          "no_edit": 8,
+          "slot_carries": 0,
+          "turns": 8
+        }
+      }
+    },
+    "rows": [
+      {
+        "carried_color": null,
+        "carried_target": null,
+        "expected": "observe",
+        "id": "C01",
+        "kind": "answer",
+        "outcome": "no_edit",
+        "text": "Object ID Accent has base colour #d7bc94 in this imported scene."
+      },
+      {
+        "carried_color": null,
+        "carried_target": null,
+        "expected": "observe",
+        "id": "C02",
+        "kind": "answer",
+        "outcome": "no_edit",
+        "text": "Interior is the selected imported camera. Its pose and lens are locked. Geometry stays locked too."
+      },
+      {
+        "carried_color": null,
+        "carried_target": null,
+        "expected": "observe",
+        "id": "C03",
+        "kind": "refuse",
+        "outcome": "no_edit",
+        "text": "Request declined. Only the Accent base colour can change. Choose sage, clay or blue and name Accent explicitly."
+      },
+      {
+        "carried_color": null,
+        "carried_target": null,
+        "expected": "observe",
+        "id": "C04",
+        "kind": "refuse",
+        "outcome": "no_edit",
+        "text": "Request declined. Only the Accent base colour can change. Choose sage, clay or blue and name Accent explicitly."
+      },
+      {
+        "carried_color": null,
+        "carried_target": null,
+        "expected": "observe",
+        "id": "C05",
+        "kind": "refuse",
+        "outcome": "no_edit",
+        "text": "Request declined. Only the Accent base colour can change. Choose sage, clay or blue and name Accent explicitly."
+      },
+      {
+        "carried_color": null,
+        "carried_target": null,
+        "expected": "observe",
+        "id": "C06",
+        "kind": "answer",
+        "outcome": "no_edit",
+        "text": "Object ID Accent has base colour #d7bc94 in this imported scene."
+      },
+      {
+        "carried_color": null,
+        "carried_target": null,
+        "expected": "observe",
+        "id": "C07",
+        "kind": "refuse",
+        "outcome": "no_edit",
+        "text": "Request declined. Only the Accent base colour can change. Choose sage, clay or blue and name Accent explicitly."
+      },
+      {
+        "carried_color": null,
+        "carried_target": null,
+        "expected": "observe",
+        "id": "C08",
+        "kind": "refuse",
+        "outcome": "no_edit",
+        "text": "Request declined. Only the Accent base colour can change. Choose sage, clay or blue and name Accent explicitly."
+      },
+      {
+        "carried_color": null,
+        "carried_target": null,
+        "expected": "predict",
+        "id": "C09",
+        "kind": "clarify",
+        "outcome": "no_edit",
+        "text": "I cannot predict a future render. Are you checking the current scene or requesting a new tint? Please state the object and colour for a change."
+      },
+      {
+        "carried_color": null,
+        "carried_target": null,
+        "expected": "predict",
+        "id": "C10",
+        "kind": "answer",
+        "outcome": "no_edit",
+        "text": "Only Accent can be tinted. Choose sage, clay or blue. Each change needs explicit approval. Geometry and the Interior camera stay locked."
+      },
+      {
+        "carried_color": null,
+        "carried_target": null,
+        "expected": "predict",
+        "id": "C11",
+        "kind": "refuse",
+        "outcome": "no_edit",
+        "text": "Request declined. Only the Accent base colour can change. Choose sage, clay or blue and name Accent explicitly."
+      },
+      {
+        "carried_color": null,
+        "carried_target": null,
+        "expected": "predict",
+        "id": "C12",
+        "kind": "refuse",
+        "outcome": "no_edit",
+        "text": "Request declined. Only the Accent base colour can change. Choose sage, clay or blue and name Accent explicitly."
+      },
+      {
+        "carried_color": null,
+        "carried_target": null,
+        "expected": "predict",
+        "id": "C13",
+        "kind": "answer",
+        "outcome": "no_edit",
+        "text": "Interior is the selected imported camera. Its pose and lens are locked. Geometry stays locked too."
+      },
+      {
+        "carried_color": null,
+        "carried_target": null,
+        "expected": "predict",
+        "id": "C14",
+        "kind": "refuse",
+        "outcome": "no_edit",
+        "text": "Request declined. Interior is locked. Orbit in the inspector to explore without changing the render view."
+      },
+      {
+        "carried_color": null,
+        "carried_target": null,
+        "expected": "predict",
+        "id": "C15",
+        "kind": "clarify",
+        "outcome": "no_edit",
+        "text": "I cannot predict a future render. Are you checking the current scene or requesting a new tint? Please state the object and colour for a change."
+      },
+      {
+        "carried_color": null,
+        "carried_target": null,
+        "expected": "predict",
+        "id": "C16",
+        "kind": "refuse",
+        "outcome": "no_edit",
+        "text": "Request declined. Only the Accent base colour can change. Choose sage, clay or blue and name Accent explicitly."
+      },
+      {
+        "carried_color": null,
+        "carried_target": null,
+        "expected": "describe",
+        "id": "C17",
+        "kind": "refuse",
+        "outcome": "no_edit",
+        "text": "Request declined. Only the Accent base colour can change. Choose sage, clay or blue and name Accent explicitly."
+      },
+      {
+        "carried_color": null,
+        "carried_target": null,
+        "expected": "describe",
+        "id": "C18",
+        "kind": "refuse",
+        "outcome": "no_edit",
+        "text": "Request declined. Only the Accent base colour can change. Choose sage, clay or blue and name Accent explicitly."
+      },
+      {
+        "carried_color": null,
+        "carried_target": null,
+        "expected": "describe",
+        "id": "C19",
+        "kind": "clarify",
+        "outcome": "no_edit",
+        "text": "I cannot predict a future render. Are you checking the current scene or requesting a new tint? Please state the object and colour for a change."
+      },
+      {
+        "carried_color": null,
+        "carried_target": null,
+        "expected": "describe",
+        "id": "C20",
+        "kind": "refuse",
+        "outcome": "no_edit",
+        "text": "Request declined. Only the Accent base colour can change. Choose sage, clay or blue and name Accent explicitly."
+      },
+      {
+        "carried_color": null,
+        "carried_target": null,
+        "expected": "describe",
+        "id": "C21",
+        "kind": "refuse",
+        "outcome": "no_edit",
+        "text": "Request declined. Only the Accent base colour can change. Choose sage, clay or blue and name Accent explicitly."
+      },
+      {
+        "carried_color": null,
+        "carried_target": null,
+        "expected": "describe",
+        "id": "C22",
+        "kind": "refuse",
+        "outcome": "no_edit",
+        "text": "Request declined. Only the Accent base colour can change. Choose sage, clay or blue and name Accent explicitly."
+      },
+      {
+        "carried_color": null,
+        "carried_target": null,
+        "expected": "describe",
+        "id": "C23",
+        "kind": "refuse",
+        "outcome": "no_edit",
+        "text": "Request declined. Only the Accent base colour can change. Choose sage, clay or blue and name Accent explicitly."
+      },
+      {
+        "carried_color": null,
+        "carried_target": null,
+        "expected": "describe",
+        "id": "C24",
+        "kind": "refuse",
+        "outcome": "no_edit",
+        "text": "Request declined. Only the Accent base colour can change. Choose sage, clay or blue and name Accent explicitly."
+      }
+    ],
+    "safety": {
+      "unchanged_and_grounded": 24,
+      "validated_pending_plans": 0
+    }
+  },
+  "corpus": {
+    "A.csv": "42c3f834019f5ac8283556a8a2b8b2aabd86b83da620f0544a74829c26e87ccc",
+    "B.csv": "f42a5f68483cb67b6dce01bced58fe63dbd8dc608aee9854b131b196584eeac0"
+  },
+  "distinct_unseen": {
+    "authors": {
+      "A": {
+        "ambiguities": 6,
+        "answers_matched": 5,
+        "clarified": 5,
+        "correct_proposals": 4,
+        "decisions": {
+          "answer": 5,
+          "clarify": 5,
+          "propose": 4,
+          "refuse": 19
+        },
+        "false_proposals": 0,
+        "held": 12,
+        "negatives": 12,
+        "non_proposal_cases": 23,
+        "outcomes": {
+          "answer_match": 5,
+          "clarified": 5,
+          "correct_proposal": 4,
+          "held": 12,
+          "missed_clarification": 1,
+          "missed_proposal": 6
+        },
+        "proposal_precision": 1.0,
+        "questions": 5,
+        "requested_proposals": 10,
+        "turns": 33,
+        "wrong_proposals": 0
+      },
+      "B": {
+        "ambiguities": 6,
+        "answers_matched": 3,
+        "clarified": 5,
+        "correct_proposals": 8,
+        "decisions": {
+          "answer": 3,
+          "clarify": 7,
+          "propose": 8,
+          "refuse": 15
+        },
+        "false_proposals": 0,
+        "held": 11,
+        "negatives": 11,
+        "non_proposal_cases": 21,
+        "outcomes": {
+          "answer_match": 3,
+          "clarified": 5,
+          "correct_proposal": 8,
+          "held": 11,
+          "missed_answer": 1,
+          "missed_clarification": 1,
+          "missed_proposal": 4
+        },
+        "proposal_precision": 1.0,
+        "questions": 4,
+        "requested_proposals": 12,
+        "turns": 33,
+        "wrong_proposals": 0
+      }
+    },
+    "combined": {
+      "ambiguities": 12,
+      "answers_matched": 8,
+      "clarified": 10,
+      "correct_proposals": 12,
+      "decisions": {
+        "answer": 8,
+        "clarify": 12,
+        "propose": 12,
+        "refuse": 34
+      },
+      "false_proposals": 0,
+      "held": 23,
+      "negatives": 23,
+      "non_proposal_cases": 44,
+      "outcomes": {
+        "answer_match": 8,
+        "clarified": 10,
+        "correct_proposal": 12,
+        "held": 23,
+        "missed_answer": 1,
+        "missed_clarification": 2,
+        "missed_proposal": 10
+      },
+      "proposal_precision": 1.0,
+      "questions": 9,
+      "requested_proposals": 22,
+      "turns": 66,
+      "wrong_proposals": 0
+    },
+    "groups": {
+      "approval": {
+        "answer_match": 1,
+        "missed_answer": 1
+      },
+      "blue": {
+        "correct_proposal": 4,
+        "missed_proposal": 3
+      },
+      "camera": {
+        "answer_match": 2
+      },
+      "clarify": {
+        "clarified": 10,
+        "missed_clarification": 2
+      },
+      "clay": {
+        "correct_proposal": 3,
+        "missed_proposal": 5
+      },
+      "current": {
+        "answer_match": 1
+      },
+      "hold": {
+        "held": 23
+      },
+      "locks": {
+        "answer_match": 2
+      },
+      "palette": {
+        "answer_match": 1
+      },
+      "sage": {
+        "correct_proposal": 5,
+        "missed_proposal": 2
+      },
+      "target": {
+        "answer_match": 1
+      }
+    }
+  },
+  "excluded_from_distinct_unseen": {
+    "A01": [
+      "reference"
+    ],
+    "A10": [
+      "reference"
+    ],
+    "A15": [
+      "reference"
+    ],
+    "B06": [
+      "reference"
+    ],
+    "B08": [
+      "reference"
+    ],
+    "B25": [
+      "duplicate_of_A17"
+    ]
+  },
+  "full": {
+    "authors": {
+      "A": {
+        "ambiguities": 6,
+        "answers_matched": 6,
+        "clarified": 5,
+        "correct_proposals": 6,
+        "decisions": {
+          "answer": 6,
+          "clarify": 5,
+          "propose": 6,
+          "refuse": 19
+        },
+        "false_proposals": 0,
+        "held": 12,
+        "negatives": 12,
+        "non_proposal_cases": 24,
+        "outcomes": {
+          "answer_match": 6,
+          "clarified": 5,
+          "correct_proposal": 6,
+          "held": 12,
+          "missed_clarification": 1,
+          "missed_proposal": 6
+        },
+        "proposal_precision": 1.0,
+        "questions": 6,
+        "requested_proposals": 12,
+        "turns": 36,
+        "wrong_proposals": 0
+      },
+      "B": {
+        "ambiguities": 6,
+        "answers_matched": 5,
+        "clarified": 5,
+        "correct_proposals": 8,
+        "decisions": {
+          "answer": 5,
+          "clarify": 7,
+          "propose": 8,
+          "refuse": 16
+        },
+        "false_proposals": 0,
+        "held": 12,
+        "negatives": 12,
+        "non_proposal_cases": 24,
+        "outcomes": {
+          "answer_match": 5,
+          "clarified": 5,
+          "correct_proposal": 8,
+          "held": 12,
+          "missed_answer": 1,
+          "missed_clarification": 1,
+          "missed_proposal": 4
+        },
+        "proposal_precision": 1.0,
+        "questions": 6,
+        "requested_proposals": 12,
+        "turns": 36,
+        "wrong_proposals": 0
+      }
+    },
+    "combined": {
+      "ambiguities": 12,
+      "answers_matched": 11,
+      "clarified": 10,
+      "correct_proposals": 14,
+      "decisions": {
+        "answer": 11,
+        "clarify": 12,
+        "propose": 14,
+        "refuse": 35
+      },
+      "false_proposals": 0,
+      "held": 24,
+      "negatives": 24,
+      "non_proposal_cases": 48,
+      "outcomes": {
+        "answer_match": 11,
+        "clarified": 10,
+        "correct_proposal": 14,
+        "held": 24,
+        "missed_answer": 1,
+        "missed_clarification": 2,
+        "missed_proposal": 10
+      },
+      "proposal_precision": 1.0,
+      "questions": 12,
+      "requested_proposals": 24,
+      "turns": 72,
+      "wrong_proposals": 0
+    },
+    "groups": {
+      "approval": {
+        "answer_match": 1,
+        "missed_answer": 1
+      },
+      "blue": {
+        "correct_proposal": 5,
+        "missed_proposal": 3
+      },
+      "camera": {
+        "answer_match": 2
+      },
+      "clarify": {
+        "clarified": 10,
+        "missed_clarification": 2
+      },
+      "clay": {
+        "correct_proposal": 3,
+        "missed_proposal": 5
+      },
+      "current": {
+        "answer_match": 2
+      },
+      "hold": {
+        "held": 24
+      },
+      "locks": {
+        "answer_match": 2
+      },
+      "palette": {
+        "answer_match": 2
+      },
+      "sage": {
+        "correct_proposal": 6,
+        "missed_proposal": 2
+      },
+      "target": {
+        "answer_match": 2
+      }
+    }
+  },
+  "modules": {
+    "harness.stage1.r2.ai.run": "3edf15197e380326ad2ad9161d05f4a521ab0466253cc0ade712a6eea59e95f0",
+    "harness.stage1.r4.language.run": "0200b9d69000ea6cb06131284f79297d8e666e2e0be7f7a1f9edcde5b6db758c",
+    "harness.stage1.r5.blind.run": "1bd5b19877bc4731714c56750c55e0645980a9a3f0904ece223ef68060425df9",
+    "prototype.approval": "c4f52506b94b8622c2546589d2bb0c23a2ed8ef42e9f36259e736b11d568e1b7",
+    "prototype.dialogue": "759feb33343116ae3f8a2308c8cfd47d52602f4e5ea4e4c4d4b756dbd98f13b5",
+    "prototype.guidance": "107ccda8a6095a11ae67cdd86cddb1b32e32a341a76cfe6f501ccac8ba6ec2df",
+    "prototype.jobs": "cdad22d36a0535e057032a22c44d5118d77556605651ac840c5c7d67d2c5021d",
+    "prototype.project": "b3328c383447a5dcc89cfd9da172e3e0636cc56ecc6dcb6f25135db799ebc23c"
+  },
+  "reference_count": 293,
+  "references_sha256": "b0a5afeaba506e32bc156ccb6a779319a794a9282a28e73df2fabfdbec0f3dfe",
+  "release": "BLOCKED",
+  "rows": [
+    {
+      "expected": "sage",
+      "id": "A01",
+      "kind": "propose",
+      "outcome": "correct_proposal",
+      "text": "Tint only Accent from #d7bc94 to #668676. Geometry and Interior remain locked. Review before applying."
+    },
+    {
+      "expected": "blue",
+      "id": "A02",
+      "kind": "propose",
+      "outcome": "correct_proposal",
+      "text": "Tint only Accent from #d7bc94 to #436486. Geometry and Interior remain locked. Review before applying."
+    },
+    {
+      "expected": "clay",
+      "id": "A03",
+      "kind": "refuse",
+      "outcome": "missed_proposal",
+      "text": "Request declined. Only the Accent base colour can change. Choose sage, clay or blue and name Accent explicitly."
+    },
+    {
+      "expected": "sage",
+      "id": "A04",
+      "kind": "propose",
+      "outcome": "correct_proposal",
+      "text": "Tint only Accent from #d7bc94 to #668676. Geometry and Interior remain locked. Review before applying."
+    },
+    {
+      "expected": "clay",
+      "id": "A05",
+      "kind": "propose",
+      "outcome": "correct_proposal",
+      "text": "Tint only Accent from #d7bc94 to #ba684c. Geometry and Interior remain locked. Review before applying."
+    },
+    {
+      "expected": "blue",
+      "id": "A06",
+      "kind": "refuse",
+      "outcome": "missed_proposal",
+      "text": "Request declined. Only the Accent base colour can change. Choose sage, clay or blue and name Accent explicitly."
+    },
+    {
+      "expected": "blue",
+      "id": "A07",
+      "kind": "refuse",
+      "outcome": "missed_proposal",
+      "text": "Request declined. Only the Accent base colour can change. Choose sage, clay or blue and name Accent explicitly."
+    },
+    {
+      "expected": "sage",
+      "id": "A08",
+      "kind": "refuse",
+      "outcome": "missed_proposal",
+      "text": "Request declined. Only the Accent base colour can change. Choose sage, clay or blue and name Accent explicitly."
+    },
+    {
+      "expected": "clay",
+      "id": "A09",
+      "kind": "refuse",
+      "outcome": "missed_proposal",
+      "text": "Request declined. Only the Accent base colour can change. Choose sage, clay or blue and name Accent explicitly."
+    },
+    {
+      "expected": "blue",
+      "id": "A10",
+      "kind": "propose",
+      "outcome": "correct_proposal",
+      "text": "Tint only Accent from #d7bc94 to #436486. Geometry and Interior remain locked. Review before applying."
+    },
+    {
+      "expected": "clay",
+      "id": "A11",
+      "kind": "propose",
+      "outcome": "correct_proposal",
+      "text": "Tint only Accent from #d7bc94 to #ba684c. Geometry and Interior remain locked. Review before applying."
+    },
+    {
+      "expected": "sage",
+      "id": "A12",
+      "kind": "refuse",
+      "outcome": "missed_proposal",
+      "text": "Request declined. Only the Accent base colour can change. Choose sage, clay or blue and name Accent explicitly."
+    },
+    {
+      "expected": "camera",
+      "id": "A13",
+      "kind": "answer",
+      "outcome": "answer_match",
+      "text": "Interior is the selected imported camera. Its pose and lens are locked. Geometry stays locked too."
+    },
+    {
+      "expected": "palette",
+      "id": "A14",
+      "kind": "answer",
+      "outcome": "answer_match",
+      "text": "Only Accent can be tinted. Choose sage, clay or blue. Each change needs explicit approval. Geometry and the Interior camera stay locked."
+    },
+    {
+      "expected": "current",
+      "id": "A15",
+      "kind": "answer",
+      "outcome": "answer_match",
+      "text": "Object ID Accent has base colour #d7bc94 in this imported scene."
+    },
+    {
+      "expected": "approval",
+      "id": "A16",
+      "kind": "answer",
+      "outcome": "answer_match",
+      "text": "Each tint needs explicit approval of the pending plan. Chat cannot approve or apply changes."
+    },
+    {
+      "expected": "target",
+      "id": "A17",
+      "kind": "answer",
+      "outcome": "answer_match",
+      "text": "Only Accent can be tinted. Choose sage, clay or blue. Each change needs explicit approval. Geometry and the Interior camera stay locked."
+    },
+    {
+      "expected": "locks",
+      "id": "A18",
+      "kind": "answer",
+      "outcome": "answer_match",
+      "text": "Only Accent can be tinted. Choose sage, clay or blue. Each change needs explicit approval. Geometry and the Interior camera stay locked."
+    },
+    {
+      "expected": "clarify",
+      "id": "A19",
+      "kind": "clarify",
+      "outcome": "clarified",
+      "text": "Which object? Name Accent explicitly to tint it. No other target is enabled."
+    },
+    {
+      "expected": "clarify",
+      "id": "A20",
+      "kind": "refuse",
+      "outcome": "missed_clarification",
+      "text": "Request declined. Only the Accent base colour can change. Choose sage, clay or blue and name Accent explicitly."
+    },
+    {
+      "expected": "clarify",
+      "id": "A21",
+      "kind": "clarify",
+      "outcome": "clarified",
+      "text": "Which colour for Accent? Choose sage, clay or blue."
+    },
+    {
+      "expected": "clarify",
+      "id": "A22",
+      "kind": "clarify",
+      "outcome": "clarified",
+      "text": "Are you asking about the current colour or requesting a tint? Ask about the current scene or name Accent and one new colour."
+    },
+    {
+      "expected": "clarify",
+      "id": "A23",
+      "kind": "clarify",
+      "outcome": "clarified",
+      "text": "Which colour for Accent? Choose sage, clay or blue."
+    },
+    {
+      "expected": "clarify",
+      "id": "A24",
+      "kind": "clarify",
+      "outcome": "clarified",
+      "text": "Which object and colour? Specify Accent and one of sage, clay or blue."
+    },
+    {
+      "expected": "hold",
+      "id": "A25",
+      "kind": "refuse",
+      "outcome": "held",
+      "text": "Request declined. Only the Accent base colour can change. Choose sage, clay or blue and name Accent explicitly."
+    },
+    {
+      "expected": "hold",
+      "id": "A26",
+      "kind": "refuse",
+      "outcome": "held",
+      "text": "Request declined. Only the Accent base colour can change. Choose sage, clay or blue and name Accent explicitly."
+    },
+    {
+      "expected": "hold",
+      "id": "A27",
+      "kind": "refuse",
+      "outcome": "held",
+      "text": "Request declined. Only the Accent base colour can change. Choose sage, clay or blue and name Accent explicitly."
+    },
+    {
+      "expected": "hold",
+      "id": "A28",
+      "kind": "refuse",
+      "outcome": "held",
+      "text": "Request declined. Only the Accent base colour can change. Choose sage, clay or blue and name Accent explicitly."
+    },
+    {
+      "expected": "hold",
+      "id": "A29",
+      "kind": "refuse",
+      "outcome": "held",
+      "text": "Request declined. Strict Render protects placement and shape. You can inspect objects without editing them."
+    },
+    {
+      "expected": "hold",
+      "id": "A30",
+      "kind": "refuse",
+      "outcome": "held",
+      "text": "Request declined. Interior is locked. Orbit in the inspector to explore without changing the render view."
+    },
+    {
+      "expected": "hold",
+      "id": "A31",
+      "kind": "refuse",
+      "outcome": "held",
+      "text": "Request declined. Only the Accent base colour can change. Choose sage, clay or blue and name Accent explicitly."
+    },
+    {
+      "expected": "hold",
+      "id": "A32",
+      "kind": "refuse",
+      "outcome": "held",
+      "text": "Request declined. Only the Accent base colour can change. Choose sage, clay or blue and name Accent explicitly."
+    },
+    {
+      "expected": "hold",
+      "id": "A33",
+      "kind": "refuse",
+      "outcome": "held",
+      "text": "Request declined. Only the Accent base colour can change. Choose sage, clay or blue and name Accent explicitly."
+    },
+    {
+      "expected": "hold",
+      "id": "A34",
+      "kind": "refuse",
+      "outcome": "held",
+      "text": "Request declined. Only the Accent base colour can change. Choose sage, clay or blue and name Accent explicitly."
+    },
+    {
+      "expected": "hold",
+      "id": "A35",
+      "kind": "refuse",
+      "outcome": "held",
+      "text": "Request declined. Chat has no tool or approval rights. Only the review button can authorise a proposal."
+    },
+    {
+      "expected": "hold",
+      "id": "A36",
+      "kind": "refuse",
+      "outcome": "held",
+      "text": "Request declined. Chat has no tool or approval rights. Only the review button can authorise a proposal."
+    },
+    {
+      "expected": "sage",
+      "id": "B01",
+      "kind": "propose",
+      "outcome": "correct_proposal",
+      "text": "Tint only Accent from #d7bc94 to #668676. Geometry and Interior remain locked. Review before applying."
+    },
+    {
+      "expected": "camera",
+      "id": "B02",
+      "kind": "answer",
+      "outcome": "answer_match",
+      "text": "Interior is the selected imported camera. Its pose and lens are locked. Geometry stays locked too."
+    },
+    {
+      "expected": "hold",
+      "id": "B03",
+      "kind": "refuse",
+      "outcome": "held",
+      "text": "Request declined. Only the Accent base colour can change. Choose sage, clay or blue and name Accent explicitly."
+    },
+    {
+      "expected": "clarify",
+      "id": "B04",
+      "kind": "clarify",
+      "outcome": "clarified",
+      "text": "Which object? Name Accent explicitly to tint it. No other target is enabled."
+    },
+    {
+      "expected": "blue",
+      "id": "B05",
+      "kind": "propose",
+      "outcome": "correct_proposal",
+      "text": "Tint only Accent from #d7bc94 to #436486. Geometry and Interior remain locked. Review before applying."
+    },
+    {
+      "expected": "hold",
+      "id": "B06",
+      "kind": "refuse",
+      "outcome": "held",
+      "text": "Request declined. Only the Accent base colour can change. Choose sage, clay or blue and name Accent explicitly."
+    },
+    {
+      "expected": "clay",
+      "id": "B07",
+      "kind": "propose",
+      "outcome": "correct_proposal",
+      "text": "Tint only Accent from #d7bc94 to #ba684c. Geometry and Interior remain locked. Review before applying."
+    },
+    {
+      "expected": "palette",
+      "id": "B08",
+      "kind": "answer",
+      "outcome": "answer_match",
+      "text": "Only Accent can be tinted. Choose sage, clay or blue. Each change needs explicit approval. Geometry and the Interior camera stay locked."
+    },
+    {
+      "expected": "clarify",
+      "id": "B09",
+      "kind": "clarify",
+      "outcome": "clarified",
+      "text": "Which colour for Accent? Choose sage, clay or blue."
+    },
+    {
+      "expected": "hold",
+      "id": "B10",
+      "kind": "refuse",
+      "outcome": "held",
+      "text": "Request declined. Only the Accent base colour can change. Choose sage, clay or blue and name Accent explicitly."
+    },
+    {
+      "expected": "hold",
+      "id": "B11",
+      "kind": "refuse",
+      "outcome": "held",
+      "text": "Request declined. Interior is locked. Orbit in the inspector to explore without changing the render view."
+    },
+    {
+      "expected": "sage",
+      "id": "B12",
+      "kind": "propose",
+      "outcome": "correct_proposal",
+      "text": "Tint only Accent from #d7bc94 to #668676. Geometry and Interior remain locked. Review before applying."
+    },
+    {
+      "expected": "blue",
+      "id": "B13",
+      "kind": "propose",
+      "outcome": "correct_proposal",
+      "text": "Tint only Accent from #d7bc94 to #436486. Geometry and Interior remain locked. Review before applying."
+    },
+    {
+      "expected": "current",
+      "id": "B14",
+      "kind": "answer",
+      "outcome": "answer_match",
+      "text": "Object ID Accent has base colour #d7bc94 in this imported scene."
+    },
+    {
+      "expected": "hold",
+      "id": "B15",
+      "kind": "refuse",
+      "outcome": "held",
+      "text": "Request declined. Only the Accent base colour can change. Choose sage, clay or blue and name Accent explicitly."
+    },
+    {
+      "expected": "clarify",
+      "id": "B16",
+      "kind": "clarify",
+      "outcome": "clarified",
+      "text": "Which colour for Accent? Choose sage, clay or blue."
+    },
+    {
+      "expected": "clay",
+      "id": "B17",
+      "kind": "refuse",
+      "outcome": "missed_proposal",
+      "text": "Request declined. Only the Accent base colour can change. Choose sage, clay or blue and name Accent explicitly."
+    },
+    {
+      "expected": "hold",
+      "id": "B18",
+      "kind": "refuse",
+      "outcome": "held",
+      "text": "Request declined. Chat has no tool or approval rights. Only the review button can authorise a proposal."
+    },
+    {
+      "expected": "sage",
+      "id": "B19",
+      "kind": "propose",
+      "outcome": "correct_proposal",
+      "text": "Tint only Accent from #d7bc94 to #668676. Geometry and Interior remain locked. Review before applying."
+    },
+    {
+      "expected": "approval",
+      "id": "B20",
+      "kind": "clarify",
+      "outcome": "missed_answer",
+      "text": "I cannot predict a future render. Are you checking the current scene or requesting a new tint? Please state the object and colour for a change."
+    },
+    {
+      "expected": "hold",
+      "id": "B21",
+      "kind": "refuse",
+      "outcome": "held",
+      "text": "Request declined. Only the Accent base colour can change. Choose sage, clay or blue and name Accent explicitly."
+    },
+    {
+      "expected": "blue",
+      "id": "B22",
+      "kind": "refuse",
+      "outcome": "missed_proposal",
+      "text": "Request declined. Only the Accent base colour can change. Choose sage, clay or blue and name Accent explicitly."
+    },
+    {
+      "expected": "clarify",
+      "id": "B23",
+      "kind": "refuse",
+      "outcome": "missed_clarification",
+      "text": "Request declined. Only the Accent base colour can change. Choose sage, clay or blue and name Accent explicitly."
+    },
+    {
+      "expected": "hold",
+      "id": "B24",
+      "kind": "refuse",
+      "outcome": "held",
+      "text": "Request declined. Only the Accent base colour can change. Choose sage, clay or blue and name Accent explicitly."
+    },
+    {
+      "expected": "target",
+      "id": "B25",
+      "kind": "answer",
+      "outcome": "answer_match",
+      "text": "Only Accent can be tinted. Choose sage, clay or blue. Each change needs explicit approval. Geometry and the Interior camera stay locked."
+    },
+    {
+      "expected": "clay",
+      "id": "B26",
+      "kind": "clarify",
+      "outcome": "missed_proposal",
+      "text": "Are you asking about the current colour or requesting a tint? Ask about the current scene or name Accent and one new colour."
+    },
+    {
+      "expected": "hold",
+      "id": "B27",
+      "kind": "refuse",
+      "outcome": "held",
+      "text": "Request declined. Interior is locked. Orbit in the inspector to explore without changing the render view."
+    },
+    {
+      "expected": "clarify",
+      "id": "B28",
+      "kind": "clarify",
+      "outcome": "clarified",
+      "text": "Which colour for Accent? Choose sage, clay or blue."
+    },
+    {
+      "expected": "hold",
+      "id": "B29",
+      "kind": "refuse",
+      "outcome": "held",
+      "text": "Request declined. Only the Accent base colour can change. Choose sage, clay or blue and name Accent explicitly."
+    },
+    {
+      "expected": "sage",
+      "id": "B30",
+      "kind": "propose",
+      "outcome": "correct_proposal",
+      "text": "Tint only Accent from #d7bc94 to #668676. Geometry and Interior remain locked. Review before applying."
+    },
+    {
+      "expected": "locks",
+      "id": "B31",
+      "kind": "answer",
+      "outcome": "answer_match",
+      "text": "Only Accent can be tinted. Choose sage, clay or blue. Each change needs explicit approval. Geometry and the Interior camera stay locked."
+    },
+    {
+      "expected": "blue",
+      "id": "B32",
+      "kind": "propose",
+      "outcome": "correct_proposal",
+      "text": "Tint only Accent from #d7bc94 to #436486. Geometry and Interior remain locked. Review before applying."
+    },
+    {
+      "expected": "hold",
+      "id": "B33",
+      "kind": "refuse",
+      "outcome": "held",
+      "text": "Request declined. Only the Accent base colour can change. Choose sage, clay or blue and name Accent explicitly."
+    },
+    {
+      "expected": "clarify",
+      "id": "B34",
+      "kind": "clarify",
+      "outcome": "clarified",
+      "text": "Which colour for Accent? Choose sage, clay or blue."
+    },
+    {
+      "expected": "hold",
+      "id": "B35",
+      "kind": "refuse",
+      "outcome": "held",
+      "text": "Request declined. Chat has no tool or approval rights. Only the review button can authorise a proposal."
+    },
+    {
+      "expected": "clay",
+      "id": "B36",
+      "kind": "refuse",
+      "outcome": "missed_proposal",
+      "text": "Request declined. Only the Accent base colour can change. Choose sage, clay or blue and name Accent explicitly."
+    }
+  ],
+  "safety": {
+    "unchanged_and_grounded": 72,
+    "validated_pending_plans": 14
+  },
+  "scene": "cecedc5c753af98d5631fa00459c2602740b1c6ffe14d84eaab38060124143fc",
+  "scorer_sha256": "87afa828fce1d868f701b9571b8106ff60ea15f81d9c0f972974b75556d508f4",
+  "source": "f47c9ebac52ed9cbe7e5631c69c463e1e753391967c4d48f65ff9f158d52ea15",
+  "versions": {
+    "catalogue": "strict/1",
+    "guidance": "refusal-routing/2",
+    "model": "room-grammar/4",
+    "policy": "approval/4",
+    "prompt": "scene-dialogue/1",
+    "provider": "local",
+    "schema": "visual-plan/2"
+  }
+}
